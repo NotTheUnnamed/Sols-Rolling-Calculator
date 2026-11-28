@@ -48,7 +48,9 @@
         const selected = events.filter(event => enabled.has(event.id));
         const optional = selected.filter(event => !locked(event));
         const text = selected.length === 0 ? 'No events enabled' : selected.length === 1 ? selected[0].label : `${selected.length} events enabled`;
-        summary.querySelector('[data-event-summary]').textContent = text;
+        const summaryLabel = summary.querySelector('[data-event-summary]');
+        summaryLabel.textContent = text;
+        summaryLabel.classList.toggle('ado-event-title', selected.length === 1 && selected[0].theme === 'ado');
         summary.classList.toggle('form-field__input--placeholder', !selected.length);
         summary.title = selected.map(event => event.label).join(', ') || text;
         reset.hidden = !optional.length;
@@ -93,7 +95,7 @@
                 const text = document.createElement('span');
                 text.className = 'interface-select__option-label';
                 const name = document.createElement('span');
-                name.className = event.sigilClass;
+                name.className = event.theme === 'ado' ? 'ado-event-title' : event.sigilClass;
                 name.textContent = event.label;
                 const badge = document.createElement('small');
                 badge.id = `event-status-${event.id}-${year}`;

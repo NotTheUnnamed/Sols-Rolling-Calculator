@@ -1209,6 +1209,7 @@ globalThis.EventData = Object.freeze({
     "theme": "ado",
     "sigilClass": "sigil-outline-ado",
     "status": "active",
+    "preserveRollDetails": true,
     "defaultEnabled": false,
     "defaultTimeZone": "Europe/Oslo",
     "defaultEnabledDates": [
@@ -1221,34 +1222,113 @@ globalThis.EventData = Object.freeze({
     "endsOn": "2027-01-23",
     "sourceUrl": "https://www.universal-music.co.jp/ado/sols-rng/#sols-rng-eng",
     "expectedAuraCount": 5,
+    "buffModes": {
+      "takeover": {
+        "label": "Ado's TAKEOVER",
+        "luckMultiplier": 2,
+        "icon": "adoTakeoverBuff.webp"
+      },
+      "concert": {
+        "label": "Ado's Concert",
+        "luckMultiplier": 1.2,
+        "icon": "adosConcertBuff.webp"
+      },
+      "concert-plus": {
+        "label": "Ado's Concert+",
+        "luckMultiplier": 1.5,
+        "auraMultiplier": 2,
+        "icon": "adosConcertPlusBuff.webp"
+      }
+    },
     "concertSongs": [
       {
+        "id": "usseewa",
         "title": "Usseewa",
+        "biome": {
+          "name": "うっせぇわ",
+          "color": "#ee7593"
+        },
+        "icon": "usseewaBuff.webp",
         "videoFile": "usseewaAdo.webm",
         "videoId": "Qp3b-RXtz4w"
       },
       {
+        "id": "show",
         "title": "Show",
+        "biome": {
+          "name": "唱",
+          "color": "#ffd56a"
+        },
+        "icon": "showBuff.webp",
         "videoFile": "showAdo.webm",
         "videoId": "pgXpM4l_MwI"
       },
       {
+        "id": "odo",
         "title": "Odo",
+        "biome": {
+          "name": "踊",
+          "color": "#b5bdcc"
+        },
+        "icon": "odoBuff.webp",
         "videoFile": "odoAdo.webm",
         "videoId": "YnSW8ian29w"
       },
       {
+        "id": "vivarium",
         "title": "Vivarium",
+        "biome": {
+          "name": "ビバリウム",
+          "color": "#7e9fff"
+        },
+        "icon": "vivariumBuff.webp",
         "videoFile": "vivariumAdo.webm",
         "videoId": "YvYii6dluM8"
       },
       {
+        "id": "monstruo",
         "title": "Monstruo",
+        "biome": {
+          "name": "モンストロ",
+          "color": "#f67078"
+        },
+        "icon": "monstruoBuff.webp",
         "videoFile": "monstruoAdo.webm",
         "videoId": "4IKHox-DKrM"
       }
     ],
-    "auras": []
+    "auras": [
+      {
+        "name": "Usseewa - 43,000",
+        "chance": 43000,
+        "concertSong": "usseewa",
+        "ignoreLuck": true
+      },
+      {
+        "name": "Show - 28,000",
+        "chance": 28000,
+        "concertSong": "show",
+        "ignoreLuck": true
+      },
+      {
+        "name": "Odo - 24,000",
+        "chance": 24000,
+        "concertSong": "odo",
+        "ignoreLuck": true
+      },
+      {
+        "name": "Vivarium - 20,500",
+        "chance": 20500,
+        "concertSong": "vivarium",
+        "ignoreLuck": true
+      },
+      {
+        "name": "Monstruo - 19,000",
+        "chance": 19000,
+        "concertSong": "monstruo",
+        "ignoreLuck": true
+      }
+    ]
   }
 });
 globalThis.EventAuras = Object.freeze([...new Map(Object.values(EventData).flatMap(event => event.auras).map(aura => [aura.name, aura])).values()]);

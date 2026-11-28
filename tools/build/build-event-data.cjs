@@ -2,6 +2,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '../..');
 const directory = path.join(root, 'data/events');
+const hasBuffIcon = name => typeof name === 'string' && /^[\w-]+\.webp$/.test(name)
+    && fs.existsSync(path.join(root, 'files/images/icons/buffs', name));
 const events = fs.readdirSync(directory).filter(file => file.endsWith('.json')).map(file => {
     const event = JSON.parse(fs.readFileSync(path.join(directory, file), 'utf8'));
     if (!/^[a-zA-Z]+\d{2}$/.test(event.id) || typeof event.label !== 'string' || !event.label.trim()
@@ -21,10 +23,23 @@ const events = fs.readdirSync(directory).filter(file => file.endsWith('.json')).
     }
     if (event.concertSongs !== undefined && (!Array.isArray(event.concertSongs)
         || !event.concertSongs.length || event.concertSongs.some(song => typeof song?.title !== 'string'
-            || !song.title.trim() || !/^[\w-]{11}$/.test(song.videoId) || !/^[\w-]+\.webm$/.test(song.videoFile)
+            || !song.title.trim() || !/^[a-z][a-z-]*$/.test(song.id) || !hasBuffIcon(song.icon)
+            || typeof song.biome?.name !== 'string' || !song.biome.name.trim() || !/^#[\da-f]{6}$/i.test(song.biome.color)
+            || !/^[\w-]{11}$/.test(song.videoId) || !/^[\w-]+\.webm$/.test(song.videoFile)
             || !fs.existsSync(path.join(root, 'files/videos/events', event.theme, song.videoFile)))
+        || new Set(event.concertSongs.map(song => song.id)).size !== event.concertSongs.length
         || new Set(event.concertSongs.map(song => song.videoId)).size !== event.concertSongs.length)) {
         throw new Error(`Invalid concert songs: ${file}`);
+    }
+    if (event.concertSongs && (event.auras.length !== event.concertSongs.length
+        || event.concertSongs.some(song => event.auras.filter(aura => aura.concertSong === song.id && aura.ignoreLuck === true).length !== 1))) {
+        throw new Error(`Each concert song needs one fixed-odds aura: ${file}`);
+    }
+    if (event.buffModes && (!Object.hasOwn(event.buffModes, 'takeover') || Object.entries(event.buffModes).some(([id, mode]) =>
+        !/^[a-z][a-z-]*$/.test(id) || !mode?.label || !hasBuffIcon(mode.icon)
+        || !Number.isFinite(mode.luckMultiplier) || mode.luckMultiplier < 1
+        || (mode.auraMultiplier !== undefined && (!Number.isFinite(mode.auraMultiplier) || mode.auraMultiplier < 1))))) {
+        throw new Error(`Invalid concert buff modes: ${file}`);
     }
     for (const field of ['biomes', 'auraBiomes', 'additionalAuraNames', 'auraDiscoveryTerms']) {
         if (event[field] !== undefined && (!Array.isArray(event[field]) || event[field].some(value => typeof value !== 'string' || !value.trim()))) throw new Error(`Invalid ${field}: ${file}`);

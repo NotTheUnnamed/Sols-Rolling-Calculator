@@ -1,6 +1,6 @@
 const escape=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
 const revisionUrl=(version,revision=version.revisionId)=>version.source+(revision?'?oldid='+revision:'');
-let rich={text:escape,description:version=>escape(version.description)};
+let rich={text:escape,event:escape,description:version=>escape(version.description)};
 const setRichText=formatter=>{rich=formatter;};
 function gallery(entry,version,index) {
     if(!version.media.length) return `<aside class="aura-media-viewer aura-media-viewer--empty"><div class="aura-media-stage"><div class="aura-media-empty"><span aria-hidden="true">◇</span><p>No archived image is recorded for this version.</p></div></div><a class="aura-source-link" href="${escape(revisionUrl(version))}" target="_blank" rel="noopener">View the version’s wiki source ↗</a></aside>`;
@@ -26,7 +26,13 @@ function details(version,entry,current=false) {
     } : version.facts||{};
     const facts=Object.entries(fields).filter(([,value])=>value && !/^N\/A$/i.test(value));
     const labels={rarity:'Rarity',nativeRarity:'Native rarity',tier:'Tier',required:'Biome / requirement',obtainment:'Obtainment',music:'Soundtrack',creator:'Creator',type:'Aura type',availability:'Availability',events:'Event'};
-    return `<section class="changelog-release-group aura-version-facts" data-aura-details><h2>${current?'Aura details':'Version details'}</h2>${facts.length?`<dl>${facts.map(([field,value])=>`<div><dt>${labels[field]||field}</dt><dd>${field==='tier'&&current?`<span class="rarity-tier-${escape(entry.tierKey)}">${rich.text(value)}</span>`:rich.text(value)}</dd></div>`).join('')}</dl>`:'<p>No separate rarity or obtainment details are recorded for this version.</p>'}<a class="aura-source-link" href="${escape(revisionUrl(version))}" target="_blank" rel="noopener">View ${current?'aura':'archived'} details on the wiki ↗</a></section>`;
+    const factMarkup = facts.map(([field, value]) => {
+        let content = rich.text(value);
+        if (current && field === 'tier') content = `<span class="rarity-tier-${escape(entry.tierKey)}">${content}</span>`;
+        if (current && field === 'events' && entry.concert) content = entry.events.map(rich.event).join(' / ');
+        return `<div><dt>${labels[field] || field}</dt><dd>${content}</dd></div>`;
+    }).join('');
+    return `<section class="changelog-release-group aura-version-facts" data-aura-details><h2>${current?'Aura details':'Version details'}</h2>${facts.length?`<dl>${factMarkup}</dl>`:'<p>No separate rarity or obtainment details are recorded for this version.</p>'}<a class="aura-source-link" href="${escape(revisionUrl(version))}" target="_blank" rel="noopener">View ${current?'aura':'archived'} details on the wiki ↗</a></section>`;
 }
 function oldContent(version,index,entry) {
     return `<header class="aura-version-heading"><h2>${escape(version.label+' version')}</h2>${version.before?`<p>Archived details from before <time datetime="${version.before}">${version.before}</time>.</p>`:''}</header><div class="aura-detail__body">${description(version,'aura-description-version-'+index)}${details(version,entry)}</div>`;
@@ -49,7 +55,8 @@ function renderHistory(entry,currentContent,profile,reviewedOn,backgroundFor=()=
     if(!profile && !entry.mediaPending) throw new Error('Missing media profile: '+entry.title);
     if(!profile) {
         const tier=entry.tier||'Not recorded';
-        return `<section class="aura-history" data-aura-profile aria-label="Aura profile"><div class="aura-version-panel" data-aura-panel><div class="aura-version-information">${currentContent}<section class="changelog-release-group aura-version-facts" data-aura-details><h2>Aura details</h2><dl><div><dt>Tier</dt><dd>${escape(tier)}</dd></div><div><dt>Availability</dt><dd>Currently obtainable</dd></div></dl><p>Wiki images and further details are still in progress.</p></section></div></div></section>`;
+        const availability = entry.events.length ? 'Event limited' : 'Currently obtainable';
+        return `<section class="aura-history" data-aura-profile aria-label="Aura profile"><div class="aura-version-panel" data-aura-panel><div class="aura-version-information">${currentContent}<section class="changelog-release-group aura-version-facts" data-aura-details><h2>Aura details</h2><dl><div><dt>Tier</dt><dd>${escape(tier)}</dd></div><div><dt>Availability</dt><dd>${availability}</dd></div></dl><p>Wiki images and further details are still in progress.</p></section></div></div></section>`;
     }
     const multiple=profile.versions.length>1;
     const tabs=multiple?`<div class="aura-version-selector"><span class="form-field__label" id="aura-versions-label">Version</span><div class="aura-version-tabs" role="tablist" aria-labelledby="aura-versions-label">${profile.versions.map((version,index)=>`<button class="interface-button interface-button--ghost aura-version-tab" role="tab" type="button" id="aura-version-tab-${index}" aria-controls="aura-version-panel-${index}" aria-selected="${index===0}" tabindex="${index===0?'0':'-1'}">${escape(version.label)}</button>`).join('')}</div></div>`:'';

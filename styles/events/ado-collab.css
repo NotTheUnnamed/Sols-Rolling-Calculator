@@ -15,7 +15,13 @@ body:has(#event-selector[open]) .ado-decoration { visibility: hidden; }
 .ado-decoration--opening .ado-decoration__caption { border-color: #a5caff; background: rgb(24 43 77 / var(--card-fill-opacity, 1)); }
 @keyframes ado-encore { 0% { transform: scale(1); } 18% { transform: scale(.89) rotate(-5deg); } 48% { transform: translateY(-15px) scale(1.12) rotate(4deg); box-shadow: 0 0 40px #6899ff99; } 75% { transform: translateY(-4px) scale(.98) rotate(-2deg); } 100% { transform: scale(1); } }
 @keyframes ado-ripple { 0%, 12% { transform: scale(.95); opacity: 0; } 30% { opacity: .8; } 100% { transform: scale(1.8); opacity: 0; } }
-.form-field--ado .ado-blessing-note { grid-column: 1 / -1; margin-top: 5px; color: #94abc7; font-size: .6rem; line-height: 1.6; }
+.form-field--ado select { width: 100%; min-width: 0; }
+.form-field--ado select:disabled { cursor: not-allowed; opacity: .55; }
+.form-field--ado small { color: #a9c0df; font-size: .7rem; line-height: 1.5; }
+#ado-mobile-buff-dock:empty { display: none; }
+#ado-mobile-buff-dock .biome-buffs { position: relative; inset: auto; width: 100%; transform: none; }
+.ado-biome-lock-note { margin: 0 0 10px; font-size: .75rem; line-height: 1.5; }
+.theme-event-ado .biome-selector-row details[inert], .theme-event-ado #environment-shortcuts button:disabled { opacity: .55; }
 .changelog-ado .changelog-modal__title { color: #c3dbff; }
 .changelog-ado__hero { margin: 16px 0 20px; }
 .changelog-ado__hero img { display: block; width: 100%; height: auto; border: 1px solid #6c96ed55; border-radius: 8px; }
@@ -24,7 +30,6 @@ body:has(#event-selector[open]) .ado-decoration { visibility: hidden; }
 .changelog-ado__schedule caption { text-align: left; padding-bottom: 10px; color: #a2ccff; font-weight: 600; }
 .changelog-ado__schedule th, .changelog-ado__schedule td { padding: 10px 8px; border-bottom: 1px solid #6a8ec433; text-align: left; }
 .changelog-ado__schedule th { color: #91afd8; font-size: .65rem; font-weight: 500; }
-.changelog-ado__pending { padding: 12px 14px; border-left: 2px solid #7aa5ff; background: #335da814; line-height: 1.7; }
 @media (max-width: 680px) {
     .ado-decoration { right: 10px; bottom: 100px; width: 76px; }
     .ado-decoration__portrait { width: 64px; height: 78px; }

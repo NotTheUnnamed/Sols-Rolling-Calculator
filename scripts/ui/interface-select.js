@@ -17,6 +17,8 @@
         const label = document.createElement('span');
         label.className = 'biome-option__label';
         if (option.dataset.sigil) label.classList.add(option.dataset.sigil);
+        if (option.dataset.color) label.style.color = option.dataset.color;
+        if (option.lang) label.lang = option.lang;
         label.textContent = option.dataset.label || option.textContent;
         target.append(label);
         if (option.dataset.suffix) target.append(document.createTextNode(option.dataset.suffix));

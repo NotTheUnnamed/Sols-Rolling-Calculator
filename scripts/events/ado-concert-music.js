@@ -6,7 +6,6 @@
     const radio = document.getElementById('ado-radio');
     const inlineMount = document.getElementById('ado-video-mount');
     const backdrop = document.querySelector('.interface-backdrop');
-    const backgroundNote = document.getElementById('ado-video-background-note');
     const menu = document.getElementById('ado-video-mode');
     const summary = menu?.querySelector('summary');
     const play = document.getElementById('ado-radio-play');
@@ -19,15 +18,23 @@
     let state = { active: false, playing: false, volume: 0 };
     let index = 0;
     let loadedIndex = -1;
-    let surface = 'miniplayer';
+    const defaultSurface = 'background';
+    let surface = defaultSurface;
     let pausedByUser = false;
     let playBlocked = false;
     let mediaFailed = false;
     let playAttempt;
     let fullscreenPlayer;
     let playerGain = 1;
+    let playingSong = null;
 
-    const canPlay = () => state.active && state.playing && state.volume > 0;
+    const canPlay = () => state.active && state.playing;
+
+    function setPlayingSong(song) {
+        if (playingSong === song) return;
+        playingSong = song;
+        document.dispatchEvent(new Event('ado-concert-song-change'));
+    }
 
     function showMessage(text = '') {
         message.textContent = text;
@@ -40,6 +47,7 @@
 
     function loadSong() {
         if (loadedIndex === index) return;
+        setPlayingSong(null);
         loadedIndex = index;
         playAttempt = null;
         video.preload = 'metadata';
@@ -52,6 +60,7 @@
         video.muted = volume === 0;
         if (!canPlay() || pausedByUser || mediaFailed) {
             video.pause();
+            setPlayingSong(null);
             updatePlayButton();
             return;
         }
@@ -103,10 +112,10 @@
 
     function showMode() {
         const fullscreen = fullscreenPlayer?.isFullscreen();
-        if (!fullscreen) moveVideo(surface === 'background' ? backdrop : inlineMount);
-        radio.dataset.videoMode = surface;
-        backgroundNote.hidden = surface !== 'background';
+        if (!fullscreen) moveVideo(state.active && surface === 'background' ? backdrop : inlineMount);
         const currentMode = fullscreen ? 'fullscreen' : surface;
+        radio.dataset.videoMode = currentMode;
+        inlineMount.hidden = currentMode !== 'miniplayer';
         menu.querySelectorAll('[data-ado-video-mode]').forEach(button => {
             button.setAttribute('aria-pressed', String(button.dataset.adoVideoMode === currentMode));
         });
@@ -151,26 +160,27 @@
         mediaFailed = false;
         showMessage();
         beginSimulationExperience();
-        if (state.volume === 0) {
-            showMessage('Turn up or unmute Background Music to play Ado.');
-            return;
-        }
         updatePlayback();
     }
     play.addEventListener('click', togglePlayback);
     document.getElementById('ado-radio-next').addEventListener('click', nextSong);
     video.addEventListener('ended', () => { if (state.active) nextSong(); });
     video.addEventListener('playing', () => {
-        if (!canPlay()) video.pause();
+        if (!canPlay() || pausedByUser) video.pause();
         else {
-            pausedByUser = false;
+            setPlayingSong(songs[index]);
             showMessage();
         }
         updatePlayButton();
     });
-    video.addEventListener('pause', updatePlayButton);
+    video.addEventListener('pause', () => {
+        if (video.paused) setPlayingSong(null);
+        updatePlayButton();
+    });
+    video.addEventListener('waiting', () => setPlayingSong(null));
     video.addEventListener('error', () => {
         mediaFailed = true;
+        setPlayingSong(null);
         updatePlayButton();
         showMessage('This video could not load. Try Play music, Next song, or the YouTube link.');
     });
@@ -202,17 +212,21 @@
     });
 
     globalThis.AdoConcertMusic = Object.freeze({
+        get playingSong() {
+            return !video.paused && !video.ended ? playingSong : null;
+        },
         sync(options) {
             const wasActive = state.active;
             state = options;
             if (wasActive && !state.active) {
                 menu.open = false;
-                surface = 'miniplayer';
+                surface = defaultSurface;
                 if (fullscreenPlayer?.isFullscreen()) void fullscreenPlayer.toggleFullscreen();
-                showMode();
             }
+            if (wasActive !== state.active) showMode();
             updatePlayback();
         }
     });
     showSong();
+    showMode();
 })();
