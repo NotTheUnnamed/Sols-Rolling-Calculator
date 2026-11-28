@@ -1,0 +1,43 @@
+@font-face {
+    font-family: 'EB Garamond';
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: swap;
+    src: url('../../files/fonts/eb-garamond/latin.woff2') format('woff2');
+}
+
+.ado-event-title {
+    color: #b4cfff;
+    font-family: 'EB Garamond', Georgia, serif;
+    font-weight: 700;
+    letter-spacing: .11em;
+    line-height: 1.08;
+    text-transform: none;
+    text-shadow: 0 1px .08em #061335, 0 0 .42em #4383f4a3;
+}
+.ado-event-title__artist {
+    color: #4870b5;
+    font-weight: 550;
+    -webkit-text-stroke: .02em #a1c5ff;
+}
+.ado-event-title__name { display: inline-block; }
+@supports (background-clip: text) {
+    span.ado-event-title, .ado-event-title__name {
+        background-image: linear-gradient(180deg, #f4f8ff 10%, #9fbfff 32%, #4574e4 61%, #a5ccff 90%);
+        background-clip: text;
+        color: transparent;
+        -webkit-text-stroke: .014em #a5beff;
+        text-shadow: none;
+        filter: drop-shadow(0 0 .28em #3069eead);
+    }
+}
+@media (forced-colors: active) {
+    .ado-event-title, .ado-event-title__artist, .ado-event-title__name { color: CanvasText; -webkit-text-stroke: 0; }
+}
+
+.ado-concert-biome {
+    display: inline-block;
+    font: 700 .72rem/1.25 "Noto Sans JP", "Yu Gothic UI", sans-serif;
+    text-shadow: 0 0 .42em color-mix(in srgb, currentColor 74%, #000);
+    white-space: nowrap;
+}

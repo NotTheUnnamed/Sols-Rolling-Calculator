@@ -4,6 +4,7 @@
     const lifetime = 15 * 60 * 1000;
     const controls = ['biome-primary-dropdown', 'biome-other-dropdown', 'biome-time-dropdown',
         'vip-dropdown', 'dave-luck-dropdown', 'dev-biomes-toggle', 'multiPotionStackToggle',
+        ADO_TAKEOVER_TOGGLE_ID, ADO_TICKET_SELECT_ID,
         ...Object.values(EVENT_BUFF_TOGGLES)];
     const sessionId = globalThis.crypto?.randomUUID?.() || String(Date.now());
     let active = false;
@@ -184,10 +185,15 @@
             syncLuckPotionButtonState('luck-preset-tutorial-potion', tutorialPotionPresetEnabled);
             syncLuckPotionButtonState('luck-preset-dune', dunePresetEnabled);
             Object.values(BLOOD_PRESET_CONFIGS).forEach(config => syncLuckPotionButtonState(config.buttonId, config.identifier === activeBloodPresetIdentifier));
+            const restoredControls = { ...setup.controls };
+            const previousAdoBuff = restoredControls['ado-buff-select'];
+            restoredControls[ADO_TAKEOVER_TOGGLE_ID] ??= typeof previousAdoBuff === 'string'
+                ? previousAdoBuff === 'takeover' : restoredControls['ado-blessing-toggle'] ?? true;
+            restoredControls[ADO_TICKET_SELECT_ID] ??= ['concert', 'concert-plus'].includes(previousAdoBuff) ? previousAdoBuff : 'none';
             for (const id of controls) {
                 if (id.startsWith('biome-') || id === 'dev-biomes-toggle') continue;
                 const element = document.getElementById(id);
-                const value = setup.controls[id];
+                const value = restoredControls[id];
                 if (!element) continue;
                 if (element.type === 'checkbox') element.checked = value === true;
                 else if ([...element.options].some(option => option.value === value)) element.value = value;

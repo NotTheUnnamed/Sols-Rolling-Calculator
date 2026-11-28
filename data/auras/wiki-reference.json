@@ -1,6 +1,6 @@
 {
   "source": "https://sol-rng.fandom.com/wiki/Template:Auras",
-  "reviewedOn": "2026-11-05",
+  "reviewedOn": "2026-11-28",
   "aliases": {
     "flushed:": "flushed",
     "impeached : impeach": "impeached : i'm peach",
@@ -45,12 +45,12 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "★★",
       "source": "https://sol-rng.fandom.com/wiki/%E2%98%85%E2%98%85",
-      "revisionId": 155207,
+      "revisionId": 155337,
       "description": "I began to feel dazed, as if I wasn't there to begin with, was it all just a [DREAM]? Or is it all real? I",
       "descriptionTruncated": true,
       "rarity": "N/A (Unobtainable outside of Dreamspace)",
@@ -67,12 +67,12 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "★★★",
       "source": "https://sol-rng.fandom.com/wiki/%E2%98%85%E2%98%85%E2%98%85",
-      "revisionId": 155205,
+      "revisionId": 155336,
       "description": "The effect grew on me, I Felt something I had never felt before; a presence. But of [WHAT?] Something lays it's eyes upon me",
       "descriptionTruncated": false,
       "rarity": "N/A (Unobtainable outside of Dreamspace)",
@@ -89,7 +89,7 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "A Fool's Experience",
@@ -115,7 +115,7 @@
       "events": [
         "April Fools 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Abominable",
@@ -142,7 +142,7 @@
         "Winter 2025",
         "Christmas 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Abomination",
@@ -164,7 +164,7 @@
       "status": "Dev-Exclusive",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Abyssal Hunter",
@@ -188,7 +188,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Abyssal Hunter : Awakened",
@@ -212,7 +212,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Accursed",
@@ -238,12 +238,12 @@
       "events": [
         "Halloween 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Acropolis",
       "source": "https://sol-rng.fandom.com/wiki/Acropolis",
-      "revisionId": 155277,
+      "revisionId": 156674,
       "description": "Long ago, a Knight had sworn an oath to protect the baron's castle, Acropolis, standing watch over its towering walls and guarding its gates against",
       "descriptionTruncated": true,
       "rarity": "Bought from Jack The Pumpkin for 20,000 Hallow Points.",
@@ -255,20 +255,22 @@
         "Auras",
         "Event",
         "Event (Tier)",
-        "Purchasable"
+        "Purchasable",
+        "Unobtainable",
+        "Halloween 2026"
       ],
-      "notice": "",
-      "status": "",
+      "notice": "Acropolis was part of the Halloween 2026 event, event aura obtainment that has ended",
+      "status": "Unobtainable",
       "exclusive": false,
       "events": [
         "Halloween 2026"
       ],
-      "reviewedOn": "2026-11-14"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Aegis",
       "source": "https://sol-rng.fandom.com/wiki/Aegis",
-      "revisionId": 154612,
+      "revisionId": 155889,
       "description": "Aegis, Named after the 'Shield of The Sky' Aegis is an anti-star satellite weapon currently being restored by the Science Foundation. It has existed in",
       "descriptionTruncated": true,
       "rarity": "1 in 825,000,000",
@@ -286,7 +288,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Aegis : Watergun",
@@ -314,7 +316,7 @@
       "events": [
         "Summer 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Aeroquest",
@@ -340,7 +342,7 @@
       "events": [
         "Easter 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Aether",
@@ -361,12 +363,12 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Aether : Disappointment",
       "source": "https://sol-rng.fandom.com/wiki/Aether_:_Disappointment",
-      "revisionId": 152807,
+      "revisionId": 156548,
       "description": "our first disappointment",
       "descriptionTruncated": false,
       "rarity": "Unobtainable",
@@ -375,9 +377,9 @@
       "required": "Heaven",
       "obtainment": "",
       "categories": [
-        "Event (Tier)",
         "Auras",
         "Event",
+        "Event (Tier)",
         "Biome-Native",
         "Unobtainable"
       ],
@@ -388,7 +390,7 @@
         "April Fools 2026",
         "April fools 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Afterparty",
@@ -414,7 +416,7 @@
       "events": [
         "Halloween 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Alchemist",
@@ -436,7 +438,7 @@
       "status": "Unobtainable",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Alohaoe",
@@ -459,7 +461,7 @@
       "status": "Unobtainable",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Amethyst",
@@ -480,12 +482,12 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Anima",
       "source": "https://sol-rng.fandom.com/wiki/Anima",
-      "revisionId": 147206,
+      "revisionId": 156512,
       "description": "Someone's memory or sense of self, now without even a trace of form continues to be inherited, endlessly reborn through the flowers that bloom and",
       "descriptionTruncated": true,
       "rarity": "1 in 5,730,000",
@@ -502,12 +504,12 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Another Realm",
       "source": "https://sol-rng.fandom.com/wiki/Another_Realm",
-      "revisionId": 151667,
+      "revisionId": 156558,
       "description": "Space. The one who created a single book formed from the infinite cosmos that makes up the world, layered with dimensions containing that cosmos.",
       "descriptionTruncated": false,
       "rarity": "Unobtainable",
@@ -525,7 +527,7 @@
       "status": "Dev-Exclusive",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Antivirus",
@@ -547,7 +549,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Anubis",
@@ -569,7 +571,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Apatite",
@@ -590,12 +592,12 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Apocalypse",
       "source": "https://sol-rng.fandom.com/wiki/Apocalypse",
-      "revisionId": 153526,
+      "revisionId": 155939,
       "description": "When the moon ascends and the sky burns, divine radiance pierces the ruin. From its brilliance, the fallen awaken — neither living nor dead —",
       "descriptionTruncated": true,
       "rarity": "Unobtainable",
@@ -608,7 +610,8 @@
         "Auras",
         "Event",
         "Biome-Exclusive",
-        "Unobtainable"
+        "Unobtainable",
+        "Halloween 2025"
       ],
       "notice": "Apocalypse was part of the Halloween 2025 Event, that has since ended",
       "status": "Unobtainable",
@@ -616,12 +619,12 @@
       "events": [
         "Halloween 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Apostolos",
       "source": "https://sol-rng.fandom.com/wiki/Apostolos",
-      "revisionId": 146454,
+      "revisionId": 156420,
       "description": "Apostolos. order and chaos are diametrically opposed concepts that can never coexist. However, there exists an exceptional being that embodies both order and chaos. In",
       "descriptionTruncated": true,
       "rarity": "1 in 444,000,000",
@@ -637,7 +640,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Apostolos : Veil",
@@ -663,7 +666,7 @@
       "events": [
         "Halloween 2024"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Apotheosis",
@@ -684,7 +687,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Aquamarine",
@@ -705,12 +708,12 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Aquaria",
       "source": "https://sol-rng.fandom.com/wiki/Aquaria",
-      "revisionId": 153663,
+      "revisionId": 156570,
       "description": "Gardens that grow from the shortest to the tallest buildings of Atlantis, carrying an unexplainable beauty across them though doomed to wither.",
       "descriptionTruncated": false,
       "rarity": "1 in 80,000,000",
@@ -727,7 +730,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Aquatic",
@@ -748,7 +751,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Aquatic : Flame",
@@ -769,12 +772,12 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Arachnophobia",
       "source": "https://sol-rng.fandom.com/wiki/Arachnophobia",
-      "revisionId": 151551,
+      "revisionId": 156629,
       "description": "Empty",
       "descriptionTruncated": false,
       "rarity": "Unobtainable",
@@ -795,7 +798,7 @@
       "events": [
         "Halloween 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Arcane",
@@ -817,7 +820,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Arcane : Dark",
@@ -839,7 +842,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Arcane : Legacy",
@@ -861,7 +864,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Archangel",
@@ -884,7 +887,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Archmage",
@@ -905,12 +908,12 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Artifact",
       "source": "https://sol-rng.fandom.com/wiki/Artifact",
-      "revisionId": 154186,
+      "revisionId": 155584,
       "description": "A small yet significant pebble, carrying with it what seems to be remains of Magic.",
       "descriptionTruncated": false,
       "rarity": "1 in 500,000",
@@ -927,12 +930,12 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Ascendant",
       "source": "https://sol-rng.fandom.com/wiki/Ascendant",
-      "revisionId": 153473,
+      "revisionId": 156023,
       "description": "When still too young to bear the weight of sins, yet far too inexperienced to have earned virtues, the soul of the purest among beings",
       "descriptionTruncated": true,
       "rarity": "1 in 935,000,000",
@@ -949,7 +952,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Ash",
@@ -970,18 +973,18 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Ashraem",
       "source": "https://sol-rng.fandom.com/wiki/Ashraem",
-      "revisionId": 155658,
-      "description": "",
-      "descriptionTruncated": false,
-      "rarity": "N/A (Unobtainable outside of Blood Rain or Glitched)",
-      "nativeRarity": "1 in 2,000,000,000",
+      "revisionId": 156703,
+      "description": "\"A weapon made to end wars will only prolong the existence of wars.\" Unbridled savagery made to become The Omega to all the wars that",
+      "descriptionTruncated": true,
+      "rarity": "Unobtainable",
+      "nativeRarity": "",
       "tier": "Event",
-      "required": "Blood Rain or Glitched",
+      "required": "Blood Rain",
       "obtainment": "",
       "categories": [
         "Auras",
@@ -989,15 +992,16 @@
         "Event (Tier)",
         "Biome-Exclusive",
         "Stubs",
-        "Halloween 2026"
+        "Halloween 2026",
+        "Unobtainable"
       ],
-      "notice": "",
-      "status": "",
+      "notice": "Ashraem was part of the Halloween 2026 event, event aura obtainment that has ended",
+      "status": "Unobtainable",
       "exclusive": true,
       "events": [
         "Halloween 2026"
       ],
-      "reviewedOn": "2026-11-14"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Astraios",
@@ -1019,7 +1023,7 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Astral",
@@ -1041,7 +1045,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Astral : Astrald",
@@ -1063,7 +1067,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Astral : Legendarium",
@@ -1086,7 +1090,7 @@
       "status": "Removed",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Astral : Zodiac",
@@ -1109,7 +1113,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Astronaut",
@@ -1131,7 +1135,7 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Atlas",
@@ -1153,7 +1157,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Atlas : A.T.L.A.S.",
@@ -1175,7 +1179,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Atlas : Yuletide",
@@ -1201,7 +1205,7 @@
       "events": [
         "Christmas 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Atomic",
@@ -1222,7 +1226,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Atomic : Nucleus",
@@ -1243,7 +1247,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Atomic : Ribonucleic",
@@ -1264,7 +1268,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Attorney",
@@ -1288,7 +1292,7 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Aviator",
@@ -1310,12 +1314,12 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Banshee",
       "source": "https://sol-rng.fandom.com/wiki/Banshee",
-      "revisionId": 149249,
+      "revisionId": 155382,
       "description": "A scream echoed in my head. My skull turned into a chamber for that piercing sound, embedding itself into my memory. I will never forget.",
       "descriptionTruncated": true,
       "rarity": "Unobtainable",
@@ -1328,7 +1332,8 @@
         "Auras",
         "Event",
         "Biome-Exclusive",
-        "Unobtainable"
+        "Unobtainable",
+        "Halloween 2025"
       ],
       "notice": "Banshee was part of the Halloween 2025 Event, that has since ended",
       "status": "Unobtainable",
@@ -1336,7 +1341,7 @@
       "events": [
         "Halloween 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Bayview",
@@ -1363,7 +1368,7 @@
       "events": [
         "Summer 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Beach Ball",
@@ -1389,7 +1394,7 @@
       "events": [
         "Summer 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Bioluminescent",
@@ -1416,7 +1421,7 @@
       "events": [
         "Summer 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Bleeding",
@@ -1437,7 +1442,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Blizzard",
@@ -1459,7 +1464,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Bloated.exe",
@@ -1484,7 +1489,7 @@
       "events": [
         "April Fools 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Blood Demon",
@@ -1507,7 +1512,7 @@
       "status": "Unobtainable",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Bloodgarden",
@@ -1533,12 +1538,12 @@
       "events": [
         "Halloween 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Bloodlust",
       "source": "https://sol-rng.fandom.com/wiki/Bloodlust",
-      "revisionId": 153373,
+      "revisionId": 156344,
       "description": "This doesn't represent anything inferior like a vampire or something, but rather never-ending thirst for blood itself. As the sentence depicts, it shows obsession-almost to",
       "descriptionTruncated": true,
       "rarity": "1 in 300,000,000",
@@ -1556,7 +1561,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Blossom",
@@ -1582,7 +1587,7 @@
       "events": [
         "Valentine 2024"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Blossom : Frozen",
@@ -1606,12 +1611,12 @@
       "status": "Unobtainable",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Borealis",
       "source": "https://sol-rng.fandom.com/wiki/Borealis",
-      "revisionId": 144535,
+      "revisionId": 156247,
       "description": "Empty",
       "descriptionTruncated": false,
       "rarity": "N/A (Unobtainable outside of Dreamspace)",
@@ -1628,7 +1633,7 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Bounded",
@@ -1649,7 +1654,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Bounded : Aichmalotos",
@@ -1670,7 +1675,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Bounded : Kidnapped",
@@ -1696,7 +1701,7 @@
         "April Fool's 2026",
         "April Fools 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Bounded : Unbound",
@@ -1717,12 +1722,12 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Breakthrough (Aura)",
       "source": "https://sol-rng.fandom.com/wiki/Breakthrough_(Aura)",
-      "revisionId": 155053,
+      "revisionId": 156668,
       "description": "Something that existed several ERAs ago. It is believed that at some point it completely disappeared, but for some reason some fragments come together to",
       "descriptionTruncated": true,
       "rarity": "1 in 1,999,999,999",
@@ -1738,7 +1743,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Breeze",
@@ -1764,7 +1769,7 @@
       "events": [
         "Summer 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Bubble",
@@ -1791,7 +1796,7 @@
       "events": [
         "Summer 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Bubble : Cascade",
@@ -1818,7 +1823,7 @@
       "events": [
         "Summer 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Buoyant",
@@ -1845,7 +1850,7 @@
       "events": [
         "Summer 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Burger",
@@ -1871,14 +1876,14 @@
         "April Fool's 2026",
         "April Fools 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Butcher",
       "source": "https://sol-rng.fandom.com/wiki/Butcher",
-      "revisionId": 154903,
-      "description": "Empty",
-      "descriptionTruncated": false,
+      "revisionId": 156665,
+      "description": "Decades of working in a meat factory have steeled his nerves, years of drying the bloody remains made him accustomed to the taste. Then came",
+      "descriptionTruncated": true,
       "rarity": "Unobtainable",
       "nativeRarity": "",
       "tier": "Event",
@@ -1887,13 +1892,14 @@
       "categories": [
         "Auras",
         "Event",
-        "Event (Tier)"
+        "Event (Tier)",
+        "Unobtainable"
       ],
-      "notice": "",
-      "status": "",
+      "notice": "Butcher was part of the Season Pass IX",
+      "status": "Unobtainable",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Calamity of the Crimson Moon",
@@ -1915,7 +1921,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Carousel",
@@ -1941,7 +1947,7 @@
       "events": [
         "Halloween 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Carriage",
@@ -1962,12 +1968,12 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Cataclysmic",
       "source": "https://sol-rng.fandom.com/wiki/Cataclysmic",
-      "revisionId": 155318,
+      "revisionId": 156675,
       "description": "",
       "descriptionTruncated": false,
       "rarity": "Bought from Jack The Pumpkin for 17,250 Hallow Points.",
@@ -1980,40 +1986,43 @@
         "Event",
         "Event (Tier)",
         "Purchasable",
-        "Halloween 2026"
+        "Halloween 2026",
+        "Unobtainable"
       ],
-      "notice": "",
-      "status": "",
+      "notice": "Cataclysmic was part of the Halloween 2026 event, event aura obtainment that has ended",
+      "status": "Unobtainable",
       "exclusive": false,
       "events": [
         "Halloween 2026"
       ],
-      "reviewedOn": "2026-11-14"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Cauldron",
       "source": "https://sol-rng.fandom.com/wiki/Cauldron",
-      "revisionId": 155356,
-      "description": "",
+      "revisionId": 156723,
+      "description": "Empty",
       "descriptionTruncated": false,
-      "rarity": "N/A (Unobtainable outside of Pumpkin Moon or Glitched)",
-      "nativeRarity": "1 in 24,000,000",
+      "rarity": "Unobtainable",
+      "nativeRarity": "",
       "tier": "Event",
-      "required": "Pumpkin Moon or Glitched",
+      "required": "Pumpkin Moon",
       "obtainment": "",
       "categories": [
         "Auras",
         "Event",
         "Event (Tier)",
-        "Biome-Exclusive"
+        "Biome-Exclusive",
+        "Halloween 2026",
+        "Unobtainable"
       ],
-      "notice": "",
-      "status": "",
+      "notice": "Cauldron was part of the Halloween 2026 event, event aura obtainment that has ended",
+      "status": "Unobtainable",
       "exclusive": true,
       "events": [
         "Halloween 2026"
       ],
-      "reviewedOn": "2026-11-14"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Celestial",
@@ -2034,7 +2043,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Celestial : Cupid",
@@ -2059,7 +2068,7 @@
       "events": [
         "Valentine 2024"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Celestial : Divine",
@@ -2081,12 +2090,12 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Celestial : Eclipse",
       "source": "https://sol-rng.fandom.com/wiki/Celestial_:_Eclipse",
-      "revisionId": 155114,
+      "revisionId": 155906,
       "description": "When the stars converged one last time. And the heavens whispered once more. I finally understood, That sacred light had never left. And I listened",
       "descriptionTruncated": false,
       "rarity": "1 in 384,400,000",
@@ -2102,7 +2111,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Celestial : Wicked",
@@ -2128,7 +2137,7 @@
       "events": [
         "Halloween 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Cell Asteroides",
@@ -2150,12 +2159,12 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Centaurus",
       "source": "https://sol-rng.fandom.com/wiki/Centaurus",
-      "revisionId": 153422,
+      "revisionId": 156540,
       "description": "Empty",
       "descriptionTruncated": false,
       "rarity": "Unobtainable",
@@ -2176,7 +2185,7 @@
       "events": [
         "Summer 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Centurion",
@@ -2198,7 +2207,7 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Chillsear",
@@ -2221,7 +2230,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Christmastide",
@@ -2246,12 +2255,12 @@
       "events": [
         "Christmas 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Chromatic",
       "source": "https://sol-rng.fandom.com/wiki/Chromatic",
-      "revisionId": 149978,
+      "revisionId": 156588,
       "description": "Yeah! Feel my unstoppable beats!!",
       "descriptionTruncated": false,
       "rarity": "1 in 20,000,000",
@@ -2261,13 +2270,14 @@
       "obtainment": "",
       "categories": [
         "Exalted",
-        "Auras"
+        "Auras",
+        "​Exalted"
       ],
       "notice": "",
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Chromatic : Exotic",
@@ -2289,7 +2299,7 @@
       "status": "Removed",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Chromatic : Genesis",
@@ -2311,12 +2321,12 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Chromatic : Hyper",
       "source": "https://sol-rng.fandom.com/wiki/Chromatic_:_Hyper",
-      "revisionId": 154158,
+      "revisionId": 156643,
       "description": "Q U A O A R",
       "descriptionTruncated": false,
       "rarity": "Crafted",
@@ -2335,7 +2345,7 @@
       "events": [
         "Summer 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Chromatic : Kromat1k",
@@ -2360,7 +2370,7 @@
       "events": [
         "April Fools 2024"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Clockwork",
@@ -2383,7 +2393,7 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Coconut",
@@ -2409,7 +2419,7 @@
       "events": [
         "Summer 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Cola",
@@ -2431,7 +2441,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Comet",
@@ -2453,7 +2463,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Common",
@@ -2474,7 +2484,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Constella",
@@ -2496,7 +2506,7 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "ConstraintTest",
@@ -2518,7 +2528,7 @@
       "status": "Removed",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Content Creator",
@@ -2540,7 +2550,7 @@
       "status": "Unobtainable",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Content Creator : Platinum",
@@ -2562,7 +2572,7 @@
       "status": "Unobtainable",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Content Deleted",
@@ -2584,7 +2594,7 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Copper",
@@ -2605,12 +2615,12 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Cor Lunae",
       "source": "https://sol-rng.fandom.com/wiki/Cor_Lunae",
-      "revisionId": 155078,
+      "revisionId": 156347,
       "description": "Long ago, there was a jewel born of moonlight, fated to guard the forests below. It wept for the withering of the world... and so,",
       "descriptionTruncated": true,
       "rarity": "N/A (Unobtainable outside of The Radiant Forest)",
@@ -2621,13 +2631,14 @@
       "categories": [
         "Auras",
         "Biome-Exclusive",
-        "​Exalted"
+        "​Exalted",
+        "Auras That Can Walk On Water"
       ],
       "notice": "",
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Corrosive",
@@ -2649,7 +2660,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Corruption Egg",
@@ -2674,7 +2685,7 @@
       "events": [
         "Easter 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Cosmos",
@@ -2696,7 +2707,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Cosmos : Alice",
@@ -2720,7 +2731,7 @@
       "events": [
         "Summer 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Crabtropica",
@@ -2746,7 +2757,7 @@
       "events": [
         "Summer 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Crimson",
@@ -2772,7 +2783,7 @@
       "events": [
         "Halloween 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Cruel",
@@ -2794,13 +2805,13 @@
       "status": "Dev-Exclusive",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Cruor",
       "source": "https://sol-rng.fandom.com/wiki/Cruor",
-      "revisionId": 155353,
-      "description": "\"Once a Safe Haven of Sanctity. Now nothing more than a Cursed Shrine where Ruin and decay dwell.\" \"Ravaged by An Unknown Monster who sought",
+      "revisionId": 156676,
+      "description": "\"Once a Safe Haven of Sanctity. Now nothing more than a Cursed Shrine where Ruin and Decay dwell.\" \"Ravaged by an Unknown Monster who sought",
       "descriptionTruncated": true,
       "rarity": "Bought from Jack The Pumpkin for 15,000 Hallow Points.",
       "nativeRarity": "",
@@ -2811,15 +2822,17 @@
         "Auras",
         "Event",
         "Event (Tier)",
-        "Purchasable"
+        "Purchasable",
+        "Halloween 2026",
+        "Unobtainable"
       ],
-      "notice": "",
-      "status": "",
+      "notice": "Cruor was part of the Halloween 2026 event, event aura obtainment that has ended",
+      "status": "Unobtainable",
       "exclusive": false,
       "events": [
         "Halloween 2026"
       ],
-      "reviewedOn": "2026-11-14"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "CryoFang",
@@ -2845,12 +2858,12 @@
       "events": [
         "Christmas 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Cryogenic",
       "source": "https://sol-rng.fandom.com/wiki/Cryogenic",
-      "revisionId": 154188,
+      "revisionId": 155761,
       "description": "[This aura is not affected by any kind of luck.] : No potions / gauntlets help with rolling this aura A being frozen long ago.",
       "descriptionTruncated": true,
       "rarity": "Unobtainable 1/250,000(Unaffected by luck)",
@@ -2873,7 +2886,7 @@
       "events": [
         "Christmas 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Cryptfire",
@@ -2899,7 +2912,7 @@
       "events": [
         "Halloween 2024"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Crystallized",
@@ -2920,7 +2933,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Crystallized : Bejeweled",
@@ -2941,12 +2954,12 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Cytokinesis",
       "source": "https://sol-rng.fandom.com/wiki/Cytokinesis",
-      "revisionId": 153439,
+      "revisionId": 156304,
       "description": "A system capable of disassembling DNA while the organism is still alive. It was initially developed by the technicians with the intent of making something",
       "descriptionTruncated": true,
       "rarity": "1 in 330,400,472",
@@ -2963,39 +2976,39 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Death",
       "source": "https://sol-rng.fandom.com/wiki/Death",
-      "revisionId": 155660,
-      "description": "",
-      "descriptionTruncated": false,
-      "rarity": "N/A (Unobtainable outside of Blood Rain or Glitched)",
-      "nativeRarity": "1 in 1,400,000,000",
+      "revisionId": 156705,
+      "description": "\"I weep- for the fabric of my carcass is eternally devoured. Anguish that could only be borne by the darkest of sinners; one who's heart",
+      "descriptionTruncated": true,
+      "rarity": "Unobtainable",
+      "nativeRarity": "",
       "tier": "Event",
-      "required": "Blood Rain or Glitched",
+      "required": "Blood Rain",
       "obtainment": "",
       "categories": [
         "Auras",
         "Event",
         "Event (Tier)",
         "Biome-Exclusive",
-        "Stubs",
-        "Halloween 2026"
+        "Halloween 2026",
+        "Unobtainable"
       ],
-      "notice": "",
-      "status": "",
+      "notice": "Death was part of the Halloween 2026 event, event aura obtainment that has ended",
+      "status": "Unobtainable",
       "exclusive": true,
       "events": [
         "Halloween 2026"
       ],
-      "reviewedOn": "2026-11-14"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Deathkeeper",
       "source": "https://sol-rng.fandom.com/wiki/Deathkeeper",
-      "revisionId": 155647,
+      "revisionId": 156670,
       "description": "A being that departs the soul from the human self, harvesting their very being towards the afterlife, guiding them through peace and rest.",
       "descriptionTruncated": false,
       "rarity": "Bought from Jack The Pumpkin for 22,500 Hallow Points.",
@@ -3008,15 +3021,16 @@
         "Event",
         "Event (Tier)",
         "Purchasable",
-        "Halloween 2026"
+        "Halloween 2026",
+        "Unobtainable"
       ],
-      "notice": "",
-      "status": "",
+      "notice": "Deathkeeper was part of the Halloween 2026 event, event aura obtainment that has ended",
+      "status": "Unobtainable",
       "exclusive": false,
       "events": [
         "Halloween 2026"
       ],
-      "reviewedOn": "2026-11-14"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Deepwoken",
@@ -3038,39 +3052,40 @@
       "status": "Removed",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Dementor",
       "source": "https://sol-rng.fandom.com/wiki/Dementor",
-      "revisionId": 155702,
-      "description": "",
+      "revisionId": 156718,
+      "description": "Empty",
       "descriptionTruncated": false,
-      "rarity": "N/A (Unobtainable outside of Graveyard or Glitched)",
-      "nativeRarity": "1 in 69,000,000",
+      "rarity": "Unobtainable",
+      "nativeRarity": "",
       "tier": "Event",
-      "required": "Graveyard or Glitched",
+      "required": "Graveyard",
       "obtainment": "",
       "categories": [
         "Auras",
         "Event",
         "Event (Tier)",
         "Biome-Exclusive",
-        "Halloween 2026"
+        "Halloween 2026",
+        "Unobtainable"
       ],
-      "notice": "",
-      "status": "",
+      "notice": "Dementor was part of the Halloween 2026 event, event aura obtainment that has ended",
+      "status": "Unobtainable",
       "exclusive": true,
       "events": [
         "Halloween 2026"
       ],
-      "reviewedOn": "2026-11-14"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Devotee",
       "source": "https://sol-rng.fandom.com/wiki/Devotee",
-      "revisionId": 155690,
-      "description": "",
+      "revisionId": 156662,
+      "description": "We followed it, dedicating everything: It can do anything: We love it.",
       "descriptionTruncated": false,
       "rarity": "Bought from Jack The Pumpkin for 30,000 Hallow Points.",
       "nativeRarity": "",
@@ -3083,15 +3098,16 @@
         "Event (Tier)",
         "Purchasable",
         "Has Abilities",
-        "Halloween 2026"
+        "Halloween 2026",
+        "Unobtainable"
       ],
-      "notice": "",
-      "status": "",
+      "notice": "Devotee was part of the Halloween 2026 event, event aura obtainment that has ended",
+      "status": "Unobtainable",
       "exclusive": false,
       "events": [
         "Halloween 2026"
       ],
-      "reviewedOn": "2026-11-14"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Diaboli",
@@ -3112,7 +3128,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Diaboli : Void",
@@ -3133,7 +3149,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Disciple of the Crimson Moon",
@@ -3155,7 +3171,7 @@
       "status": "Unobtainable",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Divinus",
@@ -3177,7 +3193,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Divinus : Angel",
@@ -3199,7 +3215,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Divinus : Guardian",
@@ -3221,7 +3237,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Divinus : Love",
@@ -3246,12 +3262,12 @@
       "events": [
         "Valentine 2024"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Dizzy",
       "source": "https://sol-rng.fandom.com/wiki/Dizzy",
-      "revisionId": 151210,
+      "revisionId": 156152,
       "description": "Empty",
       "descriptionTruncated": false,
       "rarity": "1 in 123",
@@ -3267,7 +3283,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Dominion",
@@ -3289,7 +3305,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Doodle",
@@ -3310,7 +3326,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Doodle : Abyssal Hunter",
@@ -3336,7 +3352,7 @@
       "events": [
         "April Fools 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Dreadsea",
@@ -3362,13 +3378,13 @@
       "events": [
         "Halloween 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Dream Catcher",
       "source": "https://sol-rng.fandom.com/wiki/Dream_Catcher",
-      "revisionId": 154602,
-      "description": "It was an accident that I picked it up. The sweet whispers directed at me lured me into a deep sleep, and gentle hands covered",
+      "revisionId": 155910,
+      "description": "At the hour when a town’s lamps burn lowest, the sky develops a seam, a thin pale curve, like a lid unclosing. The residents who",
       "descriptionTruncated": true,
       "rarity": "N/A (Unobtainable outside of Nighttime)",
       "nativeRarity": "1 in 2,222,222,222",
@@ -3384,12 +3400,12 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Dream Traveler",
       "source": "https://sol-rng.fandom.com/wiki/Dream_Traveler",
-      "revisionId": 149226,
+      "revisionId": 156545,
       "description": "Legend has it that on every Christmas Eve, a nutcracker-like figure appears in people's dreams. He arrives accompanied by the sound of a train, his",
       "descriptionTruncated": true,
       "rarity": "Unobtainable",
@@ -3398,10 +3414,11 @@
       "required": "Aurora",
       "obtainment": "",
       "categories": [
+        "Auras",
+        "Biome-Native",
         "Event (Tier)",
         "Unobtainable",
-        "Auras",
-        "Biome-Native"
+        "Event"
       ],
       "notice": "was part of the Christmas 2025 Event",
       "status": "Unobtainable",
@@ -3409,12 +3426,12 @@
       "events": [
         "Christmas 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Dreamer",
       "source": "https://sol-rng.fandom.com/wiki/Dreamer",
-      "revisionId": 150734,
+      "revisionId": 155574,
       "description": "Eternal slumber, to sleep forevermore.",
       "descriptionTruncated": false,
       "rarity": "1 in 315,000,000",
@@ -3431,12 +3448,12 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Dreammetric",
       "source": "https://sol-rng.fandom.com/wiki/Dreammetric",
-      "revisionId": 153387,
+      "revisionId": 156510,
       "description": "Empty",
       "descriptionTruncated": false,
       "rarity": "N/A (Unobtainable outside of Dreamspace)",
@@ -3453,7 +3470,7 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Dreamscape",
@@ -3475,7 +3492,7 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Duke",
@@ -3497,7 +3514,7 @@
       "status": "Removed",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Dullahan",
@@ -3523,7 +3540,7 @@
       "events": [
         "Halloween 2024"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Easter Isles",
@@ -3549,7 +3566,7 @@
       "events": [
         "Easter 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Eclipse",
@@ -3571,7 +3588,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Eden",
@@ -3594,12 +3611,12 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Edict",
       "source": "https://sol-rng.fandom.com/wiki/Edict",
-      "revisionId": 149369,
+      "revisionId": 156296,
       "description": "Space. The one who created a single book formed from the infinite cosmos that makes up the world, layered with dimensions containing that cosmos.",
       "descriptionTruncated": false,
       "rarity": "Unobtainable",
@@ -3616,7 +3633,7 @@
       "status": "Dev-Exclusive",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Egger",
@@ -3642,7 +3659,7 @@
       "events": [
         "Easter 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Eggis",
@@ -3669,7 +3686,7 @@
       "events": [
         "Easter 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Eggore",
@@ -3694,7 +3711,7 @@
       "events": [
         "Easter 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Eggsistance",
@@ -3719,7 +3736,7 @@
       "events": [
         "Easter 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Eisveil",
@@ -3743,13 +3760,13 @@
       "events": [
         "Christmas 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Elude",
       "source": "https://sol-rng.fandom.com/wiki/Elude",
-      "revisionId": 148748,
-      "description": "An undefined entity resembling an angel, seemingly erased by someone. It is presumed to be a prototype created before the birth of true angels. It",
+      "revisionId": 155911,
+      "description": "An unnamed entity wearing the shape of an angel, struck from record by an unknown hand. It is believed to be a prototype, fashioned before",
       "descriptionTruncated": true,
       "rarity": "1 in 555,555,555",
       "nativeRarity": "",
@@ -3765,33 +3782,34 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Embercrypt",
       "source": "https://sol-rng.fandom.com/wiki/Embercrypt",
-      "revisionId": 155639,
+      "revisionId": 156726,
       "description": "An underground labyrinth of winding, twisting corridors. The air is foul, and all year long the crypt reeks of decay under the moon in the",
       "descriptionTruncated": true,
-      "rarity": "N/A (Unobtainable outside of Pumpkin Moon or Glitched)",
-      "nativeRarity": "1 in 9,700,000",
-      "tier": "",
-      "required": "Pumpkin Moon or Glitched",
+      "rarity": "Unobtainable",
+      "nativeRarity": "",
+      "tier": "Event",
+      "required": "Pumpkin Moon",
       "obtainment": "",
       "categories": [
         "Auras",
         "Event",
         "Event (Tier)",
         "Biome-Exclusive",
-        "Halloween 2026"
+        "Halloween 2026",
+        "Unobtainable"
       ],
-      "notice": "",
-      "status": "",
+      "notice": "Embercrypt was part of the Halloween 2026 event, event aura obtainment that has ended",
+      "status": "Unobtainable",
       "exclusive": true,
       "events": [
         "Halloween 2026"
       ],
-      "reviewedOn": "2026-11-14"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Emerald",
@@ -3812,7 +3830,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Emperor",
@@ -3837,12 +3855,12 @@
       "events": [
         "Easter 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Empty",
       "source": "https://sol-rng.fandom.com/wiki/Empty",
-      "revisionId": 152641,
+      "revisionId": 156547,
       "description": "Empty...",
       "descriptionTruncated": false,
       "rarity": "N/A (Unobtainable outside Null, Glitched or The Limbo)",
@@ -3859,7 +3877,7 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Encase",
@@ -3885,38 +3903,39 @@
       "events": [
         "Christmas 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Enchanted",
       "source": "https://sol-rng.fandom.com/wiki/Enchanted",
-      "revisionId": 155316,
+      "revisionId": 156732,
       "description": "A being channeling forbidden magic as reality itself bends to its spells.",
       "descriptionTruncated": false,
-      "rarity": "N/A (Unobtainable outside of Pumpkin Moon or Glitched)",
-      "nativeRarity": "1 in 445,000",
+      "rarity": "Unobtainable",
+      "nativeRarity": "",
       "tier": "Event",
-      "required": "Pumpkin Moon or Glitched",
+      "required": "Pumpkin Moon",
       "obtainment": "",
       "categories": [
         "Auras",
         "Event",
         "Event (Tier)",
         "Biome-Exclusive",
-        "Halloween 2026"
+        "Halloween 2026",
+        "Unobtainable"
       ],
-      "notice": "",
-      "status": "",
+      "notice": "Enchanted was part of the Halloween 2026 event, event aura obtainment that has ended",
+      "status": "Unobtainable",
       "exclusive": true,
       "events": [
         "Halloween 2026"
       ],
-      "reviewedOn": "2026-11-14"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Entropy",
       "source": "https://sol-rng.fandom.com/wiki/Entropy",
-      "revisionId": 155671,
+      "revisionId": 156417,
       "description": "‘‘Even the oldest trees cannot escape the passage of time; their branches reach toward the sky, their leaves fall and return to the earth, and",
       "descriptionTruncated": true,
       "rarity": "1 in 30,000,000",
@@ -3932,8 +3951,10 @@
       "notice": "",
       "status": "",
       "exclusive": false,
-      "events": [],
-      "reviewedOn": "2026-11-14"
+      "events": [
+        "Halloween 2026"
+      ],
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Eostre",
@@ -3958,13 +3979,13 @@
       "events": [
         "Easter 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Equinox",
       "source": "https://sol-rng.fandom.com/wiki/Equinox",
-      "revisionId": 153914,
-      "description": "The force that exists between [Positive] and [Negative]. Something that is made up of the concept itself. All that is known about this substance is",
+      "revisionId": 156702,
+      "description": "The force that exists between [陰NEGATIVE陰] and [陽POSITIVE陽]. The armony between [衡BALANCE衡] and [無NOTHINGNESS無]. Something that is made up of the concept itself. Constant and",
       "descriptionTruncated": true,
       "rarity": "1 in 2,500,000,000",
       "nativeRarity": "",
@@ -3982,7 +4003,7 @@
       "events": [
         "Summer 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Equinox : You Are An Idiot",
@@ -4007,12 +4028,12 @@
       "events": [
         "April Fools 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Erebus",
       "source": "https://sol-rng.fandom.com/wiki/Erebus",
-      "revisionId": 149333,
+      "revisionId": 156541,
       "description": "The Last Judgement draweth nigh... The most corrupted, hideous, and unholy of all beings in mythology. Once a divine messenger of God... Torn apart.",
       "descriptionTruncated": false,
       "rarity": "Unobtainable",
@@ -4025,7 +4046,8 @@
         "Auras",
         "Event",
         "Biome-Exclusive",
-        "Unobtainable"
+        "Unobtainable",
+        "Halloween 2025"
       ],
       "notice": "Erebus was part of the Halloween 2025 Event, that has since ended",
       "status": "Unobtainable",
@@ -4033,7 +4055,7 @@
       "events": [
         "Halloween 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Ethereal",
@@ -4054,7 +4076,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Evanescent",
@@ -4076,7 +4098,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "EveNight",
@@ -4100,14 +4122,14 @@
       "events": [
         "Christmas 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Exanimatus",
       "source": "https://sol-rng.fandom.com/wiki/Exanimatus",
-      "revisionId": 155687,
-      "description": "",
-      "descriptionTruncated": false,
+      "revisionId": 156672,
+      "description": "\"Beneath the haunted moon, where shadows twist and sway, an ancient prophecy whispers that a warrior comes this way. They say you're the next warrior,",
+      "descriptionTruncated": true,
       "rarity": "Bought from Jack The Pumpkin for 20,000 Hallow Points.",
       "nativeRarity": "",
       "tier": "Event",
@@ -4118,20 +4140,21 @@
         "Event",
         "Event (Tier)",
         "Purchasable",
-        "Halloween 2026"
+        "Halloween 2026",
+        "Unobtainable"
       ],
-      "notice": "",
-      "status": "",
+      "notice": "Exanimatus was part of the Halloween 2026 event, event aura obtainment that has ended",
+      "status": "Unobtainable",
       "exclusive": false,
       "events": [
         "Halloween 2026"
       ],
-      "reviewedOn": "2026-11-14"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Exotic",
       "source": "https://sol-rng.fandom.com/wiki/Exotic",
-      "revisionId": 146221,
+      "revisionId": 155894,
       "description": "Nobody knows where it originates from, and how old it is.",
       "descriptionTruncated": false,
       "rarity": "1 in 99,999",
@@ -4147,12 +4170,12 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Exotic : Apex",
       "source": "https://sol-rng.fandom.com/wiki/Exotic_:_Apex",
-      "revisionId": 154577,
+      "revisionId": 155583,
       "description": "Maybe this is the source of the ancient being, that people were dying to know about?",
       "descriptionTruncated": false,
       "rarity": "1 in 49,999,500",
@@ -4169,12 +4192,12 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Exotic : Void",
       "source": "https://sol-rng.fandom.com/wiki/Exotic_:_Void",
-      "revisionId": 149483,
+      "revisionId": 155757,
       "description": "Nobody knows where it originates from, and how old it is.",
       "descriptionTruncated": false,
       "rarity": "1 in 299,999,999",
@@ -4183,19 +4206,19 @@
       "required": "",
       "obtainment": "",
       "categories": [
-        "Glorious",
-        "Auras"
+        "Auras",
+        "Glorious"
       ],
       "notice": "",
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Express",
       "source": "https://sol-rng.fandom.com/wiki/Express",
-      "revisionId": 148259,
+      "revisionId": 156003,
       "description": "Empty",
       "descriptionTruncated": false,
       "rarity": "Unobtainable",
@@ -4216,7 +4239,7 @@
       "events": [
         "Christmas 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Faith",
@@ -4238,7 +4261,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Fault",
@@ -4260,7 +4283,7 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Felled",
@@ -4282,7 +4305,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Find the probability of this aura.",
@@ -4304,7 +4327,7 @@
       "status": "Dev-Exclusive",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Floaty",
@@ -4331,7 +4354,7 @@
       "events": [
         "Summer 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Flora",
@@ -4353,7 +4376,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Flora : Evergreen",
@@ -4375,7 +4398,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Flora : Florest",
@@ -4397,7 +4420,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Flow",
@@ -4419,7 +4442,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Flowed",
@@ -4441,7 +4464,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Flushed",
@@ -4462,7 +4485,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Flushed : Heart Eye",
@@ -4487,12 +4510,12 @@
       "events": [
         "Valentine 2024"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Flushed : Lobotomy",
       "source": "https://sol-rng.fandom.com/wiki/Flushed_:_Lobotomy",
-      "revisionId": 151796,
+      "revisionId": 155381,
       "description": "Fire In The Hole!!",
       "descriptionTruncated": false,
       "rarity": "1 in 69,000",
@@ -4508,33 +4531,34 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Flushed : Pumpkinity",
       "source": "https://sol-rng.fandom.com/wiki/Flushed_:_Pumpkinity",
-      "revisionId": 155326,
+      "revisionId": 156733,
       "description": "no stop its not pumpkinity hey! its me! pumpkinity! spooking everything!",
       "descriptionTruncated": false,
-      "rarity": "N/A (Unobtainable outside of Pumpkin Moon or Glitched)",
-      "nativeRarity": "1 in 69,000",
+      "rarity": "Unobtainable",
+      "nativeRarity": "",
       "tier": "Event",
-      "required": "Pumpkin Moon or Glitched",
+      "required": "Pumpkin Moon",
       "obtainment": "",
       "categories": [
         "Auras",
         "Event",
         "Event (Tier)",
         "Biome-Exclusive",
-        "Stubs"
+        "Halloween 2026",
+        "Unobtainable"
       ],
-      "notice": "",
-      "status": "",
+      "notice": "Flushed : Pumpkinity was part of the Halloween 2026 event, event aura obtainment that has ended",
+      "status": "Unobtainable",
       "exclusive": true,
       "events": [
         "Halloween 2026"
       ],
-      "reviewedOn": "2026-11-14"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Flushed : Troll",
@@ -4560,7 +4584,7 @@
         "April Fools 2025",
         "April Fools 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Flutter",
@@ -4582,7 +4606,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Flutter : Buggify",
@@ -4604,7 +4628,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Forbidden",
@@ -4626,32 +4650,34 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Former Gardens",
       "source": "https://sol-rng.fandom.com/wiki/Former_Gardens",
-      "revisionId": 155441,
+      "revisionId": 156722,
       "description": "... HELP ME The Gardens endure, where an eternal flame refuses to die. Yet even its undying light cannot halt the relentless passage of time.",
       "descriptionTruncated": true,
-      "rarity": "N/A (Unobtainable outside of Blood Rain or Glitched)",
-      "nativeRarity": "1 in 63,000,000",
+      "rarity": "Unobtainable",
+      "nativeRarity": "",
       "tier": "Event",
-      "required": "Blood Rain or Glitched",
+      "required": "Blood Rain",
       "obtainment": "",
       "categories": [
         "Auras",
         "Event",
         "Event (Tier)",
-        "Biome-Exclusive"
+        "Biome-Exclusive",
+        "Halloween 2026",
+        "Unobtainable"
       ],
-      "notice": "",
-      "status": "",
+      "notice": "Former Gardens was part of the Halloween 2026 event, event aura obtainment that has ended",
+      "status": "Unobtainable",
       "exclusive": true,
       "events": [
         "Halloween 2026"
       ],
-      "reviewedOn": "2026-11-14"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Fragments of the Crimson Moon",
@@ -4674,7 +4700,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Frigid",
@@ -4700,7 +4726,7 @@
       "events": [
         "Christmas 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Frostwood",
@@ -4726,7 +4752,7 @@
       "events": [
         "Christmas 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "FruitPunch",
@@ -4752,7 +4778,7 @@
       "events": [
         "Summer 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Galaxy",
@@ -4774,7 +4800,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Galaxy Contact",
@@ -4796,7 +4822,7 @@
       "status": "Removed",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Gargantua",
@@ -4818,18 +4844,18 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Gaze",
       "source": "https://sol-rng.fandom.com/wiki/Gaze",
-      "revisionId": 155515,
+      "revisionId": 156707,
       "description": "We were once the same thing. It was torn apart, and the fragments fell into the human world, becoming us. Time wore away our memories.",
       "descriptionTruncated": true,
-      "rarity": "N/A (Unobtainable outside of Graveyard or Glitched)",
-      "nativeRarity": "1 in 977,000,000",
+      "rarity": "Unobtainable",
+      "nativeRarity": "",
       "tier": "Event",
-      "required": "Graveyard or Glitched",
+      "required": "Graveyard",
       "obtainment": "",
       "categories": [
         "Auras",
@@ -4837,41 +4863,43 @@
         "Event (Tier)",
         "Biome-Exclusive",
         "Stubs",
-        "Has Abilities"
+        "Has Abilities",
+        "Unobtainable"
       ],
-      "notice": "",
-      "status": "",
+      "notice": "Gaze was part of the Halloween 2026 event, event aura obtainment that has ended",
+      "status": "Unobtainable",
       "exclusive": true,
       "events": [
         "Halloween 2026"
       ],
-      "reviewedOn": "2026-11-14"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Ghost",
       "source": "https://sol-rng.fandom.com/wiki/Ghost",
-      "revisionId": 155314,
+      "revisionId": 156724,
       "description": "”Long ago, a restless soul was bound to an ancient lantern, with its spirit forever trapped behind the flickering flame.” “Those who carried it swore",
       "descriptionTruncated": true,
-      "rarity": "N/A (Unobtainable outside of Graveyard or Glitched)",
-      "nativeRarity": "1 in 10,414,606",
+      "rarity": "Unobtainable",
+      "nativeRarity": "",
       "tier": "Event",
-      "required": "Graveyard or Glitched",
+      "required": "Graveyard",
       "obtainment": "",
       "categories": [
         "Auras",
         "Event",
         "Event (Tier)",
         "Biome-Exclusive",
-        "Halloween 2026"
+        "Halloween 2026",
+        "Unobtainable"
       ],
-      "notice": "",
-      "status": "",
+      "notice": "Ghost was part of the Halloween 2026 event, event aura obtainment that has ended",
+      "status": "Unobtainable",
       "exclusive": true,
       "events": [
         "Halloween 2026"
       ],
-      "reviewedOn": "2026-11-14"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Gilded",
@@ -4893,7 +4921,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Gilded : Crowned",
@@ -4915,7 +4943,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Gingerbread",
@@ -4941,7 +4969,7 @@
       "events": [
         "Christmas 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Glacier",
@@ -4963,7 +4991,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Glitch",
@@ -4985,7 +5013,7 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Glitched Egg",
@@ -5010,7 +5038,7 @@
       "events": [
         "Easter 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Glock",
@@ -5032,7 +5060,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Glock : the glock of the sky",
@@ -5058,7 +5086,7 @@
       "events": [
         "April Fools 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Godslayer",
@@ -5080,7 +5108,7 @@
       "status": "Unreleased",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Good",
@@ -5101,7 +5129,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Goose Rave",
@@ -5128,7 +5156,7 @@
       "events": [
         "Summer 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Gothic",
@@ -5150,7 +5178,7 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Graffiti",
@@ -5172,18 +5200,18 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "GraftShifter",
       "source": "https://sol-rng.fandom.com/wiki/GraftShifter",
-      "revisionId": 155695,
-      "description": "",
-      "descriptionTruncated": false,
-      "rarity": "N/A (Unobtainable outside of Graveyard or Glitched)",
-      "nativeRarity": "1 in 1,134,903,170",
+      "revisionId": 156706,
+      "description": "Created against its own will by ambitious alchemists who believed in the delusion of a perfect lifeform in attempts of reaching perfection, the creature awakened",
+      "descriptionTruncated": true,
+      "rarity": "Unobtainable",
+      "nativeRarity": "",
       "tier": "Event",
-      "required": "Graveyard or Glitched",
+      "required": "Graveyard",
       "obtainment": "",
       "categories": [
         "Auras",
@@ -5191,20 +5219,21 @@
         "Event (Tier)",
         "Biome-Exclusive",
         "Has Abilities",
-        "Halloween 2026"
+        "Halloween 2026",
+        "Unobtainable"
       ],
-      "notice": "",
-      "status": "",
+      "notice": "GraftShifter was part of the Halloween 2026 event, event aura obtainment that has ended",
+      "status": "Unobtainable",
       "exclusive": true,
       "events": [
         "Halloween 2026"
       ],
-      "reviewedOn": "2026-11-14"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Graveborn",
       "source": "https://sol-rng.fandom.com/wiki/Graveborn",
-      "revisionId": 153363,
+      "revisionId": 156442,
       "description": "Empty",
       "descriptionTruncated": false,
       "rarity": "Unobtainable",
@@ -5225,7 +5254,7 @@
       "events": [
         "Halloween 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Gravitational",
@@ -5246,12 +5275,12 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Grief",
       "source": "https://sol-rng.fandom.com/wiki/Grief",
-      "revisionId": 153126,
+      "revisionId": 155339,
       "description": "Empty",
       "descriptionTruncated": false,
       "rarity": "Unobtainable",
@@ -5264,7 +5293,8 @@
         "Auras",
         "Event",
         "Biome-Exclusive",
-        "Unobtainable"
+        "Unobtainable",
+        "Halloween 2025"
       ],
       "notice": "Grief was part of the Halloween 2025 Event, which has since ended",
       "status": "Unobtainable",
@@ -5272,7 +5302,7 @@
       "events": [
         "Halloween 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Guardian",
@@ -5293,7 +5323,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Hades",
@@ -5316,33 +5346,34 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Hallow Treat",
       "source": "https://sol-rng.fandom.com/wiki/Hallow_Treat",
-      "revisionId": 155706,
-      "description": "",
-      "descriptionTruncated": false,
-      "rarity": "N/A (Unobtainable outside of Pumpkin Moon or Glitched)",
-      "nativeRarity": "1 in 70,000,000",
+      "revisionId": 156717,
+      "description": "The smell of the beautiful pastries and sugary treats swept through the air on Halloween, it always drew everybody into its grasp. I too wandered",
+      "descriptionTruncated": true,
+      "rarity": "Unobtainable",
+      "nativeRarity": "",
       "tier": "",
-      "required": "Pumpkin Moon or Glitched",
+      "required": "Pumpkin Moon",
       "obtainment": "",
       "categories": [
         "Auras",
         "Event",
         "Event (Tier)",
         "Biome-Exclusive",
-        "Halloween 2026"
+        "Halloween 2026",
+        "Unobtainable"
       ],
-      "notice": "",
-      "status": "",
+      "notice": "Hallow Treat was part of the Halloween 2026 event, event aura obtainment that has ended",
+      "status": "Unobtainable",
       "exclusive": true,
       "events": [
         "Halloween 2026"
       ],
-      "reviewedOn": "2026-11-14"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Hallucination",
@@ -5364,34 +5395,34 @@
       "status": "Removed",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Hanahaki",
       "source": "https://sol-rng.fandom.com/wiki/Hanahaki",
-      "revisionId": 155642,
+      "revisionId": 156721,
       "description": "Throughout countless stories of love and heartbreak, many have suffered from unrequited love, but few curses were as cruel as Hanahaki disease. The moment someone",
       "descriptionTruncated": true,
-      "rarity": "N/A (Unobtainable outside of Blood Rain or Glitched)",
-      "nativeRarity": "1 in 66,000,000",
+      "rarity": "Unobtainable",
+      "nativeRarity": "",
       "tier": "Event",
-      "required": "Blood Rain or Glitched",
+      "required": "Blood Rain",
       "obtainment": "",
       "categories": [
         "Auras",
         "Event",
         "Event (Tier)",
         "Biome-Exclusive",
-        "Stubs",
+        "Unobtainable",
         "Halloween 2026"
       ],
-      "notice": "",
-      "status": "",
+      "notice": "Hanahaki was part of the Halloween 2026 event, event aura obtainment that has ended",
+      "status": "Unobtainable",
       "exclusive": true,
       "events": [
         "Halloween 2026"
       ],
-      "reviewedOn": "2026-11-14"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Harnessed",
@@ -5412,7 +5443,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Harnessed : Elements",
@@ -5434,7 +5465,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Harvester",
@@ -5460,33 +5491,35 @@
       "events": [
         "Halloween 2024"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Harvester : Necromancy",
       "source": "https://sol-rng.fandom.com/wiki/Harvester_:_Necromancy",
-      "revisionId": 155679,
+      "revisionId": 156713,
       "description": "\"The calling of a name upon his tongue, spoken softly in the dark, that the soil, however, had never preserved.\" \"Grave by grave, row by",
       "descriptionTruncated": true,
-      "rarity": "N/A (Unobtainable outside of Graveyard or Glitched)",
-      "nativeRarity": "1 in 225,000,000",
+      "rarity": "Unobtainable",
+      "nativeRarity": "",
       "tier": "Event",
-      "required": "Graveyard or Glitched",
+      "required": "Graveyard",
       "obtainment": "",
       "categories": [
         "Auras",
         "Event",
         "Event (Tier)",
         "Biome-Exclusive",
-        "Has Abilities"
+        "Has Abilities",
+        "Halloween 2026",
+        "Unobtainable"
       ],
-      "notice": "",
-      "status": "",
+      "notice": "Harvester : Necromancy was part of the Halloween 2026 event, event aura obtainment that has ended",
+      "status": "Unobtainable",
       "exclusive": true,
       "events": [
         "Halloween 2026"
       ],
-      "reviewedOn": "2026-11-14"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Hasuen",
@@ -5508,7 +5541,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Hatchwarden",
@@ -5533,7 +5566,7 @@
       "events": [
         "Easter 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Hazard",
@@ -5555,7 +5588,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Hazard : Rays",
@@ -5577,7 +5610,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Headless",
@@ -5603,7 +5636,7 @@
       "events": [
         "Halloween 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Headless : Horseman",
@@ -5629,7 +5662,7 @@
       "events": [
         "Halloween 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Heatstroke",
@@ -5655,7 +5688,7 @@
       "events": [
         "Summer 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Helios",
@@ -5676,12 +5709,12 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Hellborn",
       "source": "https://sol-rng.fandom.com/wiki/Hellborn",
-      "revisionId": 154632,
+      "revisionId": 156461,
       "description": "What a joke of a world. They called it a masterpiece. Called themselves gods for playing with it. And yet look at what they've done",
       "descriptionTruncated": true,
       "rarity": "N/A (Unobtainable outside of Hell or Glitched)",
@@ -5698,7 +5731,7 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Hellbound",
@@ -5719,7 +5752,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "HellFire",
@@ -5741,7 +5774,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Hellfire Egg",
@@ -5766,18 +5799,18 @@
       "events": [
         "Easter 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Hellhound",
       "source": "https://sol-rng.fandom.com/wiki/Hellhound",
-      "revisionId": 155662,
-      "description": "",
-      "descriptionTruncated": false,
-      "rarity": "N/A (Unobtainable outside of Blood Rain or Glitched)",
-      "nativeRarity": "1 in 800,000,000",
+      "revisionId": 156709,
+      "description": "It's hungry. A wretched being. Condemned to wonder between the world of the living and whatever lies beneath. It's hunger is not one of the",
+      "descriptionTruncated": true,
+      "rarity": "Unobtainable",
+      "nativeRarity": "",
       "tier": "Event",
-      "required": "Blood Rain or Glitched",
+      "required": "Blood Rain",
       "obtainment": "",
       "categories": [
         "Auras",
@@ -5785,26 +5818,27 @@
         "Event (Tier)",
         "Biome-Exclusive",
         "Stubs",
-        "Halloween 2026"
+        "Halloween 2026",
+        "Unobtainable"
       ],
-      "notice": "",
-      "status": "",
+      "notice": "Hellhound was part of the Halloween 2026 event, event aura obtainment that has ended",
+      "status": "Unobtainable",
       "exclusive": true,
       "events": [
         "Halloween 2026"
       ],
-      "reviewedOn": "2026-11-14"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Hollow",
       "source": "https://sol-rng.fandom.com/wiki/Hollow",
-      "revisionId": 155667,
-      "description": "",
-      "descriptionTruncated": false,
-      "rarity": "N/A (Unobtainable outside of Graveyard or Glitched)",
-      "nativeRarity": "1 in 2,666,666,666",
+      "revisionId": 156753,
+      "description": "the sins left behind by thousands of people people are imprisoned in this prison of suffering the agonizing cries could be heard continuously It saw",
+      "descriptionTruncated": true,
+      "rarity": "Unobtainable",
+      "nativeRarity": "",
       "tier": "Event",
-      "required": "Graveyard or Glitched",
+      "required": "Graveyard",
       "obtainment": "",
       "categories": [
         "Auras",
@@ -5812,15 +5846,16 @@
         "Event (Tier)",
         "Biome-Exclusive",
         "Stubs",
-        "Halloween 2026"
+        "Halloween 2026",
+        "Unobtainable"
       ],
-      "notice": "",
-      "status": "",
+      "notice": "Hollow was part of the Halloween 2026 event, event aura obtainment that has ended",
+      "status": "Unobtainable",
       "exclusive": true,
       "events": [
         "Halloween 2026"
       ],
-      "reviewedOn": "2026-11-14"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Honey",
@@ -5841,7 +5876,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Hope",
@@ -5863,7 +5898,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Hydrogen",
@@ -5884,33 +5919,34 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Hylophobia",
       "source": "https://sol-rng.fandom.com/wiki/Hylophobia",
-      "revisionId": 155683,
-      "description": "",
+      "revisionId": 156720,
+      "description": "Empty",
       "descriptionTruncated": false,
-      "rarity": "N/A (Unobtainable outside of Pumpkin Moon or Glitched)",
-      "nativeRarity": "1 in 66,363,166",
-      "tier": "",
-      "required": "Pumpkin Moon or Glitched",
+      "rarity": "Unobtainable",
+      "nativeRarity": "",
+      "tier": "Event",
+      "required": "Pumpkin Moon",
       "obtainment": "",
       "categories": [
         "Auras",
         "Event",
         "Event (Tier)",
         "Biome-Exclusive",
-        "Halloween 2026"
+        "Halloween 2026",
+        "Unobtainable"
       ],
-      "notice": "",
-      "status": "",
+      "notice": "Hylophobia was part of the Halloween 2026 event, event aura obtainment that has ended",
+      "status": "Unobtainable",
       "exclusive": true,
       "events": [
         "Halloween 2026"
       ],
-      "reviewedOn": "2026-11-14"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Hyper-Volt",
@@ -5931,7 +5967,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Hyper-Volt : Ever-Storm",
@@ -5952,7 +5988,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Icarus",
@@ -5974,7 +6010,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Illusionary",
@@ -5998,7 +6034,7 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Imaginary",
@@ -6020,12 +6056,12 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Impeached",
       "source": "https://sol-rng.fandom.com/wiki/Impeached",
-      "revisionId": 154582,
+      "revisionId": 155891,
       "description": "Violet the color symbolising royalty Emperor is one that illuminated the world, one that was the greatest leader ever, and one that architected its own",
       "descriptionTruncated": true,
       "rarity": "1 in 200,000,000",
@@ -6043,7 +6079,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Impeached : i'm peach",
@@ -6069,12 +6105,12 @@
       "events": [
         "April Fools 2024"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Impeached : Imcrine",
       "source": "https://sol-rng.fandom.com/wiki/Impeached_:_Imcrine",
-      "revisionId": 150582,
+      "revisionId": 155890,
       "description": "son im crine😭",
       "descriptionTruncated": false,
       "rarity": "Unobtainable",
@@ -6095,7 +6131,7 @@
       "events": [
         "April Fools 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Ink",
@@ -6116,7 +6152,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Ink : Leak",
@@ -6137,7 +6173,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Ink : PaintballGun",
@@ -6163,12 +6199,12 @@
       "events": [
         "Summer 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Innovator",
       "source": "https://sol-rng.fandom.com/wiki/Innovator",
-      "revisionId": 146507,
+      "revisionId": 156315,
       "description": "",
       "descriptionTruncated": false,
       "rarity": "Unobtainable",
@@ -6188,7 +6224,7 @@
       "events": [
         "Innovator 2024"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Jackfrost",
@@ -6214,7 +6250,7 @@
       "events": [
         "Christmas 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Jackpot",
@@ -6236,12 +6272,12 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Jade",
       "source": "https://sol-rng.fandom.com/wiki/Jade",
-      "revisionId": 155089,
+      "revisionId": 156571,
       "description": "This, is the name of a legendary man who approaches ones lost in the vast forest and gives directions. He is kind, and knows the",
       "descriptionTruncated": true,
       "rarity": "1 in 125,000",
@@ -6258,7 +6294,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Jade : Purity",
@@ -6280,7 +6316,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Jazz",
@@ -6301,7 +6337,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Jazz : Orchestra",
@@ -6322,7 +6358,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Juxtaposition",
@@ -6344,7 +6380,7 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Kanade",
@@ -6366,7 +6402,7 @@
       "status": "Dev-Exclusive",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Kawaii",
@@ -6387,7 +6423,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Kyawthuite",
@@ -6409,7 +6445,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Kyawthuite : Iridescent Memory",
@@ -6431,12 +6467,12 @@
       "status": "Removed",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Kyawthuite : Remembrance",
       "source": "https://sol-rng.fandom.com/wiki/Kyawthuite_:_Remembrance",
-      "revisionId": 155080,
+      "revisionId": 155509,
       "description": "\"Letting Go.\" He answered, to the Fading Memory of her VOICE that seared his palm. To the Fading Memory he'll surrender to forget who she",
       "descriptionTruncated": true,
       "rarity": "1 in 450,000,000",
@@ -6453,7 +6489,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Lament",
@@ -6479,12 +6515,12 @@
       "events": [
         "Halloween 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Lamenthyr",
       "source": "https://sol-rng.fandom.com/wiki/Lamenthyr",
-      "revisionId": 155273,
+      "revisionId": 155399,
       "description": "Genesis • O In the beginning, when God? created me me me me ▮▮▮▮▮▮▮▮ a lizard?bird?▮▮▮? flew?walked?swam? down to you?. Sometimes?? Maybe it was never.",
       "descriptionTruncated": true,
       "rarity": "Unobtainable",
@@ -6497,7 +6533,8 @@
         "Auras",
         "Event",
         "Biome-Exclusive",
-        "Unobtainable"
+        "Unobtainable",
+        "Halloween 2025"
       ],
       "notice": "Lamenthyr was part of the Halloween 2025 Event, that has since ended",
       "status": "Unobtainable",
@@ -6505,7 +6542,7 @@
       "events": [
         "Halloween 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Lantern",
@@ -6527,7 +6564,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Layers",
@@ -6549,12 +6586,12 @@
       "status": "Removed",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Leviathan",
       "source": "https://sol-rng.fandom.com/wiki/Leviathan",
-      "revisionId": 154534,
+      "revisionId": 155389,
       "description": "In the beginning, there was no throne—only endless water. Before Poseidon raised his dominion from coral and storm, something older had already taken root beneath",
       "descriptionTruncated": true,
       "rarity": "N/A (Unobtainable outside of Rainy or Glitched)",
@@ -6572,7 +6609,7 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Life Guard",
@@ -6599,7 +6636,7 @@
       "events": [
         "Summer 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Life Guard : On-Duty",
@@ -6625,7 +6662,7 @@
       "events": [
         "Summer 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Lightning",
@@ -6647,7 +6684,7 @@
       "status": "Unobtainable",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Lily",
@@ -6669,7 +6706,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Lost Soul",
@@ -6690,33 +6727,33 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Lost Soul : Styx",
       "source": "https://sol-rng.fandom.com/wiki/Lost_Soul_:_Styx",
-      "revisionId": 155253,
+      "revisionId": 156730,
       "description": "A river that flows where all paths come to an end, its waters carrying the whispers of countless souls into the depths of the unknown.",
       "descriptionTruncated": true,
-      "rarity": "N/A (Unobtainable outside of Pumpkin Moon or Glitched)",
-      "nativeRarity": "1 in 2,000,000",
+      "rarity": "Unobtainable",
+      "nativeRarity": "",
       "tier": "Event",
-      "required": "Pumpkin Moon or Glitched",
+      "required": "Pumpkin Moon",
       "obtainment": "",
       "categories": [
         "Auras",
         "Event",
         "Event (Tier)",
         "Biome-Exclusive",
-        "Stubs"
+        "Unobtainable"
       ],
-      "notice": "",
-      "status": "",
+      "notice": "Lost Soul : Styx was part of the Halloween 2026 event, event aura obtainment that has ended",
+      "status": "Unobtainable",
       "exclusive": true,
       "events": [
         "Halloween 2026"
       ],
-      "reviewedOn": "2026-11-14"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Lost Soul : Wander",
@@ -6741,7 +6778,7 @@
       "events": [
         "Christmas 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Lotusfall",
@@ -6762,7 +6799,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Lullaby",
@@ -6784,12 +6821,12 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Lumenpool",
       "source": "https://sol-rng.fandom.com/wiki/Lumenpool",
-      "revisionId": 150504,
+      "revisionId": 155624,
       "description": "\"A guardian of Atlantis, protecting those lesser than itself from the hunter that roams the deep.\"",
       "descriptionTruncated": false,
       "rarity": "1 in 220,000,000",
@@ -6807,7 +6844,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Lumenpool : Ramenpool",
@@ -6833,7 +6870,7 @@
       "events": [
         "April Fools 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Luminosity",
@@ -6855,7 +6892,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Lunar",
@@ -6877,7 +6914,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Lunar : Cultist",
@@ -6903,7 +6940,7 @@
       "events": [
         "Halloween 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Lunar : Full Moon",
@@ -6925,7 +6962,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Lunar : Nightfall",
@@ -6952,7 +6989,7 @@
       "events": [
         "Halloween 2024"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Lunatic",
@@ -6974,7 +7011,7 @@
       "status": "Removed",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Maelstrom",
@@ -6996,7 +7033,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Magnetic",
@@ -7017,7 +7054,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Magnetic : Reverse Polarity",
@@ -7038,12 +7075,12 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Malediction",
       "source": "https://sol-rng.fandom.com/wiki/Malediction",
-      "revisionId": 149252,
+      "revisionId": 156513,
       "description": "TBA",
       "descriptionTruncated": false,
       "rarity": "Unobtainable",
@@ -7052,11 +7089,12 @@
       "required": "Blood Rain",
       "obtainment": "",
       "categories": [
-        "Event (Tier)",
         "Auras",
         "Event",
         "Biome-Exclusive",
-        "Unobtainable"
+        "Event (Tier)",
+        "Unobtainable",
+        "Halloween 2025"
       ],
       "notice": "Malediction was part of the Halloween 2025 Event, that has since ended",
       "status": "Unobtainable",
@@ -7064,7 +7102,7 @@
       "events": [
         "Halloween 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Manta",
@@ -7091,7 +7129,7 @@
       "events": [
         "Summer 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Marsh",
@@ -7113,7 +7151,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "MasterHand",
@@ -7135,12 +7173,12 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Mastermind",
       "source": "https://sol-rng.fandom.com/wiki/Mastermind",
-      "revisionId": 147183,
+      "revisionId": 155299,
       "description": "Time. The one who granted a continuous flow to all objects marked with \"Axis\" within space, and rewrites it freely at will.",
       "descriptionTruncated": false,
       "rarity": "Unobtainable",
@@ -7158,7 +7196,7 @@
       "status": "Dev-Exclusive",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Matrix",
@@ -7180,7 +7218,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Matrix : Overdrive",
@@ -7202,7 +7240,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Matrix : Reality",
@@ -7224,7 +7262,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Matrix : Steampunk",
@@ -7246,7 +7284,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Megaphone",
@@ -7268,12 +7306,12 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Melodic",
       "source": "https://sol-rng.fandom.com/wiki/Melodic",
-      "revisionId": 154452,
+      "revisionId": 155829,
       "description": "Empty",
       "descriptionTruncated": false,
       "rarity": "1 in 11,300,000",
@@ -7289,7 +7327,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Melodic : Serenade",
@@ -7311,12 +7349,12 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Memory",
       "source": "https://sol-rng.fandom.com/wiki/Memory",
-      "revisionId": 154763,
+      "revisionId": 155650,
       "description": "This is considered a follower of Oblivion, or a mere speck of existence by its influence. It does not engage in any actions, but its",
       "descriptionTruncated": true,
       "rarity": "1 in 100",
@@ -7335,33 +7373,34 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Memphis",
       "source": "https://sol-rng.fandom.com/wiki/Memphis",
-      "revisionId": 155685,
-      "description": "",
-      "descriptionTruncated": false,
-      "rarity": "N/A (Unobtainable outside of Pumpkin Moon or Glitched)",
-      "nativeRarity": "1 in 98,000,000",
-      "tier": "",
-      "required": "Pumpkin Moon or Glitched",
+      "revisionId": 156716,
+      "description": "Her corpse twisted, tangled, and coalesced with the flower itself. Cursed by love, she would pursue him for eternity - even beyond death. Others come,",
+      "descriptionTruncated": true,
+      "rarity": "Unobtainable",
+      "nativeRarity": "",
+      "tier": "Event",
+      "required": "Pumpkin Moon",
       "obtainment": "",
       "categories": [
         "Auras",
         "Event",
         "Event (Tier)",
         "Biome-Exclusive",
-        "Halloween 2026"
+        "Halloween 2026",
+        "Unobtainable"
       ],
-      "notice": "",
-      "status": "",
+      "notice": "Memphis was part of the Halloween 2026 event, event aura obtainment that has ended",
+      "status": "Unobtainable",
       "exclusive": true,
       "events": [
         "Halloween 2026"
       ],
-      "reviewedOn": "2026-11-14"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Meta",
@@ -7385,7 +7424,7 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Metabytes",
@@ -7408,12 +7447,12 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Monarch",
       "source": "https://sol-rng.fandom.com/wiki/Monarch",
-      "revisionId": 155034,
+      "revisionId": 156530,
       "description": "They ripped me from the fabric of their world and stitched their peace with my absence. They thought they'd sealed me away, but merely gave",
       "descriptionTruncated": true,
       "rarity": "N/A (Unobtainable outside of Corruption or Glitched)",
@@ -7430,7 +7469,31 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
+    },
+    {
+      "title": "Monstruo",
+      "source": "https://sol-rng.fandom.com/wiki/Monstruo",
+      "revisionId": 156758,
+      "description": "Show yourself, Monstruo. Toward the goal, higher and higher, break through and keep going! Higher than anyone, farther than the rest, Show them that you're",
+      "descriptionTruncated": true,
+      "rarity": "N/A (Unobtainable outside of モンストロ)",
+      "nativeRarity": "1 in 19,000 1 in 50 from Miracle Rose (Unaffected by luck)",
+      "tier": "Event",
+      "required": "モンストロ",
+      "obtainment": "Miracle Rose",
+      "categories": [
+        "Auras",
+        "Event",
+        "Event (Tier)",
+        "Effect Exclusive",
+        "Biome-Exclusive"
+      ],
+      "notice": "",
+      "status": "",
+      "exclusive": true,
+      "events": [],
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Moonchild",
@@ -7453,7 +7516,7 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Moonflower",
@@ -7479,12 +7542,12 @@
       "events": [
         "Halloween 2024"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Morning Star",
       "source": "https://sol-rng.fandom.com/wiki/Morning_Star",
-      "revisionId": 151763,
+      "revisionId": 155897,
       "description": "Empty",
       "descriptionTruncated": false,
       "rarity": "Unobtainable",
@@ -7501,7 +7564,7 @@
       "status": "Unobtainable",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Natural",
@@ -7522,7 +7585,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Nautilus",
@@ -7543,7 +7606,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Nautilus : Lost",
@@ -7566,12 +7629,12 @@
       "events": [
         "Summer 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Neferkhaf",
       "source": "https://sol-rng.fandom.com/wiki/Neferkhaf",
-      "revisionId": 150492,
+      "revisionId": 155591,
       "description": "Empty",
       "descriptionTruncated": false,
       "rarity": "1 in 1000 from Potion of the Dune",
@@ -7590,33 +7653,34 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Nightlight",
       "source": "https://sol-rng.fandom.com/wiki/Nightlight",
-      "revisionId": 155692,
+      "revisionId": 156729,
       "description": "The frightening light of a lamppost during Halloween night.",
       "descriptionTruncated": false,
-      "rarity": "N/A (Unobtainable outside of Pumpkin Moon or Glitched)",
-      "nativeRarity": "1 in 2,666,666",
-      "tier": "",
-      "required": "Pumpkin Moon or Glitched",
+      "rarity": "Unobtainable",
+      "nativeRarity": "",
+      "tier": "Event",
+      "required": "Pumpkin Moon",
       "obtainment": "",
       "categories": [
         "Auras",
         "Event",
         "Event (Tier)",
         "Biome-Exclusive",
-        "Halloween 2026"
+        "Halloween 2026",
+        "Unobtainable"
       ],
-      "notice": "",
-      "status": "",
+      "notice": "Nightlight was part of the Halloween 2026 event, event aura obtainment that has ended",
+      "status": "Unobtainable",
       "exclusive": true,
       "events": [
         "Halloween 2026"
       ],
-      "reviewedOn": "2026-11-14"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Nightmare Sky",
@@ -7642,14 +7706,14 @@
       "events": [
         "Halloween 2024"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Nightshade",
       "source": "https://sol-rng.fandom.com/wiki/Nightshade",
-      "revisionId": 155242,
-      "description": "TBA",
-      "descriptionTruncated": false,
+      "revisionId": 155409,
+      "description": "Am I in the wrong? For more or less, to live a life to the fullest is to experience things, and to get fulfillment out",
+      "descriptionTruncated": true,
       "rarity": "N/A (Unobtainable outside of The Radiant Forest)",
       "nativeRarity": "1 in 8,262,026",
       "tier": "Mythic",
@@ -7664,7 +7728,7 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Nihility",
@@ -7686,7 +7750,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "North Pole",
@@ -7712,12 +7776,12 @@
       "events": [
         "Christmas 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Northern",
       "source": "https://sol-rng.fandom.com/wiki/Northern",
-      "revisionId": 149588,
+      "revisionId": 156382,
       "description": "For in the snowy north of the world, there once lived a peaceful village. Snow covered the land, lights glowed in the windows, and a",
       "descriptionTruncated": true,
       "rarity": "Unobtainable",
@@ -7738,7 +7802,7 @@
       "events": [
         "Christmas 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Nostalgia",
@@ -7764,7 +7828,7 @@
       "events": [
         "Summer 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Nothing",
@@ -7786,7 +7850,7 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Null Egg",
@@ -7811,12 +7875,12 @@
       "events": [
         "Easter 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Nyctophobia",
       "source": "https://sol-rng.fandom.com/wiki/Nyctophobia",
-      "revisionId": 154462,
+      "revisionId": 156562,
       "description": "I've always been afraid of the dark. Countless nightmares, endlessly falling deeper into nothingness. Until one day, something caught my fall. Something so horrible, I",
       "descriptionTruncated": true,
       "rarity": "1 in 1,011,111,010",
@@ -7833,12 +7897,12 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Oblivion",
       "source": "https://sol-rng.fandom.com/wiki/Oblivion",
-      "revisionId": 154584,
+      "revisionId": 156526,
       "description": "Apocalyptic weapon Abomination . . . Lord of Futile Memories . . . PURE EVIL . . . Its sole Purpose is the downfall of",
       "descriptionTruncated": true,
       "rarity": "1 in 2,000",
@@ -7857,7 +7921,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Observer of the Crimson Moon",
@@ -7880,7 +7944,7 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Obsidian",
@@ -7901,7 +7965,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Oculus",
@@ -7923,7 +7987,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Oni",
@@ -7949,7 +8013,7 @@
       "events": [
         "Halloween 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Oppression",
@@ -7971,7 +8035,7 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Origin",
@@ -7992,7 +8056,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Origin : Onion",
@@ -8017,7 +8081,7 @@
       "events": [
         "April Fools 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Orion",
@@ -8039,7 +8103,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Osteria",
@@ -8066,7 +8130,7 @@
       "events": [
         "Summer 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Outlaw",
@@ -8088,7 +8152,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Overseer",
@@ -8109,7 +8173,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Overture",
@@ -8131,12 +8195,12 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Overture : History",
       "source": "https://sol-rng.fandom.com/wiki/Overture_:_History",
-      "revisionId": 150534,
+      "revisionId": 155561,
       "description": "Tick* Tick* Tick* Tick* When the clock hand started to move for the first time, was when everything started to move for the first time.....",
       "descriptionTruncated": false,
       "rarity": "1 in 300,000,000",
@@ -8153,7 +8217,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Parasite",
@@ -8175,7 +8239,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Parasol",
@@ -8203,7 +8267,7 @@
       "events": [
         "Summer 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Parol",
@@ -8229,7 +8293,7 @@
       "events": [
         "Christmas 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Penumbra",
@@ -8250,7 +8314,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Permafrost",
@@ -8272,7 +8336,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Perpetual",
@@ -8294,7 +8358,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Phantasma",
@@ -8320,12 +8384,12 @@
       "events": [
         "Halloween 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Pixelation",
       "source": "https://sol-rng.fandom.com/wiki/Pixelation",
-      "revisionId": 154479,
+      "revisionId": 156619,
       "description": "🌐✨🔥【1000% REAL】⁉️✨🌐 💿『A mysterious “E.G.O” sealed inside the DIGITAL WORLD!!』💿 🎶 MAX addictive beats + 💥 dazzling color FX = 🧠 Mind-blown immersion‼️ ❓Why does",
       "descriptionTruncated": true,
       "rarity": "1 in 1,073,741,824",
@@ -8343,7 +8407,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Plasma",
@@ -8364,7 +8428,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Player",
@@ -8386,7 +8450,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Player : Respawn",
@@ -8408,7 +8472,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Pleiades",
@@ -8430,12 +8494,12 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Point : Zero",
       "source": "https://sol-rng.fandom.com/wiki/Point_:_Zero",
-      "revisionId": 154457,
+      "revisionId": 155325,
       "description": "Radio signals from [?] have been picked up by The Science Foundation. The signals include a transmitted sequence, presumably from eons ago. [UNATHORIZED DISCLOSURE OF",
       "descriptionTruncated": true,
       "rarity": "N/A (Unobtainable outside of Singularity)",
@@ -8452,7 +8516,7 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Pool Party",
@@ -8478,7 +8542,7 @@
       "events": [
         "Summer 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Poseidon",
@@ -8501,7 +8565,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Poseidon : Atlantis",
@@ -8524,7 +8588,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Powered",
@@ -8545,7 +8609,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Precious",
@@ -8566,7 +8630,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Present",
@@ -8591,7 +8655,7 @@
       "events": [
         "Christmas 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Projection",
@@ -8613,13 +8677,13 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Prologue",
       "source": "https://sol-rng.fandom.com/wiki/Prologue",
-      "revisionId": 154941,
-      "description": "The long-forgotten remnants of what was once the Chronicle of the World, [PROLOGUE], now lie scattered amidst the suffocating darkness of The Limbo. Conceived as",
+      "revisionId": 155922,
+      "description": "PROLOGUE 1 in 666,616,111 GLORIOUS Amplify Conditions In The Limbo [OA] By @??? I am the hexagon and the hollow between hexagons. What was uttered",
       "descriptionTruncated": true,
       "rarity": "1 in 666,616,111",
       "nativeRarity": "",
@@ -8635,7 +8699,7 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Prophecy",
@@ -8657,7 +8721,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Prowler",
@@ -8680,7 +8744,7 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Pukeko",
@@ -8706,7 +8770,7 @@
         "April Fools 2025",
         "April Fools 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Pukeko : Jumping",
@@ -8732,12 +8796,12 @@
         "April Fools 2026",
         "April fools 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Pukeko : P.U.K.E.K.O.G.O.D.",
       "source": "https://sol-rng.fandom.com/wiki/Pukeko_:_P.U.K.E.K.O.G.O.D.",
-      "revisionId": 151583,
+      "revisionId": 156521,
       "description": "P - Prime U - Unstoppable K - Kinetic E - Extermination K - Kaiju O - Overlord G - God O - Of D",
       "descriptionTruncated": true,
       "rarity": "Unobtainable",
@@ -8758,7 +8822,7 @@
       "events": [
         "April Fools 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Pulsar",
@@ -8780,7 +8844,7 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Pump",
@@ -8806,7 +8870,7 @@
       "events": [
         "Halloween 2024"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Pump : Trickster",
@@ -8832,13 +8896,13 @@
       "events": [
         "Halloween 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Pythios",
       "source": "https://sol-rng.fandom.com/wiki/Pythios",
-      "revisionId": 155211,
-      "description": "When the world was anew, A lustrous guardian, born from the will of Sol himself was forged, begotten from the fragmented remnants of Sol's will",
+      "revisionId": 155903,
+      "description": "An emissary of the celestial - dispatched into Hell - bearing a singular mandate: to restore purpose to a realm that had forgotten its own.",
       "descriptionTruncated": true,
       "rarity": "1 in 666,666,666",
       "nativeRarity": "1 in 111,111,111",
@@ -8855,7 +8919,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Quartz",
@@ -8876,12 +8940,12 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Quartz : Rose",
       "source": "https://sol-rng.fandom.com/wiki/Quartz_:_Rose",
-      "revisionId": 153263,
+      "revisionId": 155682,
       "description": "A young girl once received a strange piece of Quartz for her birthday from her mother, said to be able to grow into a beautiful",
       "descriptionTruncated": true,
       "rarity": "1 in 97,500,000",
@@ -8897,7 +8961,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Rabbit Invasion",
@@ -8923,7 +8987,7 @@
       "events": [
         "Easter 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Raft",
@@ -8950,7 +9014,7 @@
       "events": [
         "Summer 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Rage",
@@ -8971,7 +9035,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Rage : Brawler",
@@ -8993,7 +9057,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Rage : Heated",
@@ -9014,7 +9078,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Rainy Egg",
@@ -9039,7 +9103,7 @@
       "events": [
         "Easter 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Rare",
@@ -9060,7 +9124,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Ravage",
@@ -9086,7 +9150,7 @@
       "events": [
         "Halloween 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Raven",
@@ -9108,12 +9172,12 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Raven : Plague",
       "source": "https://sol-rng.fandom.com/wiki/Raven_:_Plague",
-      "revisionId": 153541,
+      "revisionId": 156535,
       "description": "The raven is known as a harbinger of misfortune or disaster. Its instinct to sense calamity before others and flee, its tendency to travel in",
       "descriptionTruncated": true,
       "rarity": "1 in 200,000,000",
@@ -9130,7 +9194,7 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Reaper",
@@ -9156,7 +9220,7 @@
       "events": [
         "Halloween 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Red Full Moon",
@@ -9179,7 +9243,7 @@
       "status": "Dev-Exclusive",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Refraction",
@@ -9200,7 +9264,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Reina",
@@ -9226,33 +9290,34 @@
       "events": [
         "Christmas 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Rejoice",
       "source": "https://sol-rng.fandom.com/wiki/Rejoice",
-      "revisionId": 155459,
+      "revisionId": 156711,
       "description": "A soldier's tale TO BE EXALTED A MAN, A BOY A WOMAN, A GOD THE FOUR SHARE NOTHING IN COMMON TO BE AMONGST THE GODDESS",
       "descriptionTruncated": true,
-      "rarity": "N/A (Unobtainable outside of Blood Rain or Glitched)",
-      "nativeRarity": "1 in 700,000,000",
+      "rarity": "Unobtainable",
+      "nativeRarity": "",
       "tier": "Event",
-      "required": "Blood Rain or Glitched",
+      "required": "Blood Rain",
       "obtainment": "",
       "categories": [
         "Auras",
         "Event",
         "Event (Tier)",
         "Biome-Exclusive",
-        "Halloween 2026"
+        "Halloween 2026",
+        "Unobtainable"
       ],
-      "notice": "",
-      "status": "",
+      "notice": "Rejoice was part of the Halloween 2026 event, event aura obtainment that has ended",
+      "status": "Unobtainable",
       "exclusive": true,
       "events": [
         "Halloween 2026"
       ],
-      "reviewedOn": "2026-11-14"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Rekindle",
@@ -9274,7 +9339,7 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Revive",
@@ -9299,7 +9364,7 @@
       "events": [
         "Easter 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Road Trip",
@@ -9321,7 +9386,7 @@
       "status": "Removed",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Ruby",
@@ -9342,7 +9407,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Ruby : Brimstone",
@@ -9364,7 +9429,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Ruins",
@@ -9386,12 +9451,12 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Ruins : Withered",
       "source": "https://sol-rng.fandom.com/wiki/Ruins_:_Withered",
-      "revisionId": 154578,
+      "revisionId": 155888,
       "description": "Once radiant with sacred beauty, the ancient ruins of the spirits have become a nest for the dead and nightmares, twisted by a fallen lord.",
       "descriptionTruncated": true,
       "rarity": "1 in 800,000,000",
@@ -9410,7 +9475,7 @@
       "events": [
         "April Fools 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Runic",
@@ -9433,12 +9498,12 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Runic : Wilt",
       "source": "https://sol-rng.fandom.com/wiki/Runic_:_Wilt",
-      "revisionId": 153738,
+      "revisionId": 155559,
       "description": "Decades after the downfall of the Ancient Civilization, the magical rune kept pushing, using every last drop of energy it had left. What was once",
       "descriptionTruncated": true,
       "rarity": "1 in 87,388,744",
@@ -9455,7 +9520,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Sailor",
@@ -9478,7 +9543,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Sailor : Admiral",
@@ -9501,7 +9566,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Sailor : Flying Dutchman",
@@ -9524,7 +9589,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Samgong",
@@ -9546,7 +9611,7 @@
       "status": "Dev-Exclusive",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "SandBasket",
@@ -9572,7 +9637,7 @@
       "events": [
         "Summer 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Sandstorm Egg",
@@ -9597,7 +9662,7 @@
       "events": [
         "Easter 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Santa Frost",
@@ -9623,7 +9688,7 @@
       "events": [
         "Christmas 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Sapphire",
@@ -9644,7 +9709,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Sapphire : Peace",
@@ -9666,7 +9731,7 @@
       "status": "Unreleased",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Savior",
@@ -9687,7 +9752,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Scavenger",
@@ -9710,7 +9775,7 @@
       "status": "Unobtainable",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Scorpion",
@@ -9734,7 +9799,7 @@
       "status": "Unobtainable",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Seeker of the Crimson Moon",
@@ -9757,7 +9822,7 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Sentinel",
@@ -9778,12 +9843,12 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Shard Surfer",
       "source": "https://sol-rng.fandom.com/wiki/Shard_Surfer",
-      "revisionId": 153407,
+      "revisionId": 156335,
       "description": "Empty",
       "descriptionTruncated": false,
       "rarity": "Unobtainable",
@@ -9805,7 +9870,7 @@
       "events": [
         "Summer 2024"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Sharkyn",
@@ -9828,7 +9893,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Sharkyn : HammerHead",
@@ -9852,7 +9917,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Shiftlock",
@@ -9874,7 +9939,31 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
+    },
+    {
+      "title": "Show",
+      "source": "https://sol-rng.fandom.com/wiki/Show",
+      "revisionId": 156759,
+      "description": "Now, get ready for the show! Tonight, we just have fun. Shouting and dancing together. Set free every bottled up feeling and instinct. Don't hesitate.",
+      "descriptionTruncated": true,
+      "rarity": "N/A (Unobtainable outside of Show)",
+      "nativeRarity": "1 in 28,000 1 in 75 from Miracle Rose (Unaffected by luck)",
+      "tier": "Event",
+      "required": "Show",
+      "obtainment": "Miracle Rose",
+      "categories": [
+        "Auras",
+        "Event",
+        "Event (Tier)",
+        "Effect Exclusive",
+        "Biome-Exclusive"
+      ],
+      "notice": "",
+      "status": "",
+      "exclusive": true,
+      "events": [],
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Shucks",
@@ -9900,7 +9989,7 @@
       "events": [
         "Halloween 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Sidereum",
@@ -9921,12 +10010,12 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Sinister",
       "source": "https://sol-rng.fandom.com/wiki/Sinister",
-      "revisionId": 154634,
+      "revisionId": 155749,
       "description": "The Sinister Bloom. Once born from the same lineage as Moonflower now twisted by shadows of the Darkness Forest. It rooms where light dares not",
       "descriptionTruncated": true,
       "rarity": "Unobtainable",
@@ -9947,35 +10036,40 @@
       "events": [
         "Halloween 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Sinister : P",
       "source": "https://sol-rng.fandom.com/wiki/Sinister_:_P",
-      "revisionId": 155643,
-      "description": "",
+      "revisionId": 156666,
+      "description": "Empty",
       "descriptionTruncated": false,
-      "rarity": "Not yet documented",
+      "rarity": "Use Baton of Ruin",
       "nativeRarity": "",
       "tier": "Event",
       "required": "",
-      "obtainment": "Obtainment details are awaiting documentation.",
-      "categories": [],
-      "notice": "",
-      "status": "",
+      "obtainment": "",
+      "categories": [
+        "Auras",
+        "Event",
+        "Event (Tier)",
+        "Has Abilities",
+        "Halloween 2026",
+        "Unobtainable"
+      ],
+      "notice": "Sinister : P was part of the Halloween 2026 event, event aura obtainment that has ended",
+      "status": "Unobtainable",
       "exclusive": false,
       "events": [
         "Halloween 2026"
       ],
-      "reviewedOn": "2026-11-14",
-      "wikiPending": true,
-      "detailsContext": "Halloween 2026 Part 2"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Sinister : S",
       "source": "https://sol-rng.fandom.com/wiki/Sinister_:_S",
-      "revisionId": 155674,
-      "description": "",
+      "revisionId": 156669,
+      "description": "Empty",
       "descriptionTruncated": false,
       "rarity": "Use Soul-Scooping Shovel",
       "nativeRarity": "",
@@ -9987,15 +10081,16 @@
         "Event",
         "Event (Tier)",
         "Has Abilities",
-        "Halloween 2026"
+        "Halloween 2026",
+        "Unobtainable"
       ],
-      "notice": "",
-      "status": "",
+      "notice": "Sinister : S was part of the Halloween 2026 event, event aura obtainment that has ended",
+      "status": "Unobtainable",
       "exclusive": false,
       "events": [
         "Halloween 2026"
       ],
-      "reviewedOn": "2026-11-14"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Sirius",
@@ -10017,7 +10112,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Sirius (Removed)",
@@ -10039,7 +10134,7 @@
       "status": "Removed",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Sky Burst",
@@ -10065,7 +10160,7 @@
       "events": [
         "Christmas 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Sky Festival",
@@ -10090,7 +10185,7 @@
       "events": [
         "Easter 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Skyforge",
@@ -10115,12 +10210,12 @@
       "events": [
         "Christmas 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Slaughter",
       "source": "https://sol-rng.fandom.com/wiki/Slaughter",
-      "revisionId": 148570,
+      "revisionId": 156468,
       "description": "A sanguinary lunatic, wielding two perilous crimson blades. Fond of slaughter and bloodshed, they mercilessly slaughter anyone and everyone. They are regarded to be a",
       "descriptionTruncated": true,
       "rarity": "Unobtainable",
@@ -10133,6 +10228,7 @@
         "Auras",
         "Event",
         "Unobtainable",
+        "Halloween 2025",
         "Has Abilities"
       ],
       "notice": "Slaughter was part of the Halloween 2025 Event, that has since ended",
@@ -10141,14 +10237,14 @@
       "events": [
         "Halloween 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Sloth",
       "source": "https://sol-rng.fandom.com/wiki/Sloth",
-      "revisionId": 152892,
-      "description": "Empty",
-      "descriptionTruncated": false,
+      "revisionId": 155913,
+      "description": "Beneath the still and frozen tide lie those who, in the living air, let idle weariness be their guide. No wrath was theirs, no hungry",
+      "descriptionTruncated": true,
       "rarity": "1 in 650,000,000",
       "nativeRarity": "",
       "tier": "Glorious",
@@ -10162,7 +10258,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Smiro",
@@ -10184,7 +10280,7 @@
       "status": "Removed",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Snowball",
@@ -10210,7 +10306,7 @@
       "events": [
         "Christmas 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Snowy Egg",
@@ -10235,7 +10331,7 @@
       "events": [
         "Easter 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Sol",
@@ -10257,7 +10353,7 @@
       "status": "Dev-Exclusive",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Solar",
@@ -10279,7 +10375,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Solar : Solstice",
@@ -10302,14 +10398,14 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Sophyra",
       "source": "https://sol-rng.fandom.com/wiki/Sophyra",
-      "revisionId": 153372,
-      "description": "Empty",
-      "descriptionTruncated": false,
+      "revisionId": 155912,
+      "description": "The greatest of all tales, and yet no tale at all, but the hollow in which every tale lies sleeping. Within its binding are gathered",
+      "descriptionTruncated": true,
       "rarity": "1 in 570,000,000",
       "nativeRarity": "",
       "tier": "Glorious",
@@ -10323,7 +10419,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Soul Hunter",
@@ -10348,7 +10444,7 @@
       "events": [
         "Halloween 2024"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Soultorn",
@@ -10369,7 +10465,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Sovereign",
@@ -10390,7 +10486,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Sovereign : Frostveil",
@@ -10416,7 +10512,7 @@
       "events": [
         "Christmas 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Spectraflow",
@@ -10437,7 +10533,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Spectre",
@@ -10459,7 +10555,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Spectre : Requiem",
@@ -10481,7 +10577,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Starborn",
@@ -10505,7 +10601,7 @@
       "events": [
         "Easter 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Stardust",
@@ -10527,7 +10623,7 @@
       "status": "Unobtainable",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Starfall Egg",
@@ -10552,7 +10648,7 @@
       "events": [
         "Easter 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Stargazer",
@@ -10574,7 +10670,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Starlight",
@@ -10596,7 +10692,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Starlight : Kunzite",
@@ -10617,7 +10713,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "StarRider",
@@ -10639,7 +10735,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "StarRider : Snowflake",
@@ -10665,7 +10761,7 @@
       "events": [
         "Christmas 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "StarRider : Starfish",
@@ -10692,7 +10788,7 @@
       "events": [
         "Summer 2024"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "StarRider : yourdidit",
@@ -10720,7 +10816,7 @@
         "April fool 2026",
         "April Fools 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Starscourge",
@@ -10743,14 +10839,14 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Starscourge : Radiant",
       "source": "https://sol-rng.fandom.com/wiki/Starscourge_:_Radiant",
-      "revisionId": 154236,
-      "description": "When the stars aligned.. the brightest starlights gathered to form this.",
-      "descriptionTruncated": false,
+      "revisionId": 156534,
+      "description": "\"I hung the stars for you, each one a story, each story a gift, each gift a promise. You never looked away, so did they",
+      "descriptionTruncated": true,
       "rarity": "1 in 100,000,000",
       "nativeRarity": "1 in 20,000,000",
       "tier": "Glorious",
@@ -10766,7 +10862,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Stella (Aura)",
@@ -10788,12 +10884,12 @@
       "status": "Removed",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Stellar",
       "source": "https://sol-rng.fandom.com/wiki/Stellar",
-      "revisionId": 154524,
+      "revisionId": 156549,
       "description": "Empty",
       "descriptionTruncated": false,
       "rarity": "Removed",
@@ -10810,7 +10906,7 @@
       "status": "Removed",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Stormal",
@@ -10832,7 +10928,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Stormal : Hurricane",
@@ -10854,12 +10950,12 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Surfer",
       "source": "https://sol-rng.fandom.com/wiki/Surfer",
-      "revisionId": 154934,
+      "revisionId": 155315,
       "description": "Empty",
       "descriptionTruncated": false,
       "rarity": "Unobtainable",
@@ -10880,7 +10976,7 @@
       "events": [
         "Summer 2024"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Surfer : Symphony",
@@ -10906,7 +11002,7 @@
       "events": [
         "April Fools 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Symbiosis",
@@ -10928,7 +11024,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Symphony",
@@ -10950,7 +11046,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Symphony : Bloomed",
@@ -10975,7 +11071,7 @@
       "events": [
         "Valentine 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Targeted",
@@ -10996,7 +11092,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Terror",
@@ -11018,12 +11114,12 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Thaneborne",
       "source": "https://sol-rng.fandom.com/wiki/Thaneborne",
-      "revisionId": 150385,
+      "revisionId": 156375,
       "description": "Empty",
       "descriptionTruncated": false,
       "rarity": "Unobtainable",
@@ -11035,8 +11131,10 @@
         "Event (Tier)",
         "Auras",
         "Event",
+        "Event (Tier)",
         "Purchasable",
-        "Unobtainable"
+        "Unobtainable",
+        "Halloween 2025"
       ],
       "notice": "Thaneborne was part of the Halloween 2025 Event, that has since ended",
       "status": "Unobtainable",
@@ -11044,7 +11142,7 @@
       "events": [
         "Halloween 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "THE RAREST AURA",
@@ -11066,7 +11164,7 @@
       "status": "Dev-Exclusive",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "The Rock",
@@ -11088,7 +11186,7 @@
       "status": "Removed",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Therma",
@@ -11110,12 +11208,12 @@
       "status": "Removed",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Tomorrow",
       "source": "https://sol-rng.fandom.com/wiki/Tomorrow",
-      "revisionId": 155239,
+      "revisionId": 156589,
       "description": "[Cycle 8,128] He did not reach for the jewel. He did not ask the sky for another thousand years. He understood, at last, the cruelty",
       "descriptionTruncated": true,
       "rarity": "Obtained after collecting The 7 Radiant Moons",
@@ -11133,7 +11231,7 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Topaz",
@@ -11154,12 +11252,12 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Tree House",
       "source": "https://sol-rng.fandom.com/wiki/Tree_House",
-      "revisionId": 154480,
+      "revisionId": 156673,
       "description": "“In the heart of a vast and endless forest, where the sun’s golden gaze scarcely touched the earth, a Tree rose taller than all others.",
       "descriptionTruncated": true,
       "rarity": "1 in 3,800,000,000",
@@ -11177,7 +11275,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Tropical Isles",
@@ -11204,7 +11302,7 @@
       "events": [
         "Summer 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "True Jade",
@@ -11227,7 +11325,7 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "True Kyawthuite",
@@ -11250,12 +11348,12 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "True Twilight",
       "source": "https://sol-rng.fandom.com/wiki/True_Twilight",
-      "revisionId": 154936,
+      "revisionId": 155546,
       "description": "He calls her, \"Twilight.\" She was a quite, fragile girl, with a world of wonder locked behind her eyes. It was never her fault that",
       "descriptionTruncated": true,
       "rarity": "Obtainable after rolling all Twilight variants 1 in 6,000,000",
@@ -11266,13 +11364,14 @@
       "categories": [
         "Auras",
         "Biome-Exclusive",
-        "Challenged"
+        "Challenged",
+        "Auras That Can Walk On Water"
       ],
       "notice": "",
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Twilight",
@@ -11294,7 +11393,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Twilight : Iridescent Memory",
@@ -11316,7 +11415,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Twilight : Viridescent Memory",
@@ -11338,7 +11437,7 @@
       "status": "Removed",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Twilight : Withering Grace",
@@ -11360,7 +11459,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Umbra",
@@ -11381,7 +11480,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Uncommon",
@@ -11402,7 +11501,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Undead",
@@ -11424,7 +11523,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Undead : Devil",
@@ -11446,12 +11545,12 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Undefined",
       "source": "https://sol-rng.fandom.com/wiki/Undefined",
-      "revisionId": 150525,
+      "revisionId": 156595,
       "description": "It's too dark in here...",
       "descriptionTruncated": false,
       "rarity": "1 in 1,111,000",
@@ -11468,7 +11567,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Undefined : Defined",
@@ -11494,7 +11593,7 @@
       "events": [
         "April Fools 2024"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Unknown",
@@ -11516,7 +11615,25 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
+    },
+    {
+      "title": "Usseewa",
+      "source": "https://sol-rng.fandom.com/wiki/Usseewa",
+      "revisionId": 156745,
+      "description": "",
+      "descriptionTruncated": false,
+      "rarity": "TBA",
+      "nativeRarity": "",
+      "tier": "TBA",
+      "required": "TBA",
+      "obtainment": "",
+      "categories": [],
+      "notice": "",
+      "status": "",
+      "exclusive": false,
+      "events": [],
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Vacation",
@@ -11542,7 +11659,7 @@
       "events": [
         "Summer 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Vega",
@@ -11564,7 +11681,7 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Veinweaver",
@@ -11590,12 +11707,12 @@
       "events": [
         "Halloween 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Velocity",
       "source": "https://sol-rng.fandom.com/wiki/Velocity",
-      "revisionId": 154585,
+      "revisionId": 155517,
       "description": "This power continuously accelerates objects until they burn up from friction.",
       "descriptionTruncated": false,
       "rarity": "1 in 7,630,000",
@@ -11611,7 +11728,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Velvet",
@@ -11637,7 +11754,7 @@
       "events": [
         "Valentine 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Vendor",
@@ -11663,7 +11780,7 @@
       "events": [
         "Summer 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Verdict",
@@ -11687,7 +11804,7 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Very Small Sewage Rat That's About 3.082 Studs Long",
@@ -11713,7 +11830,7 @@
         "April Fool's 2026",
         "April Fools 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Veylune",
@@ -11735,7 +11852,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Virtual",
@@ -11757,7 +11874,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Virtual : Fatal Error",
@@ -11779,7 +11896,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Virtual : Full Control",
@@ -11800,7 +11917,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Virtual : Ultimate",
@@ -11822,7 +11939,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Virtual : WorldWide",
@@ -11845,7 +11962,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Virtual Memory",
@@ -11867,7 +11984,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Vital",
@@ -11893,7 +12010,25 @@
       "events": [
         "Halloween 2024"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
+    },
+    {
+      "title": "Vivarium",
+      "source": "https://sol-rng.fandom.com/wiki/Vivarium",
+      "revisionId": 156742,
+      "description": "",
+      "descriptionTruncated": false,
+      "rarity": "",
+      "nativeRarity": "",
+      "tier": "",
+      "required": "",
+      "obtainment": "",
+      "categories": [],
+      "notice": "",
+      "status": "",
+      "exclusive": false,
+      "events": [],
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Volcanic",
@@ -11915,7 +12050,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Vortex",
@@ -11937,7 +12072,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Warlock",
@@ -11958,7 +12093,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Watcher",
@@ -11980,7 +12115,7 @@
       "status": "",
       "exclusive": true,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Watermelon",
@@ -12006,7 +12141,7 @@
       "events": [
         "Summer 2024"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Watermelon : Summersnack",
@@ -12033,12 +12168,12 @@
       "events": [
         "Summer 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Watt",
       "source": "https://sol-rng.fandom.com/wiki/Watt",
-      "revisionId": 149530,
+      "revisionId": 156180,
       "description": "You feel a thrilling surge of electric energy coursing through your body.",
       "descriptionTruncated": false,
       "rarity": "1 in 32,768",
@@ -12054,7 +12189,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Werewolf",
@@ -12080,7 +12215,7 @@
       "events": [
         "Halloween 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Wind",
@@ -12102,7 +12237,7 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Windy Egg",
@@ -12127,7 +12262,7 @@
       "events": [
         "Easter 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Winter Fantasy",
@@ -12154,7 +12289,7 @@
         "Winter 2025",
         "Christmas 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Winter Garden",
@@ -12180,30 +12315,34 @@
       "events": [
         "Christmas 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Withered",
       "source": "https://sol-rng.fandom.com/wiki/Withered",
-      "revisionId": 155260,
+      "revisionId": 156712,
       "description": "Said to be an Invisible entity, a creature that existed beyond the reach of living eyes, its true form visible only to those who had",
       "descriptionTruncated": true,
-      "rarity": "N/A (Unobtainable outside of Graveyard or Glitched)",
-      "nativeRarity": "1 in 283,299,000",
+      "rarity": "Unobtainable",
+      "nativeRarity": "",
       "tier": "Event",
-      "required": "Graveyard or Glitched",
+      "required": "Graveyard",
       "obtainment": "",
       "categories": [
         "Auras",
         "Event",
         "Event (Tier)",
-        "Biome-Exclusive"
+        "Biome-Exclusive",
+        "Halloween 2026",
+        "Unobtainable"
       ],
-      "notice": "",
-      "status": "",
+      "notice": "Withered was part of the Halloween 2026 event, event aura obtainment that has ended",
+      "status": "Unobtainable",
       "exclusive": true,
-      "events": [],
-      "reviewedOn": "2026-11-05"
+      "events": [
+        "Halloween 2026"
+      ],
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Wonderland",
@@ -12230,7 +12369,7 @@
         "Winter 2025",
         "Christmas 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Workshop",
@@ -12255,7 +12394,7 @@
       "events": [
         "Christmas 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Workshop : System",
@@ -12281,12 +12420,12 @@
       "events": [
         "April Fools 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Wraith",
       "source": "https://sol-rng.fandom.com/wiki/Wraith",
-      "revisionId": 150915,
+      "revisionId": 155742,
       "description": "Empty",
       "descriptionTruncated": false,
       "rarity": "1 in 4,100,000",
@@ -12302,38 +12441,39 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Wraith : Phasmophobia",
       "source": "https://sol-rng.fandom.com/wiki/Wraith_:_Phasmophobia",
-      "revisionId": 155700,
+      "revisionId": 156728,
       "description": "The fear of ghosts...",
       "descriptionTruncated": false,
-      "rarity": "N/A (Unobtainable outside of Graveyard or Glitched)",
-      "nativeRarity": "1 in 6,620,000",
+      "rarity": "Unobtainable",
+      "nativeRarity": "",
       "tier": "Event",
-      "required": "Graveyard or Glitched",
+      "required": "Graveyard",
       "obtainment": "",
       "categories": [
         "Auras",
         "Event",
         "Event (Tier)",
         "Biome-Exclusive",
-        "Halloween 2026"
+        "Halloween 2026",
+        "Unobtainable"
       ],
-      "notice": "",
-      "status": "",
+      "notice": "Wraith : Phasmophobia was part of the Halloween 2026 event, event aura obtainment that has ended",
+      "status": "Unobtainable",
       "exclusive": true,
       "events": [
         "Halloween 2026"
       ],
-      "reviewedOn": "2026-11-14"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Wraithlight",
       "source": "https://sol-rng.fandom.com/wiki/Wraithlight",
-      "revisionId": 150539,
+      "revisionId": 156218,
       "description": "Empty",
       "descriptionTruncated": false,
       "rarity": "Unobtainable",
@@ -12342,9 +12482,9 @@
       "required": "Blood Rain",
       "obtainment": "",
       "categories": [
-        "Event (Tier)",
         "Auras",
         "Event",
+        "Event (Tier)",
         "Biome-Exclusive",
         "Unobtainable"
       ],
@@ -12354,12 +12494,12 @@
       "events": [
         "Halloween 2025"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Yolkegg",
       "source": "https://sol-rng.fandom.com/wiki/Yolkegg",
-      "revisionId": 147537,
+      "revisionId": 155521,
       "description": "HELLOW - Do you want to be my friend? Now Easter won’t be lonely anymore. You have me, your best friend. Link with me and",
       "descriptionTruncated": true,
       "rarity": "Unobtainable",
@@ -12379,7 +12519,7 @@
       "events": [
         "Easter 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Yuyo",
@@ -12401,12 +12541,12 @@
       "status": "Dev-Exclusive",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Zeus",
       "source": "https://sol-rng.fandom.com/wiki/Zeus",
-      "revisionId": 152281,
+      "revisionId": 155743,
       "description": "It has the image of a creature that once ruled the sky.. It threatened its adversary by blowing thunder and lightning.",
       "descriptionTruncated": false,
       "rarity": "1 in 4,500,000",
@@ -12423,12 +12563,12 @@
       "status": "",
       "exclusive": false,
       "events": [],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     },
     {
       "title": "Zilch",
       "source": "https://sol-rng.fandom.com/wiki/Zilch",
-      "revisionId": 154644,
+      "revisionId": 156647,
       "description": "[LOG_0001] tell me this works tell me this works tell me this works [LOG_0002] will we ever meetagain? [LOG_0003] no... you don't understand. you don't",
       "descriptionTruncated": true,
       "rarity": "Unobtainable",
@@ -12448,7 +12588,7 @@
       "events": [
         "Easter 2026"
       ],
-      "reviewedOn": "2026-11-05"
+      "reviewedOn": "2026-11-28"
     }
   ],
   "eventReviews": {

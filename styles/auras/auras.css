@@ -26,6 +26,8 @@
 .directory-filter .interface-select__option-label,
 .directory-filter .interface-select__value { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; }
 .directory-filter .interface-select__option-label .biome-option__label { flex: 1; }
+.directory-filter .interface-select__option-label .ado-concert-biome { flex: none; }
+.directory-filter .ado-concert-biome { font-size: .83rem; }
 .directory-filter .biome-option__label { min-width: 0; overflow-wrap: anywhere; }
 .directory-filter .interface-select__value { flex: 1; flex-wrap: nowrap; }
 .directory-filter .interface-select__value .biome-option__label { display: block; }

@@ -823,6 +823,8 @@ const selectWidgetRegistry = new Map();
 const BIOME_PRIMARY_SELECT_ID = 'biome-primary-dropdown';
 const BIOME_OTHER_SELECT_ID = 'biome-other-dropdown';
 const BIOME_TIME_SELECT_ID = 'biome-time-dropdown';
+const ADO_TAKEOVER_TOGGLE_ID = 'ado-takeover-toggle';
+const ADO_TICKET_SELECT_ID = 'ado-ticket-select';
 const DAY_RESTRICTED_BIOMES = new Set(['pumpkinMoon', 'graveyard']);
 const DAY_ONLY_BIOMES = new Set(['blazing']);
 let corLunaeBlessingMultiplier = 1.15;
@@ -831,8 +833,7 @@ const EVENT_BUFF_TOGGLES = Object.freeze({
     dorcelessness: 'dorcelessness-luck-toggle',
     sorry: 'sorry-luck-toggle',
     yg: 'yg-blessing-toggle',
-    astrald: 'astrald-blessing-toggle',
-    ado: 'ado-blessing-toggle'
+    astrald: 'astrald-blessing-toggle'
 });
 let radiantForestState = SimulationCore.createRadiantState();
 let radiantMoonSoundMask = 0;
@@ -981,6 +982,28 @@ function syncRadiantRollLabel() {
     else if (simulationActive) button.style.opacity = '0.5';
 }
 
+function syncAdoSongPresentation(song, denominator, vipOdds) {
+    const card = document.getElementById('ado-radio-aura');
+    const songId = song?.id ?? '';
+    if (card.dataset.song === songId && card.dataset.denominator === denominator) return;
+    card.dataset.song = songId;
+    card.dataset.denominator = denominator;
+    const biome = song?.biome;
+    document.getElementById('ado-biome-readout').hidden = !biome;
+    for (const name of document.querySelectorAll('[data-ado-biome-name]')) {
+        name.textContent = biome?.name ?? '';
+        name.style.color = biome?.color ?? '';
+    }
+    const icon = document.getElementById('ado-radio-aura-icon');
+    icon.hidden = !song;
+    if (song) icon.src = `files/images/icons/buffs/${song.icon}`;
+    document.getElementById('ado-radio-aura-name').textContent = song?.title ?? 'No active aura';
+    document.getElementById('ado-radio-aura-hint').hidden = Boolean(song);
+    document.getElementById('ado-radio-aura-odds').hidden = !song;
+    document.getElementById('ado-radio-aura-odds-label').textContent = vipOdds ? 'Concert+ odds' : 'Fixed odds';
+    document.getElementById('ado-radio-aura-denominator').textContent = denominator;
+}
+
 function syncBiomeBuffs(state = radiantForestState) {
     syncLuckToggleAvailability();
     syncRememberRollControls();
@@ -998,6 +1021,27 @@ function syncBiomeBuffs(state = radiantForestState) {
     const devConfig = getDevAdminAbuseConfig(biome);
     const devVariant = getSelectedDevAdminAbuseVariant(biome);
     const eventBuffs = Object.fromEntries(Object.entries(EVENT_BUFF_TOGGLES).map(([buff, id]) => [buff, Boolean(document.getElementById(id)?.checked)]));
+    const { takeover, ticket } = getAdoBuffs();
+    const song = globalThis.AdoConcertMusic?.playingSong;
+    eventBuffs.ado = Boolean(takeover);
+    eventBuffs.adoTicket = Boolean(ticket);
+    eventBuffs.adoSong = Boolean(song);
+    const adoEnabled = enabledEvents.has('ado26');
+    const takeoverToggle = document.getElementById(ADO_TAKEOVER_TOGGLE_ID);
+    takeoverToggle.disabled = !adoEnabled;
+    takeoverToggle.closest('.form-field').classList.toggle('form-field--buff-disabled', !adoEnabled);
+    document.getElementById(ADO_TICKET_SELECT_ID).disabled = !adoEnabled;
+    const totalAdoLuck = (takeover?.luckMultiplier ?? 1) * (ticket?.luckMultiplier ?? 1);
+    const auraMultiplier = ticket?.auraMultiplier ?? 1;
+    const ticketAuraEffect = auraMultiplier > 1 ? ` and ${auraMultiplier}× the active aura's drop chance` : '';
+    const buffNote = takeover || ticket
+        ? `${formatWithCommas(totalAdoLuck)}× total luck from Ado buffs${ticketAuraEffect}.`
+        : 'Each song unlocks its aura at fixed odds.';
+    document.getElementById('ado-buff-note').textContent = adoEnabled
+        ? buffNote : "Enable Ado's TAKEOVER in Events to use these buffs.";
+    const songAura = ADO_CONCERT_AURAS.get(song?.id);
+    const denominator = songAura ? formatWithCommas(songAura.chance / auraMultiplier) : '';
+    syncAdoSongPresentation(song, denominator, auraMultiplier > 1);
     panel.hidden = !radiantActive && !singularityActive && !devConfig
         && !Object.values(eventBuffs).some(Boolean) && !hasLuckPresets();
     if (panel.dataset.biome !== biome || panel.hidden) {
@@ -1005,7 +1049,7 @@ function syncBiomeBuffs(state = radiantForestState) {
     }
     panel.dataset.biome = biome;
     if (panel.hidden) return;
-    const progressKey = `${biome}:${devVariant}:${state.moons}:${state.rewardClaimed}:${corLunaeBlessingMultiplier}:${Object.values(eventBuffs).join(',')}`;
+    const progressKey = `${biome}:${devVariant}:${state.moons}:${state.rewardClaimed}:${corLunaeBlessingMultiplier}:${Object.values(eventBuffs).join(',')}:${ticket?.label}:${song?.id}`;
     if (panel.dataset.progress === progressKey) return;
     panel.dataset.progress = progressKey;
     panel.classList.toggle('biome-buffs--singularity', singularityActive);
@@ -1014,6 +1058,24 @@ function syncBiomeBuffs(state = radiantForestState) {
             : button.dataset.biomeBuff === 'dev' ? !devConfig
             : button.dataset.biomeBuff === 'singularity' ? !singularityActive : !radiantActive;
     });
+    if (ticket) {
+        const effect = `${ticket.luckMultiplier}× total luck${ticketAuraEffect}.`;
+        const button = panel.querySelector('[data-biome-buff="adoTicket"]');
+        button.setAttribute('aria-label', `${ticket.label} · ${effect}`);
+        button.querySelector('img').src = `files/images/icons/buffs/${ticket.icon}`;
+        button.querySelector('span').textContent = `×${ticket.luckMultiplier}`;
+        panel.querySelector('[data-ado-ticket-name]').textContent = ticket.label;
+        panel.querySelector('[data-ado-ticket-effect]').textContent = effect;
+    }
+    if (songAura) {
+        const songOdds = `1 in ${denominator}`;
+        const button = panel.querySelector('[data-biome-buff="adoSong"]');
+        button.setAttribute('aria-label', `${song.title} · ${songOdds}`);
+        button.querySelector('img').src = `files/images/icons/buffs/${song.icon}`;
+        button.querySelector('span').textContent = song.title;
+        panel.querySelector('[data-ado-song-name]').textContent = song.title;
+        panel.querySelector('[data-ado-song-odds]').textContent = `${songOdds} per roll while the song plays.`;
+    }
     if (devConfig) {
         const label = `${devConfig.abuseLabel} Admin Abuse`;
         const multiplier = getDevAdminAbuseMultiplier(biome);
@@ -1100,6 +1162,18 @@ async function waitForRadiantMoonReveals() {
 function setupBiomeBuffs() {
     const panel = document.getElementById('biomeBuffs');
     if (!panel) return;
+    const mobileDock = document.getElementById('ado-mobile-buff-dock');
+    const fixedParent = panel.parentNode;
+    const fixedNextSibling = panel.nextSibling;
+    const smallScreen = matchMedia('(max-width: 760px)');
+    const positionBuffs = () => {
+        const docked = smallScreen.matches && document.body.classList.contains('theme-event-ado');
+        const parent = docked ? mobileDock : fixedParent;
+        if (panel.parentNode !== parent) parent.insertBefore(panel, docked ? null : fixedNextSibling);
+    };
+    smallScreen.addEventListener('change', positionBuffs);
+    new MutationObserver(positionBuffs).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    positionBuffs();
     const tooltip = document.getElementById('biomeBuffTooltip');
     const buttons = [...panel.querySelectorAll('[data-biome-buff]')];
     let pinned = null;
@@ -1153,6 +1227,7 @@ function setupBiomeBuffs() {
     Object.values(EVENT_BUFF_TOGGLES).forEach(id => {
         document.getElementById(id)?.addEventListener('change', () => queueMicrotask(() => syncBiomeBuffs()));
     });
+    document.addEventListener('ado-concert-song-change', () => syncBiomeBuffs());
     panel.addEventListener('biome-buffs-reset', () => { pinned = null; show(null); });
     panel.addEventListener('pointerenter', () => clearTimeout(hideTimer));
     panel.addEventListener('pointerleave', () => { hideTimer = setTimeout(() => show(pinned), 160); });
@@ -3551,8 +3626,8 @@ function syncAdoConcertMusic() {
     globalThis.AdoConcertMusic?.sync({
         active: enabledEvents.has('ado26'),
         playing: experienceStarted && !auraFloatingPlaybackActive && !auraLocalPlaybackActive
-            && !auraVideoShellActive && !appState.videoPlaying && isSoundChannelActive('music'),
-        volume: getChannelVolumeMultiplier('music') * 0.25,
+            && !auraVideoShellActive && !appState.videoPlaying,
+        volume: isSoundChannelActive('music') ? getChannelVolumeMultiplier('music') * 0.25 : 0,
         routeVolume: routeAdoConcertVolume
     });
     updateGlitchAudioControls();
@@ -5708,6 +5783,7 @@ function getActiveLuckMultipliers() {
     const biomeValue = controls.biome ? controls.biome.value : 'normal';
     const isLimboBiome = biomeValue === 'limbo';
     const devAdminAbuseMultipliers = getDevAdminAbuseMultipliers(biomeValue);
+    const { takeover, ticket } = getAdoBuffs();
 
     return {
         vip: parseFloat(controls.vip ? controls.vip.value : '1') || 1,
@@ -5715,6 +5791,8 @@ function getActiveLuckMultipliers() {
         xyzOld: devAdminAbuseMultipliers.xyzOld,
         sorry: controls.sorry && controls.sorry.checked ? 1.2 : 1,
         astrald: controls.astrald && controls.astrald.checked ? 1.2 : 1,
+        adoTakeover: takeover?.luckMultiplier ?? 1,
+        adoTicket: ticket?.luckMultiplier ?? 1,
         xc: devAdminAbuseMultipliers.xc,
         xcOld: devAdminAbuseMultipliers.xcOld,
         axis: devAdminAbuseMultipliers.axis,
@@ -6059,6 +6137,10 @@ function formatRollEffect(batch, styled = false) {
 }
 
 function formatRollResultDetails(trueChanceValue, batch, { styled = false, aura = null } = {}) {
+    if (aura?.concertSong) {
+        const multiplier = batch?.adoAuraMultiplier ?? 1;
+        return multiplier > 1 ? `Concert+ · 1 in ${formatWithCommas(aura.chance / multiplier)}` : 'Fixed odds';
+    }
     if (isFixedLuckResultAura(aura)) return '1 Luck';
     const chance = trueChanceValue ? `True Chance: 1 in ${trueChanceValue}` : '';
     const reduction = isVampireHunterAura(aura, batch)
@@ -6688,6 +6770,8 @@ function resetAllLuckPresets() {
         const toggle = document.getElementById(id);
         if (toggle) toggle.checked = false;
     });
+    document.getElementById(ADO_TAKEOVER_TOGGLE_ID).checked = false;
+    document.getElementById(ADO_TICKET_SELECT_ID).value = 'none';
     document.querySelectorAll('[data-multi-potion]').forEach(input => {
         setNumericInputValue(input, 0, { format: true, min: 0 });
     });
@@ -9071,6 +9155,7 @@ function createAuraRegistry(definitions) {
 const AURA_REGISTRY = createAuraRegistry(AURA_BLUEPRINT_SOURCE);
 const AURA_BY_NAME = new Map(AURA_REGISTRY.map(aura => [aura.name, aura]));
 const AURA_BY_CANONICAL_NAME = new Map(AURA_REGISTRY.map(aura => [aura.name.split(' - ')[0].trim(), aura]));
+const ADO_CONCERT_AURAS = new Map(AURA_REGISTRY.filter(aura => aura.concertSong).map(aura => [aura.concertSong, aura]));
 const RADIANT_FOREST_CONFIG = Object.freeze({
     moonIndices: ['Jade', 'Jade : Purity', 'Kyawthuite', 'Kyawthuite : Remembrance', 'Twilight : Withering Grace', 'Twilight : Iridescent Memory', 'Twilight'].map(name => AURA_BY_CANONICAL_NAME.get(name).index),
     rewardIndex: AURA_BY_NAME.get(RADIANT_REWARD_AURA_NAME).index
@@ -9614,6 +9699,7 @@ function enforceBiomeEventRestrictions() {
     if (!biomeSelector) return;
 
     const currentValue = biomeSelector.value;
+    const adoEnabled = enabledEvents.has('ado26');
     let resetToDefault = false;
 
     Array.from(biomeSelector.options).forEach(option => {
@@ -9646,6 +9732,10 @@ function enforceBiomeEventRestrictions() {
             }
         }
 
+        if (adoEnabled && option.value !== 'normal') {
+            disabled = true;
+            title = "Unavailable during Ado's TAKEOVER.";
+        }
         option.disabled = disabled;
         if (title) {
             option.title = title;
@@ -9658,7 +9748,7 @@ function enforceBiomeEventRestrictions() {
         }
     });
 
-    if (resetToDefault) {
+    if (resetToDefault && !adoEnabled) {
         biomeSelector.value = 'normal';
         if (typeof initializeBiomeInterface === 'function') {
             initializeBiomeInterface();
@@ -9744,6 +9834,7 @@ function setEventToggleState(eventId, enabled) {
     updateEventSummary();
     enforceBiomeEventRestrictions();
     syncEventVisualPresentation();
+    if (eventId === 'ado26') recomputeLuckValue();
 }
 
 function initializeEventSelector() {
@@ -12002,6 +12093,29 @@ function updateBiomeControlConstraints({ source = null, triggerSync = true } = {
     let primaryChanged = false;
     let otherChanged = false;
     let timeChanged = false;
+    const adoEnabled = enabledEvents.has('ado26');
+    if (adoEnabled) {
+        primaryChanged = primarySelect.value !== 'normal';
+        otherChanged = otherSelect.value !== 'none';
+        timeChanged = Boolean(timeSelect.value);
+        primarySelect.value = 'normal';
+        otherSelect.value = 'none';
+        timeSelect.selectedIndex = -1;
+    } else if (!timeSelect.value) {
+        timeSelect.value = 'day';
+        timeChanged = true;
+    }
+    document.getElementById('ado-biome-lock-note').hidden = !adoEnabled;
+    for (const select of [primarySelect, otherSelect, timeSelect]) {
+        select.disabled = adoEnabled;
+        const details = select.nextElementSibling;
+        details.inert = adoEnabled;
+        if (adoEnabled) details.open = false;
+    }
+    document.getElementById('dev-biomes-toggle').disabled = adoEnabled;
+    document.querySelectorAll('#environment-shortcuts button').forEach(button => {
+        button.disabled = adoEnabled;
+    });
 
     const radiantSelected = primarySelect.value === 'radiantForest';
     if (radiantSelected && timeSelect.value !== 'night') {
@@ -12141,7 +12255,7 @@ function updateBiomeControlConstraints({ source = null, triggerSync = true } = {
 
     Array.from(otherSelect.options).forEach(option => {
         const runeOption = resolveRuneConfiguration(option.value);
-        let disabled = false;
+        let disabled = adoEnabled && option.value !== 'none';
         let title = '';
         if (pumpKingsBloodPresetEnabled && runeOption) {
             disabled = true;
@@ -12181,7 +12295,7 @@ function updateBiomeControlConstraints({ source = null, triggerSync = true } = {
     }
 
     Array.from(timeSelect.options).forEach(option => {
-        let disabled = false;
+        let disabled = adoEnabled;
         let title = '';
         if (primarySelect.value === 'radiantForest') {
             disabled = option.value !== 'night';
@@ -12378,6 +12492,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     document.getElementById('vip-dropdown').addEventListener('change', recomputeLuckValue);
+    document.getElementById(ADO_TAKEOVER_TOGGLE_ID).addEventListener('change', recomputeLuckValue);
+    document.getElementById(ADO_TICKET_SELECT_ID).addEventListener('change', recomputeLuckValue);
     const sorryToggle = document.getElementById('sorry-luck-toggle');
     const astraldBlessingToggle = document.getElementById('astrald-blessing-toggle');
     const dorcelessnessToggle = document.getElementById('dorcelessness-luck-toggle');
@@ -12649,8 +12765,13 @@ function isAstraldBlessingEnabled() {
     return Boolean(toggle && toggle.checked);
 }
 
-function isAdoBlessingEnabled() {
-    return Boolean(document.getElementById('ado-blessing-toggle')?.checked);
+function getAdoBuffs() {
+    if (!enabledEvents.has('ado26')) return {};
+    const modes = EventData.ado26.buffModes;
+    return {
+        takeover: document.getElementById(ADO_TAKEOVER_TOGGLE_ID).checked ? modes.takeover : null,
+        ticket: modes[document.getElementById(ADO_TICKET_SELECT_ID).value] ?? null
+    };
 }
 
 function createAuraEvaluationContext(selection, { eventChecker, luckValue, enabledEventsSet, ignoreRune = false } = {}) {
@@ -12734,7 +12855,6 @@ function createAuraEvaluationContext(selection, { eventChecker, luckValue, enabl
         baseBreakthroughBiomes,
         ygBlessingActive: isYgBlessingEnabled(),
         astraldBlessingActive: isAstraldBlessingEnabled(),
-        adoBlessingActive: isAdoBlessingEnabled(),
         luckSource: getLuckSelectionSource(),
         luckValue: Number.isFinite(luckValue) ? luckValue : currentLuck,
         enabledEventsSet: enabledEventsSet instanceof Set ? enabledEventsSet : enabledEvents
@@ -12756,7 +12876,7 @@ function isCyberspaceExclusiveLucklessAura(aura) {
 }
 
 function isFixedLuckResultAura(aura) {
-    return isCyberspaceExclusiveLucklessAura(aura)
+    return Boolean(aura?.concertSong) || isCyberspaceExclusiveLucklessAura(aura)
         || aura?.name?.trim().split(' - ')[0] === 'Cryogenic';
 }
 
@@ -12894,8 +13014,10 @@ function isVampireHunterAura(aura, context) {
 }
 
 function determineAuraEffectiveChance(aura, context) {
-    // Ado's Blessing only grants aura access for now, changing this whenever it's confirmed tomorruh 🥹✌️
-    if (aura?.requiresAdoBlessing && context?.adoBlessingActive !== true) return Infinity;
+    if (aura.concertSong) {
+        return aura.concertSong === context.adoSongId && context.eventChecker(aura)
+            ? aura.chance / context.adoAuraMultiplier : Infinity;
+    }
     if (aura.requiresRadiantMoons) return Infinity;
     if (aura.radiantUnlockMask && (context.biome !== 'radiantForest'
         || !((context.radiantUnlockMask || 0) & aura.radiantUnlockMask))) return Infinity;
@@ -12989,7 +13111,7 @@ function buildComputedAuraEntries(registry, context, luckValue, breakthroughStat
             continue;
         }
 
-        const usesBreakthrough = effectiveChance !== aura.chance;
+        const usesBreakthrough = !aura.concertSong && effectiveChance !== aura.chance;
         let breakthroughStats = null;
         if (usesBreakthrough) {
             const existingStats = breakthroughStatsMap.get(aura.name);
@@ -14204,6 +14326,8 @@ function prepareSimulationBatch(batch, selectionState, eventContext) {
     evaluationContext.rainyNative = Boolean(batch.rainyNative);
     evaluationContext.vampireHunter = Boolean(batch.vampireHunter);
     evaluationContext.radiantUnlockMask = batch.radiantUnlockMask || 0;
+    evaluationContext.adoSongId = eventContext.adoSongId;
+    evaluationContext.adoAuraMultiplier = eventContext.adoAuraMultiplier ?? 1;
     const computedAuras = buildComputedAuraEntries(
         AURA_REGISTRY,
         evaluationContext,
@@ -14259,23 +14383,25 @@ function prepareSimulationBatch(batch, selectionState, eventContext) {
         prerollAuraRatios.push(1 / OBLIVION_POTION_ODDS);
     }
 
-    const combinedSelection = buildCombinedSimulationSelection([
-        {
-            selection: buildWeightedSelection(prerollAuraRatios),
-            auraIndices: prerollAuraIndices,
-            breakthroughIndices: null
-        },
-        {
-            selection: buildWeightedSelection(lucklessCandidateConfig.ratios),
-            auraIndices: lucklessCandidateConfig.auraIndices,
-            breakthroughIndices: lucklessCandidateConfig.breakthroughIndices
-        },
-        {
-            selection: buildWeightedSelection(luckAffectedCandidateConfig.ratios),
-            auraIndices: luckAffectedCandidateConfig.auraIndices,
-            breakthroughIndices: luckAffectedCandidateConfig.breakthroughIndices
-        }
+    const prerolls = { selection: buildWeightedSelection(prerollAuraRatios), auraIndices: prerollAuraIndices };
+    const weightedGroup = config => ({ ...config, selection: buildWeightedSelection(config.ratios) });
+    const affectedGroup = weightedGroup(luckAffectedCandidateConfig);
+    const buildSelection = config => buildCombinedSimulationSelection([
+        prerolls, weightedGroup(config), affectedGroup
     ]);
+    const combinedSelection = buildSelection(lucklessCandidateConfig);
+    const concertSelections = eventContext.followAdoConcert ? new Map() : null;
+    const getSelectionForSong = concertSelections ? songId => {
+        if (!concertSelections.has(songId)) {
+            const aura = ADO_CONCERT_AURAS.get(songId);
+            if (!aura) return combinedSelection;
+            const songEntries = buildComputedAuraEntries([aura], { ...evaluationContext, adoSongId: songId }, luckValue, breakthroughStatsMap);
+            songEntries.push(...lucklessAuras);
+            songEntries.sort((a, b) => b.effectiveChance - a.effectiveChance);
+            concertSelections.set(songId, buildSelection(createSimulationCandidateConfig(songEntries)));
+        }
+        return concertSelections.get(songId);
+    } : null;
 
     const radiantSelections = selectionState.primaryBiome === 'radiantForest' && batch.radiantUnlockMask === undefined
         ? Array.from({ length: 8 }, (_, mask) => mask === 0 ? combinedSelection
@@ -14291,6 +14417,7 @@ function prepareSimulationBatch(batch, selectionState, eventContext) {
         rollEffect: batch.rollEffect || null,
         gemstoneLuck: batch.gemstoneLuck || 0,
         variantKey: batch.variantKey,
+        adoAuraMultiplier: evaluationContext.adoAuraMultiplier,
         potionIds: Array.isArray(batch.potionIds) ? batch.potionIds.slice() : null,
         count: Math.max(0, Math.floor(batch.count || 0)),
         luckValue,
@@ -14300,6 +14427,7 @@ function prepareSimulationBatch(batch, selectionState, eventContext) {
         breakthroughStatsMap,
         breakthroughStatsByAuraIndex,
         combinedSelection,
+        getSelectionForSong,
         radiantSelections,
         prerollAuraIndices,
         prerollAuraRatios,
@@ -14474,7 +14602,7 @@ function startRollSimulation(options = {}) {
     const selectedDevicePresetName = getEquipmentSummary();
     const selectedEquipment = { ...equippedGear };
     const selectedBuffs = [...document.querySelectorAll('[data-biome-buff]:not([hidden])')]
-        .filter(element => !element.closest('[hidden]') && element.dataset.biomeBuff !== 'moons')
+        .filter(element => !element.closest('[hidden]') && !['moons', 'adoSong'].includes(element.dataset.biomeBuff))
         .map(element => ({ id: element.dataset.biomeBuff, label: element.getAttribute('aria-label'), icon: element.querySelector('img')?.getAttribute('src') || '' }));
     const selectedBonusDescription = GearLuck.describe(equippedGear.left);
     if (isMultiplePotionRun && selectedPotionBatches.length === 0) {
@@ -14684,7 +14812,10 @@ function startRollSimulation(options = {}) {
         selectionState,
         {
             eventChecker: isEventAuraEnabled,
-            enabledEventsSet: eventSnapshot || enabledEvents
+            enabledEventsSet: eventSnapshot || enabledEvents,
+            adoSongId: solsLikeRun ? null : globalThis.AdoConcertMusic?.playingSong?.id,
+            adoAuraMultiplier: getAdoBuffs().ticket?.auraMultiplier ?? 1,
+            followAdoConcert: solsLikeRun && eventSnapshot?.has('ado26')
         },
         isMultiplePotionRun
     );
@@ -15063,7 +15194,8 @@ function startRollSimulation(options = {}) {
                 return null;
             }
 
-            const combinedSelectionConfig = activeBatch.combinedSelection;
+            const songId = activeBatch.getSelectionForSong && globalThis.AdoConcertMusic?.playingSong?.id;
+            const combinedSelectionConfig = songId ? activeBatch.getSelectionForSong(songId) : activeBatch.combinedSelection;
             const radiantResult = radiantSelect ? radiantSelect(activeBatch) : null;
             const selectedIndex = radiantSelect ? -1 : selectWeightedIndex(combinedSelectionConfig.selection, sampleEntropy());
             const auraIndex = radiantResult ? radiantResult.auraIndex : selectedIndex < 0 ? -1 : combinedSelectionConfig.auraIndices[selectedIndex];

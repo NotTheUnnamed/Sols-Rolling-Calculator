@@ -1,11 +1,3 @@
-@font-face {
-    font-family: 'EB Garamond';
-    font-style: normal;
-    font-weight: 400 800;
-    font-display: swap;
-    src: url('../../files/fonts/eb-garamond/latin.woff2') format('woff2');
-}
-
 .ado-type {
     font-family: 'EB Garamond', Georgia, serif;
     font-weight: 600;
@@ -54,6 +46,7 @@ body.theme-event-ado .interface-backdrop__veil {
     border: 1px solid #719dff70; border-left: 3px solid #8eb6ff;
     box-shadow: 0 8px 30px #0006, inset 0 1px #c5ddff0d;
 }
+.theme-event-ado .ado-theme-banner:has(.ado-radio__mode[open]) { z-index: 4; }
 .ado-theme-banner__backdrop {
     --ado-backdrop-x: 50%;
     --ado-backdrop-y: 13%;
@@ -96,8 +89,7 @@ body.theme-event-ado .interface-backdrop__veil {
 .ado-theme-banner__portrait-dock { display: none; }
 .ado-theme-banner__copy { max-width: 420px; min-width: 0; }
 .ado-theme-banner__copy > span { color: #a1bcf4; font-size: .61rem; letter-spacing: .2em; text-transform: uppercase; }
-.ado-theme-banner__copy h2 { margin: 7px 0 5px; color: #edf5ff; font: 400 clamp(1.6rem, 3vw, 2.4rem)/1.08 Georgia, serif; letter-spacing: -.025em; }
-.ado-theme-banner__copy em { font-style: normal; font-size: .62em; letter-spacing: .08em; }
+.ado-theme-banner__copy h2 { margin: 7px 0 5px; font-size: clamp(1.3rem, 3vw, 2.55rem); }
 .ado-theme-banner__copy p { margin: 0; color: #9ab1d8; font-size: .68rem; letter-spacing: .06em; }
 .ado-theme-banner__copy .ado-radio__setlist { margin-top: 14px; max-width: 340px; font-size: .95rem; line-height: 1.5; color: #c6d9fc; }
 .ado-theme-banner__copy .ado-radio__credit { margin-top: 7px; font-size: .6rem; color: #8aa2c6; line-height: 1.7; }
@@ -139,8 +131,8 @@ body.theme-event-ado .interface-backdrop__veil {
 .interface-backdrop > .ado-fullscreen-player { z-index: 0; pointer-events: none; }
 .interface-backdrop > .ado-fullscreen-player > video { object-fit: cover; }
 body > .ado-fullscreen-player { position: fixed; inset: 0; z-index: 11000; width: 100%; height: 100dvh; aspect-ratio: auto; border: 0; background: #000; }
-.ado-radio[data-video-mode="background"] .ado-radio__player { aspect-ratio: auto; min-height: 94px; }
-.ado-radio__background-note { margin: 0; padding: 16px; color: #a4bfe9; font-size: .7rem; text-align: center; }
+.ado-radio__player[hidden] { display: none; }
+.ado-radio__player[hidden] + .ado-radio__controls { padding-top: 0; }
 .ado-radio__controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding-top: 9px; }
 .ado-radio__controls :is(button, summary) { min-height: 38px; display: flex; align-items: center; gap: 7px; box-sizing: border-box; padding: 6px 10px; border: 1px solid #719dff66; background: #0b1736; color: #c6d9fc; font: inherit; font-size: .69rem; cursor: pointer; white-space: nowrap; }
 .ado-radio__controls :is(button, summary):hover { background: #1a2f5d; border-color: #b6d1ff; }
@@ -153,6 +145,7 @@ body > .ado-fullscreen-player { position: fixed; inset: 0; z-index: 11000; width
     display: grid; gap: 3px; min-width: 128px; padding: 5px; border: 1px solid #719dff77;
     background: #080f26; box-shadow: 0 8px 20px #0008;
 }
+.ado-radio[data-video-mode="background"] .ado-radio__options { top: calc(100% + 6px); bottom: auto; }
 .ado-radio__options button { justify-content: space-between; border-color: transparent; }
 .ado-radio__options button[aria-pressed="true"] { border-color: #719dff77; color: #eef4ff; }
 .ado-radio__options button[aria-pressed="true"]::after { content: '✓' / ''; }
@@ -161,6 +154,47 @@ body > .ado-fullscreen-player { position: fixed; inset: 0; z-index: 11000; width
 .ado-radio__status .ado-type { font-size: 1.08rem; color: #dceaff; }
 .ado-radio__status span:last-child { white-space: nowrap; }
 .ado-radio__source { display: inline-flex; align-items: center; min-height: 36px; white-space: nowrap; font-size: .69rem; }
+.ado-radio__aura {
+    --song-accent: 150 184 240;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(8px, 1vw, 14px);
+    margin-top: 4px;
+    padding: 10px clamp(10px, 1vw, 14px);
+    border: 1px solid rgb(var(--song-accent) / .38);
+    border-inline-start: 2px solid rgb(var(--song-accent) / .9);
+    background: radial-gradient(ellipse at left, rgb(var(--song-accent) / .19), transparent 70%), #080e21;
+    box-shadow: 0 7px 24px #02051365, inset 0 1px rgb(var(--song-accent) / .14);
+}
+.ado-radio__aura[data-song="usseewa"] { --song-accent: 238 117 147; }
+.ado-radio__aura[data-song="show"] { --song-accent: 255 213 106; }
+.ado-radio__aura[data-song="odo"] { --song-accent: 181 189 204; }
+.ado-radio__aura[data-song="vivarium"] { --song-accent: 126 159 255; }
+.ado-radio__aura[data-song="monstruo"] { --song-accent: 246 112 120; }
+.ado-radio__aura-art {
+    display: grid;
+    place-items: center;
+    width: clamp(40px, 4vw, 56px);
+    aspect-ratio: 1;
+    border: 1px solid rgb(var(--song-accent) / .3);
+    background: #030611;
+    box-shadow: 0 0 12px rgb(var(--song-accent) / .2);
+}
+.ado-radio__aura-art img { width: 100%; height: 100%; object-fit: contain; }
+.ado-radio__aura-idle-icon { color: #a7bde0; font-size: 1.4rem; }
+.ado-radio__aura-title { display: grid; gap: 3px; }
+.ado-radio__aura-biome { line-height: 1; }
+.ado-biome-readout:not([hidden]) { display: flex; align-items: center; }
+.form-field__select-shell:has(> .ado-biome-readout:not([hidden])) > .interface-select { display: none; }
+.ado-radio__aura-label { color: rgb(var(--song-accent)); font-size: .63rem; letter-spacing: .09em; text-transform: uppercase; }
+.ado-radio__aura-name { color: #f4f7ff; font-size: clamp(1.14rem, 1.65vw, 1.48rem); line-height: 1.05; }
+.ado-radio__aura-hint { color: #b6c8e7; font-size: .72rem; line-height: 1.35; }
+.ado-radio__aura-odds { display: grid; gap: 3px; padding-inline-start: clamp(7px, 1vw, 13px); border-inline-start: 1px solid rgb(var(--song-accent) / .26); text-align: end; white-space: nowrap; }
+.ado-radio__aura-value { color: #cfdbf1; font-size: .72rem; font-variant-numeric: tabular-nums; }
+.ado-radio__aura-value strong { color: #f4f7ff; font-size: clamp(.9rem, 1.2vw, 1.1rem); }
+.ado-radio__aura [hidden], .ado-radio__aura[data-song=""] .ado-radio__aura-biome,
+.ado-radio__aura:not([data-song=""]) .ado-radio__aura-idle-icon { display: none; }
 .ado-radio__message { margin: 6px 0 0; color: #f4d4ac; font-size: .67rem; line-height: 1.45; }
 .footer-credits__item-heading .ado-type { font-size: 1.1em; }
 .theme-event-ado .event-atmosphere { z-index: 0; }
