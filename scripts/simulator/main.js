@@ -9504,7 +9504,7 @@ const CUTSCENE_PRIORITY_SEQUENCE = [
             "dream-traveler-cutscene", "skyFestival-cutscene", "breakthrough-cutscene", "yolk-cutscene", "astraios-cutscene",
             "leviathan-cutscene", "winter-garden-cutscene", "taverna-cutscene", "crabtropica-cutscene", "erebus-cutscene", "luminosity-cutscene", "eggis-cutscene", "godslayer-cutscene",
             "pixelation-cutscene", "nyctophobia-cutscene", "solsLoadingScreen-cutscene", "pukekoGod-cutscene", "frostveil-cutscene",
-            "eostre-cutscene", "lamenthyr-cutscene", "verdict-cutscene", "prowler-cutscene", "clockwork-cutscene", "attorney-cutscene"
+            "eostre-cutscene", "lamenthyr-cutscene", "vivarium-cutscene", "usseewa-cutscene", "odo-cutscene", "show-cutscene", "monstruo-cutscene", "verdict-cutscene", "prowler-cutscene", "clockwork-cutscene", "attorney-cutscene"
 ];
 
 const CUTSCENE_AURA_LOOKUP = new Map(

@@ -1302,30 +1302,35 @@ globalThis.EventData = Object.freeze({
         "name": "Usseewa - 43,000",
         "chance": 43000,
         "concertSong": "usseewa",
+        "cutscene": "usseewa-cutscene",
         "ignoreLuck": true
       },
       {
         "name": "Show - 28,000",
         "chance": 28000,
         "concertSong": "show",
+        "cutscene": "show-cutscene",
         "ignoreLuck": true
       },
       {
         "name": "Odo - 24,000",
         "chance": 24000,
         "concertSong": "odo",
+        "cutscene": "odo-cutscene",
         "ignoreLuck": true
       },
       {
         "name": "Vivarium - 20,500",
         "chance": 20500,
         "concertSong": "vivarium",
+        "cutscene": "vivarium-cutscene",
         "ignoreLuck": true
       },
       {
         "name": "Monstruo - 19,000",
         "chance": 19000,
         "concertSong": "monstruo",
+        "cutscene": "monstruo-cutscene",
         "ignoreLuck": true
       }
     ]
