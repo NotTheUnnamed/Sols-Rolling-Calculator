@@ -27,7 +27,7 @@ function buildPotatoPage() {
         .replace('</head>', `    <link rel="stylesheet" href="styles/core/minimal.css?v=${version}.layout2">\n</head>`)
         .replace('<body>', '<body class="reduce-motion quality-no-particles quality-no-ui-animations quality-no-shakes quality-no-roll-sigil-animations quality-no-glitch">')
         .replace(/\s*<script src="scripts\/events\/ado-collab\.js[^>]*><\/script>/g, '')
-        .replace('files/images/other/theUnnamed-flipped.gif', 'files/images/other/theUnnamed.png')
+        .replace('files/images/other/theUnnamed-flipped-ui.webp', 'files/images/other/theUnnamed-ui.webp')
         .replace(/href="#/g, 'href="rotatosimulator/#')
         .replace('<span>Simulation Interface</span>', '<span>Rotato Simulator</span>');
     html = replaceBlock(html, /<div\b[^>]*class="interface-backdrop"[^>]*>/,

@@ -51,7 +51,7 @@
             const url = new URL(element.getAttribute('src') || element.getAttribute('href'), root);
             if (isAppUrl(url)) assets.add(url.href);
         });
-        ['scripts/simulator/simulation-worker.js?session=1', 'scripts/core/utils.js?session=1', 'scripts/simulator/simulation-core.js?session=1']
+        ['scripts/simulator/simulation-worker.js', 'scripts/core/utils.js', 'scripts/simulator/simulation-core.js']
             .forEach(path => {
                 const url = new URL(path, root);
                 if (latestBuild) url.searchParams.set('v', latestBuild);

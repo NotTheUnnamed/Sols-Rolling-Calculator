@@ -25,7 +25,7 @@
     });
 
     const isVideo = source => /\.(?:webm|mp4|ogv|ogg)(?:[?#]|$)/i.test(source);
-    const defaultAsset = (phase = time) => new URL(`files/images/backgrounds/normalBiomeImage${phase === 'night' ? 'N' : ''}.png`, root).href;
+    const defaultAsset = (phase = time) => new URL(`files/images/backgrounds/normalBiomeImage${phase === 'night' ? 'N' : ''}.webp`, root).href;
 
     function available(source) {
         const cached = loads.get(source);

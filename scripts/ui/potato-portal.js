@@ -73,7 +73,7 @@
         body.querySelectorAll('*').forEach(element => {
             for (const attribute of [...element.attributes]) if (attribute.name.startsWith('on')) element.removeAttribute(attribute.name);
         });
-        body.querySelectorAll('img[src$="theUnnamed-flipped.gif"]').forEach(image => { image.src = new URL('files/images/other/theUnnamed.png', root).href; });
+        body.querySelectorAll('img[src$="theUnnamed-flipped-ui.webp"]').forEach(image => { image.src = new URL('files/images/other/theUnnamed-ui.webp', root).href; });
         body.classList.add('reduce-motion', 'quality-no-ui-animations', 'quality-no-particles', 'quality-no-shakes', 'quality-no-roll-sigil-animations', 'quality-no-glitch');
         body.classList.remove('is-glitching', 'glitch-effects-enabled', 'singularity-summon-active');
         const backdrop = body.querySelector('.interface-backdrop');

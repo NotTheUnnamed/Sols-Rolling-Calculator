@@ -35,29 +35,16 @@ self.onmessage = event => {
             ? Math.floor(message.auraCount) : 0;
         const progressIntervalMs = Number.isFinite(message.progressIntervalMs) && message.progressIntervalMs > 0
             ? message.progressIntervalMs : 100;
-        const { buildWeightedSelection, buildCombinedSimulationSelection, createRunner } = SimulationCore;
-        const array = value => Array.isArray(value) ? value : [];
-        const batchMessages = Array.isArray(message.batches) && message.batches.length
-            ? message.batches : [message];
-        const batches = batchMessages.map(batch => ({
-            count: Number.isFinite(batch.total) && batch.total > 0 ? Math.floor(batch.total) : 0,
+        const batches = message.batches.map(batch => ({
+            count: batch.total,
             winCounts: new Float64Array(auraCount),
             breakthroughCounts: new Float64Array(auraCount),
-            radiantSelections: batch.radiantSelections || null,
-            combinedSelection: buildCombinedSimulationSelection([
-                { selection: buildWeightedSelection(array(batch.prerollAuraRatios)),
-                    auraIndices: array(batch.prerollAuraIndices) },
-                { selection: buildWeightedSelection(array(batch.lucklessAuraRatios)),
-                    auraIndices: array(batch.lucklessAuraIndices),
-                    breakthroughIndices: array(batch.lucklessBreakthroughIndices) },
-                { selection: buildWeightedSelection(array(batch.luckAffectedAuraRatios)),
-                    auraIndices: array(batch.luckAffectedAuraIndices),
-                    breakthroughIndices: array(batch.luckAffectedBreakthroughIndices) }
-            ])
-        })).filter(batch => batch.count > 0);
+            radiantSelections: batch.radiantSelections,
+            combinedSelection: batch.combinedSelection
+        }));
         const winCounts = new Float64Array(auraCount);
         const breakthroughCounts = new Float64Array(auraCount);
-        const runner = createRunner(batches, winCounts, drawEntropy, breakthroughCounts, message.sequencePlan, message.radiant);
+        const runner = SimulationCore.createRunner(batches, winCounts, drawEntropy, breakthroughCounts, message.sequencePlan, message.radiant);
         const continuation = new MessageChannel();
         activeContinuation = continuation;
         let lastProgressAt = performance.now();

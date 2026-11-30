@@ -1594,8 +1594,8 @@ body.quality-no-roll-sigil-animations .sigil-glitch-flicker {
 }
 
 @media (max-width: 620px) {
-    .interface-shell {
-        gap: 14px;
+    :is(.interface-shell, .masthead-spacer) {
+        --interface-shell-gap: 14px;
     }
 
     .interface-header {
@@ -9588,4 +9588,212 @@ body.reduce-motion .sigil-wiki {
     .changelog-eon130__section .changelog-featured-ui__badge { grid-column: 2; justify-self: start; }
     .changelog-eon130__overview { gap: 5px; }
     .changelog-eon130__overview > span { font-size: 9px; padding-inline: 4px; }
+}
+
+.masthead__action-icon {
+    display: none;
+}
+
+.masthead-slot {
+    position: relative;
+    z-index: 40;
+    block-size: 0;
+    pointer-events: none;
+}
+
+.masthead-spacer {
+    flex: none;
+    inline-size: 1px;
+    block-size: var(--masthead-expanded-size, 0px);
+    margin-block-end: var(--interface-shell-gap);
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.masthead-slot--floating {
+    --masthead-action-size: 40px;
+    position: sticky;
+    inset-block-start: 8px;
+    z-index: 180;
+}
+
+.masthead-slot > .masthead-console {
+    pointer-events: auto;
+}
+
+html.masthead-is-floating {
+    --masthead-scroll-offset: 74px;
+}
+
+.masthead-is-floating :is(.directory-result-count, .surface--parameters) {
+    scroll-margin-block-start: var(--masthead-scroll-offset);
+}
+
+.masthead-is-floating .control-section--cta.control-section--cta--floating {
+    top: max(var(--masthead-scroll-offset), env(safe-area-inset-top));
+}
+
+.masthead-slot--floating > .surface.masthead-console {
+    flex-direction: row;
+    align-items: center;
+    gap: clamp(8px, 1.5vw, 18px);
+    padding: 6px clamp(8px, 1.4vw, 16px);
+    border-color: rgb(var(--accent-rgb) / 0.34);
+    background: linear-gradient(110deg, rgb(var(--accent-rgb) / 0.12), transparent 40%), var(--surface-bg);
+    box-shadow: 0 9px 24px rgba(2, 8, 18, 0.5), inset 0 1px 0 rgb(var(--accent-rgb) / 0.12);
+}
+
+.masthead-slot--floating > .masthead-console::before,
+.masthead-slot--floating > .masthead-console::after,
+.masthead-slot--floating :is(.masthead-console__rail, .masthead-console__status),
+.masthead-slot--floating .masthead-console__metadata :is(small, .masthead-console__deployment, .banner__subtitle-eon),
+.masthead-slot--floating .masthead-console__version > i,
+.masthead-slot--floating .masthead__action-label,
+.masthead-slot--floating .masthead__help > i,
+.masthead-slot--floating .masthead-console .options-menu__trigger::after {
+    display: none;
+}
+
+.masthead-slot--floating .masthead-console .masthead__brand {
+    display: flex;
+    align-items: center;
+    gap: clamp(8px, 1.5vw, 16px);
+}
+
+.masthead-slot--floating .masthead-console .banner__emblem-stack {
+    width: clamp(29px, 4vw, 36px);
+    margin-inline: 0;
+}
+
+.masthead-slot--floating .masthead-console .banner__meta {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 3px clamp(8px, 1.2vw, 16px);
+}
+
+.masthead-slot--floating .masthead-console .banner__title {
+    margin: 0;
+    font-size: clamp(12px, 2.85vw, 19px);
+    line-height: 1.2;
+    letter-spacing: 0.06em;
+    text-wrap: wrap;
+}
+
+.masthead-slot--floating .masthead-console__metadata {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: auto;
+    margin: 0;
+}
+
+.masthead-slot--floating .masthead-console :is(.masthead-console__version, .banner__subtitle-author) {
+    display: flex;
+    gap: 4px;
+    width: auto;
+    min-height: 24px;
+    padding: 2px 4px;
+    font-size: clamp(11px, 1.6vw, 13px);
+    letter-spacing: normal;
+    white-space: nowrap;
+}
+
+.masthead-slot--floating .masthead-console__version > span strong,
+.masthead-slot--floating .masthead-console .banner__subtitle-author-name {
+    font-size: inherit;
+    letter-spacing: inherit;
+}
+
+.masthead-slot--floating .masthead-console__creator-avatar-flip {
+    --avatar-size: 15px;
+}
+
+.masthead-slot--floating .masthead-console .banner__subtitle-author-text {
+    margin: 0;
+}
+
+.masthead-slot--floating .masthead-console .masthead__controls {
+    display: flex;
+    align-self: center;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+}
+
+.masthead-slot--floating .masthead__controls > .options-menu {
+    width: auto;
+}
+
+.masthead-slot--floating .masthead-console :is(.masthead__help, .options-menu__trigger) {
+    display: grid;
+    place-items: center;
+    width: var(--masthead-action-size);
+    height: var(--masthead-action-size);
+    min-height: 0;
+    padding: 0;
+    letter-spacing: normal;
+}
+
+.masthead-slot--floating .masthead__action-icon {
+    display: grid;
+    place-items: center;
+    font: 20px/1 'Segoe UI Symbol', system-ui, sans-serif;
+}
+
+.masthead-slot--floating .masthead__action-icon--help {
+    font-weight: 700;
+}
+
+.masthead-slot--floating .options-menu__surface {
+    right: 0;
+    left: auto;
+    width: min(320px, calc(100vw - 44px));
+    min-width: 0;
+    max-height: calc(100dvh - var(--masthead-scroll-offset));
+    overflow-y: auto;
+}
+
+@media (max-width: 620px) {
+    .masthead-slot--floating .masthead-console .masthead__brand {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-areas:
+            "emblem title"
+            "metadata metadata";
+        gap: 3px 6px;
+    }
+
+    .masthead-slot--floating .masthead-console .banner__emblem-stack {
+        grid-area: emblem;
+        width: clamp(24px, 6vw, 32px);
+    }
+
+    .masthead-slot--floating .masthead-console .banner__meta {
+        display: contents;
+    }
+
+    .masthead-slot--floating .masthead-console__title-row {
+        grid-area: title;
+        align-self: center;
+    }
+
+    .masthead-slot--floating .masthead-console__metadata {
+        grid-area: metadata;
+    }
+
+    .masthead-slot--floating .masthead-console .masthead__controls {
+        gap: 4px;
+    }
+}
+
+@media (pointer: coarse) {
+    .masthead-slot--floating {
+        --masthead-action-size: 44px;
+    }
 }

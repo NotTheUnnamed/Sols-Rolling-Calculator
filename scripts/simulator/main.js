@@ -1085,7 +1085,7 @@ function syncBiomeBuffs(state = radiantForestState) {
             : `×${multiplier} Total Luck Multiplier`;
         const button = panel.querySelector('[data-biome-buff="dev"]');
         button.setAttribute('aria-label', `${label}: ${effect}. View effect${devConfig.variants ? ' and choose a buff' : ''}.`);
-        button.querySelector('img').src = `files/images/icons/buffs/${biome}Buff.png`;
+        button.querySelector('img').src = `files/images/icons/buffs/${biome}Buff.webp`;
         panel.querySelector('[data-dev-buff-multiplier]').textContent = `×${multiplier}`;
         panel.querySelector('[data-dev-buff-title]').textContent = label;
         panel.querySelector('[data-dev-buff-biome]').textContent = BIOME_DISPLAY_LABEL_OVERRIDES[biome] || devConfig.biomeLabel;
@@ -2657,9 +2657,9 @@ function initializeRollTriggerFloating() {
         const dockResizeObserver = new ResizeObserver(requestDockUpdate);
         dockResizeObserver.observe(rollConsole);
         dockResizeObserver.observe(cta);
+    } else {
+        requestDockUpdate();
     }
-
-    requestDockUpdate();
 }
 
 function beginSimulationExperience() {
@@ -4363,22 +4363,22 @@ if (typeof window !== 'undefined') {
 
 const biomeAssets = {
     lostForest: { image: 'files/images/backgrounds/lostForestBiomeImage.png', music: 'files/music/biomes/lostForestBiomeMusic.mp3' },
-    radiantForest: { image: 'files/images/backgrounds/radiantForestBiomeImage.png', music: 'files/music/biomes/radiantForestBiomeMusic.mp3' },
-    normal: { image: 'files/images/backgrounds/normalBiomeImage.png', music: 'files/music/biomes/normalBiomeMusic.mp3' },
-    roe: { image: 'files/images/backgrounds/normalBiomeImage.png', music: 'files/music/biomes/normalBiomeMusic.mp3' },
-    day: { image: 'files/images/backgrounds/normalBiomeImage.png', music: 'files/music/biomes/dayBiomeMusic.mp3' },
-    night: { image: 'files/images/backgrounds/normalBiomeImageN.png', music: 'files/music/biomes/nightBiomeMusic.mp3' },
-    rainy: { image: 'files/images/backgrounds/rainyBiomeImage.jpg', music: 'files/music/biomes/rainyBiomeMusic.mp3' },
-    windy: { image: 'files/images/backgrounds/windyBiomeImage.jpg', music: 'files/music/biomes/windyBiomeMusic.mp3' },
-    snowy: { image: 'files/images/backgrounds/snowyBiomeImage.jpg', music: 'files/music/biomes/winterBiomeMusic.mp3' },
+    radiantForest: { image: 'files/images/backgrounds/radiantForestBiomeImageN.png', music: 'files/music/biomes/radiantForestBiomeMusic.mp3' },
+    normal: { image: 'files/images/backgrounds/normalBiomeImage.webp', music: 'files/music/biomes/normalBiomeMusic.mp3' },
+    roe: { image: 'files/images/backgrounds/normalBiomeImage.webp', music: 'files/music/biomes/normalBiomeMusic.mp3' },
+    day: { image: 'files/images/backgrounds/normalBiomeImage.webp', music: 'files/music/biomes/dayBiomeMusic.mp3' },
+    night: { image: 'files/images/backgrounds/normalBiomeImageN.webp', music: 'files/music/biomes/nightBiomeMusic.mp3' },
+    rainy: { image: 'files/images/backgrounds/rainyBiomeImage.png', music: 'files/music/biomes/rainyBiomeMusic.mp3' },
+    windy: { image: 'files/images/backgrounds/windyBiomeImage.png', music: 'files/music/biomes/windyBiomeMusic.mp3' },
+    snowy: { image: 'files/images/backgrounds/snowyBiomeImage.png', music: 'files/music/biomes/winterBiomeMusic.mp3' },
     aurora: { image: 'files/images/backgrounds/auroraBiomeImage.jpg', music: 'files/music/biomes/winterBiomeMusic.mp3' },
-    sandstorm: { image: 'files/images/backgrounds/sandstormBiomeImage.jpg', music: 'files/music/biomes/sandstormBiomeMusic.mp3' },
-    hell: { image: 'files/images/backgrounds/hellBiomeImage.jpg', music: 'files/music/biomes/hellBiomeMusic.mp3' },
-    starfall: { image: 'files/images/backgrounds/starfallBiomeImage.jpg', music: 'files/music/biomes/starfallBiomeMusic.mp3' },
+    sandstorm: { image: 'files/images/backgrounds/sandstormBiomeImage.png', music: 'files/music/biomes/sandstormBiomeMusic.mp3' },
+    hell: { image: 'files/images/backgrounds/hellBiomeImage.png', music: 'files/music/biomes/hellBiomeMusic.mp3' },
+    starfall: { image: 'files/images/backgrounds/starfallBiomeImage.png', music: 'files/music/biomes/starfallBiomeMusic.mp3' },
     singularity: { image: 'files/images/backgrounds/singularityBiomeImage.png', music: 'files/music/biomes/singularityBiomeMusic.mp3' },
     heaven: { image: 'files/images/backgrounds/heavenBiomeImage.png', music: 'files/music/biomes/heavenBiomeMusic.mp3' },
-    corruption: { image: 'files/images/backgrounds/corruptionBiomeImage.jpg', music: 'files/music/biomes/corruptionBiomeMusic.mp3' },
-    null: { image: 'files/images/backgrounds/nullBiomeImage.jpg', music: 'files/music/biomes/nullBiomeMusic.mp3' },
+    corruption: { image: 'files/images/backgrounds/corruptionBiomeImage.png', music: 'files/music/biomes/corruptionBiomeMusic.mp3' },
+    null: { image: 'files/images/backgrounds/nullBiomeImage.png', music: 'files/music/biomes/nullBiomeMusic.mp3' },
     dreamspace: { image: 'files/images/backgrounds/dreamspaceBiomeImage.jpg', music: 'files/music/biomes/dreamspaceBiomeMusic.mp3' },
     glitch: { image: 'files/videos/biomes/glitchBiomeImage.webm', music: 'files/music/biomes/glitchBiomeMusic.mp3' },
     cyberspace: { image: 'files/images/backgrounds/cyberspaceBiomeImage.jpg', music: 'files/music/biomes/cyberspaceBiomeMusic.mp3' },
@@ -5084,7 +5084,7 @@ function applyBiomeBackdrop(image) {
         } else {
             backdrop.classList.remove('interface-backdrop--video-active');
             backdrop.style.backgroundImage = `url("${image}")`;
-            if (backdropVideo) {
+            if (backdropVideo?.hasAttribute('src')) {
                 backdropVideo.pause();
                 if (backdropVideo.readyState > 0) {
                     try {
@@ -5104,8 +5104,9 @@ function applyBiomeBackdrop(image) {
 function applyBiomeTheme(biome, selectionState = null) {
     const selection = selectionState || collectBiomeSelectionState();
     if (enabledEvents.has('ado26')) {
+        BiomeBackground.setTime(selection.timeBiome);
         ++biomeBackgroundRequestId;
-        applyBiomeBackdrop('files/images/events/ado/takeover-key-art.png');
+        applyBiomeBackdrop('files/images/events/ado/takeover-key-art.webp');
         stopSingularitySummonSequence();
         document.getElementById('ambientMusic')?.pause();
         syncAdoConcertMusic();
@@ -8529,7 +8530,6 @@ function updateLayeredSigilText(container = document) {
 }
 
 function observeLayeredSigilText() {
-    initializeChangelogAuraSigils();
     updateLayeredSigilText();
     WikiTitles.initializeItems();
     if (MINIMAL_SIMULATOR) return;
@@ -9732,7 +9732,7 @@ function enforceBiomeEventRestrictions() {
             }
         }
 
-        if (adoEnabled && option.value !== 'normal') {
+        if (adoEnabled && !['normal', 'day', 'night'].includes(option.value)) {
             disabled = true;
             title = "Unavailable during Ado's TAKEOVER.";
         }
@@ -10413,8 +10413,14 @@ function ensureChangelogTabsReady() {
         return;
     }
 
-    initializeChangelogAuraSigils();
-    WikiTitles.initializeItems();
+    const template = document.getElementById('changelogPanelsTemplate');
+    if (template) template.replaceWith(template.content);
+    const panels = document.querySelector('[data-changelog-panels]');
+    if (panels) {
+        initializeChangelogAuraSigils(panels);
+        updateLayeredSigilText(panels);
+        WikiTitles.initializeItems(panels);
+    }
     setupChangelogTabs();
     localizeChangelogUpdateTimes();
     versionChangelogOverlayState.tabsInitialized = true;
@@ -10795,7 +10801,7 @@ function initializeHelpCenter() {
         emptyState.hidden = true;
         if (searchStatus) searchStatus.textContent = '';
         if (clearSearchButton) clearSearchButton.hidden = true;
-        content.scrollTop = 0;
+        if (open) content.scrollTop = 0;
     };
 
     const closeHelpCenter = ({ restoreFocus = true } = {}) => {
@@ -11643,14 +11649,15 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 const BIOME_ICON_OVERRIDES = {
-    lostForest: 'files/images/icons/biomes/lostForestBiomeIcon.png',
-    radiantForest: 'files/images/icons/biomes/radiantForestBiomeIcon.png',
-    none: 'files/images/icons/biomes/otherBiomeIcon.png',
-    normal: 'files/images/icons/biomes/otherBiomeIcon.png',
-    day: 'files/images/icons/biomes/otherBiomeIcon.png',
-    night: 'files/images/icons/biomes/otherBiomeIcon.png',
-    aurora: 'files/images/icons/biomes/auroraBiomeIcon.png',
-    incinerator: 'files/images/icons/biomes/blazingBiomeIcon.png',
+    lostForest: 'files/images/icons/biomes/lostForestBiomeIcon.webp',
+    radiantForest: 'files/images/icons/biomes/radiantForestBiomeIcon.webp',
+    limbo: 'files/images/icons/biomes/limboBiomeIcon.png',
+    none: 'files/images/icons/biomes/otherBiomeIcon.webp',
+    normal: 'files/images/icons/biomes/otherBiomeIcon.webp',
+    day: 'files/images/icons/biomes/otherBiomeIcon.webp',
+    night: 'files/images/icons/biomes/otherBiomeIcon.webp',
+    aurora: 'files/images/icons/biomes/auroraBiomeIcon.webp',
+    incinerator: 'files/images/icons/biomes/blazingBiomeIcon.webp',
 };
 
 const BIOME_SIGIL_CLASS_OVERRIDES = Object.freeze({
@@ -11703,7 +11710,7 @@ function getBiomeIconSource(value) {
     if (override) {
         return override;
     }
-    return `files/images/icons/biomes/${value}BiomeIcon.png`;
+    return `files/images/icons/biomes/${value}BiomeIcon.webp`;
 }
 
 function populateBiomeOptionElement(target, option, { deferImage = false } = {}) {
@@ -12094,26 +12101,21 @@ function updateBiomeControlConstraints({ source = null, triggerSync = true } = {
     let otherChanged = false;
     let timeChanged = false;
     const adoEnabled = enabledEvents.has('ado26');
-    if (adoEnabled) {
-        primaryChanged = primarySelect.value !== 'normal';
-        otherChanged = otherSelect.value !== 'none';
-        timeChanged = Boolean(timeSelect.value);
+    if (adoEnabled && primarySelect.value !== 'normal') {
         primarySelect.value = 'normal';
-        otherSelect.value = 'none';
-        timeSelect.selectedIndex = -1;
-    } else if (!timeSelect.value) {
+        primaryChanged = true;
+    }
+    if (!timeSelect.value) {
         timeSelect.value = 'day';
         timeChanged = true;
     }
     document.getElementById('ado-biome-lock-note').hidden = !adoEnabled;
-    for (const select of [primarySelect, otherSelect, timeSelect]) {
-        select.disabled = adoEnabled;
-        const details = select.nextElementSibling;
-        details.inert = adoEnabled;
-        if (adoEnabled) details.open = false;
-    }
+    primarySelect.disabled = adoEnabled;
+    const biomeMenu = primarySelect.nextElementSibling;
+    biomeMenu.inert = adoEnabled;
+    if (adoEnabled) biomeMenu.open = false;
     document.getElementById('dev-biomes-toggle').disabled = adoEnabled;
-    document.querySelectorAll('#environment-shortcuts button').forEach(button => {
+    document.querySelectorAll('#environment-shortcuts > button').forEach(button => {
         button.disabled = adoEnabled;
     });
 
@@ -12255,7 +12257,7 @@ function updateBiomeControlConstraints({ source = null, triggerSync = true } = {
 
     Array.from(otherSelect.options).forEach(option => {
         const runeOption = resolveRuneConfiguration(option.value);
-        let disabled = adoEnabled && option.value !== 'none';
+        let disabled = false;
         let title = '';
         if (pumpKingsBloodPresetEnabled && runeOption) {
             disabled = true;
@@ -12295,7 +12297,7 @@ function updateBiomeControlConstraints({ source = null, triggerSync = true } = {
     }
 
     Array.from(timeSelect.options).forEach(option => {
-        let disabled = adoEnabled;
+        let disabled = false;
         let title = '';
         if (primarySelect.value === 'radiantForest') {
             disabled = option.value !== 'night';
@@ -13293,9 +13295,21 @@ function createLiveRollFeed(onNavigate) {
     resizeObserver?.observe(list);
     resizeObserver?.observe(feedContainer);
 
+    function syncNavigation() {
+        navigation.hidden = records.length === 0;
+        const range = matches.length
+            ? `${formatWithCommas(start + 1)}–${formatWithCommas(Math.min(start + LIVE_ROLL_FEED_PAGE_SIZE, matches.length))} of ${formatWithCommas(matches.length)}`
+            : 'No matching rolls';
+        if (label.textContent !== range) label.textContent = range;
+        first.disabled = start === 0;
+        previous.disabled = start === 0;
+        next.disabled = start >= lastStart();
+        latest.disabled = following;
+    }
+
     function render() {
-        list.querySelectorAll(':scope > .aura-tier-separator').forEach(heading => heading.remove());
         start = following ? lastStart() : Math.min(start, lastStart());
+        list.querySelectorAll(':scope > .aura-tier-separator').forEach(heading => heading.remove());
         const visible = matches.slice(start, start + LIVE_ROLL_FEED_PAGE_SIZE);
         const keep = new Set(visible);
         for (const [record, element] of mounted) {
@@ -13317,16 +13331,8 @@ function createLiveRollFeed(onNavigate) {
             cursor = element.nextElementSibling;
         }
         observeRollFeedEntries(list);
-        syncAuraTierSeparators(list, '[data-roll-feed-entry]', isRarityFeedSort(sortMode));
-        navigation.hidden = records.length === 0;
-        const range = matches.length
-            ? `${formatWithCommas(start + 1)}–${formatWithCommas(start + visible.length)} of ${formatWithCommas(matches.length)}`
-            : 'No matching rolls';
-        if (label.textContent !== range) label.textContent = range;
-        first.disabled = start === 0;
-        previous.disabled = start === 0;
-        next.disabled = start >= lastStart();
-        latest.disabled = following;
+        if (isRarityFeedSort(sortMode)) syncAuraTierSeparators(list, '[data-roll-feed-entry]');
+        syncNavigation();
     }
 
     function showPage(offset) {
@@ -13356,13 +13362,17 @@ function createLiveRollFeed(onNavigate) {
         get following() { return following; },
         followLatest,
         append(entries) {
+            const previousLength = matches.length;
             for (const record of entries) {
                 records.push(record);
                 if (query && record.presentation.searchText.includes(query)) matches.push(record);
             }
-            render();
-            pinToLatest();
-            scheduleFollowScroll();
+            if (matches.length !== previousLength && (following || previousLength < start + LIVE_ROLL_FEED_PAGE_SIZE)) {
+                render();
+                scheduleFollowScroll();
+            } else {
+                syncNavigation();
+            }
         },
         search() {
             const nextQuery = getRollFeedSearchQuery();
@@ -14177,8 +14187,8 @@ function queueSimulationWork(callback) {
 }
 
 const SIMULATION_WORKER_PATH = typeof window.getVersionedAppAssetUrl === 'function'
-    ? window.getVersionedAppAssetUrl('scripts/simulator/simulation-worker.js?session=1')
-    : 'scripts/simulator/simulation-worker.js?session=1';
+    ? window.getVersionedAppAssetUrl('scripts/simulator/simulation-worker.js')
+    : 'scripts/simulator/simulation-worker.js';
 const WORKER_PROGRESS_UPDATE_INTERVAL_MS = 100;
 const WORKER_RESPONSE_TIMEOUT_MS = 10000;
 
@@ -14428,11 +14438,7 @@ function prepareSimulationBatch(batch, selectionState, eventContext) {
         breakthroughStatsByAuraIndex,
         combinedSelection,
         getSelectionForSong,
-        radiantSelections,
-        prerollAuraIndices,
-        prerollAuraRatios,
-        lucklessCandidateConfig,
-        luckAffectedCandidateConfig
+        radiantSelections
     };
 }
 
@@ -15513,7 +15519,6 @@ function startRollSimulation(options = {}) {
             }
             if (message.type === 'complete') {
                 currentRoll = Number.isFinite(message.currentRoll) ? message.currentRoll : total;
-                applySimulationWinCounts(message.winCounts);
                 applySimulationBatchCounts(simulationBatches, message.batchWinCounts, message.batchBreakthroughCounts);
                 if (updateProgress) progressCommit.schedule(100);
                 finalizeSimulation(false, currentRoll);
@@ -15535,7 +15540,6 @@ function startRollSimulation(options = {}) {
         try {
             worker.postMessage({
                 type: 'start',
-                total,
                 auraCount: AURA_REGISTRY.length,
                 progressIntervalMs: WORKER_PROGRESS_UPDATE_INTERVAL_MS,
                 sequencePlan,
@@ -15543,14 +15547,7 @@ function startRollSimulation(options = {}) {
                 batches: simulationBatches.map(batch => ({
                     total: batch.count,
                     radiantSelections: batch.radiantSelections,
-                    prerollAuraIndices: batch.prerollAuraIndices,
-                    prerollAuraRatios: batch.prerollAuraRatios,
-                    lucklessAuraIndices: batch.lucklessCandidateConfig.auraIndices,
-                    lucklessAuraRatios: batch.lucklessCandidateConfig.ratios,
-                    lucklessBreakthroughIndices: batch.lucklessCandidateConfig.breakthroughIndices,
-                    luckAffectedAuraIndices: batch.luckAffectedCandidateConfig.auraIndices,
-                    luckAffectedAuraRatios: batch.luckAffectedCandidateConfig.ratios,
-                    luckAffectedBreakthroughIndices: batch.luckAffectedCandidateConfig.breakthroughIndices
+                    combinedSelection: batch.combinedSelection
                 }))
             });
         } catch (error) {

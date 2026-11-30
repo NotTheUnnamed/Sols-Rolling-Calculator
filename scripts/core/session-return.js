@@ -4,7 +4,7 @@
     const lifetime = 15 * 60 * 1000;
     const controls = ['biome-primary-dropdown', 'biome-other-dropdown', 'biome-time-dropdown',
         'vip-dropdown', 'dave-luck-dropdown', 'dev-biomes-toggle', 'multiPotionStackToggle',
-        ADO_TAKEOVER_TOGGLE_ID, ADO_TICKET_SELECT_ID,
+        ADO_TICKET_SELECT_ID,
         ...Object.values(EVENT_BUFF_TOGGLES)];
     const sessionId = globalThis.crypto?.randomUUID?.() || String(Date.now());
     let active = false;
@@ -38,6 +38,7 @@
     }
     function capture() {
         const feed = document.getElementById('simulation-feed');
+        const resultMarkup = feed?.innerHTML || '';
         return {
             version: 1, sessionId, savedAt: Date.now(),
             setup: {
@@ -45,6 +46,7 @@
                     const element = document.getElementById(id);
                     return [id, element?.type === 'checkbox' ? element.checked : element?.value];
                 })),
+                adoTakeoverOptIn: document.getElementById(ADO_TAKEOVER_TOGGLE_ID).checked,
                 events: [...enabledEvents], gear: { ...equippedGear },
                 eventDefaultDates: Object.fromEntries(EVENT_LIST.filter(event => event.defaultEnabledDates)
                     .map(event => [event.id, EventControls.dateKey(event)])),
@@ -60,7 +62,7 @@
                 radiant: { ...radiantForestState }, rememberReadyAt: radiantRememberReadyAt
             },
             results: {
-                html: feed?.innerHTML.length <= 1200000 ? feed.innerHTML : '',
+                html: resultMarkup.length <= 1200000 ? resultMarkup : '',
                 counts: AURA_REGISTRY.filter(aura => readAuraWinCount(aura) > 0)
                     .map(aura => [aura.name, readAuraWinCount(aura)]),
                 summary: simulationActive ? null : lastSimulationSummary, scroll: feed?.scrollTop || 0
@@ -186,9 +188,10 @@
             syncLuckPotionButtonState('luck-preset-dune', dunePresetEnabled);
             Object.values(BLOOD_PRESET_CONFIGS).forEach(config => syncLuckPotionButtonState(config.buttonId, config.identifier === activeBloodPresetIdentifier));
             const restoredControls = { ...setup.controls };
+            // Earlier versions could save the checked-by-default TAKEOVER buff without a user choice.
+            document.getElementById(ADO_TAKEOVER_TOGGLE_ID).checked =
+                (setup.adoTakeoverOptIn ?? restoredControls['ado-double-luck-toggle']) === true;
             const previousAdoBuff = restoredControls['ado-buff-select'];
-            restoredControls[ADO_TAKEOVER_TOGGLE_ID] ??= typeof previousAdoBuff === 'string'
-                ? previousAdoBuff === 'takeover' : restoredControls['ado-blessing-toggle'] ?? true;
             restoredControls[ADO_TICKET_SELECT_ID] ??= ['concert', 'concert-plus'].includes(previousAdoBuff) ? previousAdoBuff : 'none';
             for (const id of controls) {
                 if (id.startsWith('biome-') || id === 'dev-biomes-toggle') continue;
@@ -204,7 +207,7 @@
             }
             setPrimaryBiomeSelection(setup.controls['biome-primary-dropdown']);
             setOtherBiomeSelection(setup.controls['biome-other-dropdown']);
-            setTimeBiomeSelection(setup.controls['biome-time-dropdown']);
+            setTimeBiomeSelection(setup.controls['biome-time-dropdown'] || 'day');
             updateBiomeControlConstraints({ source: null });
             document.querySelectorAll('[data-multi-potion]').forEach(input => {
                 setNumericInputValue(input, Math.floor(finite(setup.potions?.[input.dataset.multiPotion], 0, 1e12)), { format: true, min: 0 });
