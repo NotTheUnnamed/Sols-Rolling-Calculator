@@ -33,12 +33,17 @@ function selectWeightedIndex(selection, randomValue) {
         return -1;
     }
 
-    const { cumulativeWeights } = selection;
-    const bucket = Math.min(255, Math.max(0, Math.floor(randomValue * 256)));
-    let low = selection.searchStarts ? selection.searchStarts[bucket] : 0;
-    let high = selection.searchStarts
-        ? Math.min(cumulativeWeights.length - 1, selection.searchStarts[bucket + 1])
-        : cumulativeWeights.length - 1;
+    const { cumulativeWeights, searchStarts } = selection;
+    let low = 0;
+    let high = cumulativeWeights.length - 1;
+    if (searchStarts) {
+        const bucket = Math.min(255, Math.max(0, Math.floor(randomValue * 256)));
+        low = searchStarts[bucket];
+        // Most samples stay inside the first cumulative interval in their bucket.
+        if (randomValue < cumulativeWeights[low]) return low;
+        high = Math.min(high, searchStarts[bucket + 1]);
+        low++;
+    }
 
     while (low < high) {
         const mid = (low + high) >> 1;
@@ -126,6 +131,24 @@ function indexSelection(selection) {
     return selection;
 }
 
+const ROLL_LOOKUP_SIZE = 4096;
+const ROLL_LOOKUP_FALLBACK = -2;
+
+function buildRollLookup(selection) {
+    if (!selection?.searchStarts) return null;
+    const weights = selection.cumulativeWeights;
+    const lookup = new Int32Array(ROLL_LOOKUP_SIZE);
+    let index = 0;
+    for (let bucket = 0; bucket < lookup.length; bucket++) {
+        const lower = bucket / lookup.length;
+        const upper = (bucket + 1) / lookup.length;
+        while (index < weights.length && weights[index] <= lower) index++;
+        // Buckets that cross an outcome boundary use the exact cumulative search.
+        lookup[bucket] = index === weights.length ? -1 : upper <= weights[index] ? index : ROLL_LOOKUP_FALLBACK;
+    }
+    return lookup;
+}
+
 function createRollCursor(batches, sequencePlan = null) {
     const plan = sequencePlan || batches.map((batch, index) => ({ count: batch.count, pattern: [index], prefix: [], startRoll: 0 }));
     let groupIndex = 0;
@@ -198,11 +221,13 @@ function createRunner(batches, winCounts, sampleEntropy, breakthroughCounts = nu
     const total = cursor.total;
     let currentRoll = 0;
     const radiantSelect = radiant ? createRadiantSelector(radiant.config, radiant.state, sampleEntropy, radiant) : null;
+    const useLookup = !radiant && total >= batches.length * 65536;
     let checkpoint = null;
     const mappings = batches.map(batch => {
         const validIndex = index => Number.isInteger(index) && index >= 0 && index < winCounts.length ? index : -1;
         return {
             selection: batch.combinedSelection.selection,
+            lookup: useLookup ? buildRollLookup(batch.combinedSelection.selection) : null,
             wins: batch.winCounts,
             breakthroughs: batch.breakthroughCounts,
             aura: Int32Array.from(batch.combinedSelection.auraIndices, validIndex),
@@ -243,18 +268,25 @@ function createRunner(batches, winCounts, sampleEntropy, breakthroughCounts = nu
                     const segment = segments[segmentIndex];
                     if (deterministic) count = Math.min(count, segment?.count - segmentRoll || 0);
                     const pattern = segment?.pattern;
+                    const fixedBatch = pattern?.length === 1;
+                    if (fixedBatch) mapping = pattern[0];
                     for (let roll = 0; roll < count; roll++) {
-                        if (deterministic) {
-                            mapping = pattern[position];
-                            if (++position === pattern.length) position = 0;
-                        } else {
-                            const batchIndex = cursor.next(sampleEntropy);
-                            if (batchIndex !== previousBatch) {
-                                previousBatch = batchIndex;
-                                mapping = mappings[batchIndex];
+                        if (!fixedBatch) {
+                            if (deterministic) {
+                                mapping = pattern[position];
+                                if (++position === pattern.length) position = 0;
+                            } else {
+                                const batchIndex = cursor.next(sampleEntropy);
+                                if (batchIndex !== previousBatch) {
+                                    previousBatch = batchIndex;
+                                    mapping = mappings[batchIndex];
+                                }
                             }
                         }
-                        const selected = selectWeightedIndex(mapping.selection, sampleEntropy());
+                        const randomValue = sampleEntropy();
+                        const indexed = mapping.lookup?.[Math.floor(randomValue * ROLL_LOOKUP_SIZE)];
+                        const selected = indexed === undefined || indexed === ROLL_LOOKUP_FALLBACK
+                            ? selectWeightedIndex(mapping.selection, randomValue) : indexed;
                         if (selected < 0) continue;
                         const auraIndex = mapping.aura[selected];
                         if (auraIndex >= 0) {

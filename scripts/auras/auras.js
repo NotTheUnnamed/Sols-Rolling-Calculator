@@ -83,6 +83,7 @@
     const alphabetical = (a, b) => collator.compare(a.dataset.name, b.dataset.name);
     const rarity = row => row.dataset.rarity ? Number(row.dataset.rarity) : -1;
     const orderCache = new Map();
+    let displayedRows = null;
     let searchFrame = null;
     function syncURL(scroll = 0) {
         const url = new URL(location.href);
@@ -139,21 +140,31 @@
         const offset = (page - 1) * pageSize;
         const visible = matches.slice(offset, offset + pageSize);
         const neighbors = matches.slice(Math.max(0, offset - pageSize), offset + 2 * pageSize).filter(row => !visible.includes(row));
-        titlePreload.style.width = `${list.getBoundingClientRect().width}px`;
-        titlePreload.replaceChildren();
         visible.forEach((row, index) => {
-            row.querySelector('.aura-row__index').textContent = String(offset + index + 1).padStart(3, '0');
+            const position = row.querySelector('.aura-row__index');
+            const number = String(offset + index + 1).padStart(3, '0');
+            if (position.textContent !== number) position.textContent = number;
         });
-        list.replaceChildren(...visible);
-        list.start = offset + 1;
-        styleTitles(list);
+        if (list.start !== offset + 1) list.start = offset + 1;
+        if (!displayedRows || displayedRows.length !== visible.length || visible.some((row, index) => row !== displayedRows[index])) {
+            titlePreload.dataset.preloadState = 'loading';
+            titlePreload.replaceChildren();
+            list.replaceChildren(...visible);
+            displayedRows = visible;
+            styleTitles(list);
+            const currentReady = globalThis.AuraTitleLayout?.preload(list);
+            if (globalThis.AuraPageLayout) globalThis.AuraPageLayout.titlesReady = currentReady;
+        }
         const ticket = ++preloadRequest;
-        const currentReady = globalThis.AuraTitleLayout?.preload(list);
-        if (globalThis.AuraPageLayout) globalThis.AuraPageLayout.titlesReady = currentReady;
-        titlePreload.dataset.preloadState = 'loading';
-        Promise.resolve(currentReady).then(() => {
+        Promise.resolve(globalThis.AuraPageLayout?.titlesReady).then(() => {
             const warmNeighbors = async () => {
                 if (ticket !== preloadRequest) return;
+                if (neighbors.length === titlePreload.children.length && neighbors.every((row, index) => row === titlePreload.children[index])) {
+                    titlePreload.dataset.preloadState = 'ready';
+                    return;
+                }
+                titlePreload.style.width = `${list.getBoundingClientRect().width}px`;
+                titlePreload.dataset.preloadState = 'loading';
                 titlePreload.replaceChildren(...neighbors);
                 styleTitles(titlePreload);
                 await globalThis.AuraTitleLayout?.preload(titlePreload);

@@ -218,6 +218,7 @@
         sync(options) {
             const wasActive = state.active;
             state = options;
+            if (state.active && !video.poster) video.poster = video.dataset.poster;
             if (wasActive && !state.active) {
                 menu.open = false;
                 surface = defaultSurface;

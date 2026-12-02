@@ -5,6 +5,52 @@
     background-position: 10% 47%;
 }
 
+/* Title art from the wiki's UsseewaTitle.png, ShowTitle.png, and MonstruoTitle.png. */
+.wiki-title :is(.wiki-ref-Usseewa-Title, .wiki-ref-Show-Title, .wiki-ref-Monstruo-Title) {
+    display: inline-block;
+    padding-block: .25em;
+    background-size: 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.wiki-title .wiki-ref-Usseewa-Title {
+    background-image: url('../../files/images/events/ado/titles/usseewa.webp');
+}
+
+.wiki-title .wiki-ref-Show-Title {
+    background-image: url('../../files/images/events/ado/titles/show.webp');
+}
+
+.wiki-title .wiki-ref-Monstruo-Title {
+    background-image: url('../../files/images/events/ado/titles/monstruo.webp');
+    padding-block: .2em;
+}
+
+.wiki-title :is(.wiki-ref-Usseewa-Title, .wiki-ref-Show-Title, .wiki-ref-Monstruo-Title) > span {
+    opacity: 0;
+}
+
+.wiki-title .wiki-ref-Vivarium-Title {
+    /* Keep the wiki's blue lettering visible against the simulator's dark surfaces. */
+    -webkit-text-stroke: .05em #b3c0ff;
+    paint-order: stroke fill;
+}
+
+@media print, (forced-colors: active) {
+    .wiki-title :is(.wiki-ref-Usseewa-Title, .wiki-ref-Show-Title, .wiki-ref-Monstruo-Title) {
+        background-image: none;
+    }
+
+    .wiki-title :is(.wiki-ref-Usseewa-Title, .wiki-ref-Show-Title, .wiki-ref-Monstruo-Title) > span {
+        opacity: 1;
+    }
+
+    .wiki-title .wiki-ref-Vivarium-Title {
+        -webkit-text-stroke: 0;
+    }
+}
+
 @keyframes wiki-GlitchedEggTitle {
   0%   { font-family: 'Alexandria'; transform: scale(1); }
   2.7% { font-family: 'Jua'; transform: scale(1); }

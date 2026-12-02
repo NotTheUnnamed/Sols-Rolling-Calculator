@@ -34,7 +34,16 @@
             audio: 'auras/aura-audio.html'
         };
         if (document.querySelector('[data-aura-fragment="navigation"]')) files.navigation = 'auras/aura-profile-navigation.html';
+        const bundled = globalThis.AuraLayoutFragments;
+        if (bundled && root.protocol !== 'file:') {
+            layout.publishedAtReady = fetch(new URL(`partials/${files.header}`, root), {
+                method: 'HEAD', cache: 'no-cache', signal: AbortSignal.timeout(4000)
+            }).then(response => {
+                if (response.ok) layout.publishedAt = response.headers.get('Last-Modified');
+            }).catch(() => {});
+        }
         const entries = await Promise.all(Object.entries(files).map(async ([name, file]) => {
+            if (typeof bundled?.[file] === 'string') return [name, bundled[file]];
             if (root.protocol === 'file:') return [name, null];
             const controller = new AbortController();
             const timeout = setTimeout(() => controller.abort(), 4000);
@@ -47,7 +56,6 @@
             finally { clearTimeout(timeout); }
         }));
         const missing = entries.filter(([, content]) => content === null);
-        layout.source = missing.length ? (missing.length === entries.length ? 'bundled' : 'mixed') : 'html';
         if (missing.length) {
             await loadScript({ src: new URL('scripts/auras/aura-layout-fragments.js', root).href });
             missing.forEach(entry => {
@@ -93,28 +101,20 @@
             if (asset.dataset.auraPage !== document.body.dataset.auraPage) asset.remove();
         });
         const scripts = [...head.querySelectorAll('script[src]')];
-        scripts.forEach(script => {
-            const preload = document.createElement('link');
-            preload.rel = 'preload';
-            preload.as = 'script';
-            preload.href = script.src;
-            document.head.append(preload);
-            script.remove();
-        });
+        scripts.forEach(script => script.remove());
         const stylesReady = [...head.querySelectorAll('link[data-layout-critical]')]
             .map(link => new Promise(resolve => {
                 link.onload = resolve;
                 link.onerror = () => { console.warn(`Unable to load stylesheet ${link.href}`); resolve(); };
             }));
-        layout.titleAssetsReady = Promise.all([...head.querySelectorAll('link[data-aura-title-assets]')].map(link => new Promise(resolve => {
+        const titleStylesReady = [...head.querySelectorAll('link[data-aura-title-assets]')].map(link => new Promise(resolve => {
             link.addEventListener('load', resolve, {once:true});
             link.addEventListener('error', resolve, {once:true});
-        })));
+        }));
+        layout.titleAssetsReady = Promise.all([...stylesReady, ...titleStylesReady]);
         document.head.append(head);
-        const scriptsReady = (async () => {
-            for (const script of scripts) await loadScript(script);
-        })();
-        await Promise.all([...stylesReady, scriptsReady]);
+        // Inserting classic scripts with async=false fetches them together and keeps execution order.
+        await Promise.all([...stylesReady, ...scripts.map(loadScript)]);
         if (document.body.dataset.auraPage === 'directory') await new Promise(resolve => {
             const timeout = setTimeout(resolve, 500);
             Promise.resolve(layout.titlesReady).then(() => { clearTimeout(timeout); resolve(); });

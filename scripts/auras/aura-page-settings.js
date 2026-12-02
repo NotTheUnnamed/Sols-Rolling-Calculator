@@ -69,11 +69,16 @@
         else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     });
     const time = document.getElementById('latestDeploymentTime');
-    const deployed = new Date(globalThis.AuraPageLayout?.publishedAt || document.lastModified);
-    if (time && !Number.isNaN(deployed.getTime())) {
+    if (time) {
         const formatter = new Intl.DateTimeFormat(undefined, { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', timeZoneName: 'short' });
-        time.dateTime = deployed.toISOString();
-        time.textContent = formatter.format(deployed);
         time.title = `Latest published build, shown in your local timezone (${formatter.resolvedOptions().timeZone})`;
+        const reflectTime = () => {
+            const deployed = new Date(globalThis.AuraPageLayout?.publishedAt || document.lastModified);
+            if (Number.isNaN(deployed.getTime())) return;
+            time.dateTime = deployed.toISOString();
+            time.textContent = formatter.format(deployed);
+        };
+        reflectTime();
+        globalThis.AuraPageLayout?.publishedAtReady?.then(reflectTime);
     }
 })();

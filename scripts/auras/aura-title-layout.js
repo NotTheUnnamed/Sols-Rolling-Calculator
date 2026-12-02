@@ -7,6 +7,7 @@
     const containerTitles = new WeakMap();
     const visible = new WeakSet();
     const fontRequests = new Map();
+    const preloadRequests = new WeakMap();
     const visibility = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
         if (isIntersecting) visible.add(target);
         else visible.delete(target);
@@ -112,9 +113,15 @@
         fitTitles(batch, true);
     }
     async function preload(root = document) {
-        prepare(root);
+        const request = {};
+        preloadRequests.set(root, request);
+        initialize(root);
         await globalThis.AuraPageLayout?.titleAssetsReady;
-        if (!document.fonts?.load) return;
+        if (preloadRequests.get(root) !== request) return;
+        if (!document.fonts?.load) {
+            prepare(root);
+            return;
+        }
         const fonts = new Map();
         root.querySelectorAll('.wiki-title--aura').forEach(title => {
             [title, ...title.querySelectorAll('span')].forEach(layer => {
@@ -131,7 +138,7 @@
             if (!fontRequests.has(key)) fontRequests.set(key, document.fonts.load(font, text).catch(()=>[]));
             return fontRequests.get(key);
         }));
-        prepare(root);
+        if (preloadRequests.get(root) === request) prepare(root);
     }
     function refresh() { titles.forEach(queue); }
     function observeTitles() {

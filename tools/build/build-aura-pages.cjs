@@ -22,6 +22,7 @@ vm.runInNewContext(read('scripts/titles/wiki-title-data.js') + '\n' + read('scri
 if (fs.existsSync(path.join(root, 'scripts/titles/directory-title-data.js'))) vm.runInNewContext(read('scripts/titles/directory-title-data.js'), context);
 const main = read('scripts/simulator/main.js');
 const home = read('index.html');
+const appVersion = /name="app-build" content="([\d.]+)"/.exec(home)[1];
 const biomePresentation = main.slice(main.indexOf('const BIOME_ICON_OVERRIDES'), main.indexOf('\nfunction getBiomeIconSource'));
 vm.runInNewContext(biomePresentation + '\nglobalThis.biomeIcons = BIOME_ICON_OVERRIDES; globalThis.biomeSigils = BIOME_SIGIL_CLASS_OVERRIDES; globalThis.biomeLabels = BIOME_DISPLAY_LABEL_OVERRIDES;', context);
 const backgroundPresentation = main.slice(main.indexOf('const biomeAssets ='), main.indexOf('\nfunction resolveBiomeAssetKey'));
@@ -164,7 +165,7 @@ const entries = pages.map(page => {
         : hasEvent ? 'Event' : page.exclusive ? 'Biome exclusive' : nativeBiomes.length || (page.required && denominator(page.nativeRarity)) || page.categories.includes('Biome-Native') ? 'Biome native'
         : obtainment ? 'Special obtainment' : /unobtainable/i.test(page.rarity) ? 'Unobtainable' : 'Standard';
     for (const alias of [page.title, name, aura?.name].filter(Boolean)) routes[normalize(alias)] = slug;
-    const background = concert ? 'files/images/events/ado/takeover-key-art.png'
+    const background = concert ? 'files/images/events/ado/takeover-key-art.webp'
         : (page.wikiPending || event?.status === 'active' || event?.preserveRollDetails ? backgroundFor(page.required) : '') || biomes.map(backgroundFor).find(Boolean) || '';
     return { ...page, ...(history.profiles[page.title] ? {} : {mediaPending: true}), ...(concert ? { concert } : {}), obtainment, name, slug, rarityValue: rarity, rarityText, tierKey, kind, location, events: hasEvent ? events : [], nativeBiomes, biomes, background, simulatorName: aura?.name || null, simulatorChance: aura?.chance ?? null, ignoreLuck: Boolean(aura?.ignoreLuck) };
 });
@@ -211,7 +212,8 @@ function head(title, description, prefix, canonical) {
     <link rel="preconnect" href="https://static.wikia.nocookie.net">
     <style>html { color-scheme: dark; background: #050a14; color: #d8e7f1; } body { margin: 0; min-height: 100vh; background-color: #050a14; } html[data-aura-layout="loading"] [data-aura-shell] { visibility: hidden; }</style>
     <noscript><style>[data-aura-shell] { visibility: visible !important; }</style><link rel="stylesheet" href="${prefix}styles/core/base.css"><link rel="stylesheet" href="${prefix}styles/auras/auras.css"></noscript>
-    <script src="${prefix}scripts/auras/aura-page-layout.js" defer></script>
+    <script src="${prefix}scripts/auras/aura-layout-fragments.js?v=${appVersion}.masthead1" defer></script>
+    <script src="${prefix}scripts/auras/aura-page-layout.js?v=${appVersion}" defer></script>
 </head>`;
 }
 const titleArt = entry => `<span data-aura-title="${escape(entry.name)}" data-aura-tier="${escape(entry.tierKey)}" data-aura-rarity="${entry.rarityValue ?? ''}">${escape(entry.name)}</span>`;
@@ -243,7 +245,7 @@ const biomeFilters = [...parameterOptions('biome-primary-dropdown'), ...paramete
     if (!availableBiomes.delete(value)) return [];
     const display = context.biomeLabels[id] || label;
     const background = context.biomeAssets[id]?.image || backgroundFor(value);
-    return [[value, display, { icon: '../' + (context.biomeIcons[id] || `files/images/icons/biomes/${id}BiomeIcon.png`), label: display, ...(background ? {background: '../' + background,music:'../'+musicForBackground.get(background)} : {}), ...(context.biomeSigils[id] ? { sigil: context.biomeSigils[id] } : {}) }]];
+    return [[value, display, { icon: '../' + (context.biomeIcons[id] || `files/images/icons/biomes/${id}BiomeIcon.webp`), label: display, ...(background ? {background: '../' + background,music:'../'+musicForBackground.get(background)} : {}), ...(context.biomeSigils[id] ? { sigil: context.biomeSigils[id] } : {}) }]];
 });
 const concertBiomes = new Map(entries.flatMap(({ concert }) => concert ? [[concert.filterValue, concert.biome]] : []));
 biomeFilters.push(...filterValues([...availableBiomes]).map(([value, label]) => {

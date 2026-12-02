@@ -40,9 +40,9 @@ Directory-only wiki title artwork can be refreshed with
 `npm install --prefix tools cheerio postcss postcss-selector-parser`, or in the
 external directory supplied through `WIKI_STYLE_DEPS`). The directory reuses the simulator's
 shared stylesheets and default biome background. Page links use clean directory
-URLs such as `/auras/` and `/auras/poseidon/`. Hosted pages fetch the HTML fragments directly. File previews
-and failed HTML requests use the shared `scripts/auras/aura-layout-fragments.js`
-fallback, so styles and controls still load.
+URLs such as `/auras/` and `/auras/poseidon/`. Hosted pages and file previews load
+the shared `scripts/auras/aura-layout-fragments.js` bundle. Hosted pages can fetch
+the individual HTML fragments if the bundle fails to load.
 
 Simulator auras missing from the wiki snapshot receive profiles with their
 confirmed rarity, biome restrictions, and event details. Descriptions and media
@@ -95,9 +95,8 @@ Hasuen currently returns plain text from that template; its title uses that
 published fallback until the wiki supplies styled markup. Imported
 title artwork shares the wiki attribution and CC BY-SA 3.0 license below.
 
-Aura pages fetch their shared HTML through `scripts/auras/aura-page-layout.js`.
-Edit these partials once; the directory and all profiles use the changes on
-their next load without rebuilding or editing any aura HTML files:
+`scripts/auras/aura-page-layout.js` applies the shared HTML on the directory and
+every profile. Edit these partials and run the aura build to update the bundle:
 
 - `partials/shared/header.html`: top bar, simulator version, and game build (currently
   Eon 1-31). The `data-version-id` also supplies the asset cache version and
@@ -116,11 +115,9 @@ The home page embeds `header.html`, `home-header-controls.html`, and
 `quality-preferences.html` at build time. Run `node tools/build/build-aura-pages.cjs`
 to update those home-page copies or regenerate aura content when the roster
 or wiki snapshot changes. The build preserves the editable aura partials.
-The aura loader revalidates fragments and resolves paths from its own script,
-so both nested profile URLs and hosting under a project subdirectory work.
-For file previews, run `node tools/build/build-aura-pages.cjs` after editing a partial
-to refresh the single fallback bundle. Hosted pages read the HTML changes
-directly without rebuilding profiles.
+The aura loader resolves paths from its own script, so nested profile URLs,
+file previews, and hosting under a project subdirectory work. The aura build
+also regenerates the versioned layout bundle from the partials.
 Profiles embed only their own title artwork in a small JSON block. The complete
 title registries and filter controls load only on the directory. Structural CSS
 and scripts load together; remote font imports do not delay page initialization.

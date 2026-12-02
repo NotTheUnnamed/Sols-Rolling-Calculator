@@ -524,7 +524,7 @@
     "biomes": [
       "Sandstorm"
     ],
-    "background": "files/images/backgrounds/sandstormBiomeImage.jpg",
+    "background": "files/images/backgrounds/sandstormBiomeImage.png",
     "simulatorName": "Gilded - 512",
     "simulatorChance": 512,
     "ignoreLuck": false
@@ -597,7 +597,7 @@
     "biomes": [
       "Sandstorm"
     ],
-    "background": "files/images/backgrounds/sandstormBiomeImage.jpg",
+    "background": "files/images/backgrounds/sandstormBiomeImage.png",
     "simulatorName": "Jackpot - 777",
     "simulatorChance": 777,
     "ignoreLuck": false
@@ -704,7 +704,7 @@
     "biomes": [
       "Windy"
     ],
-    "background": "files/images/backgrounds/windyBiomeImage.jpg",
+    "background": "files/images/backgrounds/windyBiomeImage.png",
     "simulatorName": "Wind - 900",
     "simulatorChance": 900,
     "ignoreLuck": false
@@ -1050,7 +1050,7 @@
     "biomes": [
       "Snowy"
     ],
-    "background": "files/images/backgrounds/snowyBiomeImage.jpg",
+    "background": "files/images/backgrounds/snowyBiomeImage.png",
     "simulatorName": "Glacier - 2,304",
     "simulatorChance": 2304,
     "ignoreLuck": false
@@ -1270,7 +1270,7 @@
     "biomes": [
       "Hell"
     ],
-    "background": "files/images/backgrounds/hellBiomeImage.jpg",
+    "background": "files/images/backgrounds/hellBiomeImage.png",
     "simulatorName": "HellFire - 4,776",
     "simulatorChance": 4776,
     "ignoreLuck": false
@@ -1382,7 +1382,7 @@
     "biomes": [
       "The Radiant Forest"
     ],
-    "background": "files/images/backgrounds/radiantForestBiomeImage.png",
+    "background": "files/images/backgrounds/radiantForestBiomeImageN.png",
     "simulatorName": "Watcher - 5,000",
     "simulatorChance": 5000,
     "ignoreLuck": false
@@ -1455,7 +1455,7 @@
     "biomes": [
       "Corruption"
     ],
-    "background": "files/images/backgrounds/corruptionBiomeImage.jpg",
+    "background": "files/images/backgrounds/corruptionBiomeImage.png",
     "simulatorName": "Hazard - 7,000",
     "simulatorChance": 7000,
     "ignoreLuck": false
@@ -1528,7 +1528,7 @@
     "biomes": [
       "The Radiant Forest"
     ],
-    "background": "files/images/backgrounds/radiantForestBiomeImage.png",
+    "background": "files/images/backgrounds/radiantForestBiomeImageN.png",
     "simulatorName": "Rekindle - 7,500",
     "simulatorChance": 7500,
     "ignoreLuck": false
@@ -1742,7 +1742,7 @@
     "biomes": [
       "Corruption"
     ],
-    "background": "files/images/backgrounds/corruptionBiomeImage.jpg",
+    "background": "files/images/backgrounds/corruptionBiomeImage.png",
     "simulatorName": "Corrosive - 12,000",
     "simulatorChance": 12000,
     "ignoreLuck": false
@@ -1781,7 +1781,7 @@
     "biomes": [
       "Hell"
     ],
-    "background": "files/images/backgrounds/hellBiomeImage.jpg",
+    "background": "files/images/backgrounds/hellBiomeImage.png",
     "simulatorName": "Undead - 12,000",
     "simulatorChance": 12000,
     "ignoreLuck": false
@@ -1956,7 +1956,7 @@
     "biomes": [
       "Sandstorm"
     ],
-    "background": "files/images/backgrounds/sandstormBiomeImage.jpg",
+    "background": "files/images/backgrounds/sandstormBiomeImage.png",
     "simulatorName": "Gilded : Crowned - 20,000",
     "simulatorChance": 20000,
     "ignoreLuck": false
@@ -2138,7 +2138,7 @@
       "Nighttime",
       "The Radiant Forest"
     ],
-    "background": "files/images/backgrounds/normalBiomeImageN.png",
+    "background": "files/images/backgrounds/normalBiomeImageN.webp",
     "simulatorName": "Lunar - 50,000",
     "simulatorChance": 50000,
     "ignoreLuck": false
@@ -2177,7 +2177,7 @@
     "biomes": [
       "Daytime"
     ],
-    "background": "files/images/backgrounds/normalBiomeImage.png",
+    "background": "files/images/backgrounds/normalBiomeImage.webp",
     "simulatorName": "Solar - 50,000",
     "simulatorChance": 50000,
     "ignoreLuck": false
@@ -2216,7 +2216,7 @@
     "biomes": [
       "Starfall"
     ],
-    "background": "files/images/backgrounds/starfallBiomeImage.jpg",
+    "background": "files/images/backgrounds/starfallBiomeImage.png",
     "simulatorName": "Starlight - 50,000",
     "simulatorChance": 50000,
     "ignoreLuck": false
@@ -2255,7 +2255,7 @@
     "biomes": [
       "Starfall"
     ],
-    "background": "files/images/backgrounds/starfallBiomeImage.jpg",
+    "background": "files/images/backgrounds/starfallBiomeImage.png",
     "simulatorName": "Star Rider - 50,000",
     "simulatorChance": 50000,
     "ignoreLuck": false
@@ -2367,7 +2367,7 @@
     "biomes": [
       "Corruption"
     ],
-    "background": "files/images/backgrounds/corruptionBiomeImage.jpg",
+    "background": "files/images/backgrounds/corruptionBiomeImage.png",
     "simulatorName": "Hazard : Rays - 70,000",
     "simulatorChance": 70000,
     "ignoreLuck": false
@@ -2440,7 +2440,7 @@
     "biomes": [
       "Snowy"
     ],
-    "background": "files/images/backgrounds/snowyBiomeImage.jpg",
+    "background": "files/images/backgrounds/snowyBiomeImage.png",
     "simulatorName": "Permafrost - 73,500",
     "simulatorChance": 73500,
     "ignoreLuck": false
@@ -2557,7 +2557,7 @@
     "biomes": [
       "Windy"
     ],
-    "background": "files/images/backgrounds/windyBiomeImage.jpg",
+    "background": "files/images/backgrounds/windyBiomeImage.png",
     "simulatorName": "Flow - 87,000",
     "simulatorChance": 87000,
     "ignoreLuck": false
@@ -2596,7 +2596,7 @@
     "biomes": [
       "Windy"
     ],
-    "background": "files/images/backgrounds/windyBiomeImage.jpg",
+    "background": "files/images/backgrounds/windyBiomeImage.png",
     "simulatorName": "Stormal - 90,000",
     "simulatorChance": 90000,
     "ignoreLuck": false
@@ -2898,7 +2898,7 @@
     "biomes": [
       "The Radiant Forest"
     ],
-    "background": "files/images/backgrounds/radiantForestBiomeImage.png",
+    "background": "files/images/backgrounds/radiantForestBiomeImageN.png",
     "simulatorName": "Jade - 125,000",
     "simulatorChance": 125000,
     "ignoreLuck": false
@@ -3188,7 +3188,7 @@
     "biomes": [
       "Windy"
     ],
-    "background": "files/images/backgrounds/windyBiomeImage.jpg",
+    "background": "files/images/backgrounds/windyBiomeImage.png",
     "simulatorName": "Vortex - 399,999",
     "simulatorChance": 399999,
     "ignoreLuck": false
@@ -3452,7 +3452,7 @@
     "biomes": [
       "Hell"
     ],
-    "background": "files/images/backgrounds/hellBiomeImage.jpg",
+    "background": "files/images/backgrounds/hellBiomeImage.png",
     "simulatorName": "Undead : Devil - 666,666",
     "simulatorChance": 666666,
     "ignoreLuck": false
@@ -3491,7 +3491,7 @@
     "biomes": [
       "The Radiant Forest"
     ],
-    "background": "files/images/backgrounds/radiantForestBiomeImage.png",
+    "background": "files/images/backgrounds/radiantForestBiomeImageN.png",
     "simulatorName": "Kyawthuite - 850,000",
     "simulatorChance": 850000,
     "ignoreLuck": false
@@ -3603,7 +3603,7 @@
     "biomes": [
       "Starfall"
     ],
-    "background": "files/images/backgrounds/starfallBiomeImage.jpg",
+    "background": "files/images/backgrounds/starfallBiomeImage.png",
     "simulatorName": "Starlight : Kunzite - 1,000,000",
     "simulatorChance": 1000000,
     "ignoreLuck": false
@@ -3718,7 +3718,7 @@
       "Null",
       "Limbo"
     ],
-    "background": "files/images/backgrounds/nullBiomeImage.jpg",
+    "background": "files/images/backgrounds/nullBiomeImage.png",
     "simulatorName": "Undefined - 1,111,000",
     "simulatorChance": 1111000,
     "ignoreLuck": false
@@ -3792,7 +3792,7 @@
     "biomes": [
       "Corruption"
     ],
-    "background": "files/images/backgrounds/corruptionBiomeImage.jpg",
+    "background": "files/images/backgrounds/corruptionBiomeImage.png",
     "simulatorName": "Symbiosis - 1,331,201",
     "simulatorChance": 1331201,
     "ignoreLuck": false
@@ -3831,7 +3831,7 @@
     "biomes": [
       "Starfall"
     ],
-    "background": "files/images/backgrounds/starfallBiomeImage.jpg",
+    "background": "files/images/backgrounds/starfallBiomeImage.png",
     "simulatorName": "Astral - 1,336,000",
     "simulatorChance": 1336000,
     "ignoreLuck": false
@@ -4122,7 +4122,7 @@
       "Null",
       "Limbo"
     ],
-    "background": "files/images/backgrounds/nullBiomeImage.jpg",
+    "background": "files/images/backgrounds/nullBiomeImage.png",
     "simulatorName": "Flowed - 2,121,121",
     "simulatorChance": 2121121,
     "ignoreLuck": false
@@ -4239,7 +4239,7 @@
     "biomes": [
       "Starfall"
     ],
-    "background": "files/images/backgrounds/starfallBiomeImage.jpg",
+    "background": "files/images/backgrounds/starfallBiomeImage.png",
     "simulatorName": "Orion - 3,000,000",
     "simulatorChance": 3000000,
     "ignoreLuck": false
@@ -4278,7 +4278,7 @@
     "biomes": [
       "Corruption"
     ],
-    "background": "files/images/backgrounds/corruptionBiomeImage.jpg",
+    "background": "files/images/backgrounds/corruptionBiomeImage.png",
     "simulatorName": "Parasite - 3,000,000",
     "simulatorChance": 3000000,
     "ignoreLuck": false
@@ -4388,7 +4388,7 @@
       "Null",
       "Limbo"
     ],
-    "background": "files/images/backgrounds/nullBiomeImage.jpg",
+    "background": "files/images/backgrounds/nullBiomeImage.png",
     "simulatorName": "Shiftlock - 3,325,000",
     "simulatorChance": 3325000,
     "ignoreLuck": false
@@ -4427,7 +4427,7 @@
     "biomes": [
       "Rainy"
     ],
-    "background": "files/images/backgrounds/rainyBiomeImage.jpg",
+    "background": "files/images/backgrounds/rainyBiomeImage.png",
     "simulatorName": "Evanescent - 3,360,000",
     "simulatorChance": 3360000,
     "ignoreLuck": false
@@ -4610,7 +4610,7 @@
     "biomes": [
       "Rainy"
     ],
-    "background": "files/images/backgrounds/rainyBiomeImage.jpg",
+    "background": "files/images/backgrounds/rainyBiomeImage.png",
     "simulatorName": "Poseidon - 4,000,000",
     "simulatorChance": 4000000,
     "ignoreLuck": false
@@ -4763,7 +4763,7 @@
       "Nighttime",
       "The Radiant Forest"
     ],
-    "background": "files/images/backgrounds/normalBiomeImageN.png",
+    "background": "files/images/backgrounds/normalBiomeImageN.webp",
     "simulatorName": "Lunar : Full Moon - 5,000,000",
     "simulatorChance": 5000000,
     "ignoreLuck": false
@@ -4803,7 +4803,7 @@
     "biomes": [
       "The Radiant Forest"
     ],
-    "background": "files/images/backgrounds/radiantForestBiomeImage.png",
+    "background": "files/images/backgrounds/radiantForestBiomeImageN.png",
     "simulatorName": "Moonchild - 5,000,000",
     "simulatorChance": 5000000,
     "ignoreLuck": false
@@ -4843,7 +4843,7 @@
     "biomes": [
       "Daytime"
     ],
-    "background": "files/images/backgrounds/normalBiomeImage.png",
+    "background": "files/images/backgrounds/normalBiomeImage.webp",
     "simulatorName": "Solar : Solstice - 5,000,000",
     "simulatorChance": 5000000,
     "ignoreLuck": false
@@ -4923,7 +4923,7 @@
       "Nighttime",
       "The Radiant Forest"
     ],
-    "background": "files/images/backgrounds/normalBiomeImageN.png",
+    "background": "files/images/backgrounds/normalBiomeImageN.webp",
     "simulatorName": "Twilight - 6,000,000",
     "simulatorChance": 6000000,
     "ignoreLuck": false
@@ -5036,7 +5036,7 @@
     "biomes": [
       "Hell"
     ],
-    "background": "files/images/backgrounds/hellBiomeImage.jpg",
+    "background": "files/images/backgrounds/hellBiomeImage.png",
     "simulatorName": "Hades - 6,666,666",
     "simulatorChance": 6666666,
     "ignoreLuck": false
@@ -5110,7 +5110,7 @@
     "biomes": [
       "Sandstorm"
     ],
-    "background": "files/images/backgrounds/sandstormBiomeImage.jpg",
+    "background": "files/images/backgrounds/sandstormBiomeImage.png",
     "simulatorName": "Anubis - 7,200,000",
     "simulatorChance": 7200000,
     "ignoreLuck": false
@@ -5364,7 +5364,7 @@
     "biomes": [
       "Sandstorm"
     ],
-    "background": "files/images/backgrounds/sandstormBiomeImage.jpg",
+    "background": "files/images/backgrounds/sandstormBiomeImage.png",
     "simulatorName": "Outlaw - 8,000,000",
     "simulatorChance": 8000000,
     "ignoreLuck": false
@@ -5438,7 +5438,7 @@
     "biomes": [
       "The Radiant Forest"
     ],
-    "background": "files/images/backgrounds/radiantForestBiomeImage.png",
+    "background": "files/images/backgrounds/radiantForestBiomeImageN.png",
     "simulatorName": "Nightshade - 8,262,026",
     "simulatorChance": 8262026,
     "ignoreLuck": false
@@ -5582,7 +5582,7 @@
       "Null",
       "Limbo"
     ],
-    "background": "files/images/backgrounds/nullBiomeImage.jpg",
+    "background": "files/images/backgrounds/nullBiomeImage.png",
     "simulatorName": "Nihility - 9,000,000",
     "simulatorChance": 9000000,
     "ignoreLuck": false
@@ -5621,7 +5621,7 @@
     "biomes": [
       "Starfall"
     ],
-    "background": "files/images/backgrounds/starfallBiomeImage.jpg",
+    "background": "files/images/backgrounds/starfallBiomeImage.png",
     "simulatorName": "Stargazer - 9,200,000",
     "simulatorChance": 9200000,
     "ignoreLuck": false
@@ -5660,7 +5660,7 @@
     "biomes": [
       "The Radiant Forest"
     ],
-    "background": "files/images/backgrounds/radiantForestBiomeImage.png",
+    "background": "files/images/backgrounds/radiantForestBiomeImageN.png",
     "simulatorName": "Jade : Purity - 9,250,000",
     "simulatorChance": 9250000,
     "ignoreLuck": false
@@ -5768,7 +5768,7 @@
     "biomes": [
       "Rainy"
     ],
-    "background": "files/images/backgrounds/rainyBiomeImage.jpg",
+    "background": "files/images/backgrounds/rainyBiomeImage.png",
     "simulatorName": "Sharkyn - 10,000,000",
     "simulatorChance": 10000000,
     "ignoreLuck": false
@@ -5808,7 +5808,7 @@
     "biomes": [
       "Starfall"
     ],
-    "background": "files/images/backgrounds/starfallBiomeImage.jpg",
+    "background": "files/images/backgrounds/starfallBiomeImage.png",
     "simulatorName": "Starscourge - 10,000,000",
     "simulatorChance": 10000000,
     "ignoreLuck": false
@@ -5850,7 +5850,7 @@
       "Glitch",
       "Limbo"
     ],
-    "background": "files/images/backgrounds/nullBiomeImage.jpg",
+    "background": "files/images/backgrounds/nullBiomeImage.png",
     "simulatorName": "Empty - 11,111,111",
     "simulatorChance": 11111111,
     "ignoreLuck": false
@@ -5959,7 +5959,7 @@
     "biomes": [
       "Rainy"
     ],
-    "background": "files/images/backgrounds/rainyBiomeImage.jpg",
+    "background": "files/images/backgrounds/rainyBiomeImage.png",
     "simulatorName": "Sailor - 12,000,000",
     "simulatorChance": 12000000,
     "ignoreLuck": false
@@ -6037,7 +6037,7 @@
     "biomes": [
       "Windy"
     ],
-    "background": "files/images/backgrounds/windyBiomeImage.jpg",
+    "background": "files/images/backgrounds/windyBiomeImage.png",
     "simulatorName": "Stormal : Hurricane - 13,500,000",
     "simulatorChance": 13500000,
     "ignoreLuck": false
@@ -6076,7 +6076,7 @@
     "biomes": [
       "Starfall"
     ],
-    "background": "files/images/backgrounds/starfallBiomeImage.jpg",
+    "background": "files/images/backgrounds/starfallBiomeImage.png",
     "simulatorName": "Sirius - 14,000,000",
     "simulatorChance": 14000000,
     "ignoreLuck": false
@@ -6191,7 +6191,7 @@
       "Nighttime",
       "The Radiant Forest"
     ],
-    "background": "files/images/backgrounds/normalBiomeImageN.png",
+    "background": "files/images/backgrounds/normalBiomeImageN.webp",
     "simulatorName": "Lullaby - 17,000,000",
     "simulatorChance": 17000000,
     "ignoreLuck": false
@@ -6338,7 +6338,7 @@
     "biomes": [
       "Windy"
     ],
-    "background": "files/images/backgrounds/windyBiomeImage.jpg",
+    "background": "files/images/backgrounds/windyBiomeImage.png",
     "simulatorName": "Aviator - 24,000,000",
     "simulatorChance": 24000000,
     "ignoreLuck": false
@@ -6485,7 +6485,7 @@
     "biomes": [
       "Snowy"
     ],
-    "background": "files/images/backgrounds/snowyBiomeImage.jpg",
+    "background": "files/images/backgrounds/snowyBiomeImage.png",
     "simulatorName": "Blizzard - 27,315,000",
     "simulatorChance": 27315000,
     "ignoreLuck": false
@@ -6819,7 +6819,7 @@
     "biomes": [
       "The Radiant Forest"
     ],
-    "background": "files/images/backgrounds/radiantForestBiomeImage.png",
+    "background": "files/images/backgrounds/radiantForestBiomeImageN.png",
     "simulatorName": "Cor Lunae - 50,000,000",
     "simulatorChance": 50000000,
     "ignoreLuck": false
@@ -6973,7 +6973,7 @@
       "Nighttime",
       "The Radiant Forest"
     ],
-    "background": "files/images/backgrounds/normalBiomeImageN.png",
+    "background": "files/images/backgrounds/normalBiomeImageN.webp",
     "simulatorName": "Twilight : Iridescent Memory - 60,000,000",
     "simulatorChance": 60000000,
     "ignoreLuck": false
@@ -7090,7 +7090,7 @@
     "biomes": [
       "Starfall"
     ],
-    "background": "files/images/backgrounds/starfallBiomeImage.jpg",
+    "background": "files/images/backgrounds/starfallBiomeImage.png",
     "simulatorName": "Starborn - 72,000,000",
     "simulatorChance": 72000000,
     "ignoreLuck": false
@@ -7131,7 +7131,7 @@
       "Nighttime",
       "The Radiant Forest"
     ],
-    "background": "files/images/backgrounds/normalBiomeImageN.png",
+    "background": "files/images/backgrounds/normalBiomeImageN.webp",
     "simulatorName": "Melodic : Serenade - 77,000,000",
     "simulatorChance": 77000000,
     "ignoreLuck": false
@@ -7170,7 +7170,7 @@
     "biomes": [
       "Rainy"
     ],
-    "background": "files/images/backgrounds/rainyBiomeImage.jpg",
+    "background": "files/images/backgrounds/rainyBiomeImage.png",
     "simulatorName": "Aquaria - 80,000,000",
     "simulatorChance": 80000000,
     "ignoreLuck": false
@@ -7244,7 +7244,7 @@
     "biomes": [
       "Rainy"
     ],
-    "background": "files/images/backgrounds/rainyBiomeImage.jpg",
+    "background": "files/images/backgrounds/rainyBiomeImage.png",
     "simulatorName": "Sailor : Flying Dutchman - 80,000,000",
     "simulatorChance": 80000000,
     "ignoreLuck": false
@@ -7394,7 +7394,7 @@
     "biomes": [
       "Hell"
     ],
-    "background": "files/images/backgrounds/hellBiomeImage.jpg",
+    "background": "files/images/backgrounds/hellBiomeImage.png",
     "simulatorName": "Hellbound - 85,000,000",
     "simulatorChance": 85000000,
     "ignoreLuck": false
@@ -7650,7 +7650,7 @@
     "biomes": [
       "Starfall"
     ],
-    "background": "files/images/backgrounds/starfallBiomeImage.jpg",
+    "background": "files/images/backgrounds/starfallBiomeImage.png",
     "simulatorName": "Starscourge : Radiant - 100,000,000",
     "simulatorChance": 100000000,
     "ignoreLuck": false
@@ -7730,7 +7730,7 @@
     "biomes": [
       "Rainy"
     ],
-    "background": "files/images/backgrounds/rainyBiomeImage.jpg",
+    "background": "files/images/backgrounds/rainyBiomeImage.png",
     "simulatorName": "Sharkyn : Hammerhead - 120,000,000",
     "simulatorChance": 120000000,
     "ignoreLuck": false
@@ -7873,7 +7873,7 @@
     "biomes": [
       "Hell"
     ],
-    "background": "files/images/backgrounds/hellBiomeImage.jpg",
+    "background": "files/images/backgrounds/hellBiomeImage.png",
     "simulatorName": "Felled - 180,000,000",
     "simulatorChance": 180000000,
     "ignoreLuck": false
@@ -7913,7 +7913,7 @@
     "biomes": [
       "Corruption"
     ],
-    "background": "files/images/backgrounds/corruptionBiomeImage.jpg",
+    "background": "files/images/backgrounds/corruptionBiomeImage.png",
     "simulatorName": "Impeached - 200,000,000",
     "simulatorChance": 200000000,
     "ignoreLuck": false
@@ -7992,7 +7992,7 @@
     "biomes": [
       "Rainy"
     ],
-    "background": "files/images/backgrounds/rainyBiomeImage.jpg",
+    "background": "files/images/backgrounds/rainyBiomeImage.png",
     "simulatorName": "Lumenpool - 220,000,000",
     "simulatorChance": 220000000,
     "ignoreLuck": false
@@ -8105,7 +8105,7 @@
     "biomes": [
       "Starfall"
     ],
-    "background": "files/images/backgrounds/starfallBiomeImage.jpg",
+    "background": "files/images/backgrounds/starfallBiomeImage.png",
     "simulatorName": "Astral : Zodiac - 267,200,000",
     "simulatorChance": 267200000,
     "ignoreLuck": false
@@ -8218,7 +8218,7 @@
     "biomes": [
       "Hell"
     ],
-    "background": "files/images/backgrounds/hellBiomeImage.jpg",
+    "background": "files/images/backgrounds/hellBiomeImage.png",
     "simulatorName": "Bloodlust - 300,000,000",
     "simulatorChance": 300000000,
     "ignoreLuck": false
@@ -8292,7 +8292,7 @@
     "biomes": [
       "Windy"
     ],
-    "background": "files/images/backgrounds/windyBiomeImage.jpg",
+    "background": "files/images/backgrounds/windyBiomeImage.png",
     "simulatorName": "Maelstrom - 309,999,999",
     "simulatorChance": 309999999,
     "ignoreLuck": false
@@ -8333,7 +8333,7 @@
       "Nighttime",
       "The Radiant Forest"
     ],
-    "background": "files/images/backgrounds/normalBiomeImageN.png",
+    "background": "files/images/backgrounds/normalBiomeImageN.webp",
     "simulatorName": "Dreamer - 315,000,000",
     "simulatorChance": 315000000,
     "ignoreLuck": false
@@ -8558,7 +8558,7 @@
     "biomes": [
       "Sandstorm"
     ],
-    "background": "files/images/backgrounds/sandstormBiomeImage.jpg",
+    "background": "files/images/backgrounds/sandstormBiomeImage.png",
     "simulatorName": "Atlas - 360,000,000",
     "simulatorChance": 360000000,
     "ignoreLuck": false
@@ -8637,7 +8637,7 @@
     "biomes": [
       "Snowy"
     ],
-    "background": "files/images/backgrounds/snowyBiomeImage.jpg",
+    "background": "files/images/backgrounds/snowyBiomeImage.png",
     "simulatorName": "CHILLSEAR - 375,000,000",
     "simulatorChance": 375000000,
     "ignoreLuck": false
@@ -8712,7 +8712,7 @@
     "biomes": [
       "Rainy"
     ],
-    "background": "files/images/backgrounds/rainyBiomeImage.jpg",
+    "background": "files/images/backgrounds/rainyBiomeImage.png",
     "simulatorName": "Abyssal Hunter - 400,000,000",
     "simulatorChance": 400000000,
     "ignoreLuck": false
@@ -8753,7 +8753,7 @@
       "Nighttime",
       "The Radiant Forest"
     ],
-    "background": "files/images/backgrounds/normalBiomeImageN.png",
+    "background": "files/images/backgrounds/normalBiomeImageN.webp",
     "simulatorName": "Twilight : Withering Grace - 422,656,000",
     "simulatorChance": 422656000,
     "ignoreLuck": false
@@ -8908,7 +8908,7 @@
     "biomes": [
       "The Radiant Forest"
     ],
-    "background": "files/images/backgrounds/radiantForestBiomeImage.png",
+    "background": "files/images/backgrounds/radiantForestBiomeImageN.png",
     "simulatorName": "Kyawthuite : Remembrance - 450,000,000",
     "simulatorChance": 450000000,
     "ignoreLuck": false
@@ -8947,7 +8947,7 @@
     "biomes": [
       "Hell"
     ],
-    "background": "files/images/backgrounds/hellBiomeImage.jpg",
+    "background": "files/images/backgrounds/hellBiomeImage.png",
     "simulatorName": "Volcanic - 480,000,000",
     "simulatorChance": 480000000,
     "ignoreLuck": false
@@ -9104,7 +9104,7 @@
     "biomes": [
       "Rainy"
     ],
-    "background": "files/images/backgrounds/rainyBiomeImage.jpg",
+    "background": "files/images/backgrounds/rainyBiomeImage.png",
     "simulatorName": "Sailor : Admiral - 540,000,000",
     "simulatorChance": 540000000,
     "ignoreLuck": false
@@ -9329,7 +9329,7 @@
     "biomes": [
       "Hell"
     ],
-    "background": "files/images/backgrounds/hellBiomeImage.jpg",
+    "background": "files/images/backgrounds/hellBiomeImage.png",
     "simulatorName": "Pythios - 666,666,666",
     "simulatorChance": 666666666,
     "ignoreLuck": false
@@ -9481,7 +9481,7 @@
     "biomes": [
       "Snowy"
     ],
-    "background": "files/images/backgrounds/snowyBiomeImage.jpg",
+    "background": "files/images/backgrounds/snowyBiomeImage.png",
     "simulatorName": "Eisveil - 830,000,000",
     "simulatorChance": 830000000,
     "ignoreLuck": false
@@ -9560,7 +9560,7 @@
     "biomes": [
       "Rainy"
     ],
-    "background": "files/images/backgrounds/rainyBiomeImage.jpg",
+    "background": "files/images/backgrounds/rainyBiomeImage.png",
     "simulatorName": "Poseidon : Atlantis - 850,000,000",
     "simulatorChance": 850000000,
     "ignoreLuck": false
@@ -9749,7 +9749,7 @@
     "biomes": [
       "Null"
     ],
-    "background": "files/images/backgrounds/nullBiomeImage.jpg",
+    "background": "files/images/backgrounds/nullBiomeImage.png",
     "simulatorName": "Breakthrough - 1,999,999,999",
     "simulatorChance": 1999999999,
     "ignoreLuck": false
@@ -10297,7 +10297,7 @@
     "biomes": [
       "The Radiant Forest"
     ],
-    "background": "files/images/backgrounds/radiantForestBiomeImage.png",
+    "background": "files/images/backgrounds/radiantForestBiomeImageN.png",
     "simulatorName": "True Kyawthuite - 825,000",
     "simulatorChance": 825000,
     "ignoreLuck": false
@@ -10337,7 +10337,7 @@
     "biomes": [
       "The Radiant Forest"
     ],
-    "background": "files/images/backgrounds/radiantForestBiomeImage.png",
+    "background": "files/images/backgrounds/radiantForestBiomeImageN.png",
     "simulatorName": "True Twilight - 6,000,000",
     "simulatorChance": 6000000,
     "ignoreLuck": false
@@ -10377,7 +10377,7 @@
     "biomes": [
       "The Radiant Forest"
     ],
-    "background": "files/images/backgrounds/radiantForestBiomeImage.png",
+    "background": "files/images/backgrounds/radiantForestBiomeImageN.png",
     "simulatorName": "True Jade - 10,250,000",
     "simulatorChance": 10250000,
     "ignoreLuck": false
@@ -10575,7 +10575,7 @@
       "Rainy",
       "Glitch"
     ],
-    "background": "files/images/backgrounds/rainyBiomeImage.jpg",
+    "background": "files/images/backgrounds/rainyBiomeImage.png",
     "simulatorName": "Leviathan - 1,730,400,000",
     "simulatorChance": 1730400000,
     "ignoreLuck": false
@@ -10616,7 +10616,7 @@
       "Nighttime",
       "The Radiant Forest"
     ],
-    "background": "files/images/backgrounds/normalBiomeImageN.png",
+    "background": "files/images/backgrounds/normalBiomeImageN.webp",
     "simulatorName": "DreamCatcher - 2,222,222,222",
     "simulatorChance": 2222222222,
     "ignoreLuck": false
@@ -10852,7 +10852,7 @@
       "Hell",
       "Glitch"
     ],
-    "background": "files/images/backgrounds/hellBiomeImage.jpg",
+    "background": "files/images/backgrounds/hellBiomeImage.png",
     "simulatorName": "Hellborn - 2,644,600,640",
     "simulatorChance": 2644600640,
     "ignoreLuck": false
@@ -10893,7 +10893,7 @@
       "Corruption",
       "Glitch"
     ],
-    "background": "files/images/backgrounds/corruptionBiomeImage.jpg",
+    "background": "files/images/backgrounds/corruptionBiomeImage.png",
     "simulatorName": "Monarch - 3,000,000,000",
     "simulatorChance": 3000000000,
     "ignoreLuck": false
@@ -10971,7 +10971,7 @@
     "biomes": [
       "The Radiant Forest"
     ],
-    "background": "files/images/backgrounds/radiantForestBiomeImage.png",
+    "background": "files/images/backgrounds/radiantForestBiomeImageN.png",
     "simulatorName": "Tomorrow",
     "simulatorChance": 1,
     "ignoreLuck": false
@@ -11260,7 +11260,7 @@
     "biomes": [
       "Monstruo concert"
     ],
-    "background": "files/images/events/ado/takeover-key-art.png",
+    "background": "files/images/events/ado/takeover-key-art.webp",
     "simulatorName": "Monstruo - 19,000",
     "simulatorChance": 19000,
     "ignoreLuck": true
@@ -11305,7 +11305,7 @@
     "biomes": [
       "Vivarium concert"
     ],
-    "background": "files/images/events/ado/takeover-key-art.png",
+    "background": "files/images/events/ado/takeover-key-art.webp",
     "simulatorName": "Vivarium - 20,500",
     "simulatorChance": 20500,
     "ignoreLuck": true
@@ -11352,7 +11352,7 @@
     "biomes": [
       "Odo concert"
     ],
-    "background": "files/images/events/ado/takeover-key-art.png",
+    "background": "files/images/events/ado/takeover-key-art.webp",
     "simulatorName": "Odo - 24,000",
     "simulatorChance": 24000,
     "ignoreLuck": true
@@ -11403,7 +11403,7 @@
     "biomes": [
       "Show concert"
     ],
-    "background": "files/images/events/ado/takeover-key-art.png",
+    "background": "files/images/events/ado/takeover-key-art.webp",
     "simulatorName": "Show - 28,000",
     "simulatorChance": 28000,
     "ignoreLuck": true
@@ -11493,7 +11493,7 @@
     "biomes": [
       "Usseewa concert"
     ],
-    "background": "files/images/events/ado/takeover-key-art.png",
+    "background": "files/images/events/ado/takeover-key-art.webp",
     "simulatorName": "Usseewa - 43,000",
     "simulatorChance": 43000,
     "ignoreLuck": true
@@ -11800,7 +11800,7 @@
     "biomes": [
       "Starfall"
     ],
-    "background": "files/images/backgrounds/starfallBiomeImage.jpg",
+    "background": "files/images/backgrounds/starfallBiomeImage.png",
     "simulatorName": "Star Rider : Starfish Rider - 250,000",
     "simulatorChance": 250000,
     "ignoreLuck": false
@@ -12332,7 +12332,7 @@
     "biomes": [
       "Starfall"
     ],
-    "background": "files/images/backgrounds/starfallBiomeImage.jpg",
+    "background": "files/images/backgrounds/starfallBiomeImage.png",
     "simulatorName": "StarRider : yourdidit - 1,234,567",
     "simulatorChance": 1234567,
     "ignoreLuck": false
@@ -12593,7 +12593,7 @@
     "biomes": [
       "Null"
     ],
-    "background": "files/images/backgrounds/nullBiomeImage.jpg",
+    "background": "files/images/backgrounds/nullBiomeImage.png",
     "simulatorName": "Undefined : Defined - 2,222,000",
     "simulatorChance": 2222000,
     "ignoreLuck": false
@@ -13343,7 +13343,7 @@
     "biomes": [
       "Snowy"
     ],
-    "background": "files/images/backgrounds/snowyBiomeImage.jpg",
+    "background": "files/images/backgrounds/snowyBiomeImage.png",
     "simulatorName": "Wonderland - 12,000,000",
     "simulatorChance": 12000000,
     "ignoreLuck": false
@@ -14102,7 +14102,7 @@
     "biomes": [
       "Snowy"
     ],
-    "background": "files/images/backgrounds/snowyBiomeImage.jpg",
+    "background": "files/images/backgrounds/snowyBiomeImage.png",
     "simulatorName": "Santa Frost - 45,000,000",
     "simulatorChance": 45000000,
     "ignoreLuck": false
@@ -14679,7 +14679,7 @@
     "biomes": [
       "Snowy"
     ],
-    "background": "files/images/backgrounds/snowyBiomeImage.jpg",
+    "background": "files/images/backgrounds/snowyBiomeImage.png",
     "simulatorName": "Winter Fantasy - 72,000,000",
     "simulatorChance": 72000000,
     "ignoreLuck": false
@@ -14896,7 +14896,7 @@
     "biomes": [
       "Snowy"
     ],
-    "background": "files/images/backgrounds/snowyBiomeImage.jpg",
+    "background": "files/images/backgrounds/snowyBiomeImage.png",
     "simulatorName": "Express - 90,000,000",
     "simulatorChance": 90000000,
     "ignoreLuck": false
@@ -15031,7 +15031,7 @@
     "biomes": [
       "Snowy"
     ],
-    "background": "files/images/backgrounds/snowyBiomeImage.jpg",
+    "background": "files/images/backgrounds/snowyBiomeImage.png",
     "simulatorName": "Abominable - 120,000,000",
     "simulatorChance": 120000000,
     "ignoreLuck": false
@@ -15249,7 +15249,7 @@
     "biomes": [
       "Snowy"
     ],
-    "background": "files/images/backgrounds/snowyBiomeImage.jpg",
+    "background": "files/images/backgrounds/snowyBiomeImage.png",
     "simulatorName": "Surfer : Shard Surfer - 225,000,000",
     "simulatorChance": 225000000,
     "ignoreLuck": false
@@ -15335,7 +15335,7 @@
     "biomes": [
       "Corruption"
     ],
-    "background": "files/images/backgrounds/corruptionBiomeImage.jpg",
+    "background": "files/images/backgrounds/corruptionBiomeImage.png",
     "simulatorName": "Impeached : ImCrine - 250,000,000",
     "simulatorChance": 250000000,
     "ignoreLuck": false
@@ -15623,7 +15623,7 @@
     "biomes": [
       "Corruption"
     ],
-    "background": "files/images/backgrounds/corruptionBiomeImage.jpg",
+    "background": "files/images/backgrounds/corruptionBiomeImage.png",
     "simulatorName": "Impeached : I'm Peach - 400,000,000",
     "simulatorChance": 400000000,
     "ignoreLuck": false
@@ -15840,7 +15840,7 @@
     "biomes": [
       "Snowy"
     ],
-    "background": "files/images/backgrounds/snowyBiomeImage.jpg",
+    "background": "files/images/backgrounds/snowyBiomeImage.png",
     "simulatorName": "Atlas : Yuletide - 510,000,000",
     "simulatorChance": 510000000,
     "ignoreLuck": false
@@ -16012,7 +16012,7 @@
     "biomes": [
       "Rainy"
     ],
-    "background": "files/images/backgrounds/rainyBiomeImage.jpg",
+    "background": "files/images/backgrounds/rainyBiomeImage.png",
     "simulatorName": "Lumenpool : Ramenpool - 630,000,000",
     "simulatorChance": 630000000,
     "ignoreLuck": false
@@ -19668,7 +19668,7 @@
     "biomes": [
       "Starfall"
     ],
-    "background": "files/images/backgrounds/starfallBiomeImage.jpg",
+    "background": "files/images/backgrounds/starfallBiomeImage.png",
     "simulatorName": null,
     "simulatorChance": null,
     "ignoreLuck": false

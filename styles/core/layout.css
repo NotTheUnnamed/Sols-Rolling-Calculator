@@ -1,9 +1,16 @@
 
-.interface-shell {
+:is(.interface-shell, .masthead-spacer) {
+    --interface-shell-gap: clamp(16px, 2vw, 24px);
+}
+
+:is(.interface-shell, .masthead-slot) {
     width: min(1565px, 100%);
+}
+
+.interface-shell {
     display: flex;
     flex-direction: column;
-    gap: clamp(16px, 2vw, 24px);
+    gap: var(--interface-shell-gap);
     position: relative;
     z-index: 1;
 }
@@ -967,6 +974,8 @@
 
 @media (min-width: 1200px) {
     .interface-shell,
+    .masthead-slot,
+    .masthead-spacer,
     .interface-footer {
         margin-inline: auto;
         zoom: var(--ui-scale-desktop);
@@ -974,6 +983,7 @@
 
     @supports not (zoom: 1) {
         .interface-shell,
+        .masthead-slot,
         .interface-footer {
             transform: scale(var(--ui-scale-desktop));
             transform-origin: top center;

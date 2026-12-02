@@ -1776,6 +1776,26 @@ globalThis.WikiTitleData = {
     "Sinister : P": {
       "source": "https://sol-rng.fandom.com/wiki/Sinister_:_P",
       "markup": "<span style=\"background: linear-gradient(180deg, #fa4903 70%, #fbfdfd 20%); -webkit-background-clip:text !important; -webkit-text-fill-color:transparent; font-family: Dancing Script; font-size: 115%; -webkit-text-stroke: .2px #dd9c76;\">Sinister&#160;: P</span>"
+    },
+    "Usseewa": {
+      "source": "https://sol-rng.fandom.com/wiki/Usseewa",
+      "markup": "<span class=\"wiki-ref-Usseewa-Title\"><span>Usseewa</span></span>"
+    },
+    "Show": {
+      "source": "https://sol-rng.fandom.com/wiki/Show",
+      "markup": "<span class=\"wiki-ref-Show-Title\"><span>Show</span></span>"
+    },
+    "Odo": {
+      "source": "https://sol-rng.fandom.com/wiki/Odo",
+      "markup": "<span style=\"font-family:Noto Serif JP;color:white\"><i>踊</i></span>"
+    },
+    "Vivarium": {
+      "source": "https://sol-rng.fandom.com/wiki/Vivarium",
+      "markup": "<span class=\"wiki-ref-Vivarium-Title\" style=\"font-family:Noto Serif JP;color:#0c13c6;letter-spacing:0.2em\">ビバリウム</span>"
+    },
+    "Monstruo": {
+      "source": "https://sol-rng.fandom.com/wiki/Monstruo",
+      "markup": "<span class=\"wiki-ref-Monstruo-Title\"><span>Monstruo</span></span>"
     }
   },
   "items": {
