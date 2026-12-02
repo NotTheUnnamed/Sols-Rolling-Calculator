@@ -153,9 +153,9 @@
     <link rel="stylesheet" href="styles/core/layout.css?v=2.232.masthead1">
     <link rel="stylesheet" href="styles/components/components.css?v=2.232">
     <link rel="stylesheet" href="styles/core/utilities.css?v=2.232.masthead1">
-    <link rel="stylesheet" href="styles/titles/wiki-title-fonts.css?v=2.232">
+    <link rel="stylesheet" href="styles/titles/wiki-title-fonts.css?v=2.232.ado2">
     <link rel="stylesheet" href="styles/titles/wiki-title-effects.css?v=2.232">
-    <link rel="stylesheet" href="styles/titles/wiki-title-repairs.css?v=2.232">
+    <link rel="stylesheet" href="styles/titles/wiki-title-repairs.css?v=2.232.ado2">
     <link rel="stylesheet" href="styles/titles/wiki-titles.css?v=2.232">
     <link rel="stylesheet" href="styles/components/equipment.css?v=2.232">
     <link rel="stylesheet" href="styles/components/help-footer.css?v=2.232">
@@ -178,7 +178,7 @@
     <script src="scripts/core/state.js?v=2.232" defer></script>
     <script src="scripts/core/media-loader.js?v=2.232" defer></script>
     <script src="scripts/ui/overlays.js?v=2.232.masthead1" defer></script>
-    <script src="scripts/titles/wiki-title-data.js?v=2.232" defer></script>
+    <script src="scripts/titles/wiki-title-data.js?v=2.232.ado2" defer></script>
     <script src="scripts/titles/wiki-title-repairs.js?v=2.232" defer></script>
     <script src="scripts/titles/wiki-titles.js?v=2.232" defer></script>
     <script src="scripts/auras/aura-routes.js?v=2.232" defer></script>
@@ -187,7 +187,7 @@
     <script src="scripts/auras/aura-title-layout.js?v=2.232" defer></script>
     <script src="scripts/ui/biome-background.js?v=2.232" defer></script>
     <script src="scripts/ui/result-summary.js?v=2.232" defer></script>
-    <script src="scripts/simulator/main.js?v=2.232.ado1" defer></script>
+    <script src="scripts/simulator/main.js?v=2.232.ado2" defer></script>
     <script src="scripts/core/session-return.js?v=2.232.ado1" defer></script>
     <script src="scripts/ui/potato-portal.js?v=2.232" defer></script>
     <script src="scripts/auras/aura-video-player.js?v=2.232" defer></script>
@@ -2441,11 +2441,11 @@
                                 <caption>Concert aura odds</caption>
                                 <thead><tr><th scope="col">Song aura</th><th scope="col">Base odds</th><th scope="col">Concert+ odds</th></tr></thead>
                                 <tbody>
-                                    <tr><th scope="row"><a href="auras/usseewa/">Usseewa</a></th><td>1 in 43,000</td><td>1 in 21,500</td></tr>
-                                    <tr><th scope="row"><a href="auras/show/">Show</a></th><td>1 in 28,000</td><td>1 in 14,000</td></tr>
-                                    <tr><th scope="row"><a href="auras/odo/">Odo</a></th><td>1 in 24,000</td><td>1 in 12,000</td></tr>
-                                    <tr><th scope="row"><a href="auras/vivarium/">Vivarium</a></th><td>1 in 20,500</td><td>1 in 10,250</td></tr>
-                                    <tr><th scope="row"><a href="auras/monstruo/">Monstruo</a></th><td>1 in 19,000</td><td>1 in 9,500</td></tr>
+                                    <tr><th scope="row"><a href="auras/usseewa/" data-changelog-aura-sigil="Usseewa">Usseewa</a></th><td>1 in 43,000</td><td>1 in 21,500</td></tr>
+                                    <tr><th scope="row"><a href="auras/show/" data-changelog-aura-sigil="Show">Show</a></th><td>1 in 28,000</td><td>1 in 14,000</td></tr>
+                                    <tr><th scope="row"><a href="auras/odo/" data-changelog-aura-sigil="Odo">Odo</a></th><td>1 in 24,000</td><td>1 in 12,000</td></tr>
+                                    <tr><th scope="row"><a href="auras/vivarium/" data-changelog-aura-sigil="Vivarium">Vivarium</a></th><td>1 in 20,500</td><td>1 in 10,250</td></tr>
+                                    <tr><th scope="row"><a href="auras/monstruo/" data-changelog-aura-sigil="Monstruo">Monstruo</a></th><td>1 in 19,000</td><td>1 in 9,500</td></tr>
                                 </tbody>
                             </table>
                             <ul class="changelog-release-group__list">
@@ -2477,24 +2477,25 @@
                             <article class="changelog-subupdate-card">
                                 <header class="changelog-subupdate-card__header">
                                     <span class="changelog-subupdate-card__version">v2.232</span>
-                                    <span class="changelog-subupdate-card__title changelog-tab__subtitle">Concert controls and performance</span>
+                                    <span class="changelog-subupdate-card__title changelog-tab__subtitle"><span class="ado-event-title">Ado's TAKEOVER</span> Improvements and performance</span>
                                     <p class="changelog-subupdate-card__meta">Updated 2026/11/29</p>
                                 </header>
                                 <ul class="changelog-modal__list changelog-modal__list--sub">
-                                    <li>Choose time and runes while Ado's TAKEOVER locks the biome.</li>
-                                    <li>The Ado's TAKEOVER 2× luck buff starts off.</li>
+                                    <li>Choose time and runes while <span class="ado-event-title">Ado's TAKEOVER</span> locks the biome.</li>
+                                    <li>The <span class="ado-event-title">Ado's TAKEOVER</span> 2× luck buff starts off.</li>
                                     <li>The top bar compacts into a floating header with icon-only Help and Settings controls.</li>
                                     <li>Reduced simulator load times and sped up aura browsing and large roll calculations.</li>
+                                    <li>All five Ado concert auras now use their in-game title styling.</li>
                                 </ul>
                             </article>
                             <article class="changelog-subupdate-card">
                                 <header class="changelog-subupdate-card__header">
                                     <span class="changelog-subupdate-card__version">v2.231</span>
-                                    <span class="changelog-subupdate-card__title changelog-tab__subtitle"><strong class="sigil-outline-ado">Ado's TAKEOVER</strong> cutscenes</span>
+                                    <span class="changelog-subupdate-card__title changelog-tab__subtitle"><span class="ado-event-title">Ado's TAKEOVER</span> cutscenes</span>
                                     <p class="changelog-subupdate-card__meta">Updated 2026/11/28</p>
                                 </header>
                                 <ul class="changelog-modal__list changelog-modal__list--sub">
-                                    <li>Added cutscenes for all 5 exclusive <strong class="sigil-outline-ado">Ado's TAKEOVER</strong> auras.</li>
+                                    <li>Added cutscenes for all 5 exclusive <span class="ado-event-title">Ado's TAKEOVER</span> auras.</li>
                                 </ul>
                             </article>
                         </div>
@@ -4810,7 +4811,7 @@
         </div>
     </section>
     <aside class="ado-decoration" id="ado-decoration" aria-label="Sol's RNG and Ado collaboration">
-        <a class="ado-decoration__link" id="ado-collab-link" href="https://www.universal-music.co.jp/ado/sols-rng/#sols-rng-eng" aria-label="Meet Ado — visit the official collaboration website in a new tab" target="_blank" rel="noopener">
+        <a class="ado-decoration__link" id="ado-collab-link" href="https://www.youtube.com/@Ado1024" aria-label="Meet Ado — visit the official collaboration website in a new tab" target="_blank" rel="noopener">
             <span class="ado-decoration__portrait"><img src="files/images/events/ado/ado-portrait.jpg" width="570" height="700" alt="Ado's official illustrated portrait" decoding="async" loading="lazy"></span>
             <span class="ado-decoration__caption"><strong>Sol's RNG × Ado</strong><small>Meet Ado ↗</small></span>
         </a>

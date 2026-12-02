@@ -11,3 +11,12 @@
 @import url('https://fonts.cdnfonts.com/css/accanthis-adf-std');
 
 @import url('https://fonts.googleapis.com/css2?family=Alexandria&family=Jua&family=Encode+Sans+Semi+Expanded&family=Orbitron&family=Noto+Sans&family=Amethysta&family=Noto+Sans+SC&family=Comme&family=Sunflower:wght@300;500;700&family=Alumni+Sans+Pinstripe&family=Reem+Kufi+Fun&family=Source+Sans+Pro&display=swap');
+
+@font-face {
+    font-family: 'Noto Serif JP';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../../files/fonts/noto-serif-jp/ado-titles.woff2') format('woff2');
+    unicode-range: U+3099, U+30A6, U+30CF-30D0, U+30D2-30D3, U+30E0, U+30EA, U+30F4, U+8E0A;
+}

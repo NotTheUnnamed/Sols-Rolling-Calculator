@@ -997,7 +997,10 @@ function syncAdoSongPresentation(song, denominator, vipOdds) {
     const icon = document.getElementById('ado-radio-aura-icon');
     icon.hidden = !song;
     if (song) icon.src = `files/images/icons/buffs/${song.icon}`;
-    document.getElementById('ado-radio-aura-name').textContent = song?.title ?? 'No active aura';
+    const auraName = document.getElementById('ado-radio-aura-name');
+    const titleMarkup = song && WikiTitles.aura(song.title, '', 'sigil-outline-ado');
+    if (titleMarkup) auraName.innerHTML = titleMarkup;
+    else auraName.textContent = song?.title ?? 'No active aura';
     document.getElementById('ado-radio-aura-hint').hidden = Boolean(song);
     document.getElementById('ado-radio-aura-odds').hidden = !song;
     document.getElementById('ado-radio-aura-odds-label').textContent = vipOdds ? 'Concert+ odds' : 'Fixed odds';
@@ -11109,6 +11112,11 @@ function initializeCreditsDirectory() {
         if (heading) heading.prepend(kind);
         else item.prepend(kind);
     });
+
+    for (const { title } of EventData.ado26.concertSongs) {
+        const label = credits.querySelector(`[data-changelog-aura-sigil="${CSS.escape(title)}"]`);
+        if (label) initializeChangelogAuraSigils(label);
+    }
 
     const applyCreditsFilter = () => {
         const query = searchInput.value.trim().toLocaleLowerCase();
