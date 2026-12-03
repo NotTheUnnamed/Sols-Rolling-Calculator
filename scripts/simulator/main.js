@@ -9759,7 +9759,7 @@ function enforceBiomeEventRestrictions() {
 
     const currentValue = biomeSelector.value;
     const adoEnabled = enabledEvents.has('ado26');
-    const adoWinter = EventControls.hasAdoWinterPair(enabledEvents);
+    biomeSelector.disabled = adoEnabled;
     let resetToDefault = false;
 
     Array.from(biomeSelector.options).forEach(option => {
@@ -9792,7 +9792,7 @@ function enforceBiomeEventRestrictions() {
             }
         }
 
-        if (adoEnabled && !['normal', 'day', 'night'].includes(option.value) && !(adoWinter && option.value === 'snowy')) {
+        if (adoEnabled && option.value !== 'day' && option.value !== 'night') {
             disabled = true;
             title = "Unavailable during Ado's TAKEOVER.";
         }
@@ -11893,6 +11893,7 @@ function initializeSingleSelectControl(selectId) {
         };
 
         button.addEventListener('click', () => {
+            if (select.disabled) return;
             if (option.disabled) {
                 showConditionOverlay();
                 return;
@@ -11964,14 +11965,15 @@ function initializeSingleSelectControl(selectId) {
             button.setAttribute('aria-selected', isActive ? 'true' : 'false');
             const conditionMessage = option.dataset.conditionMessage
                 || (isBiomeSelect && option.disabled ? EVENT_BIOME_CONDITION_MESSAGES[option.value] : '');
-            const hasConditionHelp = !!conditionMessage;
+            const hasConditionHelp = !select.disabled && Boolean(conditionMessage);
+            const unavailable = select.disabled || option.disabled;
 
             button.classList.toggle('interface-select__option-button--active', isActive);
-            button.classList.toggle('interface-select__option-button--disabled', option.disabled);
+            button.classList.toggle('interface-select__option-button--disabled', unavailable);
             button.classList.toggle('interface-select__option-button--condition', hasConditionHelp);
-            button.disabled = !!option.disabled && !hasConditionHelp;
+            button.disabled = unavailable && !hasConditionHelp;
 
-            if (option.disabled) {
+            if (unavailable) {
                 button.setAttribute('aria-disabled', 'true');
             } else {
                 button.removeAttribute('aria-disabled');
@@ -12024,7 +12026,7 @@ function collectBiomeSelectionState() {
     const otherSelect = document.getElementById(BIOME_OTHER_SELECT_ID);
     const timeSelect = document.getElementById(BIOME_TIME_SELECT_ID);
 
-    const primaryBiome = primarySelect ? (primarySelect.value || 'normal') : 'normal';
+    const primaryBiome = primarySelect?.disabled ? 'normal' : primarySelect?.value || 'normal';
     const runeValue = otherSelect ? (otherSelect.value || 'none') : 'none';
     const timeBiome = primaryBiome === 'radiantForest' ? 'night' : timeSelect ? (timeSelect.value || 'none') : 'none';
 
@@ -12166,9 +12168,7 @@ function updateBiomeControlConstraints({ source = null, triggerSync = true } = {
     let otherChanged = false;
     let timeChanged = false;
     const adoEnabled = enabledEvents.has('ado26');
-    const adoWinter = EventControls.hasAdoWinterPair(enabledEvents);
-    const locksPrimaryBiome = adoEnabled && !adoWinter;
-    if (locksPrimaryBiome && primarySelect.value !== 'normal') {
+    if (adoEnabled && primarySelect.value !== 'normal') {
         primarySelect.value = 'normal';
         primaryChanged = true;
     }
@@ -12176,17 +12176,13 @@ function updateBiomeControlConstraints({ source = null, triggerSync = true } = {
         timeSelect.value = 'day';
         timeChanged = true;
     }
-    const adoBiomeNote = document.getElementById('ado-biome-lock-note');
-    adoBiomeNote.hidden = !adoEnabled;
-    adoBiomeNote.textContent = adoWinter
-        ? "Choose Normal or Snowy during Ado's TAKEOVER and Winter Event 2027."
-        : "Ado's TAKEOVER locks the biome. You can still choose time and runes.";
-    primarySelect.disabled = locksPrimaryBiome;
+    document.getElementById('ado-biome-lock-note').hidden = !adoEnabled;
+    primarySelect.disabled = adoEnabled;
     const biomeMenu = primarySelect.nextElementSibling;
-    biomeMenu.inert = locksPrimaryBiome;
-    if (locksPrimaryBiome) biomeMenu.open = false;
+    biomeMenu.inert = adoEnabled;
+    if (adoEnabled) biomeMenu.open = false;
     document.getElementById('dev-biomes-toggle').disabled = adoEnabled;
-    document.querySelectorAll('#environment-shortcuts > button').forEach(button => {
+    document.querySelectorAll('#environment-shortcuts button').forEach(button => {
         button.disabled = adoEnabled;
     });
 
@@ -12288,7 +12284,7 @@ function updateBiomeControlConstraints({ source = null, triggerSync = true } = {
         }
     });
 
-    if (primarySelect.options[primarySelect.selectedIndex]?.disabled) {
+    if (!adoEnabled && primarySelect.options[primarySelect.selectedIndex]?.disabled) {
         const fallback = findFirstEnabledOption(primarySelect, option => !option.disabled);
         if (fallback) {
             primarySelect.value = fallback.value;
@@ -12460,7 +12456,7 @@ function setupBiomeControlDependencies() {
 
 function setPrimaryBiomeSelection(value) {
     const select = document.getElementById(BIOME_PRIMARY_SELECT_ID);
-    if (!select) {
+    if (!select || select.disabled) {
         return;
     }
     if (!Array.from(select.options).some(option => option.value === value)) {
@@ -13270,9 +13266,51 @@ let rollFeedVisibilityObserver = null;
 let observedRollFeedEntries = new WeakSet();
 let liveRollFeed = null;
 const LIVE_ROLL_FEED_PAGE_SIZE = 100;
+const ADO_TAKEOVER_AURA_NAMES = new Set(EventData.ado26.auras.map(aura => aura.name));
 
-function createLiveRollFeed(onNavigate) {
+function prioritizeAdoRollFeedEntries(entries, getName = entry => entry.auraName) {
+    const adoEntries = entries.filter(entry => ADO_TAKEOVER_AURA_NAMES.has(getName(entry)));
+    if (!adoEntries.length) return entries;
+    return [...adoEntries, ...entries.filter(entry => !ADO_TAKEOVER_AURA_NAMES.has(getName(entry)))];
+}
+
+function renderAdoRollFeedHighlights(root, counts, biome) {
+    const existing = root.querySelector(':scope > .live-roll-feed__ado');
+    const entries = [];
+    for (const name of ADO_TAKEOVER_AURA_NAMES) {
+        const count = counts.get(name);
+        const aura = AURA_BY_NAME.get(name);
+        if (!count || !aura || shouldHideAuraFromRollFeed(aura, biome)) continue;
+        const entry = document.createElement('span');
+        entry.className = 'roll-feed__result-entry';
+        entry.dataset.rollFeedEntry = '';
+        entry.dataset.auraTier = resolveAuraDisplayTierKey(aura, biome);
+        entry.dataset.auraName = encodeURIComponent(name);
+        entry.innerHTML = formatRollFeedAuraNameMarkup(aura, undefined, biome)
+            + `<span class="aura-count sigil-outline-ado"> | Times Rolled: ${formatWithCommas(count)}</span>`;
+        entries.push(entry);
+    }
+    existing?.querySelectorAll('[data-roll-feed-entry]').forEach(entry => rollFeedVisibilityObserver?.unobserve(entry));
+    if (!entries.length) {
+        existing?.remove();
+        return;
+    }
+
+    const highlights = existing || document.createElement('div');
+    highlights.className = 'live-roll-feed__ado';
+    highlights.setAttribute('aria-live', 'off');
+    const heading = document.createElement('h3');
+    heading.className = 'ado-event-title';
+    heading.textContent = `${EventData.ado26.label} rolls`;
+    highlights.replaceChildren(heading, ...entries);
+    if (!existing) root.prepend(highlights);
+    applyRollFeedSearchFilter(highlights);
+    observeRollFeedEntries(highlights);
+}
+
+function createLiveRollFeed(onNavigate, biome) {
     const records = [];
+    const adoCounts = new Map();
     let ordered = records;
     let matches = records;
     let query = getRollFeedSearchQuery();
@@ -13434,10 +13472,17 @@ function createLiveRollFeed(onNavigate) {
         followLatest,
         append(entries) {
             const previousLength = matches.length;
+            let adoRollAdded = false;
             for (const record of entries) {
                 records.push(record);
                 if (query && record.presentation.searchText.includes(query)) matches.push(record);
+                const { auraName } = record.presentation;
+                if (ADO_TAKEOVER_AURA_NAMES.has(auraName)) {
+                    adoCounts.set(auraName, (adoCounts.get(auraName) || 0) + 1);
+                    adoRollAdded = true;
+                }
             }
+            if (adoRollAdded) renderAdoRollFeedHighlights(feedContainer, adoCounts, biome);
             if (matches.length !== previousLength && (following || previousLength < start + LIVE_ROLL_FEED_PAGE_SIZE)) {
                 render();
                 scheduleFollowScroll();
@@ -13450,6 +13495,7 @@ function createLiveRollFeed(onNavigate) {
             if (nextQuery === query) return;
             query = nextQuery;
             matches = query ? ordered.filter(record => record.presentation.searchText.includes(query)) : ordered;
+            applyRollFeedSearchFilter(feedContainer.querySelector(':scope > .live-roll-feed__ado'));
             start = 0;
             render();
             feedContainer.scrollTop = following ? feedContainer.scrollHeight : 0;
@@ -13459,7 +13505,7 @@ function createLiveRollFeed(onNavigate) {
             sortMode = mode;
             latest.textContent = mode === ROLL_FEED_SORT_MODE.RECENT ? 'Latest' : 'Last';
             const sortable = records.map(record => ({ ...record.presentation, originalOrder: record.originalOrder, record }));
-            ordered = sortRollFeedEntries(sortable, mode).map(item => item.record);
+            ordered = sortRollFeedEntries(sortable, mode, { prioritizeAdo: false }).map(item => item.record);
             matches = query ? ordered.filter(record => record.presentation.searchText.includes(query)) : ordered;
             following = false;
             start = 0;
@@ -13488,6 +13534,7 @@ function createLiveRollFeed(onNavigate) {
             mounted.clear();
             records.length = 0;
             ordered = matches = records;
+            feedContainer.querySelector(':scope > .live-roll-feed__ado')?.remove();
             list.remove();
         }
     };
@@ -13579,6 +13626,10 @@ function applyRollFeedSearchFilter(root = feedContainer) {
         }
         entry.hidden = !searchableText.includes(query);
     });
+    const highlights = root.matches?.('.live-roll-feed__ado')
+        ? root
+        : root.querySelector('.live-roll-feed__ado');
+    if (highlights) highlights.hidden = !highlights.querySelector('[data-roll-feed-entry]:not([hidden])');
     const resultsList = root.querySelector('.roll-feed__results-list');
     syncAuraTierSeparators(resultsList, '[data-roll-feed-entry]', isRarityFeedSort(rollFeedSortMode));
 }
@@ -13723,19 +13774,24 @@ function isRarityFeedSort(mode) {
     return mode === ROLL_FEED_SORT_MODE.RARITY || mode === ROLL_FEED_SORT_MODE.RARITY_ASCENDING;
 }
 
-function sortRollFeedEntries(records, mode) {
+function sortRollFeedEntries(records, mode, { prioritizeAdo = true } = {}) {
     const tomorrow = records.filter(record => record.auraName === RADIANT_REWARD_AURA_NAME);
-    if (tomorrow.length) return [...tomorrow, ...sortRollFeedEntries(records.filter(record => record.auraName !== RADIANT_REWARD_AURA_NAME), mode)];
+    if (tomorrow.length) {
+        const remaining = records.filter(record => record.auraName !== RADIANT_REWARD_AURA_NAME);
+        return [...tomorrow, ...sortRollFeedEntries(remaining, mode, { prioritizeAdo })];
+    }
+    let ordered;
     if (isRarityFeedSort(mode)) {
-        const ordered = sortEntriesInUnnamedResultOrder(records);
-        return mode === ROLL_FEED_SORT_MODE.RARITY_ASCENDING ? ordered.reverse() : ordered;
-    }
-    if (mode === ROLL_FEED_SORT_MODE.ALPHABETICAL || mode === ROLL_FEED_SORT_MODE.ALPHABETICAL_DESCENDING) {
+        ordered = sortEntriesInUnnamedResultOrder(records);
+        if (mode === ROLL_FEED_SORT_MODE.RARITY_ASCENDING) ordered.reverse();
+    } else if (mode === ROLL_FEED_SORT_MODE.ALPHABETICAL || mode === ROLL_FEED_SORT_MODE.ALPHABETICAL_DESCENDING) {
         const direction = mode === ROLL_FEED_SORT_MODE.ALPHABETICAL_DESCENDING ? -1 : 1;
-        return [...records].sort((a, b) => direction * rollFeedAlphabeticalCollator.compare(a.alphabeticalName, b.alphabeticalName)
+        ordered = [...records].sort((a, b) => direction * rollFeedAlphabeticalCollator.compare(a.alphabeticalName, b.alphabeticalName)
             || a.originalOrder - b.originalOrder);
+    } else {
+        ordered = [...records].sort((a, b) => a.originalOrder - b.originalOrder);
     }
-    return [...records].sort((a, b) => a.originalOrder - b.originalOrder);
+    return prioritizeAdo ? prioritizeAdoRollFeedEntries(ordered) : ordered;
 }
 
 function syncRollFeedSortControl() {
@@ -13804,7 +13860,7 @@ function applyRollFeedSort(mode = rollFeedSortMode) {
         };
     });
 
-    const orderedRecords = sortRollFeedEntries(entryRecords, normalizedMode);
+    const orderedRecords = sortRollFeedEntries(entryRecords, normalizedMode, { prioritizeAdo: !liveEntries.length });
 
     const fragment = document.createDocumentFragment();
     orderedRecords.forEach(record => fragment.appendChild(record.element));
@@ -15062,7 +15118,7 @@ function startRollSimulation(options = {}) {
         const shareRecords = resultCollections.flatMap(collection => collection.shareRecords);
         const shareVisualRecords = resultCollections.flatMap(collection => collection.shareVisualRecords);
         if (!solsLikeRun) {
-            const unnamedResultEntries = feedRecords.map((record, index) => {
+            const unnamedResultEntries = prioritizeAdoRollFeedEntries(feedRecords).map((record, index) => {
                 const encodedAuraName = encodeURIComponent(record.auraName);
                 const encodedAlphabeticalName = encodeURIComponent(record.alphabeticalName);
                 return `<span class="roll-feed__result-entry" data-roll-feed-entry data-aura-tier="${record.tierKey}" data-result-order="${index}" data-aura-name="${encodedAuraName}" data-aura-sort-name="${encodedAlphabeticalName}" data-aura-priority="${record.priority}">${record.markup}</span>`;
@@ -15221,7 +15277,7 @@ function startRollSimulation(options = {}) {
             followRollFeedButton.hidden = !simulationActive || liveRunStopped || liveRollFeed.following;
         };
 
-        liveRollFeed = createLiveRollFeed(syncLiveFeedFollowControl);
+        liveRollFeed = createLiveRollFeed(syncLiveFeedFollowControl, biome);
         cleanupLiveFeedFollowControl = () => {
             if (followRollFeedButton) {
                 followRollFeedButton.hidden = true;

@@ -233,14 +233,27 @@
                 if (aura) auraWinCounts[aura.index] = Math.floor(finite(entry[1], 0, 1e12));
             }
             const feed = document.getElementById('simulation-feed');
+            const biome = collectBiomeSelectionState().canonicalBiome;
             feed.replaceChildren(safeMarkup(snapshot.results?.html).content);
-            restoreAuraArtwork(feed, collectBiomeSelectionState().canonicalBiome);
+            restoreAuraArtwork(feed, biome);
             if (!feed.textContent.trim() && auraWinCounts.some(count => count > 0)) {
-                const biome = collectBiomeSelectionState().canonicalBiome;
                 const entries = buildResultEntries(AURA_REGISTRY, biome, new Map(), currentLuck,
                     { allowTrueChance: false, winCounts: auraWinCounts });
-                feed.append(safeMarkup(entries.feedRecords.map(record => record.markup).join('<br>')).content);
+                const ordered = prioritizeAdoRollFeedEntries(entries.feedRecords);
+                feed.append(safeMarkup(ordered.map(record => record.markup).join('<br>')).content);
             }
+            if (feed.querySelector('.live-roll-feed__window')) {
+                const adoCounts = new Map([...ADO_TAKEOVER_AURA_NAMES].map(name => [name, readAuraWinCount(AURA_BY_NAME.get(name))]));
+                renderAdoRollFeedHighlights(feed, adoCounts, biome);
+            } else {
+                const resultsList = feed.querySelector('.roll-feed__results-list');
+                if (resultsList) {
+                    const entries = [...resultsList.querySelectorAll(':scope > [data-roll-feed-entry]')];
+                    const ordered = prioritizeAdoRollFeedEntries(entries, entry => decodeRollFeedSortValue(entry.dataset.auraName));
+                    if (ordered !== entries) resultsList.append(...ordered);
+                }
+            }
+            applyRollFeedSearchFilter(feed);
             if (snapshot.run?.active) {
                 const status = document.createElement('p');
                 status.className = 'live-roll-feed__status';

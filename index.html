@@ -165,7 +165,7 @@
     <link rel="stylesheet" href="styles/events/events.css?v=2.235.snow3">
     <link rel="stylesheet" href="styles/events/ado-collab.css?v=2.235">
     <link rel="stylesheet" href="styles/events/ado-labels.css?v=2.235">
-    <link rel="stylesheet" href="styles/events/ado-theme.css?v=2.235">
+    <link rel="stylesheet" href="styles/events/ado-theme.css?v=2.235.ado4">
     <link rel="stylesheet" href="styles/components/result-summary.css?v=2.235">
     <script src="scripts/core/utils.js?v=2.235" defer></script>
     <script src="scripts/core/runtime.js?v=2.235" defer></script>
@@ -189,8 +189,8 @@
     <script src="scripts/auras/aura-title-layout.js?v=2.235" defer></script>
     <script src="scripts/ui/biome-background.js?v=2.235" defer></script>
     <script src="scripts/ui/result-summary.js?v=2.235" defer></script>
-    <script src="scripts/simulator/main.js?v=2.235.snow2" defer></script>
-    <script src="scripts/core/session-return.js?v=2.235.ado1" defer></script>
+    <script src="scripts/simulator/main.js?v=2.235.ado4" defer></script>
+    <script src="scripts/core/session-return.js?v=2.235.ado4" defer></script>
     <script src="scripts/ui/potato-portal.js?v=2.235" defer></script>
     <script src="scripts/auras/aura-video-player.js?v=2.235" defer></script>
     <script src="scripts/auras/aura-directory-preferences.js?v=2.235" defer></script>
@@ -1140,7 +1140,7 @@
                                 <span>Set the biome, rune modifier, time of day, and active events.</span>
                             </span>
                         </header>
-                    <p id="ado-biome-lock-note" class="ado-biome-lock-note sigil-outline-ado" hidden></p>
+                    <p id="ado-biome-lock-note" class="ado-biome-lock-note sigil-outline-ado" hidden>Biome selection is locked during Ado's TAKEOVER.</p>
                     <div class="biome-selector-row">
                         <label class="form-field form-field--select" for="biome-primary-dropdown">
                             <span class="form-field__label">Biome/Dimension</span>
@@ -1178,10 +1178,7 @@
                                     <summary class="form-field__input interface-select__summary" role="button" aria-haspopup="listbox" aria-expanded="false">Normal</summary>
                                     <div class="interface-select__menu" role="listbox"></div>
                                 </details>
-                                <span id="ado-biome-readout" class="ado-biome-readout form-field__input" hidden>
-                                    <span class="ado-biome-readout__label">Concert biome</span>
-                                    <span class="ado-concert-biome" lang="ja" data-ado-biome-name></span>
-                                </span>
+                                <span id="ado-biome-readout" class="ado-biome-readout form-field__input" hidden><span class="ado-concert-biome" lang="ja" data-ado-biome-name></span></span>
                             </span>
                         </label>
                         <label class="form-field form-field--select" for="biome-other-dropdown">
@@ -2421,6 +2418,8 @@
                         <li class="changelog-release-group">
                             <h3 class="largeClass"><span class="ado-event-title">Ado's TAKEOVER</span> meets Winter</h3>
                             <p>Since winter has arrived with Ado still around, players can enjoy the festive atmosphere and new content with both winter and Ado's event ative!.</p>
+                            <p>Biome selection stays locked whenever Ado's TAKEOVER is enabled.</p>
+                            <p>Rolled Ado auras appear first in grouped results and above the live roll history.</p>
                         </li>
                         <li class="changelog-release-group">
                             <h3 class="largeClass">Snow bursts on clicks and taps</h3>
