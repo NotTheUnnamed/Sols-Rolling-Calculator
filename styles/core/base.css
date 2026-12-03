@@ -2193,7 +2193,9 @@ body.biome--glitch .heart-particle__icon {
 .snow-particle__icon {
     display: block;
     color: #cdeeff;
+    font-family: 'Segoe UI Symbol', 'Apple Symbols', sans-serif;
     font-size: calc(12px * var(--size, 1));
+    line-height: 1;
     filter: drop-shadow(0 0 7px rgba(163, 223, 255, var(--glow-strength, 0.4)));
     animation: snow-twinkle 2.8s ease-in-out infinite;
     transform-origin: center;

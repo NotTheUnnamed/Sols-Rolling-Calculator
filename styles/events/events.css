@@ -19,6 +19,99 @@
 .event-picker__option:focus-within { outline: 2px solid #ffb451; outline-offset: -2px; }
 .event-picker__empty { color: #b3c4d1; font-size: .8rem; padding: 12px 8px; }
 .event-picker__panel [hidden], .event-picker__reset[hidden] { display: none !important; }
+
+body.theme-event-winter-2027:not(.biome--glitch) .interface-backdrop__veil {
+    background:
+        radial-gradient(ellipse at 50% -12%, #b6ecff4d, transparent 58%),
+        linear-gradient(155deg, #297ea840, #07152d8c 78%);
+}
+
+body.theme-event-winter-2027.theme-event-ado {
+    --accent: #abdfff;
+    --accent-strong: #edfaff;
+    --accent-rgb: 171 223 255;
+    --surface-border: #9fd5ff70;
+}
+
+body.theme-event-winter-2027.theme-event-ado .interface-backdrop__veil {
+    background:
+        radial-gradient(ellipse at 16% 0%, #9edbff3b, transparent 54%),
+        radial-gradient(ellipse at 94% 10%, #5f3aff2f, transparent 42%),
+        linear-gradient(135deg, #08172826, #02051866);
+}
+
+.theme-event-winter-2027.theme-event-ado .ado-theme-banner {
+    border-color: #a0d7ff6b;
+    border-left-color: #cbf0ff;
+}
+
+body.theme-event-winter-2027 .event-picker__option input { accent-color: #9bdaff; }
+body.theme-event-winter-2027 .event-picker__option:focus-within { outline-color: #b5e4ff; }
+.theme-event-winter-2027 .snow-particle:nth-child(3n) .snow-particle__icon {
+    color: #effaff;
+    font-size: calc(8px * var(--size, 1));
+}
+
+.snow-click-burst {
+    position: fixed;
+    z-index: 11001;
+    pointer-events: none;
+    user-select: none;
+}
+
+.snow-click-burst__flake {
+    position: absolute;
+    width: calc(var(--burst-size) * .8);
+    height: calc(var(--burst-size) * .8);
+    background: url('../../files/images/events/winter/snowflake.svg') center / contain no-repeat;
+    filter: drop-shadow(0 0 2px #7dcaff90);
+    animation: snow-click-burst var(--burst-duration) linear both;
+}
+
+@keyframes snow-click-burst {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) rotate(0deg) scale(.65);
+        animation-timing-function: cubic-bezier(.14, .73, .3, 1);
+    }
+    14% {
+        opacity: 1;
+        transform: translate(calc(-50% + var(--burst-x)), calc(-50% + var(--burst-y)))
+            rotate(calc(var(--burst-spin) * .4));
+    }
+    53% {
+        opacity: .72;
+        transform: translate(
+            calc(-50% + var(--burst-x) + var(--fall-drift)),
+            calc(-50% + var(--burst-y) + var(--fall-distance) * .4)
+        ) rotate(calc(var(--burst-spin) * .75));
+    }
+    to {
+        opacity: 0;
+        transform: translate(
+            calc(-50% + var(--burst-x) + var(--fall-drift) * .35),
+            calc(-50% + var(--burst-y) + var(--fall-distance))
+        ) rotate(var(--burst-spin));
+    }
+}
+
+.changelog-winter27 .changelog-modal__title { color: #d9f4ff; }
+.changelog-winter27__hero {
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 3vw, 22px);
+    margin: 8px 0 18px;
+    padding: clamp(14px, 3vw, 24px);
+    border: 1px solid #a5e0ff55;
+    background: radial-gradient(ellipse at 0% 20%, #5eb5e33c, transparent 63%), linear-gradient(140deg, #132a44, #0b1829);
+}
+
+.changelog-winter27__hero img { flex: 0 0 auto; width: clamp(36px, 6vw, 56px); height: auto; }
+.changelog-winter27__hero p { margin: 0; color: #d6e9f6; }
+.changelog-winter27 .changelog-release-group { border-color: #94ddff44; }
+.changelog-winter27 .changelog-release-group h3 { margin-top: 0; }
+.changelog-winter27 .changelog-release-group p { margin: 0; }
+
 .changelog-halloween26__hero { display: flex; align-items: center; gap: 24px; margin: 6px 0 22px; padding: 24px; border: 1px solid #8c5d3d80; background: radial-gradient(ellipse at 15% 85%, #ae4e2338, transparent 70%), linear-gradient(135deg, #261b2f, #0d1a27); }
 .changelog-halloween26__hero img { width: 120px; height: auto; filter: drop-shadow(0 8px 20px #f49a3333); }
 .changelog-halloween26__hero > span { display: flex; flex-direction: column; gap: 10px; color: #c7d3dd; font-size: .8rem; }

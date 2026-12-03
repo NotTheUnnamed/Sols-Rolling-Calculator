@@ -4217,6 +4217,7 @@ const snowEffectState = {
     requested: false,
     mode: 'none'
 };
+const snowClickBursts = new Set();
 
 const HALLOWEEN_LIGHT_COLORS = Object.freeze([
     '255 151 57',
@@ -4272,11 +4273,11 @@ function createParticleNode(mode) {
     const opacity = randomDecimalBetween(isSnow ? 0.5 : 0.44, isSnow ? 0.92 : 0.88);
     const drift = randomDecimalBetween(-32, 32);
     const duration = randomDecimalBetween(isSnow ? 9 : 8, isSnow ? 17 : 16);
-    const delay = randomDecimalBetween(0, 20);
+    const delay = randomDecimalBetween(0, isSnow ? duration : 20);
     const x = randomDecimalBetween(0, 100);
     const swayDistance = randomDecimalBetween(isSnow ? 6 : 8, isSnow ? 18 : 24);
     const swayDuration = randomDecimalBetween(isSnow ? 4.8 : 3.8, isSnow ? 8.4 : 7.4);
-    const popHeight = randomDecimalBetween(42, 142);
+    const popHeight = randomDecimalBetween(isSnow ? 5 : 42, isSnow ? 26 : 142);
     const glow = randomDecimalBetween(isSnow ? 0.24 : 0.42, isSnow ? 0.6 : 0.8);
 
     particle.style.setProperty('--size', size.toFixed(2));
@@ -4293,15 +4294,64 @@ function createParticleNode(mode) {
     const sway = document.createElement('span');
     sway.className = isSnow ? 'snow-particle__sway' : 'heart-particle__sway';
 
-    const icon = document.createElement('i');
+    const icon = document.createElement(isSnow ? 'span' : 'i');
     icon.className = isSnow
-        ? 'fa-solid fa-snowflake snow-particle__icon'
+        ? 'snow-particle__icon'
         : 'fa-solid fa-heart heart-particle__icon';
+    if (isSnow) icon.textContent = '❄︎';
     icon.setAttribute('aria-hidden', 'true');
 
     sway.appendChild(icon);
     particle.appendChild(sway);
     return particle;
+}
+
+function snowClickEffectsEnabled() {
+    return snowEffectState.mode === 'snow' && !appState.reduceMotion
+        && !appState.qualityPreferences?.removeParticles && !appState.qualityPreferences?.disableUiAnimations;
+}
+
+function spawnSnowClickBurst(event) {
+    if (event.button !== 0 || event.detail === 0 || !event.isTrusted || !snowClickEffectsEnabled()) return;
+
+    if (snowClickBursts.size >= 6) {
+        const oldestBurst = snowClickBursts.values().next().value;
+        oldestBurst.remove();
+        snowClickBursts.delete(oldestBurst);
+    }
+
+    const burst = document.createElement('span');
+    burst.className = 'snow-click-burst';
+    burst.setAttribute('aria-hidden', 'true');
+    burst.style.left = `${event.clientX}px`;
+    burst.style.top = `${event.clientY}px`;
+
+    const flakeCount = 8;
+    let longestDuration = 0;
+    for (let index = 0; index < flakeCount; index++) {
+        const flake = document.createElement('span');
+        const angle = (index + randomDecimalBetween(-0.25, 0.25)) * 2 * Math.PI / flakeCount;
+        const distance = randomDecimalBetween(22, 42);
+        const duration = Math.round(randomDecimalBetween(1360, 1760));
+        flake.className = 'snow-click-burst__flake';
+        flake.style.setProperty('--burst-x', `${(Math.cos(angle) * distance).toFixed(1)}px`);
+        flake.style.setProperty('--burst-y', `${(Math.sin(angle) * distance).toFixed(1)}px`);
+        flake.style.setProperty('--burst-spin', `${randomDecimalBetween(-58, 58).toFixed(0)}deg`);
+        flake.style.setProperty('--burst-size', `${randomDecimalBetween(11, 18).toFixed(0)}px`);
+        flake.style.setProperty('--fall-distance', `${randomDecimalBetween(44, 68).toFixed(1)}px`);
+        flake.style.setProperty('--fall-drift', `${randomDecimalBetween(-12, 12).toFixed(1)}px`);
+        flake.style.setProperty('--burst-duration', `${duration}ms`);
+        longestDuration = Math.max(longestDuration, duration);
+        burst.append(flake);
+    }
+
+    const surface = event.target.closest?.('dialog[open]') || document.body;
+    surface.append(burst);
+    snowClickBursts.add(burst);
+    setTimeout(() => {
+        snowClickBursts.delete(burst);
+        burst.remove();
+    }, longestDuration + 80);
 }
 
 function clearSnowField() {
@@ -4343,6 +4393,10 @@ function renderSnowField() {
 }
 
 function syncSnowEffect() {
+    if (!snowClickEffectsEnabled()) {
+        for (const burst of snowClickBursts) burst.remove();
+        snowClickBursts.clear();
+    }
     if (!snowEffectState.requested || snowEffectState.mode === 'none' || appState.reduceMotion || appState.qualityPreferences?.removeParticles) {
         clearSnowField();
         return;
@@ -4353,6 +4407,7 @@ function syncSnowEffect() {
 
 function startSnowEffect() {
     snowEffectState.requested = true;
+    if (!MINIMAL_SIMULATOR) document.addEventListener('click', spawnSnowClickBurst, { capture: true, passive: true });
     syncSnowEffect();
 }
 
@@ -9365,7 +9420,7 @@ function resolveEventThemeVariant() {
 }
 
 function resolveParticleMode() {
-    if (hasAnyEnabledEvent(ADO_EVENT_IDS)) return 'none';
+    if (EventControls.hasAdoWinterPair(enabledEvents)) return 'snow';
     if (hasCombinedEventsEnabled()) return 'none';
     if (hasAnyEnabledEvent(VALENTINE_EVENT_IDS)) return 'hearts';
     if (hasAnyEnabledEvent(WINTER_EVENT_IDS)) return 'snow';
@@ -9388,6 +9443,7 @@ function syncEventVisualPresentation() {
     pageBody.classList.toggle('theme-event-ado', variant === 'ado');
 
     snowEffectState.mode = resolveParticleMode();
+    pageBody.classList.toggle('theme-event-winter-2027', snowEffectState.mode === 'snow' && enabledEvents.has('winter27'));
     syncSnowEffect();
     syncAprilFoolsCopy(variant === 'april-fools');
     const selection = collectBiomeSelectionState();
@@ -9703,6 +9759,7 @@ function enforceBiomeEventRestrictions() {
 
     const currentValue = biomeSelector.value;
     const adoEnabled = enabledEvents.has('ado26');
+    const adoWinter = EventControls.hasAdoWinterPair(enabledEvents);
     let resetToDefault = false;
 
     Array.from(biomeSelector.options).forEach(option => {
@@ -9735,7 +9792,7 @@ function enforceBiomeEventRestrictions() {
             }
         }
 
-        if (adoEnabled && !['normal', 'day', 'night'].includes(option.value)) {
+        if (adoEnabled && !['normal', 'day', 'night'].includes(option.value) && !(adoWinter && option.value === 'snowy')) {
             disabled = true;
             title = "Unavailable during Ado's TAKEOVER.";
         }
@@ -12109,7 +12166,9 @@ function updateBiomeControlConstraints({ source = null, triggerSync = true } = {
     let otherChanged = false;
     let timeChanged = false;
     const adoEnabled = enabledEvents.has('ado26');
-    if (adoEnabled && primarySelect.value !== 'normal') {
+    const adoWinter = EventControls.hasAdoWinterPair(enabledEvents);
+    const locksPrimaryBiome = adoEnabled && !adoWinter;
+    if (locksPrimaryBiome && primarySelect.value !== 'normal') {
         primarySelect.value = 'normal';
         primaryChanged = true;
     }
@@ -12117,11 +12176,15 @@ function updateBiomeControlConstraints({ source = null, triggerSync = true } = {
         timeSelect.value = 'day';
         timeChanged = true;
     }
-    document.getElementById('ado-biome-lock-note').hidden = !adoEnabled;
-    primarySelect.disabled = adoEnabled;
+    const adoBiomeNote = document.getElementById('ado-biome-lock-note');
+    adoBiomeNote.hidden = !adoEnabled;
+    adoBiomeNote.textContent = adoWinter
+        ? "Choose Normal or Snowy during Ado's TAKEOVER and Winter Event 2027."
+        : "Ado's TAKEOVER locks the biome. You can still choose time and runes.";
+    primarySelect.disabled = locksPrimaryBiome;
     const biomeMenu = primarySelect.nextElementSibling;
-    biomeMenu.inert = adoEnabled;
-    if (adoEnabled) biomeMenu.open = false;
+    biomeMenu.inert = locksPrimaryBiome;
+    if (locksPrimaryBiome) biomeMenu.open = false;
     document.getElementById('dev-biomes-toggle').disabled = adoEnabled;
     document.querySelectorAll('#environment-shortcuts > button').forEach(button => {
         button.disabled = adoEnabled;

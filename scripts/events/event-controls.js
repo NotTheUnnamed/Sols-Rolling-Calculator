@@ -8,6 +8,11 @@
     let scheduleTimer;
     const scheduled = event => Array.isArray(event.defaultEnabledDates);
     const locked = event => !scheduled(event) && event.defaultEnabled && event.status !== 'ended';
+
+    function hasAdoWinterPair(enabled) {
+        return enabled.size === 2 && enabled.has('ado26') && enabled.has('winter27');
+    }
+
     function yearsForEvent(event) {
         const start = event.startsOn?.slice(0, 4) ?? event.label.match(/\d{4}$/)?.[0];
         const end = event.endsOn?.slice(0, 4);
@@ -40,6 +45,7 @@
     }
     function badgeText(event) {
         if (scheduled(event)) return `${defaultEnabled(event) ? 'Concert day · on by default (CET)' : 'Optional · concert-day defaults (CET)'}${event.auras.length ? '' : ' · Aura details pending'}`;
+        if (event.status === 'active' && !locked(event) && !event.auras.length) return 'Preview · Aura details pending';
         return event.status === 'upcoming' ? 'Upcoming' : locked(event) ? 'Live · stays enabled until the event ends' : event.status === 'active' ? 'Live' : 'Historical';
     }
     function update() {
@@ -47,10 +53,14 @@
         const { events, enabled, summary, reset, status } = configuration;
         const selected = events.filter(event => enabled.has(event.id));
         const optional = selected.filter(event => !locked(event));
-        const text = selected.length === 0 ? 'No events enabled' : selected.length === 1 ? selected[0].label : `${selected.length} events enabled`;
+        const singleEvent = selected.length === 1 ? selected[0] : null;
+        const adoWinter = hasAdoWinterPair(enabled);
+        const selectionLabel = selected.length ? `${selected.length} events enabled` : 'No events enabled';
+        const text = adoWinter ? 'Ado × Winter 2027' : singleEvent?.label ?? selectionLabel;
         const summaryLabel = summary.querySelector('[data-event-summary]');
         summaryLabel.textContent = text;
-        summaryLabel.classList.toggle('ado-event-title', selected.length === 1 && selected[0].theme === 'ado');
+        summaryLabel.classList.toggle('ado-event-title', singleEvent?.theme === 'ado');
+        summaryLabel.classList.toggle('sigil-outline-winter', adoWinter || singleEvent?.id === 'winter27');
         summary.classList.toggle('form-field__input--placeholder', !selected.length);
         summary.title = selected.map(event => event.label).join(', ') || text;
         reset.hidden = !optional.length;
@@ -164,5 +174,5 @@
         }
         update();
     }
-    globalThis.EventControls = Object.freeze({ initialize, update, locked, defaultEnabled, dateKey, refreshSchedule });
+    globalThis.EventControls = Object.freeze({ initialize, update, locked, defaultEnabled, dateKey, refreshSchedule, hasAdoWinterPair });
 })();

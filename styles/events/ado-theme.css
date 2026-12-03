@@ -186,7 +186,20 @@ body > .ado-fullscreen-player { position: fixed; inset: 0; z-index: 11000; width
 .ado-radio__aura-title { display: grid; gap: 3px; }
 .ado-radio__aura-biome { line-height: 1; }
 .ado-biome-readout:not([hidden]) { display: flex; align-items: center; }
-.form-field__select-shell:has(> .ado-biome-readout:not([hidden])) > .interface-select { display: none; }
+.form-field__select-shell:has(> .ado-biome-readout:not([hidden])) > .interface-select[inert] { display: none; }
+.ado-biome-readout__label { display: none; }
+.interface-select:not([inert]) + .ado-biome-readout:not([hidden]) {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    min-height: 0;
+    margin-top: 6px;
+    padding-block: 6px;
+}
+.interface-select:not([inert]) + .ado-biome-readout .ado-biome-readout__label {
+    display: inline;
+    color: #a9c0df;
+    font-size: .64rem;
+}
 .ado-radio__aura-label { color: rgb(var(--song-accent)); font-size: .63rem; letter-spacing: .09em; text-transform: uppercase; }
 .ado-radio__aura-name { color: #f4f7ff; font-size: clamp(1.14rem, 1.65vw, 1.48rem); line-height: 1.05; }
 .ado-radio__aura-hint { color: #b6c8e7; font-size: .72rem; line-height: 1.35; }
