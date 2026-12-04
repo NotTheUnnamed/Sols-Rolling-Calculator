@@ -149,7 +149,7 @@
             });
         })();
     </script>
-    <link rel="stylesheet" href="styles/core/base.css?v=2.235">
+    <link rel="stylesheet" href="styles/core/base.css?v=2.235.snow6">
     <link rel="stylesheet" href="styles/core/layout.css?v=2.235.masthead1">
     <link rel="stylesheet" href="styles/components/components.css?v=2.235">
     <link rel="stylesheet" href="styles/core/utilities.css?v=2.235.masthead1">
@@ -162,18 +162,23 @@
     <link rel="stylesheet" href="styles/components/equipment.css?v=2.235">
     <link rel="stylesheet" href="styles/components/help-footer.css?v=2.235">
     <link rel="stylesheet" href="styles/auras/aura-video-player.css?v=2.235">
-    <link rel="stylesheet" href="styles/events/events.css?v=2.235.snow3">
+    <link rel="stylesheet" href="styles/events/events.css?v=2.235.winter-notes1">
+    <link rel="stylesheet" href="styles/events/snowflake-editor.css?v=2.235.choices1">
     <link rel="stylesheet" href="styles/events/ado-collab.css?v=2.235">
     <link rel="stylesheet" href="styles/events/ado-labels.css?v=2.235">
     <link rel="stylesheet" href="styles/events/ado-theme.css?v=2.235.ado4">
     <link rel="stylesheet" href="styles/components/result-summary.css?v=2.235">
-    <script src="scripts/core/utils.js?v=2.235" defer></script>
+    <script src="scripts/core/utils.js?v=2.235.sliders1" defer></script>
     <script src="scripts/core/runtime.js?v=2.235" defer></script>
     <script src="scripts/core/app-cache.js?v=2.235" defer></script>
     <script src="scripts/simulator/gear-luck.js?v=2.235" defer></script>
     <script src="scripts/ui/equipment-presentation.js?v=2.235" defer></script>
-    <script src="scripts/events/event-data.js?v=2.235.ado1" defer></script>
+    <script src="scripts/events/event-data.js?v=2.235.snow4" defer></script>
     <script src="scripts/events/event-controls.js?v=2.235" defer></script>
+    <script src="scripts/events/snowflake-patterns.js?v=2.235.choices1" defer></script>
+    <script src="scripts/events/snowflake-dropdowns.js?v=2.235" defer></script>
+    <script src="scripts/events/snowflake-editor.js?v=2.235.choices1" defer></script>
+    <script src="scripts/events/snow-particles.js?v=2.235" defer></script>
     <script src="scripts/events/ado-collab.js?v=2.235" defer></script>
     <script src="scripts/events/ado-concert-music.js?v=2.235" defer></script>
     <script src="scripts/simulator/simulation-core.js?v=2.235" defer></script>
@@ -189,7 +194,7 @@
     <script src="scripts/auras/aura-title-layout.js?v=2.235" defer></script>
     <script src="scripts/ui/biome-background.js?v=2.235" defer></script>
     <script src="scripts/ui/result-summary.js?v=2.235" defer></script>
-    <script src="scripts/simulator/main.js?v=2.235.ado4" defer></script>
+    <script src="scripts/simulator/main.js?v=2.235.sliders1" defer></script>
     <script src="scripts/core/session-return.js?v=2.235.ado4" defer></script>
     <script src="scripts/ui/potato-portal.js?v=2.235" defer></script>
     <script src="scripts/auras/aura-video-player.js?v=2.235" defer></script>
@@ -1826,6 +1831,9 @@
     </footer>
 
     <div class="support-float" id="supportFloat">
+        <button type="button" class="snowflake-launcher" id="snowflake-launcher" aria-label="Customize snow" aria-haspopup="dialog" aria-controls="snowflake-editor" hidden>
+            <span>Customize snow</span>
+        </button>
         <button
             type="button"
             class="support-float__qr-button"
@@ -1899,6 +1907,307 @@
             </div>
         </div>
     </div>
+
+    <dialog class="snowflake-editor" id="snowflake-editor" aria-labelledby="snowflake-editor-title" aria-describedby="snowflake-editor-hint" closedby="any">
+        <header class="snowflake-editor__header">
+            <div>
+                <h2 id="snowflake-editor-title">Snowflake editor</h2>
+                <p id="snowflake-editor-hint">Falling snow, bursts, and trails update as you edit.</p>
+            </div>
+            <button type="button" class="interface-button interface-button--ghost snowflake-editor__close" data-snowflake-close aria-label="Close snowflake editor" autofocus>×</button>
+        </header>
+        <div class="snowflake-editor__workbench">
+            <div class="snowflake-editor__preview">
+                <div class="snowflake-editor__stage" aria-hidden="true"></div>
+                <label for="snowflake-preset">Preset
+                    <select id="snowflake-preset">
+                        <option value="" disabled>Custom</option>
+                        <optgroup label="Classic presets">
+                            <option value="classic" selected>Classic</option>
+                            <option value="fern">Alpine Fern</option>
+                            <option value="crystal">Ice Crystal</option>
+                            <option value="needle">Needle Star</option>
+                            <option value="aurora">Aurora</option>
+                        </optgroup>
+                        <optgroup label="Advanced presets">
+                            <option value="lace">Frost Lace</option>
+                            <option value="web">Ice Web</option>
+                        </optgroup>
+                    </select>
+                </label>
+            </div>
+            <form class="snowflake-editor__controls" id="snowflake-controls">
+                <fieldset>
+                    <legend>Shape</legend>
+                    <label>Arms
+                        <select name="arms">
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6" selected>6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                            <option value="11">11</option>
+                            <option value="12">12</option>
+                        </select>
+                    </label>
+                    <label>Branch layout
+                        <select name="layout">
+                            <option value="forks">Straight forks</option>
+                            <option value="curves">Curved fans</option>
+                            <option value="barbs">Stepped barbs</option>
+                            <option value="crystals">Crystal loops</option>
+                        </select>
+                    </label>
+                    <label>Arm tips
+                        <select name="tips">
+                            <option value="plain">Plain</option>
+                            <option value="forked" selected>Forked</option>
+                            <option value="diamond">Diamonds</option>
+                            <option value="bead">Beads</option>
+                        </select>
+                    </label>
+                    <label for="snowflake-branches">
+                        <span class="snowflake-editor__range-label">Branch rows <output for="snowflake-branches" aria-hidden="true"></output></span>
+                        <span class="audio-slider__control">
+                            <input type="range" class="audio-slider__input" id="snowflake-branches" name="branches" min="0" max="4" value="2">
+                            <span class="audio-slider__thumb" aria-hidden="true"></span>
+                        </span>
+                    </label>
+                    <label for="snowflake-length">
+                        <span class="snowflake-editor__range-label">Branch length <output for="snowflake-length" aria-hidden="true"></output></span>
+                        <span class="audio-slider__control">
+                            <input type="range" class="audio-slider__input" id="snowflake-length" name="length" min="6" max="20" value="17">
+                            <span class="audio-slider__thumb" aria-hidden="true"></span>
+                        </span>
+                    </label>
+                    <label for="snowflake-angle">
+                        <span class="snowflake-editor__range-label">Branch angle <output for="snowflake-angle" aria-hidden="true"></output></span>
+                        <span class="audio-slider__control">
+                            <input type="range" class="audio-slider__input" id="snowflake-angle" name="angle" min="25" max="75" value="52">
+                            <span class="audio-slider__thumb" aria-hidden="true"></span>
+                        </span>
+                    </label>
+                </fieldset>
+                <fieldset>
+                    <legend>Details</legend>
+                    <label>Center
+                        <select name="center">
+                            <option value="plain" selected>Joined lines</option>
+                            <option value="ring">Ring</option>
+                            <option value="polygon">Polygon</option>
+                            <option value="star">Star</option>
+                        </select>
+                    </label>
+                    <label>Line ends
+                        <select name="ends">
+                            <option value="round" selected>Rounded</option>
+                            <option value="square">Square</option>
+                        </select>
+                    </label>
+                    <label for="snowflake-thickness">
+                        <span class="snowflake-editor__range-label">Line thickness <output for="snowflake-thickness" aria-hidden="true"></output></span>
+                        <span class="audio-slider__control">
+                            <input type="range" class="audio-slider__input" id="snowflake-thickness" name="thickness" min="1" max="6" step="0.25" value="4">
+                            <span class="audio-slider__thumb" aria-hidden="true"></span>
+                        </span>
+                    </label>
+                </fieldset>
+                <details class="snowflake-editor__advanced">
+                    <summary>Advanced patterns</summary>
+                    <fieldset>
+                        <legend>Center</legend>
+                        <label>Center pattern
+                            <select name="centerPattern" data-snowflake-pattern="center">
+                                <option value="">Use basic center</option>
+                            </select>
+                        </label>
+                        <label for="snowflake-center-size">
+                            <span class="snowflake-editor__range-label">Center size <output for="snowflake-center-size" aria-hidden="true"></output></span>
+                            <span class="audio-slider__control">
+                                <input type="range" class="audio-slider__input" id="snowflake-center-size" name="centerSize" min="5" max="16" value="10">
+                                <span class="audio-slider__thumb" aria-hidden="true"></span>
+                            </span>
+                        </label>
+                        <label for="snowflake-center-rotation">
+                            <span class="snowflake-editor__range-label">Center rotation <output for="snowflake-center-rotation" aria-hidden="true"></output></span>
+                            <span class="audio-slider__control">
+                                <input type="range" class="audio-slider__input" id="snowflake-center-rotation" name="centerRotation" data-unit="°" min="0" max="359" value="0">
+                                <span class="audio-slider__thumb" aria-hidden="true"></span>
+                            </span>
+                        </label>
+                    </fieldset>
+                    <fieldset>
+                        <legend>Arm stems</legend>
+                        <label>Stem profile
+                            <select name="stemPattern" data-snowflake-pattern="stem">
+                                <option value="">Straight</option>
+                            </select>
+                        </label>
+                        <label for="snowflake-stem-width">
+                            <span class="snowflake-editor__range-label">Stem width <output for="snowflake-stem-width" aria-hidden="true"></output></span>
+                            <span class="audio-slider__control">
+                                <input type="range" class="audio-slider__input" id="snowflake-stem-width" name="stemWidth" min="1" max="6" step="0.5" value="3">
+                                <span class="audio-slider__thumb" aria-hidden="true"></span>
+                            </span>
+                        </label>
+                        <label>Stem spine
+                            <select name="stemCore">
+                                <option value="solid">With straight spine</option>
+                                <option value="open">Pattern only</option>
+                            </select>
+                        </label>
+                    </fieldset>
+                    <fieldset>
+                        <legend>Arm sections</legend>
+                        <label>Inner pattern
+                            <select name="innerPattern" data-snowflake-pattern="section">
+                                <option value="">None</option>
+                            </select>
+                        </label>
+                        <label for="snowflake-inner-scale">
+                            <span class="snowflake-editor__range-label">Inner size <output for="snowflake-inner-scale" aria-hidden="true"></output></span>
+                            <span class="audio-slider__control">
+                                <input type="range" class="audio-slider__input" id="snowflake-inner-scale" name="innerScale" data-unit="%" min="50" max="145" step="5" value="100">
+                                <span class="audio-slider__thumb" aria-hidden="true"></span>
+                            </span>
+                        </label>
+                        <label>Middle pattern
+                            <select name="middlePattern" data-snowflake-pattern="section">
+                                <option value="">None</option>
+                            </select>
+                        </label>
+                        <label for="snowflake-middle-scale">
+                            <span class="snowflake-editor__range-label">Middle size <output for="snowflake-middle-scale" aria-hidden="true"></output></span>
+                            <span class="audio-slider__control">
+                                <input type="range" class="audio-slider__input" id="snowflake-middle-scale" name="middleScale" data-unit="%" min="50" max="145" step="5" value="100">
+                                <span class="audio-slider__thumb" aria-hidden="true"></span>
+                            </span>
+                        </label>
+                        <label>Outer pattern
+                            <select name="outerPattern" data-snowflake-pattern="section">
+                                <option value="">None</option>
+                            </select>
+                        </label>
+                        <label for="snowflake-outer-scale">
+                            <span class="snowflake-editor__range-label">Outer size <output for="snowflake-outer-scale" aria-hidden="true"></output></span>
+                            <span class="audio-slider__control">
+                                <input type="range" class="audio-slider__input" id="snowflake-outer-scale" name="outerScale" data-unit="%" min="50" max="145" step="5" value="100">
+                                <span class="audio-slider__thumb" aria-hidden="true"></span>
+                            </span>
+                        </label>
+                    </fieldset>
+                    <fieldset>
+                        <legend>Connections</legend>
+                        <label>Link pattern
+                            <select name="linkPattern" data-snowflake-pattern="links">
+                                <option value="">None</option>
+                            </select>
+                        </label>
+                        <label for="snowflake-link-position">
+                            <span class="snowflake-editor__range-label">Link position <output for="snowflake-link-position" aria-hidden="true"></output></span>
+                            <span class="audio-slider__control">
+                                <input type="range" class="audio-slider__input" id="snowflake-link-position" name="linkPosition" min="18" max="38" value="29">
+                                <span class="audio-slider__thumb" aria-hidden="true"></span>
+                            </span>
+                        </label>
+                        <label for="snowflake-link-bands">
+                            <span class="snowflake-editor__range-label">Link bands <output for="snowflake-link-bands" aria-hidden="true"></output></span>
+                            <span class="audio-slider__control">
+                                <input type="range" class="audio-slider__input" id="snowflake-link-bands" name="linkBands" min="1" max="3" value="1">
+                                <span class="audio-slider__thumb" aria-hidden="true"></span>
+                            </span>
+                        </label>
+                    </fieldset>
+                    <fieldset>
+                        <legend>Tip details</legend>
+                        <label>Tip ornament
+                            <select name="tipPattern" data-snowflake-pattern="tip">
+                                <option value="">Use basic tips</option>
+                            </select>
+                        </label>
+                        <label for="snowflake-tip-scale">
+                            <span class="snowflake-editor__range-label">Ornament size <output for="snowflake-tip-scale" aria-hidden="true"></output></span>
+                            <span class="audio-slider__control">
+                                <input type="range" class="audio-slider__input" id="snowflake-tip-scale" name="tipScale" data-unit="%" min="60" max="135" step="5" value="100">
+                                <span class="audio-slider__thumb" aria-hidden="true"></span>
+                            </span>
+                        </label>
+                    </fieldset>
+                </details>
+                <fieldset>
+                    <legend>Color</legend>
+                    <label>Finish
+                        <select name="finish">
+                            <option value="solid">Solid</option>
+                            <option value="frosted" selected>Frosted</option>
+                            <option value="iridescent">Iridescent</option>
+                        </select>
+                    </label>
+                    <label for="snowflake-hue">
+                        <span class="snowflake-editor__range-label">Hue <output for="snowflake-hue" aria-hidden="true"></output></span>
+                        <span class="audio-slider__control">
+                            <input type="range" class="audio-slider__input" id="snowflake-hue" name="hue" min="0" max="359" value="199">
+                            <span class="audio-slider__thumb" aria-hidden="true"></span>
+                        </span>
+                    </label>
+                    <label for="snowflake-saturation">
+                        <span class="snowflake-editor__range-label">Saturation <output for="snowflake-saturation" aria-hidden="true"></output></span>
+                        <span class="audio-slider__control">
+                            <input type="range" class="audio-slider__input" id="snowflake-saturation" name="saturation" min="0" max="100" value="78">
+                            <span class="audio-slider__thumb" aria-hidden="true"></span>
+                        </span>
+                    </label>
+                    <label for="snowflake-lightness">
+                        <span class="snowflake-editor__range-label">Lightness <output for="snowflake-lightness" aria-hidden="true"></output></span>
+                        <span class="audio-slider__control">
+                            <input type="range" class="audio-slider__input" id="snowflake-lightness" name="lightness" min="35" max="98" value="87">
+                            <span class="audio-slider__thumb" aria-hidden="true"></span>
+                        </span>
+                    </label>
+                </fieldset>
+            </form>
+        </div>
+        <footer class="snowflake-editor__footer">
+            <button type="button" class="interface-button interface-button--ghost" id="snowflake-reset" aria-label="Reset to Classic">Reset</button>
+            <div class="snowflake-editor__actions">
+                <button type="button" class="interface-button interface-button--ghost" id="snowflake-share" aria-haspopup="dialog" aria-controls="snowflake-share-options">Share to Discord</button>
+                <button type="button" class="interface-button" data-snowflake-close>Done</button>
+            </div>
+            <p class="snowflake-editor__share-status" id="snowflake-share-status" role="status"></p>
+        </footer>
+    </dialog>
+
+    <dialog class="snowflake-editor snowflake-editor--choices" id="snowflake-choice-dialog" aria-labelledby="snowflake-choice-title" closedby="any">
+        <header class="snowflake-editor__header">
+            <h2 id="snowflake-choice-title"></h2>
+            <button type="button" class="interface-button interface-button--ghost snowflake-editor__close" data-snowflake-choice-close aria-label="Close choices">×</button>
+        </header>
+        <label class="snowflake-choice__search" for="snowflake-choice-search" hidden>
+            <span class="sr-only">Search choices</span>
+            <input type="search" id="snowflake-choice-search" placeholder="Search patterns…" autocomplete="off">
+        </label>
+        <div class="snowflake-choice__options" id="snowflake-choice-options" role="listbox" aria-labelledby="snowflake-choice-title"></div>
+        <p class="snowflake-choice__empty" id="snowflake-choice-empty" role="status" hidden>No matching choices.</p>
+    </dialog>
+
+    <dialog class="snowflake-editor snowflake-editor--share" id="snowflake-share-options" aria-labelledby="snowflake-share-title" aria-describedby="snowflake-share-hint" closedby="any" data-discord-channel="https://canary.discord.com/channels/1263989148092469259/1578320351304089661">
+        <header class="snowflake-editor__header">
+            <div>
+                <h2 id="snowflake-share-title">Choose a PNG background</h2>
+                <p id="snowflake-share-hint">Discord opens so you can upload the image.</p>
+            </div>
+        </header>
+        <div class="snowflake-editor__share-choices">
+            <a class="interface-button" data-snowflake-background="transparent" target="_blank" rel="noopener" autofocus>Transparent PNG</a>
+            <a class="interface-button" data-snowflake-background="preview" target="_blank" rel="noopener">PNG with background</a>
+        </div>
+        <form method="dialog" class="snowflake-editor__footer">
+            <p class="snowflake-editor__share-status" id="snowflake-share-error" role="status"></p>
+            <button type="submit" class="interface-button interface-button--ghost">Cancel</button>
+        </form>
+    </dialog>
 
     <div class="donation-float" id="donationFloat">
         <button
@@ -2407,23 +2716,51 @@
                 <section id="changelog-panel-v2235" class="changelog-modal__panel changelog-winter27" data-changelog-panel="v2.235" data-changelog-label="v2.235" role="tabpanel" tabindex="0" hidden>
                     <header class="changelog-modal__header">
                         <h2 class="changelog-modal__title">Version 2.235 Update Notes</h2>
-                        <span class="changelog-tab__subtitle"><span class="sigil-outline-winter">Winter Event 2027</span></span>
                         <p class="changelog-modal__meta">Updated 2026/12/12</p>
                     </header>
                     <div class="changelog-winter27__hero">
-                        <img src="files/images/icons/biomes/snowyBiomeIcon.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
-                        <p>Enable <strong>Winter Event 2027</strong> in Events to preview the winter theme. New auras and other content is still waiting to be confirmed. <img class="inline-emoji" width="16" height="16" src="files/images/emojis/aga.png" alt=":aga:" loading="lazy" decoding="async"></p>
+                        <img src="files/images/icons/biomes/snowyBiomeIcon.webp" width="78" height="78" alt="" loading="lazy" decoding="async">
+                        <div>
+                            <h3><span class="sigil-outline-winter">Winter Event 2027</span></h3>
+                            <p>Winter is enabled automatically. Aura details are still pending.</p>
+                        </div>
                     </div>
                     <ul class="changelog-modal__list changelog-modal__list--grouped">
-                        <li class="changelog-release-group">
-                            <h3 class="largeClass"><span class="ado-event-title">Ado's TAKEOVER</span> meets Winter</h3>
-                            <p>Since winter has arrived with Ado still around, players can enjoy the festive atmosphere and new content with both winter and Ado's event ative!.</p>
-                            <p>Biome selection stays locked whenever Ado's TAKEOVER is enabled.</p>
-                            <p>Rolled Ado auras appear first in grouped results and above the live roll history.</p>
+                        <li class="changelog-release-group changelog-release-group--featured-ui changelog-eon130__section">
+                            <div class="changelog-featured-ui__header">
+                                <span class="changelog-featured-ui__icon" aria-hidden="true"><i class="fa-solid fa-snowflake"></i></span>
+                                <div class="changelog-featured-ui__heading">
+                                    <h3 class="largeClass">Snowflake editor</h3>
+                                    <p>Open the snowflake above the yellow support button.</p>
+                                </div>
+                            </div>
+                            <ul class="changelog-featured-ui__grid">
+                                <li><i class="fa-solid fa-shapes" aria-hidden="true"></i><span><strong>Pattern previews</strong><span>Browse 259 advanced patterns in groups with a drawing of each choice.</span></span></li>
+                                <li><i class="fa-solid fa-sliders" aria-hidden="true"></i><span><strong>Shape and color</strong><span>Edit the center, arm sections, connections, tips, and colors separately.</span></span></li>
+                                <li><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i><span><strong>Presets and saving</strong><span>Start with a preset like Frost Lace or Ice Web. Your design is saved on this device.</span></span></li>
+                                <li><i class="fa-brands fa-discord" aria-hidden="true"></i><span><strong>Share to Discord</strong><span>Download a transparent PNG or one with the preview background and open the snowflake channel.</span></span></li>
+                            </ul>
                         </li>
-                        <li class="changelog-release-group">
-                            <h3 class="largeClass">Snow bursts on clicks and taps</h3>
-                            <p>Click or tap anywhere while a winter theme is active to scatter snowflakes.</p>
+                        <li class="changelog-release-group changelog-release-group--featured-ui changelog-eon130__section changelog-eon130__section--moons">
+                            <div class="changelog-featured-ui__header">
+                                <span class="changelog-featured-ui__icon" aria-hidden="true"><i class="fa-solid fa-wind"></i></span>
+                                <div class="changelog-featured-ui__heading"><h3 class="largeClass">Snow in motion</h3></div>
+                            </div>
+                            <ul class="changelog-release-group__list">
+                                <li>Your snowflake appears in the snowfall and scatters into a gentle drift when you click or tap.</li>
+                                <li>Drag or swipe to leave a trail. The snow effects use one cached image of your design to keep the motion smooth.</li>
+                            </ul>
+                        </li>
+                        <li class="changelog-release-group changelog-release-group--featured-ui changelog-eon130__section changelog-winter27__ado">
+                            <div class="changelog-featured-ui__header">
+                                <span class="changelog-featured-ui__icon" aria-hidden="true"><i class="fa-solid fa-music"></i></span>
+                                <div class="changelog-featured-ui__heading"><h3 class="largeClass"><span class="ado-event-title">Ado's TAKEOVER</span> meets Winter</h3></div>
+                            </div>
+                            <ul class="changelog-release-group__list">
+                                <li>Enable Ado's TAKEOVER alongside Winter to combine the concert and winter themes.</li>
+                                <li>Biome selection stays locked while Ado's TAKEOVER is enabled.</li>
+                                <li>Rolled Ado auras appear first in grouped results and at the top of live roll history.</li>
+                            </ul>
                         </li>
                     </ul>
                 </section>

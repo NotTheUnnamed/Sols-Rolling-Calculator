@@ -26,7 +26,10 @@ function buildPotatoPage() {
         .replace(/<title>[^<]*<\/title>/, '<title>Rotato Simulator</title>')
         .replace('</head>', `    <link rel="stylesheet" href="styles/core/minimal.css?v=${version}.layout2">\n</head>`)
         .replace('<body>', '<body class="reduce-motion quality-no-particles quality-no-ui-animations quality-no-shakes quality-no-roll-sigil-animations quality-no-glitch">')
-        .replace(/\s*<script src="scripts\/events\/ado-collab\.js[^>]*><\/script>/g, '')
+        .replace(/\s*<script src="scripts\/events\/(?:ado-collab|snowflake-editor|snowflake-patterns|snowflake-dropdowns|snow-particles)\.js[^>]*><\/script>/g, '')
+        .replace(/\s*<link rel="stylesheet" href="styles\/events\/snowflake-editor\.css[^>]*>/g, '')
+        .replace(/\s*<button\b[^>]*id="snowflake-launcher"[^>]*>[\s\S]*?<\/button>/, '')
+        .replace(/\s*<dialog\b[^>]*id="snowflake-(?:editor|choice-dialog|share-options)"[^>]*>[\s\S]*?<\/dialog>/g, '')
         .replace('files/images/other/theUnnamed-flipped-ui.webp', 'files/images/other/theUnnamed-ui.webp')
         .replace(/href="#/g, 'href="rotatosimulator/#')
         .replace('<span>Simulation Interface</span>', '<span>Rotato Simulator</span>');

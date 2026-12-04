@@ -1342,7 +1342,7 @@ globalThis.EventData = Object.freeze({
     "theme": "winter",
     "sigilClass": "sigil-outline-winter",
     "status": "active",
-    "defaultEnabled": false,
+    "defaultEnabled": true,
     "auras": []
   }
 });

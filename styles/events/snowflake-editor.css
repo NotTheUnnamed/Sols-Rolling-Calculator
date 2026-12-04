@@ -1,0 +1,620 @@
+.snowflake-definitions {
+    position: absolute;
+    pointer-events: none;
+}
+
+.snowflake-launcher {
+    position: absolute;
+    bottom: calc(100% + 9px);
+    left: -6px;
+    z-index: 2;
+    display: grid;
+    justify-items: center;
+    gap: 3px;
+    width: max-content;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #e2f6ff;
+    font: inherit;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.snowflake-launcher[hidden],
+html[data-simulator-mode="minimal"] .snowflake-launcher {
+    display: none;
+}
+
+.snowflake-launcher svg {
+    display: block;
+    width: clamp(84px, 8vw, 116px);
+    height: auto;
+    filter: drop-shadow(0 4px 5px #020815de) drop-shadow(0 0 10px var(--snowflake-color));
+}
+
+.snowflake-launcher span {
+    padding: 5px 8px;
+    border: 1px solid #7bb5d07a;
+    background: #101f30f5;
+    font-size: .68rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.snowflake-launcher:hover span {
+    border-color: #b9e9ff;
+    background: #19354a;
+}
+
+.snowflake-launcher:focus-visible,
+.snowflake-editor :is(select, summary, .snowflake-choice__trigger, .snowflake-choice__option, .snowflake-choice__search input):focus-visible {
+    outline: 2px solid #b4eaff;
+    outline-offset: 3px;
+}
+
+body:has(.snowflake-editor[open]) {
+    overflow: hidden;
+}
+
+.snowflake-editor [hidden] {
+    display: none !important;
+}
+
+.snowflake-editor {
+    --accent: #9ddfff;
+    --accent-rgb: 157 223 255;
+    --editor-width: 860px;
+    --editor-height: var(--snowflake-visible-height, 100vh);
+    --editor-gap: clamp(6px, 2.4vmin, 16px);
+    --editor-top: max(var(--editor-gap), env(safe-area-inset-top, 0px));
+    --editor-right: max(var(--editor-gap), env(safe-area-inset-right, 0px));
+    --editor-bottom: max(var(--editor-gap), env(safe-area-inset-bottom, 0px));
+    --editor-left: max(var(--editor-gap), env(safe-area-inset-left, 0px));
+    position: fixed;
+    inset: calc(var(--editor-top) + var(--snowflake-visible-top, 0px)) var(--editor-right)
+        calc(var(--editor-bottom) + var(--snowflake-visible-bottom, 0px)) var(--editor-left);
+    width: min(var(--editor-width), calc(100% - var(--editor-left) - var(--editor-right)));
+    max-width: none;
+    max-height: calc(var(--editor-height) - var(--editor-top) - var(--editor-bottom));
+    margin: auto;
+    padding: clamp(10px, 2.8vmin, 24px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 1px solid #6490ab;
+    border-top: 2px solid #a9ddf5;
+    color: #e2f2fc;
+    background: radial-gradient(ellipse at left top, #203d56, transparent 66%), #0a1726;
+    box-shadow: 0 24px 70px #02060dc9;
+}
+
+@supports (height: 100dvh) {
+    .snowflake-editor {
+        --editor-height: var(--snowflake-visible-height, 100dvh);
+    }
+}
+
+.snowflake-editor[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: clamp(10px, 2vw, 18px);
+}
+
+.snowflake-editor::backdrop {
+    background: #040c17ca;
+}
+
+.snowflake-editor__header,
+.snowflake-editor__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.snowflake-editor__header h2 {
+    margin: 0 0 5px;
+    color: #effaff;
+    font-size: clamp(1.14rem, 3vw, 1.7rem);
+    line-height: 1.18;
+    letter-spacing: .015em;
+    overflow-wrap: anywhere;
+}
+
+.snowflake-editor__header p {
+    margin: 0;
+    color: #b9d2e3;
+    font-size: .82rem;
+    line-height: 1.4;
+}
+
+.snowflake-editor__close {
+    flex: 0 0 44px;
+    height: 44px;
+    padding: 0;
+    font-size: 1.35rem;
+    line-height: 1;
+    letter-spacing: normal;
+}
+
+.snowflake-editor__workbench {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: clamp(12px, 2vw, 20px);
+    min-height: 0;
+}
+
+.snowflake-editor__preview {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    min-width: 0;
+}
+
+.snowflake-editor__stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    aspect-ratio: 1;
+    border: 1px solid #5185a1;
+    background:
+        linear-gradient(90deg, #87cee514 1px, transparent 1px) center / 24px 24px,
+        linear-gradient(#87cee514 1px, transparent 1px) center / 24px 24px,
+        radial-gradient(circle, #214460, #091722 80%);
+}
+
+.snowflake-editor__stage::before {
+    position: absolute;
+    width: 81%;
+    aspect-ratio: 1;
+    border: 1px solid #9ddfff26;
+    border-radius: 50%;
+    content: '';
+}
+
+.snowflake-editor__stage svg {
+    position: relative;
+    display: block;
+    width: 77%;
+    height: auto;
+    filter: drop-shadow(0 0 9px color-mix(in srgb, var(--snowflake-color), transparent 35%));
+}
+
+.snowflake-editor__controls {
+    display: grid;
+    align-content: start;
+    gap: 9px;
+    min-height: 0;
+    min-width: 0;
+    padding: 0 5px 3px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+}
+
+.snowflake-editor fieldset {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    min-width: 0;
+    margin: 0;
+    padding: 8px 10px 10px;
+    border: 1px solid #638ba34d;
+    background: #08152390;
+}
+
+.snowflake-editor legend {
+    padding: 0 5px;
+    color: #9ddfff;
+    font-size: .75rem;
+    font-weight: 700;
+}
+
+.snowflake-editor__advanced summary {
+    padding: 10px;
+    border: 1px solid #638ba36b;
+    background: #112538;
+    color: #9ddfff;
+    font-size: .84rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.snowflake-editor__advanced fieldset {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 8px;
+}
+
+.snowflake-editor label,
+.snowflake-editor__select {
+    display: grid;
+    align-content: start;
+    gap: 4px;
+    min-width: 0;
+    color: #daeaf5;
+    font-size: .78rem;
+    line-height: 1.25;
+}
+
+.snowflake-editor label:has(:is(input, select):disabled) {
+    color: #a4b6c4;
+}
+
+.snowflake-editor select {
+    width: 100%;
+    min-width: 0;
+    min-height: 34px;
+    padding: 5px 6px;
+    border: 1px solid #52748c;
+    background: #112538;
+    color: #ecf6ff;
+    font: inherit;
+}
+
+.snowflake-editor select:disabled {
+    opacity: .6;
+}
+
+.snowflake-choice__trigger,
+.snowflake-choice__option {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 44px;
+    padding: 4px 8px;
+    border: 1px solid #52748c;
+    color: #ecf6ff;
+    background: #112538;
+    font: inherit;
+    line-height: 1.35;
+    text-align: start;
+    cursor: pointer;
+}
+
+.snowflake-choice__trigger:hover,
+.snowflake-choice__option:hover {
+    border-color: #8edcff;
+    background: #19364c;
+}
+
+.snowflake-choice__trigger:disabled {
+    opacity: .6;
+    cursor: default;
+}
+
+.snowflake-choice__trigger::after {
+    width: 7px;
+    height: 7px;
+    margin-bottom: 3px;
+    border-right: 2px solid #a8deff;
+    border-bottom: 2px solid #a8deff;
+    transform: rotate(45deg);
+    content: '';
+}
+
+.snowflake-choice__value,
+.snowflake-choice__option > span:last-child {
+    overflow-wrap: anywhere;
+}
+
+.snowflake-choice__thumbnail {
+    display: grid;
+    place-items: center;
+    width: 29px;
+    aspect-ratio: 1;
+    border: 1px solid #6698b24f;
+    color: #b9e8ff;
+    background: #091a2a;
+}
+
+.snowflake-choice__thumbnail svg {
+    display: block;
+    width: 84%;
+    height: 84%;
+}
+
+.snowflake-choice__swatch {
+    width: 66%;
+    height: 66%;
+    border: 1px solid #d7f0ff77;
+}
+
+.snowflake-editor--choices {
+    --editor-width: 460px;
+    max-height: min(620px, calc(var(--editor-height) - var(--editor-top) - var(--editor-bottom)));
+}
+
+.snowflake-editor--choices[open] {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.snowflake-editor--choices::backdrop {
+    background: #040c1773;
+}
+
+.snowflake-editor--choices .snowflake-editor__header,
+.snowflake-choice__search {
+    flex: none;
+}
+
+.snowflake-editor--choices h2 {
+    margin-bottom: 0;
+}
+
+.snowflake-choice__search input {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 6px 9px;
+    border: 1px solid #52748c;
+    color: #ecf6ff;
+    background: #0a1d2d;
+    font: inherit;
+    font-size: max(16px, .9rem);
+}
+
+.snowflake-choice__options {
+    min-height: min(80px, 40%);
+    padding: 4px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: 32px 4px;
+    scrollbar-width: thin;
+}
+
+.snowflake-choice__group + .snowflake-choice__group {
+    margin-top: 9px;
+    padding-top: 5px;
+    border-top: 1px solid #729db870;
+}
+
+.snowflake-choice__group-title {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin: 0 0 5px;
+    padding: 6px 8px;
+    border-bottom: 1px solid #78add85c;
+    color: #a9e1ff;
+    background: #10283c;
+    font-size: .76rem;
+    line-height: 1.35;
+}
+
+.snowflake-choice__option {
+    margin: 0 0 5px;
+    font-size: .85rem;
+}
+
+.snowflake-choice__option .snowflake-choice__thumbnail {
+    width: 38px;
+}
+
+.snowflake-choice__option[aria-selected="true"] {
+    border-color: #9ddfff;
+    background: #1a3850;
+}
+
+.snowflake-choice__option[aria-selected="true"]::after {
+    width: 6px;
+    height: 11px;
+    border-right: 2px solid #b4eaff;
+    border-bottom: 2px solid #b4eaff;
+    transform: rotate(45deg);
+    content: '';
+}
+
+.snowflake-choice__empty {
+    margin: 0;
+    color: #b9d2e3;
+    font-size: .85rem;
+}
+
+.snowflake-editor__range-label {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    column-gap: 4px;
+}
+
+.snowflake-editor output {
+    color: #98d9f4;
+    font-variant-numeric: tabular-nums;
+}
+
+#snowflake-hue {
+    background-image: linear-gradient(90deg, #ff5656 13px, #ffff56, #56ff56, #56ffff, #5656ff, #ff56ff, #ff5656 calc(100% - 13px));
+    background-origin: border-box;
+}
+
+.snowflake-editor .audio-slider__control:has(> .audio-slider__input:disabled) {
+    opacity: .6;
+}
+
+.snowflake-editor .audio-slider__input:disabled {
+    cursor: default;
+}
+
+.snowflake-editor__footer {
+    flex-wrap: wrap;
+    column-gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid #638ba34d;
+}
+
+.snowflake-editor__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+}
+
+.snowflake-editor__footer .interface-button {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding-inline: 8px;
+    font-size: .68rem;
+    letter-spacing: .09em;
+    text-decoration: none;
+}
+
+.snowflake-editor__share-status {
+    width: 100%;
+    margin: 0;
+    color: #b9d2e3;
+    font-size: .75rem;
+}
+
+.snowflake-editor__share-status:empty {
+    position: absolute;
+}
+
+.snowflake-editor--share {
+    --editor-width: 380px;
+}
+
+.snowflake-editor--share[open] {
+    grid-template-rows: auto;
+    gap: 12px;
+}
+
+.snowflake-editor--share::backdrop {
+    background: #040c1773;
+}
+
+.snowflake-editor__share-choices {
+    display: grid;
+    gap: 8px;
+}
+
+.snowflake-editor__share-choices a {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    text-align: center;
+    text-decoration: none;
+}
+
+.snowflake-editor--share .snowflake-editor__footer {
+    justify-content: flex-end;
+}
+
+@media (max-width: 760px) {
+    .snowflake-launcher {
+        left: 0;
+    }
+
+    .support-float--collapsed .snowflake-launcher {
+        right: 0;
+        left: auto;
+        justify-items: end;
+    }
+
+    .snowflake-launcher svg {
+        width: 60px;
+    }
+
+    .snowflake-launcher span {
+        font-size: .63rem;
+    }
+}
+
+@media (max-width: 620px) {
+    .snowflake-editor__workbench {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr);
+    }
+
+    .snowflake-editor__preview {
+        grid-template-columns: clamp(60px, 22vw, 110px) minmax(0, 1fr);
+        align-items: center;
+    }
+
+    .snowflake-editor fieldset {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 310px) {
+    .snowflake-editor fieldset {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 420px) {
+    .snowflake-editor__advanced fieldset {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-height: 540px) {
+    .support-float:has(.snowflake-launcher:not([hidden])) {
+        z-index: 41;
+    }
+}
+
+@media (max-height: 540px) and (max-width: 499px) {
+    .snowflake-launcher svg {
+        width: 48px;
+    }
+
+    .snowflake-launcher span {
+        display: none;
+    }
+}
+
+@media (max-height: 540px) and (min-width: 520px) {
+    .snowflake-launcher svg {
+        width: clamp(45px, 14dvh, 72px);
+    }
+
+    .snowflake-editor__workbench {
+        grid-template-columns: minmax(110px, 1fr) minmax(0, 2fr);
+        grid-template-rows: auto;
+    }
+
+    .snowflake-editor__preview {
+        grid-template-columns: minmax(0, 1fr);
+        position: sticky;
+        top: 0;
+    }
+
+    .snowflake-editor__stage {
+        width: min(100%, clamp(60px, calc(var(--editor-height) - 230px), 196px));
+    }
+}
+
+@media (max-height: 540px) {
+    .snowflake-editor__workbench {
+        align-items: start;
+        align-content: start;
+        overflow: auto;
+        overscroll-behavior: contain;
+    }
+
+    .snowflake-editor__controls {
+        overflow: visible;
+    }
+}
+
+@media (max-height: 315px) {
+    #snowflake-editor[open] {
+        display: block;
+    }
+
+    .snowflake-editor__workbench {
+        margin-block: 10px;
+        overflow: visible;
+    }
+
+    .snowflake-editor__preview {
+        position: static;
+    }
+}

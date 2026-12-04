@@ -258,6 +258,16 @@
         return Math.max(0, Math.min(1, value));
     }
 
+    function syncRangeSliderVisual(input, percent) {
+        if (input?.type !== 'range') return;
+        const min = Number(input.min || 0);
+        const max = Number(input.max || 100);
+        const value = percent ?? 100 * (input.valueAsNumber - min) / (max - min);
+        const progress = `${Number.isFinite(value) ? Math.min(100, Math.max(0, value)) : 0}%`;
+        input.style.setProperty('--audio-slider-progress', progress);
+        input.closest('.audio-slider__control')?.style.setProperty('--audio-slider-thumb-progress', progress);
+    }
+
     global.randomToolkit = randomToolkit;
     global.drawEntropy = drawEntropy;
     global.randomIntegerBetween = randomIntegerBetween;
@@ -272,4 +282,5 @@
     global.getNumericInputValue = getNumericInputValue;
     global.bindNumericInputFormatting = bindNumericInputFormatting;
     global.clamp01 = clamp01;
+    global.syncRangeSliderVisual = syncRangeSliderVisual;
 })(typeof window !== 'undefined' ? window : globalThis);

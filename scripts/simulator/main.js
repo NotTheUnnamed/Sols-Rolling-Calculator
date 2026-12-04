@@ -297,6 +297,7 @@ function showStartupNotices() {
     const finish = () => {
         maybeShowChangelogOnFirstVisit();
         cutsceneWarningManager.initialize();
+        if (!MINIMAL_SIMULATOR && snowEffectState.mode === 'snow') startSnowEffect();
     };
     const warning = document.getElementById('photosensitivityWarning');
     const storageKey = 'solsRollingCalculator:photosensitivityWarningAcknowledged';
@@ -1449,7 +1450,7 @@ function showAudioSettingsOverlay() {
     audioOverlayState.lastFocusedElement = document.activeElement;
     revealOverlay(overlay);
     overlay.querySelectorAll('.audio-slider__input').forEach(input => {
-        syncAudioSliderVisual(input, Number.parseFloat(input.value));
+        syncRangeSliderVisual(input);
     });
 
     const firstInput = overlay.querySelector('.audio-slider__input');
@@ -2332,31 +2333,6 @@ function initializeOptionsMenu(menuId, toggleId, panelId) {
     closeMenu();
 }
 
-function applyAudioSliderVisualPosition(input, percentValue) {
-    if (!(input instanceof HTMLInputElement)) {
-        return;
-    }
-
-    const clampedPercent = Math.min(100, Math.max(0, Number.isFinite(percentValue) ? percentValue : 0));
-    input.style.setProperty('--audio-slider-progress', `${clampedPercent}%`);
-
-    const control = input.closest('.audio-slider__control');
-    if (!control) {
-        return;
-    }
-
-    control.style.setProperty('--audio-slider-thumb-progress', `${clampedPercent}%`);
-}
-
-function syncAudioSliderVisual(input, targetPercent) {
-    if (!(input instanceof HTMLInputElement)) {
-        return;
-    }
-
-    const target = Math.min(100, Math.max(0, Number.isFinite(targetPercent) ? targetPercent : 0));
-    applyAudioSliderVisualPosition(input, target);
-}
-
 function updateAudioSliderLabel(channel, percentValue) {
     const overlay = document.getElementById('audioSettingsOverlay');
     if (!overlay) return;
@@ -2371,7 +2347,7 @@ function updateAudioSliderLabel(channel, percentValue) {
         const clamped = clamp01(percentValue / 100);
         input.value = String(Math.round(clamped * 100));
         input.setAttribute('aria-valuetext', `${Math.round(clamped * 100)} percent`);
-        syncAudioSliderVisual(input, clamped * 100);
+        syncRangeSliderVisual(input, clamped * 100);
     }
 
     const icon = overlay.querySelector(`.audio-slider__icon[data-audio-icon="${channel}"] i`);
@@ -2489,7 +2465,7 @@ function initializeAudioSettingsPanel() {
         const defaultValue = appState.audio[`${channel}Volume`];
         const percent = Math.round(clamp01(defaultValue) * 100);
         input.value = percent;
-        syncAudioSliderVisual(input, percent);
+        syncRangeSliderVisual(input, percent);
         setChannelVolume(channel, percent / 100, { persist: false });
 
         input.addEventListener('input', () => {
@@ -2643,7 +2619,7 @@ function initializeRollTriggerFloating() {
         if (!shortcutPressed || event.defaultPrevented || event.repeat) return;
 
         const blockingLayerOpen = Boolean(document.querySelector(
-            '.modal-overlay:not([hidden]), .cutscene-warning-overlay:not([hidden]), #introOverlay:not([hidden]), #photosensitivityWarning[open]'
+            '.modal-overlay:not([hidden]), .cutscene-warning-overlay:not([hidden]), #introOverlay:not([hidden]), #photosensitivityWarning[open], #snowflake-editor[open]'
         ));
         if (blockingLayerOpen || isAuraCutscenePlaybackActive() || simulationActive || rollTriggerButton.disabled) return;
 
@@ -3987,7 +3963,7 @@ function applyQualityPreferencesState() {
         document.querySelectorAll('.feature-boot--active').forEach(cancelFeatureBootAnimation);
         document.querySelectorAll('.feature-shutdown--active').forEach(finishFeatureShutdownAnimation);
         document.querySelectorAll('.audio-slider__input').forEach(input => {
-            syncAudioSliderVisual(input, Number.parseFloat(input.value));
+            syncRangeSliderVisual(input);
         });
     }
 
@@ -4217,7 +4193,7 @@ const snowEffectState = {
     requested: false,
     mode: 'none'
 };
-const snowClickBursts = new Set();
+let snowTrailDrag = null;
 
 const HALLOWEEN_LIGHT_COLORS = Object.freeze([
     '255 151 57',
@@ -4265,20 +4241,19 @@ function createParticleNode(mode) {
         return createHalloweenLightParticleNode();
     }
 
-    const isSnow = mode === 'snow';
     const particle = document.createElement('span');
-    particle.className = isSnow ? 'snow-particle' : 'heart-particle';
+    particle.className = 'heart-particle';
 
-    const size = randomDecimalBetween(isSnow ? 0.8 : 1.35, isSnow ? 1.7 : 2.1);
-    const opacity = randomDecimalBetween(isSnow ? 0.5 : 0.44, isSnow ? 0.92 : 0.88);
+    const size = randomDecimalBetween(1.35, 2.1);
+    const opacity = randomDecimalBetween(0.44, 0.88);
     const drift = randomDecimalBetween(-32, 32);
-    const duration = randomDecimalBetween(isSnow ? 9 : 8, isSnow ? 17 : 16);
-    const delay = randomDecimalBetween(0, isSnow ? duration : 20);
+    const duration = randomDecimalBetween(8, 16);
+    const delay = randomDecimalBetween(0, 20);
     const x = randomDecimalBetween(0, 100);
-    const swayDistance = randomDecimalBetween(isSnow ? 6 : 8, isSnow ? 18 : 24);
-    const swayDuration = randomDecimalBetween(isSnow ? 4.8 : 3.8, isSnow ? 8.4 : 7.4);
-    const popHeight = randomDecimalBetween(isSnow ? 5 : 42, isSnow ? 26 : 142);
-    const glow = randomDecimalBetween(isSnow ? 0.24 : 0.42, isSnow ? 0.6 : 0.8);
+    const swayDistance = randomDecimalBetween(8, 24);
+    const swayDuration = randomDecimalBetween(3.8, 7.4);
+    const popHeight = randomDecimalBetween(42, 142);
+    const glow = randomDecimalBetween(0.42, 0.8);
 
     particle.style.setProperty('--size', size.toFixed(2));
     particle.style.setProperty('--opacity', opacity.toFixed(2));
@@ -4292,13 +4267,10 @@ function createParticleNode(mode) {
     particle.style.setProperty('--glow-strength', glow.toFixed(2));
 
     const sway = document.createElement('span');
-    sway.className = isSnow ? 'snow-particle__sway' : 'heart-particle__sway';
+    sway.className = 'heart-particle__sway';
 
-    const icon = document.createElement(isSnow ? 'span' : 'i');
-    icon.className = isSnow
-        ? 'snow-particle__icon'
-        : 'fa-solid fa-heart heart-particle__icon';
-    if (isSnow) icon.textContent = '❄︎';
+    const icon = document.createElement('i');
+    icon.className = 'fa-solid fa-heart heart-particle__icon';
     icon.setAttribute('aria-hidden', 'true');
 
     sway.appendChild(icon);
@@ -4306,55 +4278,79 @@ function createParticleNode(mode) {
     return particle;
 }
 
-function snowClickEffectsEnabled() {
+function snowInteractionEffectsEnabled() {
     return snowEffectState.mode === 'snow' && !appState.reduceMotion
         && !appState.qualityPreferences?.removeParticles && !appState.qualityPreferences?.disableUiAnimations;
 }
 
 function spawnSnowClickBurst(event) {
-    if (event.button !== 0 || event.detail === 0 || !event.isTrusted || !snowClickEffectsEnabled()) return;
-
-    if (snowClickBursts.size >= 6) {
-        const oldestBurst = snowClickBursts.values().next().value;
-        oldestBurst.remove();
-        snowClickBursts.delete(oldestBurst);
-    }
-
-    const burst = document.createElement('span');
-    burst.className = 'snow-click-burst';
-    burst.setAttribute('aria-hidden', 'true');
-    burst.style.left = `${event.clientX}px`;
-    burst.style.top = `${event.clientY}px`;
-
-    const flakeCount = 8;
-    let longestDuration = 0;
-    for (let index = 0; index < flakeCount; index++) {
-        const flake = document.createElement('span');
-        const angle = (index + randomDecimalBetween(-0.25, 0.25)) * 2 * Math.PI / flakeCount;
-        const distance = randomDecimalBetween(22, 42);
-        const duration = Math.round(randomDecimalBetween(1360, 1760));
-        flake.className = 'snow-click-burst__flake';
-        flake.style.setProperty('--burst-x', `${(Math.cos(angle) * distance).toFixed(1)}px`);
-        flake.style.setProperty('--burst-y', `${(Math.sin(angle) * distance).toFixed(1)}px`);
-        flake.style.setProperty('--burst-spin', `${randomDecimalBetween(-58, 58).toFixed(0)}deg`);
-        flake.style.setProperty('--burst-size', `${randomDecimalBetween(11, 18).toFixed(0)}px`);
-        flake.style.setProperty('--fall-distance', `${randomDecimalBetween(44, 68).toFixed(1)}px`);
-        flake.style.setProperty('--fall-drift', `${randomDecimalBetween(-12, 12).toFixed(1)}px`);
-        flake.style.setProperty('--burst-duration', `${duration}ms`);
-        longestDuration = Math.max(longestDuration, duration);
-        burst.append(flake);
-    }
-
+    if (event.button !== 0 || event.detail === 0 || !event.isTrusted || !snowInteractionEffectsEnabled()) return;
     const surface = event.target.closest?.('dialog[open]') || document.body;
-    surface.append(burst);
-    snowClickBursts.add(burst);
-    setTimeout(() => {
-        snowClickBursts.delete(burst);
-        burst.remove();
-    }, longestDuration + 80);
+    SnowParticles.burst(surface, event.clientX, event.clientY);
+}
+
+function extendSnowTrail(point, target) {
+    if (!snowInteractionEffectsEnabled()) return;
+    const { x, y } = snowTrailDrag;
+    const dx = point.clientX - x;
+    const dy = point.clientY - y;
+    const distance = Math.hypot(dx, dy);
+    const spacing = 15;
+    const steps = Math.floor(distance / spacing);
+    if (steps === 0) return;
+
+    const surface = target.closest?.('dialog[open]') || document.body;
+    const stepX = dx / distance * spacing;
+    const stepY = dy / distance * spacing;
+    const count = Math.min(steps, 8);
+    const firstStep = steps - count + 1;
+    SnowParticles.trail(surface, x + stepX * firstStep, y + stepY * firstStep, stepX, stepY, count);
+    snowTrailDrag.x = x + stepX * steps;
+    snowTrailDrag.y = y + stepY * steps;
+}
+
+function observeSnowDrags(options) {
+    document.addEventListener('pointerdown', event => {
+        if (!event.isTrusted || !event.isPrimary || event.pointerType === 'touch' || event.button !== 0
+            || !snowInteractionEffectsEnabled()) return;
+        snowTrailDrag = { source: 'pointer', id: event.pointerId, x: event.clientX, y: event.clientY };
+    }, options);
+    document.addEventListener('pointermove', event => {
+        if (!event.isTrusted || snowTrailDrag?.source !== 'pointer' || event.pointerId !== snowTrailDrag.id) return;
+        if (event.buttons & 1) extendSnowTrail(event, event.target);
+        else snowTrailDrag = null;
+    }, options);
+    const stopPointerDrag = event => {
+        if (snowTrailDrag?.source === 'pointer' && event.pointerId === snowTrailDrag.id) snowTrailDrag = null;
+    };
+    document.addEventListener('pointerup', stopPointerDrag, options);
+    document.addEventListener('pointercancel', stopPointerDrag, options);
+
+    // Passive touch moves continue tracking the finger during native page scrolling.
+    const stopTouchDrag = () => {
+        if (snowTrailDrag?.source === 'touch') snowTrailDrag = null;
+    };
+    document.addEventListener('touchstart', event => {
+        if (!event.isTrusted) return;
+        if (event.touches.length !== 1 || !snowInteractionEffectsEnabled()) {
+            stopTouchDrag();
+            return;
+        }
+        const touch = event.touches[0];
+        snowTrailDrag = { source: 'touch', id: touch.identifier, x: touch.clientX, y: touch.clientY };
+    }, options);
+    document.addEventListener('touchmove', event => {
+        if (!event.isTrusted || snowTrailDrag?.source !== 'touch' || event.touches.length !== 1) return;
+        const touch = event.touches[0];
+        if (touch.identifier === snowTrailDrag.id) extendSnowTrail(touch, event.target);
+    }, options);
+    document.addEventListener('touchend', stopTouchDrag, options);
+    document.addEventListener('touchcancel', stopTouchDrag, options);
+    window.addEventListener('blur', () => { snowTrailDrag = null; });
 }
 
 function clearSnowField() {
+    globalThis.SnowParticles?.setField(null);
     const container = document.getElementById('snowField');
     if (!container) return;
 
@@ -4369,6 +4365,13 @@ function renderSnowField() {
     const mode = snowEffectState.mode;
     if (!container || mode === 'none' || appState.reduceMotion || appState.qualityPreferences?.removeParticles) return;
 
+    container.dataset.active = 'true';
+    if (mode === 'snow') {
+        SnowParticles.setField(container);
+        return;
+    }
+    globalThis.SnowParticles?.setField(null);
+
     let viewportWidth = 1280;
     let viewportHeight = 720;
     if (typeof window !== 'undefined') {
@@ -4381,7 +4384,6 @@ function renderSnowField() {
         ? Math.min(28, Math.max(9, Math.floor(viewportArea / 140000)))
         : Math.min(48, Math.max(12, Math.floor(viewportArea / 90000)));
 
-    container.dataset.active = 'true';
     container.replaceChildren();
 
     const fragment = document.createDocumentFragment();
@@ -4393,9 +4395,10 @@ function renderSnowField() {
 }
 
 function syncSnowEffect() {
-    if (!snowClickEffectsEnabled()) {
-        for (const burst of snowClickBursts) burst.remove();
-        snowClickBursts.clear();
+    globalThis.WinterSnowflake?.setActive(snowEffectState.mode === 'snow');
+    if (!snowInteractionEffectsEnabled()) {
+        snowTrailDrag = null;
+        globalThis.SnowParticles?.clearEffects();
     }
     if (!snowEffectState.requested || snowEffectState.mode === 'none' || appState.reduceMotion || appState.qualityPreferences?.removeParticles) {
         clearSnowField();
@@ -4406,8 +4409,13 @@ function syncSnowEffect() {
 }
 
 function startSnowEffect() {
+    if (snowEffectState.requested) return;
     snowEffectState.requested = true;
-    if (!MINIMAL_SIMULATOR) document.addEventListener('click', spawnSnowClickBurst, { capture: true, passive: true });
+    if (!MINIMAL_SIMULATOR) {
+        const options = { capture: true, passive: true };
+        document.addEventListener('click', spawnSnowClickBurst, options);
+        observeSnowDrags(options);
+    }
     syncSnowEffect();
 }
 
