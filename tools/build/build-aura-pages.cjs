@@ -123,19 +123,16 @@ const entries = pages.map(page => {
     const concert = concertSong && {
         song: concertSong.title,
         biome: concertSong.biome,
-        // Keep existing directory links valid when the displayed biome name changes.
         filterValue: `${concertSong.title} concert`,
         vipOdds: odds(aura.chance / event.buffModes['concert-plus'].auraMultiplier),
         inGameEffect: /\b1 in [\d,]+ from [^(]+/i.exec(page.nativeRarity)?.[0].trim() || ''
     };
-    // Ending a documented event must not restore stale wiki odds or biome art.
     if (event && (event.status === 'active' || event.preserveRollDetails)) {
         const required = concert ? concert.biome.name
             : [...(aura.nativeBiomes || [])].sort((a, b) => Number(a === 'glitch') - Number(b === 'glitch')).map(biomeLabel).join(' / ');
         page = { ...page, tier: concert ? 'Event' : page.tier || 'Event', rarity: odds(aura.chance), nativeRarity: '', required, exclusive: Boolean(required),
             events: [...new Set([...page.events, event.label])], obtainment: concert ? '' : page.obtainment || `Enable ${event.label} in the simulator` };
     }
-    // Shop pages can retain obsolete roll-biome fields in their wiki infobox.
     if (!aura && /^(?:Bought|Purchased)\s+from\b/i.test(page.rarity)) {
         page = { ...page, required: '', nativeRarity: '', exclusive: false };
     }

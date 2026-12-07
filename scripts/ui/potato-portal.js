@@ -25,6 +25,17 @@
         finally { clearTimeout(timeout); }
     }
 
+    function syncPreviewScroll(currentFrame) {
+        if (!currentFrame?.isConnected) return;
+        const scrollElement = window.SimulatorTabs?.scrollElement;
+        if (scrollElement) {
+            const previewScroll = currentFrame.contentDocument?.getElementById(scrollElement.id);
+            if (previewScroll) previewScroll.scrollTop = scrollElement.scrollTop;
+        } else {
+            currentFrame.contentWindow?.scrollTo(window.scrollX, window.scrollY);
+        }
+    }
+
     async function snapshot() {
         if (!preview) {
             preview = document.createElement('div');
@@ -87,7 +98,7 @@
         if (!currentFrame.isConnected) return;
         target.body.getBoundingClientRect();
         await bounded(target.fonts?.ready);
-        if (currentFrame.isConnected) currentFrame.contentWindow?.scrollTo(window.scrollX, window.scrollY);
+        syncPreviewScroll(currentFrame);
     }
 
     async function show(button, event) {
@@ -126,9 +137,9 @@
         if (button && event.target.matches(':focus-visible')) void show(button);
     });
     document.addEventListener('focusout', event => { if (active && !active.contains(event.relatedTarget)) hide(); });
-    window.addEventListener('scroll', () => {
-        if (active && frame?.isConnected) frame.contentWindow?.scrollTo(window.scrollX, window.scrollY);
-    }, { passive: true });
+    const onScroll = () => { if (active) syncPreviewScroll(frame); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    document.getElementById('simulatorScroll')?.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', hide, { passive: true });
     window.addEventListener('blur', hide);
 })();

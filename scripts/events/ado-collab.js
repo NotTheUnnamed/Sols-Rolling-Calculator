@@ -13,18 +13,22 @@
             pendingFrame = 0;
             if (!artwork.naturalWidth || reducedMotion.matches
                 || document.body.matches('.reduce-motion, .quality-no-ui-animations')) return;
+            const scrollElement = window.SimulatorTabs?.scrollElement;
+            const viewport = scrollElement?.getBoundingClientRect();
             const { top, bottom, width, height } = backdrop.getBoundingClientRect();
-            if (!height || bottom <= 0 || top >= innerHeight) return;
+            const viewportTop = viewport?.top ?? 0;
+            const viewportBottom = viewport?.bottom ?? innerHeight;
+            if (!height || bottom <= viewportTop || top >= viewportBottom) return;
 
-            // Only the visible part of the card needs overscan as it enters and leaves the viewport.
-            const scrollStart = Math.max(0, scrollY + top - innerHeight);
-            const topTravel = (scrollY + top - scrollStart) * counterScroll;
-            const bottomTravel = Math.max(0, scrollY + bottom - innerHeight - scrollStart) * counterScroll;
+            const offset = scrollElement?.scrollTop ?? scrollY;
+            const scrollStart = Math.max(0, offset + top - viewportBottom);
+            const topTravel = (offset + top - viewportTop - scrollStart) * counterScroll;
+            const bottomTravel = Math.max(0, offset + bottom - viewportBottom - scrollStart) * counterScroll;
             const coverHeight = width * artwork.naturalHeight / artwork.naturalWidth;
             const imageHeight = Math.max(coverHeight, height + Math.max(0, topTravel - bottomTravel));
             const focalPoint = parseFloat(getComputedStyle(backdrop).getPropertyValue('--ado-backdrop-y')) / 100;
             const startingCrop = Math.max(topTravel, (imageHeight - height) * focalPoint);
-            const shift = (scrollY - scrollStart) * counterScroll - startingCrop;
+            const shift = (offset - scrollStart) * counterScroll - startingCrop;
             const scale = height / backdrop.clientHeight;
             backdrop.style.setProperty('--ado-backdrop-height', `${(imageHeight / scale).toFixed(2)}px`);
             backdrop.style.setProperty('--ado-backdrop-shift', `${(shift / scale).toFixed(2)}px`);
@@ -34,6 +38,7 @@
             if (!pendingFrame) pendingFrame = requestAnimationFrame(updateBackdrop);
         };
         window.addEventListener('scroll', requestBackdropUpdate, { passive: true });
+        document.getElementById('simulatorScroll')?.addEventListener('scroll', requestBackdropUpdate, { passive: true });
         window.addEventListener('resize', requestBackdropUpdate);
         window.addEventListener('pageshow', requestBackdropUpdate);
         reducedMotion.addEventListener('change', requestBackdropUpdate);
@@ -55,13 +60,17 @@
         const originalParent = decoration.parentNode;
         const originalNextSibling = decoration.nextSibling;
         const dockPortrait = () => {
-            const docked = smallScreen.matches && document.body.classList.contains('theme-event-ado');
-            const parent = docked ? portraitDock : originalParent;
+            const tabbed = window.SimulatorTabs?.active;
+            const concert = (smallScreen.matches || tabbed)
+                && document.body.classList.contains('theme-event-ado');
+            const resources = tabbed ? document.getElementById('simulator-page-resources') : null;
+            const parent = concert ? portraitDock : (resources || originalParent);
             if (decoration.parentNode !== parent) {
-                parent.insertBefore(decoration, docked ? null : originalNextSibling);
+                parent.insertBefore(decoration, parent === originalParent ? originalNextSibling : null);
             }
         };
         smallScreen.addEventListener('change', dockPortrait);
+        document.addEventListener('simulator-layout-change', dockPortrait);
         new MutationObserver(dockPortrait).observe(document.body, { attributes: true, attributeFilter: ['class'] });
         dockPortrait();
     }

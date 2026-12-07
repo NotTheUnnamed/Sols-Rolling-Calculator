@@ -9633,7 +9633,7 @@ html.masthead-is-floating {
     top: max(var(--masthead-scroll-offset), env(safe-area-inset-top));
 }
 
-.masthead-slot--floating > .surface.masthead-console {
+:is(.masthead-slot--floating, :where(.simulator-tabbed) .masthead-slot) > .surface.masthead-console {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     grid-template-areas:
@@ -9650,30 +9650,30 @@ html.masthead-is-floating {
     box-shadow: 0 9px 24px rgba(2, 8, 18, 0.5), inset 0 1px 0 rgb(var(--accent-rgb) / 0.12);
 }
 
-.masthead-slot--floating > .masthead-console::before,
-.masthead-slot--floating > .masthead-console::after,
-.masthead-slot--floating :is(.masthead-console__rail, .masthead-console__status),
-.masthead-slot--floating .masthead__action-label,
-.masthead-slot--floating .masthead__help > i,
-.masthead-slot--floating .masthead-console .options-menu__trigger::after {
+:is(.masthead-slot--floating, :where(.simulator-tabbed) .masthead-slot) > .masthead-console::before,
+:is(.masthead-slot--floating, :where(.simulator-tabbed) .masthead-slot) > .masthead-console::after,
+:is(.masthead-slot--floating, :where(.simulator-tabbed) .masthead-slot) :is(.masthead-console__rail, .masthead-console__status),
+:is(.masthead-slot--floating, :where(.simulator-tabbed) .masthead-slot) .masthead__action-label,
+:is(.masthead-slot--floating, :where(.simulator-tabbed) .masthead-slot) .masthead__help > i,
+:is(.masthead-slot--floating, :where(.simulator-tabbed) .masthead-slot) .masthead-console .options-menu__trigger::after {
     display: none;
 }
 
-.masthead-slot--floating .masthead-console :is(.masthead__brand, .banner__meta) {
+:is(.masthead-slot--floating, :where(.simulator-tabbed) .masthead-slot) .masthead-console :is(.masthead__brand, .banner__meta) {
     display: contents;
 }
 
-.masthead-slot--floating .masthead-console .banner__emblem-stack {
+:is(.masthead-slot--floating, :where(.simulator-tabbed) .masthead-slot) .masthead-console .banner__emblem-stack {
     grid-area: emblem;
     width: clamp(29px, 4vw, 36px);
     margin-inline: 0;
 }
 
-.masthead-slot--floating .masthead-console__title-row {
+:is(.masthead-slot--floating, :where(.simulator-tabbed) .masthead-slot) .masthead-console__title-row {
     grid-area: title;
 }
 
-.masthead-slot--floating .masthead-console .banner__title {
+:is(.masthead-slot--floating, :where(.simulator-tabbed) .masthead-slot) .masthead-console .banner__title {
     margin: 0;
     font-size: clamp(0.8125rem, 2.65vw, 1.125rem);
     line-height: 1.2;
@@ -9681,7 +9681,7 @@ html.masthead-is-floating {
     overflow-wrap: anywhere;
 }
 
-.masthead-slot--floating .masthead-console__metadata {
+:is(.masthead-slot--floating, :where(.simulator-tabbed) .masthead-slot) .masthead-console__metadata {
     grid-area: metadata;
     grid-template-columns: minmax(0, 3fr) minmax(0, 1fr) minmax(0, 2fr);
     grid-template-areas:
@@ -9691,7 +9691,7 @@ html.masthead-is-floating {
     margin: 0;
 }
 
-.masthead-slot--floating .masthead-console .masthead-console__meta-card {
+:is(.masthead-slot--floating, :where(.simulator-tabbed) .masthead-slot) .masthead-console .masthead-console__meta-card {
     grid-template-columns: auto minmax(0, 1fr);
     gap: 6px;
     min-height: var(--masthead-action-size);
@@ -9702,7 +9702,7 @@ html.masthead-is-floating {
     overflow-wrap: anywhere;
 }
 
-.masthead-slot--floating .masthead-console__meta-card small {
+:is(.masthead-slot--floating, :where(.simulator-tabbed) .masthead-slot) .masthead-console__meta-card small {
     color: #a3bacd;
     font-size: 0.625rem;
     line-height: 1.2;
@@ -9711,61 +9711,61 @@ html.masthead-is-floating {
     overflow: visible;
 }
 
-.masthead-slot--floating .masthead-console__version {
+:is(.masthead-slot--floating, :where(.simulator-tabbed) .masthead-slot) .masthead-console__version {
     grid-area: version;
 }
 
-.masthead-slot--floating .masthead-console .banner__subtitle-author {
+:is(.masthead-slot--floating, :where(.simulator-tabbed) .masthead-slot) .masthead-console .banner__subtitle-author {
     grid-area: creator;
 }
 
-.masthead-slot--floating .masthead-console .banner__subtitle-eon {
+:is(.masthead-slot--floating, :where(.simulator-tabbed) .masthead-slot) .masthead-console .banner__subtitle-eon {
     grid-area: game;
 }
 
-.masthead-slot--floating .masthead-console__deployment {
+:is(.masthead-slot--floating, :where(.simulator-tabbed) .masthead-slot) .masthead-console__deployment {
     grid-area: deployment;
     grid-template-columns: minmax(0, 1fr) var(--masthead-action-size);
     column-gap: 4px;
 }
 
-.masthead-slot--floating .masthead-console__deployment > .masthead-console__issue-button {
+:is(.masthead-slot--floating, :where(.simulator-tabbed) .masthead-slot) .masthead-console__deployment > .masthead-console__issue-button {
     grid-template-columns: minmax(0, 1fr);
     padding: 0;
     opacity: 1;
     pointer-events: auto;
 }
 
-.masthead-slot--floating .masthead-console__issue-tooltip {
+:is(.masthead-slot--floating, :where(.simulator-tabbed) .masthead-slot) .masthead-console__issue-tooltip {
     inset-block-start: calc(100% + 4px);
     inset-block-end: auto;
 }
 
-.masthead-slot--floating .masthead-console__version > span strong,
-.masthead-slot--floating .masthead-console .banner__subtitle-author-name {
+:is(.masthead-slot--floating, :where(.simulator-tabbed) .masthead-slot) .masthead-console__version > span strong,
+:is(.masthead-slot--floating, :where(.simulator-tabbed) .masthead-slot) .masthead-console .banner__subtitle-author-name {
     font-size: inherit;
     letter-spacing: inherit;
     white-space: normal;
     overflow: visible;
 }
 
-.masthead-slot--floating .banner__subtitle-author-name a {
+:is(.masthead-slot--floating, :where(.simulator-tabbed) .masthead-slot) .banner__subtitle-author-name a {
     white-space: normal;
 }
 
-.masthead-slot--floating .masthead-console__creator-avatar-flip {
+:is(.masthead-slot--floating, :where(.simulator-tabbed) .masthead-slot) .masthead-console__creator-avatar-flip {
     --avatar-size: 20px;
 }
 
-.masthead-slot--floating .masthead-console__creator-avatar-inner {
+:is(.masthead-slot--floating, :where(.simulator-tabbed) .masthead-slot) .masthead-console__creator-avatar-inner {
     display: block;
 }
 
-.masthead-slot--floating .masthead-console .banner__subtitle-author-text {
+:is(.masthead-slot--floating, :where(.simulator-tabbed) .masthead-slot) .masthead-console .banner__subtitle-author-text {
     margin: 0;
 }
 
-.masthead-slot--floating .masthead-console .masthead__controls {
+:is(.masthead-slot--floating, :where(.simulator-tabbed) .masthead-slot) .masthead-console .masthead__controls {
     grid-area: controls;
     z-index: 2;
     display: flex;
@@ -9781,11 +9781,11 @@ html.masthead-is-floating {
     background: none;
 }
 
-.masthead-slot--floating .masthead__controls > .options-menu {
+:is(.masthead-slot--floating, :where(.simulator-tabbed) .masthead-slot) .masthead__controls > .options-menu {
     width: auto;
 }
 
-.masthead-slot--floating .masthead-console :is(.masthead__help, .options-menu__trigger) {
+:is(.masthead-slot--floating, :where(.simulator-tabbed) .masthead-slot) .masthead-console :is(.masthead__help, .options-menu__trigger) {
     display: grid;
     place-items: center;
     width: var(--masthead-action-size);
@@ -9795,17 +9795,17 @@ html.masthead-is-floating {
     letter-spacing: normal;
 }
 
-.masthead-slot--floating .masthead__action-icon {
+:is(.masthead-slot--floating, :where(.simulator-tabbed) .masthead-slot) .masthead__action-icon {
     display: grid;
     place-items: center;
     font: 20px/1 'Segoe UI Symbol', system-ui, sans-serif;
 }
 
-.masthead-slot--floating .masthead__action-icon--help {
+:is(.masthead-slot--floating, :where(.simulator-tabbed) .masthead-slot) .masthead__action-icon--help {
     font-weight: 700;
 }
 
-.masthead-slot--floating .options-menu__surface {
+:is(.masthead-slot--floating, :where(.simulator-tabbed) .masthead-slot) .options-menu__surface {
     right: 0;
     left: auto;
     width: min(320px, calc(100vw - 44px));
@@ -9815,14 +9815,14 @@ html.masthead-is-floating {
 }
 
 @media (min-width: 760px) {
-    .masthead-slot--floating .masthead-console__metadata {
+    :is(.masthead-slot--floating, :where(.simulator-tabbed) .masthead-slot) .masthead-console__metadata {
         grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 2fr) minmax(0, 1.2fr);
         grid-template-areas: "version creator deployment game";
     }
 }
 
 @media (min-width: 1280px) {
-    .masthead-slot--floating > .surface.masthead-console {
+    :is(.masthead-slot--floating, :where(.simulator-tabbed) .masthead-slot) > .surface.masthead-console {
         grid-template-columns: auto auto minmax(0, 1fr) auto;
         grid-template-areas: "emblem title metadata controls";
     }

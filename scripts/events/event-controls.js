@@ -37,7 +37,6 @@
             const day = dateKey(event);
             if (scheduleDays.get(event.id) === day) continue;
             scheduleDays.set(event.id, day);
-            // Apply each day's default once; manual choices remain usable that day.
             configuration.onChange(event.id, defaultEnabled(event));
         }
         update();
@@ -98,6 +97,7 @@
             for (const event of entries) {
                 const row = document.createElement('label');
                 row.className = 'interface-select__option interface-select__option--checkbox event-picker__option';
+                row.tabIndex = -1;
                 const input = document.createElement('input');
                 input.type = 'checkbox';
                 input.dataset.eventId = event.id;
@@ -129,12 +129,13 @@
         const position = () => {
             if (!details.open) return;
             const bounds = summary.getBoundingClientRect();
-            const below = innerHeight - bounds.bottom - 16;
-            const above = bounds.top - 16;
+            const viewport = window.SimulatorTabs?.scrollElement?.getBoundingClientRect();
+            const below = (viewport?.bottom ?? innerHeight) - bounds.bottom - 12;
+            const above = bounds.top - (viewport?.top ?? 0) - 12;
             const upwards = below < 240 && above > below;
             details.dataset.eventPlacement = upwards ? 'above' : 'below';
-            panel.style.maxHeight = `${Math.max(120, Math.min(460, upwards ? above : below))}px`;
-            panel.style.maxWidth = `${Math.max(180, innerWidth - bounds.left - 12)}px`;
+            panel.style.maxHeight = `${Math.max(100, Math.min(460, upwards ? above : below))}px`;
+            panel.style.maxWidth = `${Math.max(0, document.documentElement.clientWidth - bounds.left - 12)}px`;
         };
         const filter = () => {
             const terms = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);

@@ -114,7 +114,7 @@ function updateProfile(a, previous, uploads, audio, videos, override = {}) {
     }
     for (const group of groups.filter(group => group !== currentGroup && group.media.length)) {
         const recorded = new Set(archived.flatMap(version => (version.media || []).map(item => fileKey(item.file))));
-        if (group.media.every(item => recorded.has(fileKey(item.file)))) continue; // Keep archived URLs and descriptions intact.
+        if (group.media.every(item => recorded.has(fileKey(item.file)))) continue;
         const description = a.descriptionVersions.find(version => version.label === group.label);
         const label = archived.some(version => version.label === group.label) ? `${group.label} gallery` : group.label;
         archived.push({ label, media: group.media, description: description?.description || '',
@@ -187,7 +187,6 @@ async function refreshDirectory({ reviewedOn, request = api, fromCache = false }
     const report = { reviewedOn, articlesChecked: parsed.length, added, updated: changed,
         preservedArchivedVersions: Object.values(oldHistory.profiles).reduce((sum, profile) => sum + profile.versions.length - 1, 0),
         unresolvedGalleryFiles: [...files.keys()].filter(name => !uploads[name]), missingArticleCandidates: snapshot.missing };
-    // Only commit the refreshed data after every article and media request succeeds.
     write('data/auras/wiki-reference.json', { ...reference, reviewedOn, aliases: snapshot.aliases, pages: [...pages.values()].sort((a, b) => a.title.localeCompare(b.title)) });
     write('data/auras/history.json', { ...oldHistory, reviewedOn, auditedCount: parsed.length, profiles, audit });
     write('data/auras/soundtracks.json', audio);

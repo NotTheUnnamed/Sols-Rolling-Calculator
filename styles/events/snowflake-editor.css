@@ -511,12 +511,6 @@ body:has(.snowflake-editor[open]) {
         left: 0;
     }
 
-    .support-float--collapsed .snowflake-launcher {
-        right: 0;
-        left: auto;
-        justify-items: end;
-    }
-
     .snowflake-launcher svg {
         width: 60px;
     }

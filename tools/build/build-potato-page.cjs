@@ -1,5 +1,3 @@
-// Share the full simulator's markup, styles and controls. Rotato Simulator adds only
-// an effects-off layer so its layout and control sizes cannot drift.
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '../..');

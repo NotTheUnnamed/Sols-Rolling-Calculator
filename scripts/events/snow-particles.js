@@ -144,7 +144,6 @@
             interactionFlakes[alive++] = flake;
 
             if (flake.drag) {
-                // Drag and gravity act along one continuous path from the click to the fall.
                 const launchTime = -Math.expm1(-flake.drag * time) / flake.drag;
                 const fallTime = time - launchTime;
                 const flutter = flake.sway * (Math.sin(flake.phase + flake.swaySpeed * time) - flake.initialSway) * (1 - Math.exp(-4 * time));

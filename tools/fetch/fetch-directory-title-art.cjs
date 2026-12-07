@@ -61,7 +61,6 @@ function sanitize(markup) {
         batch.forEach((page, position) => {
             const art = $(`[data-aura-index="${position}"]`);
             if (!art.length || !art.text().trim()) throw new Error('Missing title artwork: ' + page.title);
-            // Keep a reviewed local design until the wiki actually publishes styled artwork.
             if (fallbacks.has(normalize(page.title)) && !art.find('[style], [class]').length) return;
             titles[page.title] = { source: page.source, markup: sanitize(art.html()) };
         });

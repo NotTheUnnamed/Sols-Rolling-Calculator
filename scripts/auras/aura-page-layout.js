@@ -113,7 +113,6 @@
         }));
         layout.titleAssetsReady = Promise.all([...stylesReady, ...titleStylesReady]);
         document.head.append(head);
-        // Inserting classic scripts with async=false fetches them together and keeps execution order.
         await Promise.all([...stylesReady, ...scripts.map(loadScript)]);
         if (document.body.dataset.auraPage === 'directory') await new Promise(resolve => {
             const timeout = setTimeout(resolve, 500);

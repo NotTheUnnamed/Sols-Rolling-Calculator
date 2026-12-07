@@ -771,7 +771,7 @@ function setStickyRollButtonEnabled(enabled, { persistPreference = true } = {}) 
     appState.stickyRollButton = Boolean(enabled);
     const button = document.getElementById('stickyRollButtonToggle');
     if (button) {
-        button.textContent = `Sticky roll button: ${enabled ? 'On' : 'Off'}`;
+        button.textContent = `Sticky roll button (desktop): ${enabled ? 'On' : 'Off'}`;
         button.setAttribute('aria-pressed', enabled ? 'true' : 'false');
     }
     document.dispatchEvent(new Event('sticky-roll-button-change'));
@@ -1034,7 +1034,12 @@ function syncBiomeBuffs(state = radiantForestState) {
     const takeoverToggle = document.getElementById(ADO_TAKEOVER_TOGGLE_ID);
     takeoverToggle.disabled = !adoEnabled;
     takeoverToggle.closest('.form-field').classList.toggle('form-field--buff-disabled', !adoEnabled);
-    document.getElementById(ADO_TICKET_SELECT_ID).disabled = !adoEnabled;
+    const ticketSelect = document.getElementById(ADO_TICKET_SELECT_ID);
+    const ticketUnavailable = !adoEnabled;
+    if (ticketSelect.disabled !== ticketUnavailable) {
+        ticketSelect.disabled = ticketUnavailable;
+        refreshCustomSelect(ADO_TICKET_SELECT_ID);
+    }
     const totalAdoLuck = (takeover?.luckMultiplier ?? 1) * (ticket?.luckMultiplier ?? 1);
     const auraMultiplier = ticket?.auraMultiplier ?? 1;
     const ticketAuraEffect = auraMultiplier > 1 ? ` and ${auraMultiplier}× the active aura's drop chance` : '';
@@ -1167,15 +1172,18 @@ function setupBiomeBuffs() {
     const panel = document.getElementById('biomeBuffs');
     if (!panel) return;
     const mobileDock = document.getElementById('ado-mobile-buff-dock');
+    const tabDock = document.getElementById('simulatorDockBuffs');
     const fixedParent = panel.parentNode;
     const fixedNextSibling = panel.nextSibling;
     const smallScreen = matchMedia('(max-width: 760px)');
     const positionBuffs = () => {
-        const docked = smallScreen.matches && document.body.classList.contains('theme-event-ado');
-        const parent = docked ? mobileDock : fixedParent;
-        if (panel.parentNode !== parent) parent.insertBefore(panel, docked ? null : fixedNextSibling);
+        const adoDocked = smallScreen.matches && document.body.classList.contains('theme-event-ado');
+        const dock = window.SimulatorTabs?.active ? tabDock : (adoDocked ? mobileDock : null);
+        const parent = dock || fixedParent;
+        if (panel.parentNode !== parent) parent.insertBefore(panel, dock ? null : fixedNextSibling);
     };
     smallScreen.addEventListener('change', positionBuffs);
+    document.addEventListener('simulator-layout-change', positionBuffs);
     new MutationObserver(positionBuffs).observe(document.body, { attributes: true, attributeFilter: ['class'] });
     positionBuffs();
     const tooltip = document.getElementById('biomeBuffTooltip');
@@ -2497,17 +2505,11 @@ function initializeAudioSettingsPanel() {
 
 function initializeRollTriggerFloating() {
     const cta = document.querySelector('.control-section--cta');
-    if (!cta) return;
-
-    const rollConsole = cta.closest('.roll-console');
-    const rollTriggerButton = cta.querySelector('.roll-trigger');
+    const dockAnchor = document.getElementById('rollTriggerDockAnchor');
+    const rollConsole = dockAnchor?.closest('.roll-console');
+    const rollTriggerButton = cta?.querySelector('.roll-trigger');
     const parametersButton = document.getElementById('rollDockParametersButton');
     if (!rollConsole || !rollTriggerButton) return;
-
-    const dockAnchor = document.createElement('div');
-    dockAnchor.className = 'roll-trigger-dock-anchor';
-    dockAnchor.setAttribute('aria-hidden', 'true');
-    cta.before(dockAnchor);
 
     const userAgent = navigator.userAgent || '';
     const mobileDevicePattern = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|Tablet/i;
@@ -2583,7 +2585,7 @@ function initializeRollTriggerFloating() {
 
     const updateDock = () => {
         updateFrame = 0;
-        if (appState.stickyRollButton === false) {
+        if (window.SimulatorTabs?.active || appState.stickyRollButton === false) {
             setFloating(false);
             return;
         }
@@ -2598,13 +2600,13 @@ function initializeRollTriggerFloating() {
     };
 
     const requestDockUpdate = () => {
-        if (updateFrame) return;
+        if (updateFrame || window.SimulatorTabs?.active) return;
         updateFrame = window.requestAnimationFrame(updateDock);
     };
 
     parametersButton?.addEventListener('click', () => {
         const parametersPanel = document.querySelector('.surface--parameters');
-        if (!parametersPanel) return;
+        if (!parametersPanel || window.SimulatorTabs?.showFor(parametersPanel)) return;
 
         parametersPanel.scrollIntoView({
             behavior: appState?.reduceMotion ? 'auto' : 'smooth',
@@ -2631,6 +2633,7 @@ function initializeRollTriggerFloating() {
     window.addEventListener('resize', requestDockUpdate, { passive: true });
     window.addEventListener('orientationchange', requestDockUpdate, { passive: true });
     document.addEventListener('sticky-roll-button-change', updateDock);
+    document.addEventListener('simulator-layout-change', updateDock);
 
     if (typeof ResizeObserver === 'function') {
         const dockResizeObserver = new ResizeObserver(requestDockUpdate);
@@ -4326,7 +4329,6 @@ function observeSnowDrags(options) {
     document.addEventListener('pointerup', stopPointerDrag, options);
     document.addEventListener('pointercancel', stopPointerDrag, options);
 
-    // Passive touch moves continue tracking the finger during native page scrolling.
     const stopTouchDrag = () => {
         if (snowTrailDrag?.source === 'touch') snowTrailDrag = null;
     };
@@ -4580,7 +4582,6 @@ function scheduleGlitchWarbleCycle(music, chain) {
         const now = chain.context.currentTime;
         const gainParam = chain.gainNode.gain;
         const { filter, panner, noiseGain } = chain.effect;
-        // Stutter the video soundtrack without changing its playback speed.
         const volumeScale = musicHasVideo ? randomDecimalBetween(reducedGlitch ? 0.76 : 0.28, 1) : 1;
         gainParam.cancelScheduledValues(now);
         gainParam.setTargetAtTime(chain.baseGain * volumeScale, now, 0.008);
@@ -4599,7 +4600,6 @@ function scheduleGlitchWarbleCycle(music, chain) {
         noiseGain.gain.cancelScheduledValues(now);
         noiseGain.gain.setTargetAtTime(ditherLevel, now, reducedGlitch ? 0.08 : 0.012);
     } else if (musicHasVideo) {
-        // A local file can still stutter through its media volume without a Web Audio source.
         const dropout = reducedGlitch ? randomDecimalBetween(0.42, 0.65) : randomDecimalBetween(0.02, 0.12);
         const scale = music.volume < adoConcertBaseVolume * 0.8 ? 1 : dropout;
         music.volume = adoConcertBaseVolume * scale;
@@ -6839,6 +6839,7 @@ function resetAllLuckPresets() {
     });
     document.getElementById(ADO_TAKEOVER_TOGGLE_ID).checked = false;
     document.getElementById(ADO_TICKET_SELECT_ID).value = 'none';
+    refreshCustomSelect(ADO_TICKET_SELECT_ID);
     document.querySelectorAll('[data-multi-potion]').forEach(input => {
         setNumericInputValue(input, 0, { format: true, min: 0 });
     });
@@ -10549,48 +10550,6 @@ function setupNodeShiftAnimation() {
     nodeShiftImage.addEventListener('focus', triggerAnimation);
 }
 
-function relocateResourcesPanelForMobile() {
-    const resourcesPanel = document.querySelector('.surface--side');
-    const footer = document.querySelector('.interface-footer');
-
-    if (!resourcesPanel || !footer) {
-        return;
-    }
-
-    const originalParent = resourcesPanel.parentElement;
-    const originalNextSibling = resourcesPanel.nextElementSibling;
-    const mobileQuery = window.matchMedia('(max-width: 900px)');
-
-    const moveToFooter = () => {
-        footer.parentElement.insertBefore(resourcesPanel, footer);
-    };
-
-    const restoreToLayout = () => {
-        if (originalParent && originalParent.contains(resourcesPanel)) {
-            return;
-        }
-
-        if (originalParent) {
-            if (originalNextSibling && originalNextSibling.parentElement === originalParent) {
-                originalParent.insertBefore(resourcesPanel, originalNextSibling);
-            } else {
-                originalParent.appendChild(resourcesPanel);
-            }
-        }
-    };
-
-    const syncLayout = () => {
-        if (mobileQuery.matches) {
-            moveToFooter();
-        } else {
-            restoreToLayout();
-        }
-    };
-
-    syncLayout();
-    mobileQuery.addEventListener('change', syncLayout);
-}
-
 function initializeHelpCenter() {
     const toggle = document.getElementById('helpCenterToggle');
     const panel = document.getElementById('helpCenterPanel');
@@ -10923,6 +10882,7 @@ function initializeHelpCenter() {
         const lesson = tourLessons[currentTourLesson];
         const target = lesson.target ? document.querySelector(lesson.target) : null;
         if (!target) return;
+        window.SimulatorTabs?.showFor(target);
         clearHighlightedTourTarget();
         highlightedTourTarget = target;
         target.classList.add('help-tour-target');
@@ -11105,10 +11065,10 @@ function initializeHelpCenter() {
             if (jumpButton.dataset.helpPresetBank) setPresetConsoleBank(jumpButton.dataset.helpPresetBank);
             closeHelpCenter({ restoreFocus: false });
             if (target) {
-                window.setTimeout(() => target.scrollIntoView({
-                    behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-                    block: 'center'
-                }), prefersReducedMotion() ? 0 : 250);
+                window.setTimeout(() => {
+                    window.SimulatorTabs?.showFor(target);
+                    target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
+                }, prefersReducedMotion() ? 0 : 250);
             }
             return;
         }
@@ -11250,7 +11210,6 @@ document.addEventListener('DOMContentLoaded', initializeRollTriggerFloating);
 document.addEventListener('DOMContentLoaded', setupRollCancellationControl);
 document.addEventListener('DOMContentLoaded', setupNodeShiftAnimation);
 document.addEventListener('DOMContentLoaded', setupWikiResourceHubSpin);
-document.addEventListener('DOMContentLoaded', relocateResourcesPanelForMobile);
 document.addEventListener('DOMContentLoaded', observeLayeredSigilText);
 document.addEventListener('DOMContentLoaded', startGlitchSigilFlicker);
 document.addEventListener('DOMContentLoaded', initializeCreditsDirectory);
@@ -11420,7 +11379,9 @@ function setupSupportFloatToggle() {
         setCollapsed(shouldCollapse);
     });
 
-    setCollapsed(true);
+    const syncLayout = () => setCollapsed(!window.SimulatorTabs?.active);
+    syncLayout();
+    document.addEventListener('simulator-layout-change', syncLayout);
 }
 
 function setupDonationFloatToggle() {
@@ -11455,7 +11416,9 @@ function setupDonationFloatToggle() {
         setCollapsed(shouldCollapse);
     });
 
-    setCollapsed(true);
+    const syncLayout = () => setCollapsed(!window.SimulatorTabs?.active);
+    syncLayout();
+    document.addEventListener('simulator-layout-change', syncLayout);
 }
 
 function setSupportQrDrawerOpen(isOpen, { focusQrButton = false } = {}) {
@@ -11948,6 +11911,8 @@ function initializeSingleSelectControl(selectId) {
     let summaryContentKey = '';
 
     function updateSummary() {
+        if (select.disabled) details.open = false;
+        summary.setAttribute('aria-disabled', String(select.disabled));
         const selectedOption = select.options[select.selectedIndex];
         const label = selectedOption ? selectedOption.textContent.trim() : placeholder;
         const normalizedLabel = label ? label.trim() : '';
@@ -11989,6 +11954,9 @@ function initializeSingleSelectControl(selectId) {
         });
     }
 
+    summary.addEventListener('click', event => {
+        if (select.disabled) event.preventDefault();
+    });
     select.addEventListener('change', updateSummary);
     initializeInterfaceSelectMotion(details);
     details.addEventListener('toggle', () => {
@@ -12502,6 +12470,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initializeSingleSelectControl('vip-dropdown');
     initializeSingleSelectControl('dave-luck-dropdown');
     initializeSingleSelectControl('cor-lunae-blessing-dropdown');
+    initializeSingleSelectControl(ADO_TICKET_SELECT_ID);
     initializeSingleSelectControl(BIOME_PRIMARY_SELECT_ID);
     initializeSingleSelectControl(BIOME_OTHER_SELECT_ID);
     initializeSingleSelectControl(BIOME_TIME_SELECT_ID);
@@ -14681,6 +14650,7 @@ async function runRollSimulation(options = {}) {
         if (activeSimulationFailureHandler) activeSimulationFailureHandler(error);
         else {
             console.warn('Unable to start rolling.', error);
+            window.SimulatorTabs?.showFor(feedContainer);
             renderSimulationFailure(error);
         }
     }
@@ -14690,7 +14660,10 @@ function startRollSimulation(options = {}) {
     if (simulationActive || rememberClaimInProgress || isAuraCutscenePlaybackActive()) return;
     if (isRememberRoll()) {
         syncRadiantRollLabel();
-        if (Date.now() >= radiantRememberReadyAt) void claimTomorrowReward();
+        if (Date.now() >= radiantRememberReadyAt) {
+            window.SimulatorTabs?.showFor(feedContainer);
+            void claimTomorrowReward();
+        }
         return;
     }
 
@@ -14747,6 +14720,7 @@ function startRollSimulation(options = {}) {
         .map(element => ({ id: element.dataset.biomeBuff, label: element.getAttribute('aria-label'), icon: element.querySelector('img')?.getAttribute('src') || '' }));
     const selectedBonusDescription = GearLuck.describe(equippedGear.left);
     if (isMultiplePotionRun && selectedPotionBatches.length === 0) {
+        window.SimulatorTabs?.showFor(feedContainer);
         resetLiveRollFeed();
         resetRollFeedVisibilityObserver();
         feedContainer.textContent = 'Add at least one potion quantity before starting a multiple potion simulation.';
@@ -14782,6 +14756,7 @@ function startRollSimulation(options = {}) {
     }
 
     const shouldFormatRolls = document.activeElement !== rollCountInput;
+    window.SimulatorTabs?.showFor(feedContainer);
     setNumericInputValue(rollCountInput, total, {
         format: shouldFormatRolls,
         min: isMultiplePotionRun ? 0 : 1,

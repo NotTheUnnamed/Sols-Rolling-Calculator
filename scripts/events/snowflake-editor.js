@@ -249,7 +249,6 @@
         try {
             localStorage.setItem(storageKey, JSON.stringify(design));
         } catch {
-            // The shared SVG still updates when storage is unavailable.
         }
     }
 
@@ -257,7 +256,6 @@
     try {
         savedDesign = JSON.parse(localStorage.getItem(storageKey));
     } catch {
-        // Use the default design if saved data cannot be read.
     }
     applyDesign(savedDesign);
     launcher.prepend(createFlake());

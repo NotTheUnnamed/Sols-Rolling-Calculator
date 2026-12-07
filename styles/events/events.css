@@ -10,7 +10,7 @@
 .event-picker__search input { width: 100%; min-height: 42px; font-size: .85rem; }
 .event-picker__year { border: 0; margin: 0; padding: 5px 0 8px; min-width: 0; }
 .event-picker__year legend { color: #89a8bb; font-size: .68rem; letter-spacing: .16em; padding: 6px 8px; }
-.event-picker__option { min-height: 52px; gap: 12px; }
+.event-picker__option { width: 100%; min-height: 52px; gap: 12px; touch-action: manipulation; }
 .event-picker__option input { width: 18px; height: 18px; flex: 0 0 auto; accent-color: #ffb451; }
 .event-picker__option .interface-select__option-label { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
 .event-picker__option small { color: #a9b8c7; font-size: .63rem; line-height: 1.5; }

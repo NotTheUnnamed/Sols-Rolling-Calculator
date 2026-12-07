@@ -39,7 +39,6 @@ function selectWeightedIndex(selection, randomValue) {
     if (searchStarts) {
         const bucket = Math.min(255, Math.max(0, Math.floor(randomValue * 256)));
         low = searchStarts[bucket];
-        // Most samples stay inside the first cumulative interval in their bucket.
         if (randomValue < cumulativeWeights[low]) return low;
         high = Math.min(high, searchStarts[bucket + 1]);
         low++;
@@ -143,7 +142,6 @@ function buildRollLookup(selection) {
         const lower = bucket / lookup.length;
         const upper = (bucket + 1) / lookup.length;
         while (index < weights.length && weights[index] <= lower) index++;
-        // Buckets that cross an outcome boundary use the exact cumulative search.
         lookup[bucket] = index === weights.length ? -1 : upper <= weights[index] ? index : ROLL_LOOKUP_FALLBACK;
     }
     return lookup;

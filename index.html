@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Sol's RNG Rolling Simulator</title>
     <meta name="app-build" content="2.235">
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -154,7 +154,7 @@
     <link rel="stylesheet" href="styles/components/components.css?v=2.235">
     <link rel="stylesheet" href="styles/core/utilities.css?v=2.235.masthead1">
     <link rel="stylesheet" href="styles/titles/wiki-title-fonts.css?v=2.235.ado2">
-    <link rel="stylesheet" href="styles/core/utilities.css?v=2.235.masthead2">
+    <link rel="stylesheet" href="styles/core/utilities.css?v=2.235.tabs1">
     <link rel="stylesheet" href="styles/titles/wiki-title-fonts.css?v=2.235">
     <link rel="stylesheet" href="styles/titles/wiki-title-effects.css?v=2.235">
     <link rel="stylesheet" href="styles/titles/wiki-title-repairs.css?v=2.235.ado2">
@@ -162,29 +162,31 @@
     <link rel="stylesheet" href="styles/components/equipment.css?v=2.235">
     <link rel="stylesheet" href="styles/components/help-footer.css?v=2.235">
     <link rel="stylesheet" href="styles/auras/aura-video-player.css?v=2.235">
-    <link rel="stylesheet" href="styles/events/events.css?v=2.235.winter-notes1">
-    <link rel="stylesheet" href="styles/events/snowflake-editor.css?v=2.235.choices1">
-    <link rel="stylesheet" href="styles/events/ado-collab.css?v=2.235">
+    <link rel="stylesheet" href="styles/events/events.css?v=2.235.tabs1">
+    <link rel="stylesheet" href="styles/events/snowflake-editor.css?v=2.235.tabs1">
+    <link rel="stylesheet" href="styles/events/ado-collab.css?v=2.235.tabs1">
     <link rel="stylesheet" href="styles/events/ado-labels.css?v=2.235">
     <link rel="stylesheet" href="styles/events/ado-theme.css?v=2.235.ado4">
     <link rel="stylesheet" href="styles/components/result-summary.css?v=2.235">
+    <link rel="stylesheet" href="styles/core/simulator-tabs.css?v=2.235.tabs3">
     <script src="scripts/core/utils.js?v=2.235.sliders1" defer></script>
     <script src="scripts/core/runtime.js?v=2.235" defer></script>
     <script src="scripts/core/app-cache.js?v=2.235" defer></script>
     <script src="scripts/simulator/gear-luck.js?v=2.235" defer></script>
     <script src="scripts/ui/equipment-presentation.js?v=2.235" defer></script>
     <script src="scripts/events/event-data.js?v=2.235.snow4" defer></script>
-    <script src="scripts/events/event-controls.js?v=2.235" defer></script>
+    <script src="scripts/events/event-controls.js?v=2.235.tabs2" defer></script>
     <script src="scripts/events/snowflake-patterns.js?v=2.235.choices1" defer></script>
     <script src="scripts/events/snowflake-dropdowns.js?v=2.235" defer></script>
     <script src="scripts/events/snowflake-editor.js?v=2.235.choices1" defer></script>
     <script src="scripts/events/snow-particles.js?v=2.235" defer></script>
-    <script src="scripts/events/ado-collab.js?v=2.235" defer></script>
+    <script src="scripts/events/ado-collab.js?v=2.235.tabs2" defer></script>
     <script src="scripts/events/ado-concert-music.js?v=2.235" defer></script>
     <script src="scripts/simulator/simulation-core.js?v=2.235" defer></script>
     <script src="scripts/core/state.js?v=2.235" defer></script>
     <script src="scripts/core/media-loader.js?v=2.235" defer></script>
-    <script src="scripts/ui/overlays.js?v=2.235.masthead1" defer></script>
+    <script src="scripts/ui/overlays.js?v=2.235.tabs3" defer></script>
+    <script src="scripts/ui/simulator-tabs.js?v=2.235.tabs3" defer></script>
     <script src="scripts/titles/wiki-title-data.js?v=2.235.ado2" defer></script>
     <script src="scripts/titles/wiki-title-repairs.js?v=2.235" defer></script>
     <script src="scripts/titles/wiki-titles.js?v=2.235" defer></script>
@@ -194,9 +196,9 @@
     <script src="scripts/auras/aura-title-layout.js?v=2.235" defer></script>
     <script src="scripts/ui/biome-background.js?v=2.235" defer></script>
     <script src="scripts/ui/result-summary.js?v=2.235" defer></script>
-    <script src="scripts/simulator/main.js?v=2.235.sliders1" defer></script>
-    <script src="scripts/core/session-return.js?v=2.235.ado4" defer></script>
-    <script src="scripts/ui/potato-portal.js?v=2.235" defer></script>
+    <script src="scripts/simulator/main.js?v=2.235.tabs1" defer></script>
+    <script src="scripts/core/session-return.js?v=2.235.tabs2" defer></script>
+    <script src="scripts/ui/potato-portal.js?v=2.235.tabs2" defer></script>
     <script src="scripts/auras/aura-video-player.js?v=2.235" defer></script>
     <script src="scripts/auras/aura-directory-preferences.js?v=2.235" defer></script>
 </head>
@@ -544,7 +546,7 @@
                         <button class="interface-toggle options-menu__item" id="qualityPreferencesToggle" type="button">Preferences</button>
                         <button class="interface-toggle options-menu__item" id="backgroundRollingButton" type="button" aria-pressed="false">Allow background rolling: Off</button>
                         <button class="interface-toggle options-menu__item" id="trueChanceDisplayButton" type="button" aria-pressed="false">True chance display: Off</button>
-                        <button class="interface-toggle options-menu__item" id="stickyRollButtonToggle" type="button" aria-pressed="true" title="Keep the roll controls visible while scrolling">Sticky roll button: On</button>
+                        <button class="interface-toggle options-menu__item" id="stickyRollButtonToggle" type="button" aria-pressed="true" title="Keep the roll controls visible while scrolling in the wide layout">Sticky roll button (desktop): On</button>
                     </div>
                 </div>
 
@@ -571,6 +573,21 @@
             </dialog>
         </header>
 
+        <div class="simulator-dock" id="simulatorDock" hidden>
+            <div class="simulator-dock__buffs" id="simulatorDockBuffs"></div>
+            <div class="simulator-dock__actions" id="simulatorDockActions">
+                <div class="simulator-dock__roll" id="simulatorDockRoll"></div>
+            </div>
+            <div class="simulator-dock__tabs" role="tablist" aria-label="Simulator pages">
+                <button type="button" id="simulator-tab-feed" role="tab" aria-selected="true" aria-controls="simulator-page-feed" data-simulator-tab="feed"><i class="fa-solid fa-list-ol" aria-hidden="true"></i><span>Feed</span></button>
+                <button type="button" id="simulator-tab-controls" role="tab" aria-selected="false" aria-controls="simulator-page-controls" data-simulator-tab="controls" tabindex="-1"><i class="fa-solid fa-dice" aria-hidden="true"></i><span>Controls</span></button>
+                <button type="button" id="simulator-tab-parameters" role="tab" aria-selected="false" aria-controls="simulator-page-parameters" data-simulator-tab="parameters" tabindex="-1"><i class="fa-solid fa-sliders" aria-hidden="true"></i><span>Parameters</span></button>
+                <button type="button" id="simulator-tab-presets" role="tab" aria-selected="false" aria-controls="simulator-page-presets" data-simulator-tab="presets" tabindex="-1"><i class="fa-solid fa-bolt" aria-hidden="true"></i><span>Presets</span></button>
+                <button type="button" id="simulator-tab-resources" role="tab" aria-selected="false" aria-controls="simulator-page-resources" data-simulator-tab="resources" tabindex="-1"><i class="fa-solid fa-compass" aria-hidden="true"></i><span>Resources</span></button>
+                <button type="button" id="simulator-tab-credits" role="tab" aria-selected="false" aria-controls="simulator-page-credits" data-simulator-tab="credits" tabindex="-1"><i class="fa-solid fa-users" aria-hidden="true"></i><span>Credits</span></button>
+            </div>
+        </div>
+        <div class="simulator-pages" id="simulatorScroll" hidden></div>
 
 
 
@@ -585,7 +602,8 @@
 
 
 
-        <section class="ado-theme-banner" aria-label="Ado's TAKEOVER">
+
+        <section class="ado-theme-banner" data-simulator-related="controls" aria-label="Ado's TAKEOVER">
             <div class="ado-theme-banner__backdrop" aria-hidden="true">
                 <img src="files/images/events/ado/hibana-artwork.webp" alt="" loading="lazy" decoding="async">
             </div>
@@ -639,7 +657,7 @@
             </section>
         </section>
         <div class="interface-layout">
-            <aside class="surface surface--side resource-panel" aria-labelledby="resources-heading">
+            <aside class="surface surface--side resource-panel" data-simulator-view="resources" aria-labelledby="resources-heading">
                 <header class="surface__header resource-panel__header">
                     <div class="resource-panel__heading-row">
                         <span class="resource-panel__count">8 destinations</span>
@@ -726,7 +744,7 @@
                 <div class="potato-portal-row"><div class="potato-portal" data-potato-portal><span class="potato-portal__label">Rotato Simulator<span class="potato-portal__description">Low-end simulator</span></span><label class="toggle potato-portal__switch"><input class="toggle__input" type="checkbox" role="switch" aria-label="Rotato Simulator low-end mode" data-potato-switch data-potato-target="rotatosimulator/"><span class="toggle__track" aria-hidden="true"></span><span class="toggle__thumb" aria-hidden="true"></span></label></div></div>
             </aside>
 
-            <main class="surface surface--results feed-console" aria-labelledby="results-heading">
+            <main class="surface surface--results feed-console" data-simulator-view="feed" aria-labelledby="results-heading">
                 <header class="surface__header feed-console__header">
                     <div class="feed-console__eyebrow" aria-hidden="true">
                         <span>Output // 01</span>
@@ -827,7 +845,7 @@
                 </div>
             </main>
 
-            <aside class="surface surface--controls roll-console" aria-labelledby="controls-heading">
+            <aside class="surface surface--controls roll-console" data-simulator-view="controls" aria-labelledby="controls-heading">
                 <header class="surface__header roll-console__header">
                     <div class="roll-console__eyebrow" aria-hidden="true">
                         <span>RNG // 02</span>
@@ -864,12 +882,13 @@
                     </div>
                 </div>
 
+                <div class="roll-trigger-dock-anchor" id="rollTriggerDockAnchor" aria-hidden="true"></div>
                 <div class="control-section control-section--cta roll-console__module roll-console__module--launch">
                     <div class="roll-console__module-heading roll-console__module-heading--compact">
                         <span class="roll-console__step" aria-hidden="true">02</span>
                         <span class="roll-console__module-copy">
                             <span class="form-field__label">Launch Sequence</span>
-                            <span class="roll-console__module-hint">Uses the parameters configured below.</span>
+                            <span class="roll-console__module-hint">Uses your run parameters.</span>
                         </span>
                         <span class="roll-console__armed" id="rollConsoleStatus" data-state="ready" aria-live="polite">
                             <span class="roll-console__armed-dot" aria-hidden="true"></span>
@@ -969,13 +988,17 @@
                         </label>
                     </div>
                     <div class="form-field form-field--select form-field--ado">
-                        <label class="form-field__label sigil-outline-ado" for="ado-ticket-select">Ado concert ticket</label>
-                        <span class="form-field__select-shell">
-                            <select id="ado-ticket-select" class="form-field__input" aria-describedby="ado-buff-note" disabled>
+                        <label class="form-field__label sigil-outline-ado" id="ado-ticket-label" for="ado-ticket-select">Ado concert ticket</label>
+                        <span class="form-field__select-shell form-field__select-shell--custom">
+                            <select id="ado-ticket-select" class="form-field__input form-field__input--native" tabindex="-1" aria-hidden="true" disabled>
                                 <option value="none">No ticket</option>
                                 <option value="concert">Ado's Concert · 1.2×</option>
                                 <option value="concert-plus">Ado's Concert+ · 1.5×</option>
                             </select>
+                            <details class="interface-select interface-select--single" data-select="ado-ticket-select">
+                                <summary class="form-field__input interface-select__summary" id="ado-ticket-summary" role="button" aria-labelledby="ado-ticket-label ado-ticket-summary" aria-describedby="ado-buff-note" aria-haspopup="listbox" aria-expanded="false" aria-disabled="true">No ticket</summary>
+                                <div class="interface-select__menu" role="listbox" aria-labelledby="ado-ticket-label"></div>
+                            </details>
                         </span>
                         <small id="ado-buff-note">Enable Ado's TAKEOVER in Events to use these buffs.</small>
                         <div id="ado-mobile-buff-dock"></div>
@@ -990,7 +1013,7 @@
         </div>
 
         <div class="interface-subgrid">
-            <section class="surface surface--parameters parameter-console" aria-labelledby="parameters-heading">
+            <section class="surface surface--parameters parameter-console" data-simulator-view="parameters" aria-labelledby="parameters-heading">
                 <header class="surface__header parameter-console__header">
                     <div class="parameter-console__eyebrow" aria-hidden="true">
                         <span>Run Config // 04 Systems</span>
@@ -1307,7 +1330,7 @@
                 </div>
             </section>
 
-            <section class="surface surface--presets preset-console" aria-labelledby="presets-heading">
+            <section class="surface surface--presets preset-console" data-simulator-view="presets" aria-labelledby="presets-heading">
                 <header class="surface__header preset-console__header">
                     <div class="preset-console__eyebrow" aria-hidden="true">
                         <span>03 Banks // Equipment & Presets</span>
@@ -1709,7 +1732,7 @@
                             <li>Preferences can remove particles, UI animations, shake effects, roll/sigil animation, or reduce/remove glitch effects.</li>
                             <li>Allow Background Rolling keeps active simulations processing when the tab is not focused, which may use more CPU or battery.</li>
                             <li>True Chance Display adds eligible real-chance context without modifying results. The luck used on each roll is always shown.</li>
-                            <li>Turn <strong>Sticky roll button</strong> off to keep the roll controls in the Simulation Console while you scroll. This preference is remembered between visits.</li>
+                            <li>On desktop, <strong>Sticky roll button</strong> keeps roll controls within reach while you scroll. In the tabbed layout, the roll controls stay in the bottom bar.</li>
                         </ul>
                     </div>
                 </article>
@@ -1735,7 +1758,7 @@
         </span>
     </button>
 
-    <footer class="surface interface-footer" role="contentinfo">
+    <footer class="surface interface-footer" data-simulator-view="credits" role="contentinfo">
         <header class="site-footer__header">
             <div class="site-footer__identity">
                 <span class="site-footer__mark" aria-hidden="true"><i class="fa-solid fa-dice"></i></span>
@@ -1830,7 +1853,7 @@
         </details>
     </footer>
 
-    <div class="support-float" id="supportFloat">
+    <div class="support-float" id="supportFloat" data-simulator-related="resources">
         <button type="button" class="snowflake-launcher" id="snowflake-launcher" aria-label="Customize snow" aria-haspopup="dialog" aria-controls="snowflake-editor" hidden>
             <span>Customize snow</span>
         </button>
@@ -2209,7 +2232,7 @@
         </form>
     </dialog>
 
-    <div class="donation-float" id="donationFloat">
+    <div class="donation-float" id="donationFloat" data-simulator-related="credits">
         <button
             type="button"
             class="donation-float__toggle"
@@ -2731,7 +2754,7 @@
                                 <span class="changelog-featured-ui__icon" aria-hidden="true"><i class="fa-solid fa-snowflake"></i></span>
                                 <div class="changelog-featured-ui__heading">
                                     <h3 class="largeClass">Snowflake editor</h3>
-                                    <p>Open the snowflake above the yellow support button.</p>
+                                    <p>Open the snowflake on the left of the phone action bar or above the desktop support button.</p>
                                 </div>
                             </div>
                             <ul class="changelog-featured-ui__grid">
@@ -2739,6 +2762,23 @@
                                 <li><i class="fa-solid fa-sliders" aria-hidden="true"></i><span><strong>Shape and color</strong><span>Edit the center, arm sections, connections, tips, and colors separately.</span></span></li>
                                 <li><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i><span><strong>Presets and saving</strong><span>Start with a preset like Frost Lace or Ice Web. Your design is saved on this device.</span></span></li>
                                 <li><i class="fa-brands fa-discord" aria-hidden="true"></i><span><strong>Share to Discord</strong><span>Download a transparent PNG or one with the preview background and open the snowflake channel.</span></span></li>
+                            </ul>
+                        </li>
+                        <li class="changelog-release-group changelog-release-group--featured-ui changelog-eon130__section">
+                            <div class="changelog-featured-ui__header">
+                                <span class="changelog-featured-ui__icon" aria-hidden="true"><i class="fa-solid fa-mobile-screen-button"></i></span>
+                                <div class="changelog-featured-ui__heading">
+                                    <h3 class="largeClass">Phone and portrait layout</h3>
+                                    <p>New in both the Rolling Simulator and Rotato Simulator.</p>
+                                </div>
+                            </div>
+                            <ul class="changelog-featured-ui__grid">
+                                <li><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i><span><strong>Six dedicated tabs</strong><span>Open Feed, Controls, Parameters, Presets, Resources or Credits from the bottom bar. Each page remembers its scroll position as you switch.</span></span></li>
+                                <li><i class="fa-solid fa-dice" aria-hidden="true"></i><span><strong>Roll from any tab</strong><span>Roll stays at the bottom on every tab. Pause and cancel are available there during a run.</span></span></li>
+                                <li><i class="fa-solid fa-window-maximize" aria-hidden="true"></i><span><strong>Pinned navigation</strong><span>Tab content scrolls between the full header and the bottom bar, with both bars fixed in place.</span></span></li>
+                                <li><i class="fa-solid fa-snowflake" aria-hidden="true"></i><span><strong>Snowflake editor on the left</strong><span>The Rolling Simulator keeps the winter launcher on the left of the action bar, clear of Ado’s portrait.</span></span></li>
+                                <li><i class="fa-solid fa-image" aria-hidden="true"></i><span><strong>Centered biome backgrounds</strong><span>Backgrounds fill the screen from the center while keeping their original proportions.</span></span></li>
+                                <li><i class="fa-solid fa-hand-pointer" aria-hidden="true"></i><span><strong>Easier controls</strong><span>Tap anywhere on an event card to select it. Ado tickets use the standard dropdown, and Reset Everything fits in the bottom bar.</span></span></li>
                             </ul>
                         </li>
                         <li class="changelog-release-group changelog-release-group--featured-ui changelog-eon130__section changelog-eon130__section--moons">
@@ -5015,7 +5055,7 @@
     </div>
 
     <div id="appNotifications" class="app-notifications" role="status" aria-live="polite" aria-atomic="false" aria-relevant="additions text"></div>
-    <section id="radiantMoons" class="radiant-moons" aria-label="The Seven Radiant Moons" hidden>
+    <section id="radiantMoons" class="radiant-moons" data-simulator-related="feed" aria-label="The Seven Radiant Moons" hidden>
         <ol class="radiant-moons__sky">
             <li class="radiant-moons__moon" data-moon-index="0" style="--moon-index:0" role="img" aria-label="Jade: not yet rolled" title="Jade: not yet rolled"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><mask id="radiant-phase-0"><circle cx="20" cy="20" r="18" fill="white"/><ellipse cx="9" cy="20" rx="24" ry="21" fill="black"/></mask></defs><path class="radiant-moons__unrolled" d="M20 1 Q21 18 39 20 Q21 22 20 39 Q19 22 1 20 Q19 18 20 1Z"/><circle class="radiant-moons__phase" cx="20" cy="20" r="18" fill="currentColor" mask="url(#radiant-phase-0)"/></svg></li>
             <li class="radiant-moons__moon" data-moon-index="1" style="--moon-index:1" role="img" aria-label="Jade : Purity: not yet rolled" title="Jade : Purity: not yet rolled"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><mask id="radiant-phase-1"><circle cx="20" cy="20" r="18" fill="white"/><rect x="0" y="0" width="20" height="40" fill="black"/></mask></defs><path class="radiant-moons__unrolled" d="M20 1 Q21 18 39 20 Q21 22 20 39 Q19 22 1 20 Q19 18 20 1Z"/><circle class="radiant-moons__phase" cx="20" cy="20" r="18" fill="currentColor" mask="url(#radiant-phase-1)"/></svg></li>
@@ -5163,7 +5203,7 @@
             <img src="files/images/icons/buffs/usseewaBuff.webp" alt="" width="28" height="28" loading="lazy"><span></span>
         </button>
         <button type="button" class="biome-buff biome-buffs__reset" id="resetAllLuckButton" aria-label="Reset Everything" title="Reset all luck presets, equipment, and optional buffs" onclick="resetAllLuckPresets()">
-            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i><span>Reset<br>Everything</span>
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i><span>Reset Everything</span>
         </button>
     </section>
     <section class="session-return" id="sessionReturnPrompt" role="region" aria-label="Previous session" hidden>

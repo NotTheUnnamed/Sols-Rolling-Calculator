@@ -15,8 +15,7 @@ body:has(#event-selector[open]) .ado-decoration { visibility: hidden; }
 .ado-decoration--opening .ado-decoration__caption { border-color: #a5caff; background: rgb(24 43 77 / var(--card-fill-opacity, 1)); }
 @keyframes ado-encore { 0% { transform: scale(1); } 18% { transform: scale(.89) rotate(-5deg); } 48% { transform: translateY(-15px) scale(1.12) rotate(4deg); box-shadow: 0 0 40px #6899ff99; } 75% { transform: translateY(-4px) scale(.98) rotate(-2deg); } 100% { transform: scale(1); } }
 @keyframes ado-ripple { 0%, 12% { transform: scale(.95); opacity: 0; } 30% { opacity: .8; } 100% { transform: scale(1.8); opacity: 0; } }
-.form-field--ado select { width: 100%; min-width: 0; }
-.form-field--ado select:disabled { cursor: not-allowed; opacity: .55; }
+.form-field--ado .interface-select__summary[aria-disabled="true"] { cursor: not-allowed; opacity: .55; }
 .form-field--ado small { color: #a9c0df; font-size: .7rem; line-height: 1.5; }
 #ado-mobile-buff-dock:empty { display: none; }
 #ado-mobile-buff-dock .biome-buffs { position: relative; inset: auto; width: 100%; transform: none; }
