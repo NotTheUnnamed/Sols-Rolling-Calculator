@@ -99,6 +99,10 @@
 .interface-footer .footer-credits__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .interface-footer .footer-credits__item { display: flex; flex-direction: column; gap: 10px; padding: 14px; line-height: 1.7; font-size: 12px; letter-spacing: normal; }
 .footer-credits__item-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.footer-credits__item-heading .wiki-title__art { font-size: 16px; }
+.footer-credits__item-heading [data-changelog-aura-sigil="Oppression"] .wiki-title__art {
+    filter: drop-shadow(0 0 1px #d4eaff);
+}
 .interface-footer .footer-credits__item-kind { flex: 0 0 auto; align-self: auto; font-size: 8px; padding: 2px 5px; }
 .footer-credits__item-source { color: #a2b8c8; font-size: 12px; line-height: 1.75; }
 .interface-footer .footer-credits__item--wiki-artwork { display: block; grid-column: 1 / -1; }

@@ -5111,10 +5111,10 @@
   },
   "Tomorrow Cutscene.mp4": {
     "file": "Tomorrow Cutscene.mp4",
-    "url": "https://static.wikia.nocookie.net/sol-rng/images/f/fb/Tomorrow_Cutscene.mp4/revision/latest?cb=20261017212546",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/f/fb/Tomorrow_Cutscene.mp4/revision/latest?cb=20261203074553",
     "source": "https://sol-rng.fandom.com/wiki/File:Tomorrow_Cutscene.mp4",
     "mime": "video/mp4",
-    "timestamp": "2026-10-17T21:25:46Z"
+    "timestamp": "2026-12-03T07:45:53Z"
   },
   "MoonchildCutscene.mp4": {
     "file": "MoonchildCutscene.mp4",
@@ -5465,5 +5465,82 @@
     "source": "https://sol-rng.fandom.com/wiki/File:MonstruoOpening.mp4",
     "mime": "video/mp4",
     "timestamp": "2026-11-28T08:47:14Z"
+  },
+  "EthereaNewCutscene.mp4": {
+    "file": "EthereaNewCutscene.mp4",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/f/fc/EthereaNewCutscene.mp4/revision/latest?cb=20261211160748",
+    "source": "https://sol-rng.fandom.com/wiki/File:EthereaNewCutscene.mp4",
+    "mime": "video/mp4",
+    "timestamp": "2026-12-11T16:07:48Z"
+  },
+  "EnchantedCutsceneEon132.mp4": {
+    "file": "EnchantedCutsceneEon132.mp4",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/d/dc/EnchantedCutsceneEon132.mp4/revision/latest?cb=20261211163707",
+    "source": "https://sol-rng.fandom.com/wiki/File:EnchantedCutsceneEon132.mp4",
+    "mime": "video/mp4",
+    "timestamp": "2026-12-11T16:37:07Z"
+  },
+  "OverseerCutsceneEon132.mp4": {
+    "file": "OverseerCutsceneEon132.mp4",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/1/1e/OverseerCutsceneEon132.mp4/revision/latest?cb=20261211161214",
+    "source": "https://sol-rng.fandom.com/wiki/File:OverseerCutsceneEon132.mp4",
+    "mime": "video/mp4",
+    "timestamp": "2026-12-11T16:12:14Z"
+  },
+  "MelodicSerenadeNewCutscene.mp4": {
+    "file": "MelodicSerenadeNewCutscene.mp4",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/4/42/MelodicSerenadeNewCutscene.mp4/revision/latest?cb=20261211160008",
+    "source": "https://sol-rng.fandom.com/wiki/File:MelodicSerenadeNewCutscene.mp4",
+    "mime": "video/mp4",
+    "timestamp": "2026-12-11T16:00:08Z"
+  },
+  "NightshadeNewCutscene.mp4": {
+    "file": "NightshadeNewCutscene.mp4",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/8/8b/NightshadeNewCutscene.mp4/revision/latest?cb=20261211155232",
+    "source": "https://sol-rng.fandom.com/wiki/File:NightshadeNewCutscene.mp4",
+    "mime": "video/mp4",
+    "timestamp": "2026-12-11T15:52:32Z"
+  },
+  "RunicCutscene.mp4": {
+    "file": "RunicCutscene.mp4",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/6/63/RunicCutscene.mp4/revision/latest?cb=20261211162108",
+    "source": "https://sol-rng.fandom.com/wiki/File:RunicCutscene.mp4",
+    "mime": "video/mp4",
+    "timestamp": "2026-12-11T16:21:08Z"
+  },
+  "RunicWiltCutsceneEon132.mp4": {
+    "file": "RunicWiltCutsceneEon132.mp4",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/6/6d/RunicWiltCutsceneEon132.mp4/revision/latest?cb=20261211162454",
+    "source": "https://sol-rng.fandom.com/wiki/File:RunicWiltCutsceneEon132.mp4",
+    "mime": "video/mp4",
+    "timestamp": "2026-12-11T16:24:54Z"
+  },
+  "UsseewaCutscene.mp4": {
+    "file": "UsseewaCutscene.mp4",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/9/99/UsseewaCutscene.mp4/revision/latest?cb=20261128163507",
+    "source": "https://sol-rng.fandom.com/wiki/File:UsseewaCutscene.mp4",
+    "mime": "video/mp4",
+    "timestamp": "2026-11-28T16:35:07Z"
+  },
+  "VendorCutsceneEon132.mp4": {
+    "file": "VendorCutsceneEon132.mp4",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/4/48/VendorCutsceneEon132.mp4/revision/latest?cb=20261211163112",
+    "source": "https://sol-rng.fandom.com/wiki/File:VendorCutsceneEon132.mp4",
+    "mime": "video/mp4",
+    "timestamp": "2026-12-11T16:31:12Z"
+  },
+  "OdoCutscene.mp4": {
+    "file": "OdoCutscene.mp4",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/7/79/OdoCutscene.mp4/revision/latest?cb=20261128131723",
+    "source": "https://sol-rng.fandom.com/wiki/File:OdoCutscene.mp4",
+    "mime": "video/mp4",
+    "timestamp": "2026-11-28T13:17:23Z"
+  },
+  "VivariumCutscene.mp4": {
+    "file": "VivariumCutscene.mp4",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/b/b0/VivariumCutscene.mp4/revision/latest?cb=20261128134523",
+    "source": "https://sol-rng.fandom.com/wiki/File:VivariumCutscene.mp4",
+    "mime": "video/mp4",
+    "timestamp": "2026-11-28T13:45:23Z"
   }
 }

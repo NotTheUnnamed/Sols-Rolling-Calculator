@@ -5,6 +5,7 @@
     "node": ">=20"
   },
   "scripts": {
+    "test": "node --test",
     "refresh:auras": "node tools/fetch/refresh-aura-directory.cjs",
     "build:events": "node tools/build/build-event-data.cjs",
     "build:auras": "node tools/build/build-aura-pages.cjs",

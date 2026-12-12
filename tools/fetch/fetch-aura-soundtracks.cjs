@@ -1,6 +1,7 @@
 const fs=require('node:fs');
 const path=require('node:path');
 const {article,fileKey}=require('../lib/aura-history-parser.cjs');
+const {isAudioUpload}=require('../lib/aura-soundtracks.cjs');
 const root=path.resolve(__dirname, '../..');
 const cache=path.join(root,'.cache/aura-history');
 async function fetchSoundtracks() {
@@ -25,7 +26,7 @@ async function fetchSoundtracks() {
         }));
         for(const pages of results) for(const page of pages) {
             const info=page.imageinfo?.[0];
-            if(!info||!/^audio\//.test(info.mime)) continue;
+            if(!isAudioUpload(info)) continue;
             const file=page.title.replace(/^File:/,'');
             resolved[fileKey(file)]={file,url:info.url,source:info.descriptionurl,mime:info.mime};
         }

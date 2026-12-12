@@ -72,6 +72,10 @@ const trueChanceDisplayOverlayState = {
 };
 
 const CHANGELOG_VERSION_STORAGE_KEY = 'solsRollingCalculator:lastSeenChangelogVersion';
+const SHELTER_STORAGE_KEY = 'solsRollingCalculator:unnamedsShelter';
+let shelterUnlocked = false;
+let exploringUnknown = false;
+try { shelterUnlocked = localStorage.getItem(SHELTER_STORAGE_KEY) === 'true'; } catch {}
 const BACKGROUND_ROLLING_STORAGE_KEY = 'solsRollingCalculator:backgroundRollingPreference';
 const AUDIO_SETTINGS_STORAGE_KEY = 'solsRollingCalculator:audioSettings';
 const AURA_FILTERS_STORAGE_KEY = 'solsRollingCalculator:auraFilters';
@@ -116,12 +120,13 @@ const backgroundRollingPreference = {
     allowed: false,
     suppressPrompt: false
 };
-const rollingSettingsPreference = {
+const defaultRollingSettings = () => ({
     solsLikeRollsPerSecond: SOLS_LIKE_ROLLS_PER_SECOND_DEFAULT,
     fullscreenCutscenes: false,
     cutscenePauseFilters: {},
     cutscenePlaybackFilters: {}
-};
+});
+const rollingSettingsPreference = defaultRollingSettings();
 let cutsceneFullscreenTransition = null;
 let cutsceneFullscreenOwned = false;
 let cutsceneFullscreenDismissed = false;
@@ -1744,6 +1749,7 @@ function getCutsceneAuras() {
         return [];
     }
     return AURA_REGISTRY
+        .filter(isDiscoveredAura)
         .filter(aura => typeof aura?.cutscene === 'string' && aura.cutscene.length > 0)
         .sort(compareAurasByDisplayTierThenChance);
 }
@@ -1809,7 +1815,7 @@ function syncCutscenePlaybackStatusPill() {
     }
 }
 
-function syncCinematicStateFromCutsceneFilters({ showEnableWarning = false } = {}) {
+function syncCinematicStateFromCutsceneFilters({ showEnableWarning = false, persist = true } = {}) {
     const enabled = hasAnyCutscenePlaybackEnabled();
     appState.cinematic = enabled;
     syncCutscenePlaybackStatusPill();
@@ -1824,7 +1830,7 @@ function syncCinematicStateFromCutsceneFilters({ showEnableWarning = false } = {
             skipButton.click();
         }
     }
-    persistVisualSettings();
+    if (persist) persistVisualSettings();
 }
 
 function initializeCinematicStateFromCutsceneFilters() {
@@ -2083,7 +2089,7 @@ function populateAuraFilterList() {
     }
 
     list.textContent = '';
-    const displayAuras = [...AURA_REGISTRY].sort(compareAurasByDisplayTierThenChance);
+    const displayAuras = AURA_REGISTRY.filter(isDiscoveredAura).sort(compareAurasByDisplayTierThenChance);
 
     const fragment = document.createDocumentFragment();
     displayAuras.forEach(aura => {
@@ -2621,7 +2627,7 @@ function initializeRollTriggerFloating() {
         if (!shortcutPressed || event.defaultPrevented || event.repeat) return;
 
         const blockingLayerOpen = Boolean(document.querySelector(
-            '.modal-overlay:not([hidden]), .cutscene-warning-overlay:not([hidden]), #introOverlay:not([hidden]), #photosensitivityWarning[open], #snowflake-editor[open]'
+            '.modal-overlay:not([hidden]), .cutscene-warning-overlay:not([hidden]), #introOverlay:not([hidden]), #photosensitivityWarning[open], #snowflake-editor[open], #unknown[open]'
         ));
         if (blockingLayerOpen || isAuraCutscenePlaybackActive() || simulationActive || rollTriggerButton.disabled) return;
 
@@ -3508,7 +3514,8 @@ function computeBackgroundMusicBase(bgMusic) {
 
 function computeEffectiveBackgroundVolume(bgMusic) {
     const base = computeBackgroundMusicBase(bgMusic);
-    return clamp01(base * getChannelVolumeMultiplier('music'));
+    const trackScale = Number(bgMusic?.dataset?.volumeScale ?? 1);
+    return clamp01(base * trackScale * getChannelVolumeMultiplier('music'));
 }
 
 function synchronizeBackgroundRouting(bgMusic) {
@@ -3607,7 +3614,7 @@ function updateAuraMusicPlayback() {
 function syncAdoConcertMusic() {
     globalThis.AdoConcertMusic?.sync({
         active: enabledEvents.has('ado26'),
-        playing: experienceStarted && !auraFloatingPlaybackActive && !auraLocalPlaybackActive
+        playing: experienceStarted && !exploringUnknown && !auraFloatingPlaybackActive && !auraLocalPlaybackActive
             && !auraVideoShellActive && !appState.videoPlaying,
         volume: isSoundChannelActive('music') ? getChannelVolumeMultiplier('music') * 0.25 : 0,
         routeVolume: routeAdoConcertVolume
@@ -3628,6 +3635,7 @@ document.addEventListener('aura-video-shell-state', event => {
     updateAuraMusicPlayback();
 });
 function startBackgroundMusic(bgMusic) {
+    if (exploringUnknown) return;
     if (enabledEvents.has('ado26')) {
         bgMusic?.pause();
         syncAdoConcertMusic();
@@ -4281,8 +4289,12 @@ function createParticleNode(mode) {
     return particle;
 }
 
+function hideSeasonalEffects() {
+    return exploringUnknown || pageBody.classList.contains('biome--shelter');
+}
+
 function snowInteractionEffectsEnabled() {
-    return snowEffectState.mode === 'snow' && !appState.reduceMotion
+    return !hideSeasonalEffects() && snowEffectState.mode === 'snow' && !appState.reduceMotion
         && !appState.qualityPreferences?.removeParticles && !appState.qualityPreferences?.disableUiAnimations;
 }
 
@@ -4365,7 +4377,7 @@ function clearSnowField() {
 function renderSnowField() {
     const container = document.getElementById('snowField');
     const mode = snowEffectState.mode;
-    if (!container || mode === 'none' || appState.reduceMotion || appState.qualityPreferences?.removeParticles) return;
+    if (!container || hideSeasonalEffects() || mode === 'none' || appState.reduceMotion || appState.qualityPreferences?.removeParticles) return;
 
     container.dataset.active = 'true';
     if (mode === 'snow') {
@@ -4402,7 +4414,7 @@ function syncSnowEffect() {
         snowTrailDrag = null;
         globalThis.SnowParticles?.clearEffects();
     }
-    if (!snowEffectState.requested || snowEffectState.mode === 'none' || appState.reduceMotion || appState.qualityPreferences?.removeParticles) {
+    if (hideSeasonalEffects() || !snowEffectState.requested || snowEffectState.mode === 'none' || appState.reduceMotion || appState.qualityPreferences?.removeParticles) {
         clearSnowField();
         return;
     }
@@ -4458,6 +4470,7 @@ const biomeAssets = {
     pumpkinMoon: { image: 'files/images/backgrounds/pumpkinMoonBiomeImage.png', music: 'files/music/biomes/pumpkinMoonBiomeMusic.mp3' },
     bloodRain: { image: 'files/images/backgrounds/bloodRainBiomeImage.png', music: 'files/music/biomes/bloodRainBiomeMusic.mp3' },
     limbo: { image: 'files/images/backgrounds/limboImage.jpg', music: 'files/music/biomes/limboMusic.mp3' },
+    shelter: { image: 'files/images/backgrounds/unnamedsShelter.png', music: 'files/music/biomes/unnamedsShelterBackgroundMusic.mp3', volumeScale: 0.45 },
     blazing: { image: 'files/images/backgrounds/blazingBiomeImage.png', music: 'files/music/biomes/blazingBiomeMusic.mp3' },
     incinerator: { image: 'files/images/backgrounds/blazingBiomeImage.png', music: 'files/music/biomes/blazingBiomeMusic.mp3' }
 };
@@ -5169,6 +5182,11 @@ function applyBiomeBackdrop(image) {
 
 function applyBiomeTheme(biome, selectionState = null) {
     const selection = selectionState || collectBiomeSelectionState();
+    const inShelter = biome === 'shelter' && !enabledEvents.has('ado26');
+    if (pageBody.classList.contains('biome--shelter') !== inShelter) {
+        pageBody.classList.toggle('biome--shelter', inShelter);
+        syncSnowEffect();
+    }
     if (enabledEvents.has('ado26')) {
         BiomeBackground.setTime(selection.timeBiome);
         ++biomeBackgroundRequestId;
@@ -5209,6 +5227,7 @@ function applyBiomeTheme(biome, selectionState = null) {
             bgMusic.removeAttribute('src');
             if (bgMusic.dataset) {
                 bgMusic.dataset.src = assets.music;
+                bgMusic.dataset.volumeScale = assets.volumeScale ?? 1;
             }
             bgMusic.setAttribute('data-current-src', assets.music);
             if (experienceStarted && appState.audio.roll) {
@@ -6918,6 +6937,51 @@ function setLimboPreset() {
     updateBiomeControlConstraints({ source: BIOME_PRIMARY_SELECT_ID });
 }
 
+function setExploringUnknown(active) {
+    exploringUnknown = active;
+    syncSnowEffect();
+    const music = document.getElementById('ambientMusic');
+    if (active) music?.pause();
+    else startBackgroundMusic(music);
+    syncAdoConcertMusic();
+}
+
+function unlockShelter() {
+    if (shelterUnlocked) return;
+    shelterUnlocked = true;
+    try { localStorage.setItem(SHELTER_STORAGE_KEY, 'true'); }
+    catch { showAppNotification('Storage is unavailable. The Shelter will stay open for this visit.', { duration: 12000 }); }
+    for (const aura of SHELTER_AURAS) {
+        if (aura.cutscene) rollingSettingsPreference.cutscenePlaybackFilters[aura.name] ??= appState.cinematic;
+    }
+    persistRollingSettings();
+    refreshShelterAccess();
+}
+
+function refreshShelterAccess() {
+    // Lists are populated lazily. Rediscover their contents after either access change.
+    document.querySelectorAll('[data-aura-filter-list], [data-cutscene-pause-filter-list], [data-cutscene-playback-filter-list]').forEach(list => {
+        list.replaceChildren();
+        delete list.dataset.populated;
+    });
+    if (!shelterUnlocked && document.getElementById(BIOME_PRIMARY_SELECT_ID).value === 'shelter') {
+        setPrimaryBiomeSelection('normal');
+    }
+    syncCutsceneFilterLauncherLabels();
+    enforceBiomeEventRestrictions();
+}
+
+function enterShelter() {
+    unlockShelter();
+    // The concert owns both the biome picker and the music while it is active.
+    if (enabledEvents.has('ado26')) setEventToggleState('ado26', false);
+    setPrimaryBiomeSelection('shelter');
+    setOtherBiomeSelection('none');
+    setTimeBiomeSelection('day');
+    updateBiomeControlConstraints({ source: BIOME_PRIMARY_SELECT_ID });
+    setExploringUnknown(false);
+}
+
 function setRoePreset() {
     setOtherBiomeSelection('roe');
     playSoundEffect(clickSoundEffectElement, 'ui');
@@ -6987,6 +7051,7 @@ function initializeBiomeInterface() {
 }
 
 const FIRST_PERSON_CUTSCENES = new Set(['illusionary-cutscene']);
+const SHELTER_EQUINOX_CUTSCENE = 'equinoxGoat-cutscene';
 const CUTSCENE_PLAY_TIMEOUT_MS = 15000;
 const CUTSCENE_STALL_TIMEOUT_MS = 30000;
 const CUTSCENE_WATCHDOG_INTERVAL_MS = 500;
@@ -7014,6 +7079,7 @@ function hasCutsceneMediaSource(videoId) {
 
 function getAuraCutsceneFadeDuration(videoId) {
     if (MINIMAL_SIMULATOR) return 0;
+    if (videoId === SHELTER_EQUINOX_CUTSCENE) return 3000;
     if (videoId === 'tomorrow-cutscene') return 2000;
     if (videoId === 'breakthrough-cutscene') return 5000;
     return 1000;
@@ -7207,6 +7273,7 @@ function playAuraVideo(videoId, options = {}) {
         let lastPlaybackTime = 0;
         let lastProgressAt = Date.now();
         let fadeAnimation = null;
+        let fullscreenButton = null;
         const previousFocus = document.activeElement;
         const handleControlsKeydown = event => {
             if ((event.code === 'Space' || event.key === ' ') && !event.altKey && !event.ctrlKey && !event.metaKey && !event.isComposing) {
@@ -7216,7 +7283,8 @@ function playAuraVideo(videoId, options = {}) {
                 return;
             }
             if (event.key === 'Tab') {
-                const focusable = [revealButton, skipButton, skipAllButton].filter(button => button && getComputedStyle(button).display !== 'none');
+                const focusable = [revealButton, fullscreenButton, skipButton, skipAllButton]
+                    .filter(button => button?.isConnected && getComputedStyle(button).display !== 'none');
                 const first = focusable[0];
                 const last = focusable[focusable.length - 1];
                 if (!controls.contains(document.activeElement) || (event.shiftKey && document.activeElement === first) || (!event.shiftKey && document.activeElement === last)) {
@@ -7287,6 +7355,7 @@ function playAuraVideo(videoId, options = {}) {
             }
             skipButton.style.display = 'none';
             skipAllButton.style.display = 'none';
+            fullscreenButton?.remove();
             if (appState.scrollLock && document.body) {
                 const body = document.body;
                 body.style.overflow = appState.scrollLock.overflow;
@@ -7443,12 +7512,28 @@ function playAuraVideo(videoId, options = {}) {
                         overlay.classList.remove('cinematic-overlay--fading');
                     });
                 }
+                // Use the roll's user activation before the longer fade. Native video
+                // fullscreen on iOS needs metadata, so it waits for preparation.
+                const shelterEquinox = videoId === SHELTER_EQUINOX_CUTSCENE;
+                const earlyFullscreen = shelterEquinox && supportsDocumentFullscreen()
+                    ? enterCutsceneFullscreen(video) : null;
                 await Promise.all([prepareCutsceneVideo(video), fade]);
                 if (cleanedUp) return;
-
-
-                await enterCutsceneFullscreen(video);
+                const fullscreen = await (earlyFullscreen ?? enterCutsceneFullscreen(video));
                 if (cleanedUp) return;
+                // An automatic roll may have no recent gesture. Offer a direct retry.
+                if (shelterEquinox && !fullscreen && !cutsceneFullscreenDismissed
+                    && (supportsDocumentFullscreen() || video.webkitSupportsFullscreen)) {
+                    fullscreenButton = document.createElement('button');
+                    fullscreenButton.type = 'button';
+                    fullscreenButton.className = 'skip-cinematic-button';
+                    fullscreenButton.textContent = 'Enter fullscreen';
+                    fullscreenButton.style.display = 'block';
+                    fullscreenButton.onclick = async () => {
+                        if (await enterCutsceneFullscreen(video)) fullscreenButton.remove();
+                    };
+                    actions.prepend(fullscreenButton);
+                }
                 safelyResetVideo();
                 video.style.display = 'block';
                 await startPreparedCutscenePlayback(video);
@@ -7526,17 +7611,21 @@ function setCutsceneFullscreen(enabled) {
     return Promise.resolve(true);
 }
 
+function supportsDocumentFullscreen() {
+    const root = document.documentElement;
+    return document.fullscreenEnabled !== false && Boolean(root.requestFullscreen || root.webkitRequestFullscreen || root.mozRequestFullScreen || root.msRequestFullscreen);
+}
+
 function enterCutsceneFullscreen(video) {
     if (getFullscreenElement()) return Promise.resolve(true);
-    if (!rollingSettingsPreference.fullscreenCutscenes || !appState.videoPlaying || cutsceneFullscreenDismissed) {
+    const wantsFullscreen = video.id === SHELTER_EQUINOX_CUTSCENE || rollingSettingsPreference.fullscreenCutscenes;
+    if (!wantsFullscreen || !appState.videoPlaying || cutsceneFullscreenDismissed) {
         return Promise.resolve(false);
     }
     if (cutsceneFullscreenTransition) return cutsceneFullscreenTransition;
-    const root = document.documentElement;
-    const documentFullscreenSupported = document.fullscreenEnabled !== false && Boolean(root.requestFullscreen || root.webkitRequestFullscreen || root.mozRequestFullScreen || root.msRequestFullscreen);
     let operation;
-    if (documentFullscreenSupported) {
-        operation = requestFullscreen(root);
+    if (supportsDocumentFullscreen()) {
+        operation = requestFullscreen(document.documentElement);
     } else if (video?.readyState >= 1 && typeof video.webkitEnterFullscreen === 'function' && video.webkitSupportsFullscreen !== false) {
         try {
             video.webkitEnterFullscreen();
@@ -7607,6 +7696,9 @@ async function playAuraSequence(queue, options = {}) {
                 }
             });
             if (result === 'skipped-all') break;
+            if (videoId === SHELTER_EQUINOX_CUTSCENE && nextVideo && !rollingSettingsPreference.fullscreenCutscenes) {
+                await releaseCutsceneFullscreen({ preserveFullscreen: wasFullscreenAtStart });
+            }
         }
     } finally {
         await releaseCutsceneFullscreen({ preserveFullscreen: wasFullscreenAtStart });
@@ -8129,7 +8221,6 @@ const auraOutlineOverrides = new Map([
     ['Crabtropica', 'sigil-outline-summer'],
 ]);
 
-const wikiAuraSigilNames = new Set(Object.keys(WikiTitleData.auras));
 const glitchOutlineNames = new Set(['Fault', '[CONTENT DELETED']);
 const dreamspaceOutlineNames = new Set(['★★★', '★★', '★']);
 const cyberspaceOutlineExclusions = new Set(['Pixelation', 'Illusionary']);
@@ -8149,7 +8240,6 @@ function resolveAuraStyleClass(aura, biome) {
     if (name.startsWith('赤月の破片')) classes.push('sigil-outline-赤月の破片');
     if (name.startsWith('Pixelation')) classes.push('sigil-effect-pixelation');
     if (name.startsWith('Luminosity')) classes.push('sigil-effect-luminosity');
-    if (name.startsWith('Unnamed Needs Equinox NOW')) classes.push('sigil-effect-equinox');
     if (name.startsWith('Equinox')) classes.push('sigil-effect-equinox');
     if (name.startsWith('Equinox : youareanidiot')) classes.push('sigil-effect-equinox');
     if (name.startsWith('Megaphone')) classes.push('sigil-effect-megaphone');
@@ -8874,7 +8964,6 @@ function nativeBreakthroughs(...biomes) {
 
 const AURA_BLUEPRINT_SOURCE = Object.freeze([
     ...EventAuras,
-    // { name: "Unnamed Needs Equinox RIGHT NOW!!!!!!!!!!!!! - 2,500,000,000,000,000000", chance: 2500000000000000000, cutscene: "equinox-cutscene" },
     { name: RADIANT_REWARD_AURA_NAME, chance: 1, nativeBiomes: ['radiantForest'], requiresRadiantMoons: true, cutscene: 'tomorrow-cutscene', disableRarityClass: true, tier: 'Challenged+', wikiPending: true },
     { name: "Oblivion", chance: 2000, requiresOblivionPreset: true, ignoreLuck: true, fixedRollThreshold: 1, subtitle: "The Truth Seeker", cutscene: "oblivion-cutscene", disableRarityClass: true },
     { name: "Memory", chance: 200000, requiresOblivionPreset: true, ignoreLuck: true, fixedRollThreshold: 1, subtitle: "The Fallen", cutscene: "memory-cutscene", disableRarityClass: true },
@@ -8891,7 +8980,6 @@ const AURA_BLUEPRINT_SOURCE = Object.freeze([
     { name: "Astraios - 1,750,000,000", chance:  1750000000, nativeBiomes: ["singularity"], cutscene: "astraios-cutscene" },
     { name: LEVIATHAN_AURA_NAME, chance: 1730400000, nativeBiomes: ["rainy", "glitch"], cutscene: "leviathan-cutscene", disableNativeOverrideTier: true },
     { name: "Luminosity - 1,200,000,000", chance: 1200000000, cutscene: "luminosity-cutscene" },
-    // { name: "Godslayer - 1,100,100,100", chance: 1100100100, cutscene: "godslayer-cutscene" }, Unobtainable until further notice
     { name: "Pixelation - 1,073,741,824", chance: 1073741824, breakthroughs: nativeBreakthroughs("cyberspace"), nativeBiomes: ["cyberspace"], cutscene: "pixelation-cutscene" },
     { name: "Nyctophobia - 1,011,111,010", chance: 1011111010, nativeBiomes: ["limbo"], cutscene: "nyctophobia-cutscene" },
     { name: "Ascendant - 935,000,000", chance: 935000000, breakthroughs: nativeBreakthroughs("heaven") },
@@ -9168,6 +9256,25 @@ const AURA_BLUEPRINT_SOURCE = Object.freeze([
     { name: "Nothing - 1", chance: 1, nativeBiomes: ["limbo"] },
 ]);
 
+// Simulator-only odds stay out of the wiki directory generator. The two former
+// commented entries retain their chances, as do the three historical roll rates.
+const SHELTER_AURAS = [
+    { name: "Unnamed Needs Equinox RIGHT NOW!!!!!!!!!!!!! - 2,500,000,000,000,000,000", chance: 2500000000000000000, cutscene: "equinoxGoat-cutscene" },
+    { name: "Godslayer - 1,100,100,100", chance: 1100100100, cutscene: "godslayer-cutscene" },
+    { name: "Astral : Legendarium - 267,200,000", chance: 267200000 },
+    { name: "Chromatic : Exotic - 99,999,999", chance: 99999999 },
+    { name: "Lightning - 40,000", chance: 40000 },
+    { name: "Sol - 5,300,000,000", chance: 5300000000 },
+    { name: "Mastermind - 1,000,000,000", chance: 1000000000 },
+    { name: "Edict - 777,777,777", chance: 777777777 },
+    { name: "Stellar - 1,000,000", chance: 1000000 },
+    { name: "The Rock - 64", chance: 64 }
+].map(aura => ({ ...aura, nativeBiomes: ['shelter'] }));
+
+function isDiscoveredAura(aura) {
+    return shelterUnlocked || !isAuraNativeTo(aura, 'shelter');
+}
+
 function coerceNativeBiomes(nativeBiomes) {
     if (!nativeBiomes) return null;
     const queue = Array.isArray(nativeBiomes) ? nativeBiomes : [nativeBiomes];
@@ -9219,9 +9326,21 @@ function createAuraRegistry(definitions) {
     return Object.freeze(catalog);
 }
 
-const AURA_REGISTRY = createAuraRegistry(AURA_BLUEPRINT_SOURCE);
+const AURA_REGISTRY = createAuraRegistry([...AURA_BLUEPRINT_SOURCE, ...SHELTER_AURAS]);
 const AURA_BY_NAME = new Map(AURA_REGISTRY.map(aura => [aura.name, aura]));
 const AURA_BY_CANONICAL_NAME = new Map(AURA_REGISTRY.map(aura => [aura.name.split(' - ')[0].trim(), aura]));
+
+// Reuse both animated text layers for the Shelter roll and its shorter credit.
+const shelterEquinoxName = SHELTER_AURAS.find(aura => aura.cutscene === SHELTER_EQUINOX_CUTSCENE).name.split(' - ')[0];
+const equinoxIdiotTitle = WikiTitleData.auras['Equinox : You Are An Idiot'];
+for (const name of [shelterEquinoxName, "Unnamed's Equinox"]) {
+    WikiTitleData.auras[name] = {
+        ...equinoxIdiotTitle,
+        markup: equinoxIdiotTitle.markup.replaceAll('YOU ARE AN IDIOT', name.toUpperCase())
+    };
+}
+const wikiAuraSigilNames = new Set(Object.keys(WikiTitleData.auras));
+
 const ADO_CONCERT_AURAS = new Map(AURA_REGISTRY.filter(aura => aura.concertSong).map(aura => [aura.concertSong, aura]));
 const RADIANT_FOREST_CONFIG = Object.freeze({
     moonIndices: ['Jade', 'Jade : Purity', 'Kyawthuite', 'Kyawthuite : Remembrance', 'Twilight : Withering Grace', 'Twilight : Iridescent Memory', 'Twilight'].map(name => AURA_BY_CANONICAL_NAME.get(name).index),
@@ -9564,6 +9683,7 @@ function getAuraEventId(aura, { preferEnabled = false, enabledSet = null } = {})
 }
 
 const CUTSCENE_PRIORITY_SEQUENCE = [
+            "equinoxGoat-cutscene",
             "trolled-cutscene",
             "hollow-cutscene", "ashraem-cutscene", "death-cutscene", "graftshifter-cutscene",
             'tomorrow-cutscene', "illusionary-cutscene", "dreammetric-cutscene", "oppression-cutscene", "oblivion-cutscene",
@@ -9575,11 +9695,12 @@ const CUTSCENE_PRIORITY_SEQUENCE = [
             "eostre-cutscene", "lamenthyr-cutscene", "vivarium-cutscene", "usseewa-cutscene", "odo-cutscene", "show-cutscene", "monstruo-cutscene", "verdict-cutscene", "prowler-cutscene", "clockwork-cutscene", "attorney-cutscene"
 ];
 
-const CUTSCENE_AURA_LOOKUP = new Map(
-    AURA_REGISTRY
-        .filter(aura => typeof aura.cutscene === 'string' && aura.cutscene.length > 0)
-        .map(aura => [aura.cutscene, aura])
-);
+const CUTSCENE_AURA_LOOKUP = new Map();
+for (const aura of AURA_REGISTRY) {
+    if (!aura.cutscene) continue;
+    if (!CUTSCENE_AURA_LOOKUP.has(aura.cutscene)) CUTSCENE_AURA_LOOKUP.set(aura.cutscene, []);
+    CUTSCENE_AURA_LOOKUP.get(aura.cutscene).push(aura);
+}
 
 oblivionAuraData = AURA_BY_NAME.get(OBLIVION_AURA_LABEL) || null;
 memoryAuraData = AURA_BY_NAME.get(MEMORY_AURA_LABEL) || null;
@@ -9774,6 +9895,12 @@ function enforceBiomeEventRestrictions() {
     Array.from(biomeSelector.options).forEach(option => {
         let disabled = false;
         let title = '';
+
+        if (option.value === 'shelter') {
+            disabled = !shelterUnlocked;
+            option.textContent = shelterUnlocked ? "Unnamed's Shelter" : '???';
+            document.querySelector('#biome-primary-dropdown option[value="shelter"]').textContent = option.textContent;
+        }
 
         if (DEV_BIOME_IDS.has(option.value) && !devBiomesEnabled) {
             disabled = true;
@@ -10308,8 +10435,9 @@ function setupChangelogTabs() {
             }
         });
 
-        if (jumpSelect) {
+        if (jumpSelect && jumpSelect.value !== targetId) {
             jumpSelect.value = targetId;
+            globalThis.InterfaceSelects.refresh(jumpSelect.id);
         }
     };
 
@@ -10459,6 +10587,7 @@ function setupChangelogTabs() {
             jumpSelect.appendChild(option);
         });
 
+        globalThis.InterfaceSelects.initialize(jumpSelect.id);
         jumpSelect.addEventListener('change', () => {
             const targetId = jumpSelect.value;
             const targetTab = tabs.find(tab => tab.dataset.changelogTab === targetId);
@@ -11138,10 +11267,7 @@ function initializeCreditsDirectory() {
         else item.prepend(kind);
     });
 
-    for (const { title } of EventData.ado26.concertSongs) {
-        const label = credits.querySelector(`[data-changelog-aura-sigil="${CSS.escape(title)}"]`);
-        if (label) initializeChangelogAuraSigils(label);
-    }
+    initializeChangelogAuraSigils(credits);
 
     const applyCreditsFilter = () => {
         const query = searchInput.value.trim().toLocaleLowerCase();
@@ -11187,16 +11313,63 @@ document.addEventListener('DOMContentLoaded', initializeRollingSettingsPanel);
 document.addEventListener('DOMContentLoaded', setupRollFeedSearch);
 document.addEventListener('DOMContentLoaded', setupRollFeedSorting);
 window.addEventListener('storage', event => {
+    if (event.key === SHELTER_STORAGE_KEY) {
+        if (event.newValue === 'true') unlockShelter();
+        else if (shelterUnlocked) {
+            shelterUnlocked = false;
+            refreshShelterAccess();
+        }
+        return;
+    }
     if (event.key === AUDIO_SETTINGS_STORAGE_KEY) {
-        hydrateAudioSettings();
+        if (event.newValue !== null) hydrateAudioSettings();
         ['music', 'ui', 'server', 'effects', 'cutscene'].forEach(channel => {
-            setChannelVolume(channel, appState.audio[`${channel}Volume`], { persist: false });
+            const volume = event.newValue === null ? DEFAULT_AUDIO_LEVEL : appState.audio[`${channel}Volume`];
+            setChannelVolume(channel, volume, { persist: false });
         });
-        setMasterMuteState(appState.audio.masterMuted, { force: true, persist: false });
+        setMasterMuteState(event.newValue !== null && appState.audio.masterMuted, { force: true, persist: false });
+        return;
+    }
+    if (event.newValue === null && event.key === BACKGROUND_ROLLING_STORAGE_KEY) {
+        backgroundRollingPreference.suppressPrompt = false;
+        setBackgroundRollingEnabled(false, { persistPreference: false });
+        return;
+    }
+    if (event.newValue === null && event.key === ROLLING_SETTINGS_STORAGE_KEY) {
+        Object.assign(rollingSettingsPreference, defaultRollingSettings());
+        for (const aura of getCutsceneAuras()) {
+            rollingSettingsPreference.cutscenePlaybackFilters[aura.name] = ALWAYS_ON_CUTSCENES.has(aura.cutscene);
+        }
+        syncCinematicStateFromCutsceneFilters({ persist: false });
+        syncRollingSettingsControls();
+        syncCutsceneFilterButtons('pause');
+        syncCutsceneFilterButtons('playback');
+        return;
+    }
+    if (event.newValue === null && event.key === AURA_FILTERS_STORAGE_KEY) {
+        appState.auraFilters = {};
+        refreshActiveAuraFilterCounts();
+        syncAuraFilterButtons();
+        return;
+    }
+    if (event.newValue === null && event.key === AURA_TIER_FILTERS_STORAGE_KEY) {
+        for (const tier of Object.keys(appState.auraTierFilters)) appState.auraTierFilters[tier] = false;
+        refreshActiveAuraFilterCounts();
+        syncAuraTierFilterButtons();
         return;
     }
     if (event.key !== VISUAL_SETTINGS_STORAGE_KEY) return;
+    // Missing fields have been reset. Hydrate only the settings that remain.
+    appState.qualityPreferences = {};
+    appState.glitch = true;
+    appState.reduceMotion = Boolean(reduceMotionMediaQuery?.matches);
+    reduceMotionPreferenceOverride = null;
+    appState.selectiveTrueChanceDisplay = false;
+    appState.stickyRollButton = true;
     hydrateVisualSettings();
+    setSelectiveTrueChanceDisplayEnabled(appState.selectiveTrueChanceDisplay, { persistPreference: false });
+    setStickyRollButtonEnabled(appState.stickyRollButton, { persistPreference: false });
+    applyReducedMotionState(appState.reduceMotion);
     applyQualityPreferencesState();
 });
 document.addEventListener('DOMContentLoaded', initializePotionSimulationMode);
@@ -11688,6 +11861,7 @@ const BIOME_ICON_OVERRIDES = {
     lostForest: 'files/images/icons/biomes/lostForestBiomeIcon.webp',
     radiantForest: 'files/images/icons/biomes/radiantForestBiomeIcon.webp',
     limbo: 'files/images/icons/biomes/limboBiomeIcon.png',
+    shelter: 'files/images/icons/biomes/unnamedsShelterPlaceIcon.png',
     none: 'files/images/icons/biomes/otherBiomeIcon.webp',
     normal: 'files/images/icons/biomes/otherBiomeIcon.webp',
     day: 'files/images/icons/biomes/otherBiomeIcon.webp',
@@ -11715,6 +11889,7 @@ const BIOME_SIGIL_CLASS_OVERRIDES = Object.freeze({
     dreamspace: 'sigil-outline-dreamspace',
     glitch: 'sigil-outline-glitch',
     limbo: 'sigil-outline-limbo',
+    shelter: 'sigil-outline-shelter',
     pumpkinMoon: 'sigil-outline-halloween',
     graveyard: 'sigil-outline-halloween',
     bloodRain: 'sigil-outline-blood',
@@ -11757,7 +11932,8 @@ function populateBiomeOptionElement(target, option, { deferImage = false } = {})
     const label = BIOME_DISPLAY_LABEL_OVERRIDES[option.value] || option.textContent.trim();
     target.innerHTML = '';
 
-    const iconSource = getBiomeIconSource(option.value);
+    const locked = option.value === 'shelter' && !shelterUnlocked;
+    const iconSource = locked ? null : getBiomeIconSource(option.value);
     if (iconSource) {
         const icon = document.createElement('img');
         icon.className = 'biome-option__icon';
@@ -11782,7 +11958,7 @@ function populateBiomeOptionElement(target, option, { deferImage = false } = {})
     const labelSpan = document.createElement('span');
     labelSpan.className = 'biome-option__label';
     const sigilClass = BIOME_SIGIL_CLASS_OVERRIDES[option.value];
-    if (sigilClass) {
+    if (sigilClass && !locked) {
         labelSpan.classList.add(sigilClass);
     }
     if (resolveRuneConfiguration(option.value)) {
@@ -11934,6 +12110,9 @@ function initializeSingleSelectControl(selectId) {
         summary.setAttribute('aria-expanded', details.open ? 'true' : 'false');
 
         optionButtons.forEach(({ button, option }) => {
+            if (option.value === 'shelter' && button.title !== option.textContent) {
+                setElementContent(button, option);
+            }
             const isActive = option.value === select.value;
             button.setAttribute('aria-selected', isActive ? 'true' : 'false');
             const conditionMessage = option.dataset.conditionMessage
@@ -12002,7 +12181,8 @@ function collectBiomeSelectionState() {
     const otherSelect = document.getElementById(BIOME_OTHER_SELECT_ID);
     const timeSelect = document.getElementById(BIOME_TIME_SELECT_ID);
 
-    const primaryBiome = primarySelect?.disabled ? 'normal' : primarySelect?.value || 'normal';
+    const locked = primarySelect?.value === 'shelter' && !shelterUnlocked;
+    const primaryBiome = primarySelect?.disabled || locked ? 'normal' : primarySelect?.value || 'normal';
     const runeValue = otherSelect ? (otherSelect.value || 'none') : 'none';
     const timeBiome = primaryBiome === 'radiantForest' ? 'night' : timeSelect ? (timeSelect.value || 'none') : 'none';
 
@@ -12274,6 +12454,11 @@ function updateBiomeControlConstraints({ source = null, triggerSync = true } = {
     }
 
     const limboSelected = primarySelect.value === 'limbo';
+    const shelterSelected = primarySelect.value === 'shelter';
+    if (shelterSelected && timeSelect.value !== 'day') {
+        timeSelect.value = 'day';
+        timeChanged = true;
+    }
     if (limboSelected) {
         if (timeSelect.value !== 'day') {
             timeSelect.value = 'day';
@@ -12317,9 +12502,9 @@ function updateBiomeControlConstraints({ source = null, triggerSync = true } = {
             title = 'Unavailable while Tutorial Potion is active.';
             option.dataset.conditionMessage = title;
             option.dataset.conditionLabel = option.textContent?.trim() || 'Rune';
-        } else if (limboSelected && runeOption) {
+        } else if ((limboSelected || shelterSelected) && runeOption) {
             disabled = true;
-            title = 'Unavailable while Limbo is selected.';
+            title = shelterSelected ? "Runes are inactive in Unnamed's Shelter." : 'Unavailable while Limbo is selected.';
             option.dataset.conditionMessage = title;
             option.dataset.conditionLabel = option.textContent?.trim() || 'Rune';
         } else {
@@ -12347,9 +12532,9 @@ function updateBiomeControlConstraints({ source = null, triggerSync = true } = {
             title = 'The Radiant Forest forces Night.';
             option.dataset.conditionMessage = title;
             option.dataset.conditionLabel = option.textContent?.trim() || 'Time';
-        } else if (limboSelected) {
+        } else if (limboSelected || shelterSelected) {
             disabled = true;
-            title = 'Time is locked to Day while Limbo is selected.';
+            title = shelterSelected ? "Time is locked to Day in Unnamed's Shelter." : 'Time is locked to Day while Limbo is selected.';
             option.dataset.conditionMessage = title;
             option.dataset.conditionLabel = option.textContent?.trim() || 'Time';
         } else if (option.value === 'day' && DAY_RESTRICTED_BIOMES.has(primarySelect.value)) {
@@ -12374,7 +12559,7 @@ function updateBiomeControlConstraints({ source = null, triggerSync = true } = {
         }
     });
 
-    if (!limboSelected && timeSelect.options[timeSelect.selectedIndex]?.disabled) {
+    if (!limboSelected && !shelterSelected && timeSelect.options[timeSelect.selectedIndex]?.disabled) {
         const fallback = findFirstEnabledOption(timeSelect, option => !option.disabled && option.value !== 'none');
         if (fallback) {
             timeSelect.value = fallback.value;
@@ -12431,6 +12616,7 @@ function setupBiomeControlDependencies() {
 }
 
 function setPrimaryBiomeSelection(value) {
+    if (value === 'shelter' && !shelterUnlocked) value = 'normal';
     const select = document.getElementById(BIOME_PRIMARY_SELECT_ID);
     if (!select || select.disabled) {
         return;
@@ -13060,6 +13246,12 @@ function isVampireHunterAura(aura, context) {
 }
 
 function determineAuraEffectiveChance(aura, context) {
+    // Check before events, blessings, Glitch or Rune of Everything can expand the pool.
+    const shelterAura = isAuraNativeTo(aura, 'shelter');
+    if (context.biome === 'shelter') {
+        return shelterUnlocked && (shelterAura || aura.name === 'Nothing - 1') ? aura.chance : Infinity;
+    }
+    if (shelterAura) return Infinity;
     if (aura.concertSong) {
         return aura.concertSong === context.adoSongId && context.eventChecker(aura)
             ? aura.chance / context.adoAuraMultiplier : Infinity;
@@ -14290,9 +14482,9 @@ function queueSimulationWork(callback) {
     setTimeout(callback, 16);
 }
 
-const SIMULATION_WORKER_PATH = typeof window.getVersionedAppAssetUrl === 'function'
-    ? window.getVersionedAppAssetUrl('scripts/simulator/simulation-worker.js')
-    : 'scripts/simulator/simulation-worker.js';
+// The worker forwards its own query string when importing the simulation core.
+const SIMULATION_WORKER_PATH = document.getElementById('simulationCoreScript').src
+    .replace('simulation-core.js', 'simulation-worker.js');
 const WORKER_PROGRESS_UPDATE_INTERVAL_MS = 100;
 const WORKER_RESPONSE_TIMEOUT_MS = 10000;
 
@@ -14464,14 +14656,16 @@ function prepareSimulationBatch(batch, selectionState, eventContext) {
         }
     }
 
-    const activeDuneAura = batch.dune ? duneAuraData : null;
-    const activeBloodPresets = (Array.isArray(batch.bloodPresets) && batch.bloodPresets.length > 0
+    // Potion luck still applies in the Shelter, but its pool has no potion-exclusive pre-rolls.
+    const shelter = evaluationContext.biome === 'shelter';
+    const activeDuneAura = !shelter && batch.dune ? duneAuraData : null;
+    const activeBloodPresets = shelter ? [] : (Array.isArray(batch.bloodPresets) && batch.bloodPresets.length > 0
         ? batch.bloodPresets
         : [batch.bloodPreset])
         .map(identifier => getBloodPresetConfig(identifier))
         .filter(Boolean);
-    const activeOblivionAura = batch.oblivion ? oblivionAuraData : null;
-    const activeMemoryAura = batch.oblivion ? memoryAuraData : null;
+    const activeOblivionAura = !shelter && batch.oblivion ? oblivionAuraData : null;
+    const activeMemoryAura = !shelter && batch.oblivion ? memoryAuraData : null;
     const lucklessCandidateConfig = createSimulationCandidateConfig(lucklessAuras);
     const luckAffectedCandidateConfig = createSimulationCandidateConfig(luckAffectedAuras);
     const prerollAuraIndices = [];
@@ -14982,9 +15176,8 @@ function startRollSimulation(options = {}) {
         if (!cancelled && cutscenesEnabled && !solsLikeRun && !resultCutscenesStarted) {
             resultCutscenesStarted = true;
             const cutsceneQueue = CUTSCENE_PRIORITY_SEQUENCE.filter(videoId => {
-                const aura = CUTSCENE_AURA_LOOKUP.get(videoId);
-                return aura && !aura.requiresRadiantMoons && readAuraWinCount(aura) > 0
-                    && !shouldSkipAuraCutscene(aura, biome);
+                return CUTSCENE_AURA_LOOKUP.get(videoId)?.some(aura =>
+                    !aura.requiresRadiantMoons && readAuraWinCount(aura) > 0 && !shouldSkipAuraCutscene(aura, biome));
             });
             if (cutsceneQueue.length > 0) {
                 runStage = 'playing cutscenes';

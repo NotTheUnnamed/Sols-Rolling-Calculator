@@ -199,17 +199,33 @@ function radiantUnlockMask(state) {
         | ((moons & 112) === 112 ? 4 : 0);
 }
 
-function createRadiantSelector(config, state, sampleEntropy, { deferReward = false } = {}) {
-    const moonBits = new Map(config.moonIndices.map((index, moon) => [index, 1 << moon]));
+function selectWithLookup(selection, lookup, randomValue) {
+    // Bucket boundaries that straddle two outcomes still use the exact cumulative weights.
+    const indexed = lookup?.[(randomValue * ROLL_LOOKUP_SIZE) >>> 0];
+    return indexed === undefined || indexed === ROLL_LOOKUP_FALLBACK
+        ? selectWeightedIndex(selection, randomValue) : indexed;
+}
+
+function createRadiantSelector(config, state, sampleEntropy, { deferReward = false } = {}, useLookup = false) {
+    const moonBits = [];
+    config.moonIndices.forEach((index, moon) => { moonBits[index] = 1 << moon; });
+    // Build tables only for moon combinations reached during large simulations.
+    const lookups = useLookup ? new Map() : null;
     return batch => {
         if (!deferReward && state.moons === 127 && !state.rewardClaimed) {
             state.rewardClaimed = true;
             return { auraIndex: config.rewardIndex, breakthroughIndex: -1 };
         }
         const combined = batch.radiantSelections[radiantUnlockMask(state)];
-        const selected = selectWeightedIndex(combined.selection, sampleEntropy());
+        const { selection } = combined;
+        let lookup = lookups?.get(selection);
+        if (lookups && lookup === undefined) {
+            lookup = buildRollLookup(selection);
+            lookups.set(selection, lookup);
+        }
+        const selected = selectWithLookup(selection, lookup, sampleEntropy());
         const auraIndex = selected < 0 ? -1 : combined.auraIndices[selected];
-        if (moonBits.has(auraIndex)) state.moons |= moonBits.get(auraIndex);
+        if (state.moons !== 127 && moonBits[auraIndex]) state.moons |= moonBits[auraIndex];
         return { auraIndex, breakthroughIndex: selected < 0 ? -1 : combined.breakthroughIndices[selected] };
     };
 }
@@ -218,10 +234,11 @@ function createRunner(batches, winCounts, sampleEntropy, breakthroughCounts = nu
     const cursor = createRollCursor(batches, sequencePlan);
     const total = cursor.total;
     let currentRoll = 0;
-    const radiantSelect = radiant ? createRadiantSelector(radiant.config, radiant.state, sampleEntropy, radiant) : null;
-    const useLookup = !radiant && total >= batches.length * 65536;
+    const useLookup = total >= batches.length * 65536;
+    const radiantSelect = radiant ? createRadiantSelector(radiant.config, radiant.state, sampleEntropy, radiant, useLookup) : null;
     let checkpoint = null;
-    const mappings = batches.map(batch => {
+    // Radiant batches choose a distribution as moons unlock. Both modes can reuse the same gear schedule.
+    const mappings = radiant ? batches : batches.map(batch => {
         const validIndex = index => Number.isInteger(index) && index >= 0 && index < winCounts.length ? index : -1;
         return {
             selection: batch.combinedSelection.selection,
@@ -233,7 +250,7 @@ function createRunner(batches, winCounts, sampleEntropy, breakthroughCounts = nu
         };
     });
     const plan = sequencePlan || batches.map((batch, index) => ({ count: batch.count, pattern: [index] }));
-    const deterministic = !radiant && plan.every(group => !group.count
+    const deterministic = plan.every(group => !group.count
         || [...(group.prefix || []), ...group.pattern].every(Number.isInteger));
     const segments = [];
     if (deterministic) plan.forEach(group => {
@@ -251,8 +268,6 @@ function createRunner(batches, winCounts, sampleEntropy, breakthroughCounts = nu
     let segmentIndex = 0;
     let segmentRoll = 0;
     let position = segments[0]?.position || 0;
-    let mapping = null;
-    let previousBatch = -1;
     return {
         get currentRoll() { return currentRoll; },
         get done() { return currentRoll >= total; },
@@ -262,29 +277,22 @@ function createRunner(batches, winCounts, sampleEntropy, breakthroughCounts = nu
             const deadline = now() + budgetMs;
             do {
                 let count = Math.min(4096, total - currentRoll);
+                const segment = segments[segmentIndex];
+                if (deterministic) count = Math.min(count, segment?.count - segmentRoll || 0);
+                const pattern = segment?.pattern;
+                const fixedBatch = pattern?.length === 1;
                 if (!radiantSelect) {
-                    const segment = segments[segmentIndex];
-                    if (deterministic) count = Math.min(count, segment?.count - segmentRoll || 0);
-                    const pattern = segment?.pattern;
-                    const fixedBatch = pattern?.length === 1;
-                    if (fixedBatch) mapping = pattern[0];
+                    let mapping = pattern?.[0];
                     for (let roll = 0; roll < count; roll++) {
                         if (!fixedBatch) {
                             if (deterministic) {
                                 mapping = pattern[position];
                                 if (++position === pattern.length) position = 0;
                             } else {
-                                const batchIndex = cursor.next(sampleEntropy);
-                                if (batchIndex !== previousBatch) {
-                                    previousBatch = batchIndex;
-                                    mapping = mappings[batchIndex];
-                                }
+                                mapping = mappings[cursor.next(sampleEntropy)];
                             }
                         }
-                        const randomValue = sampleEntropy();
-                        const indexed = mapping.lookup?.[Math.floor(randomValue * ROLL_LOOKUP_SIZE)];
-                        const selected = indexed === undefined || indexed === ROLL_LOOKUP_FALLBACK
-                            ? selectWeightedIndex(mapping.selection, randomValue) : indexed;
+                        const selected = selectWithLookup(mapping.selection, mapping.lookup, sampleEntropy());
                         if (selected < 0) continue;
                         const auraIndex = mapping.aura[selected];
                         if (auraIndex >= 0) {
@@ -297,42 +305,45 @@ function createRunner(batches, winCounts, sampleEntropy, breakthroughCounts = nu
                             if (breakthroughCounts) breakthroughCounts[btIndex]++;
                         }
                     }
-                    currentRoll += count;
-                    if (deterministic) {
-                        segmentRoll += count;
-                        if (segmentRoll === segment?.count) {
-                            segmentIndex++;
-                            segmentRoll = 0;
-                            position = segments[segmentIndex]?.position || 0;
+                } else {
+                    for (let roll = 0; roll < count; roll++) {
+                        let batch = deterministic ? pattern[position] : batches[cursor.next(sampleEntropy)];
+                        if (deterministic && ++position === pattern.length) position = 0;
+                        if (!radiant.deferReward && radiant.state.moons === 127 && !radiant.state.rewardClaimed
+                            && Number.isInteger(radiant.rewardBatchIndex)) {
+                            batch = batches[radiant.rewardBatchIndex];
+                        }
+                        const previousMoons = radiant.state.moons;
+                        const previousReward = radiant.state.rewardClaimed;
+                        const { auraIndex, breakthroughIndex } = radiantSelect(batch);
+                        if (auraIndex >= 0) {
+                            winCounts[auraIndex]++;
+                            batch.winCounts[auraIndex]++;
+                        }
+                        if (breakthroughIndex >= 0) {
+                            batch.breakthroughCounts[breakthroughIndex]++;
+                            if (breakthroughCounts) breakthroughCounts[breakthroughIndex]++;
+                        }
+                        if (radiant.checkpoints) {
+                            if (!previousReward && radiant.state.rewardClaimed) checkpoint = 'radiant-reward';
+                            else if (previousMoons !== 127 && radiant.state.moons === 127) checkpoint = 'radiant-ready';
+                            if (checkpoint) {
+                                count = roll + 1;
+                                break;
+                            }
                         }
                     }
-                    continue;
                 }
-                for (let roll = 0; roll < count; roll++) {
-                    let batchIndex = cursor.next(sampleEntropy);
-                    currentRoll++;
-                    if (!radiant.deferReward && radiant.state.moons === 127 && !radiant.state.rewardClaimed
-                        && Number.isInteger(radiant.rewardBatchIndex)) {
-                        batchIndex = radiant.rewardBatchIndex;
-                    }
-                    const batch = batches[batchIndex];
-                    const previousMoons = radiant.state.moons;
-                    const previousReward = radiant.state.rewardClaimed;
-                    const { auraIndex, breakthroughIndex } = radiantSelect(batch);
-                    if (auraIndex >= 0) {
-                        winCounts[auraIndex]++;
-                        batch.winCounts[auraIndex]++;
-                    }
-                    if (breakthroughIndex >= 0) {
-                        batch.breakthroughCounts[breakthroughIndex]++;
-                        if (breakthroughCounts) breakthroughCounts[breakthroughIndex]++;
-                    }
-                    if (radiant.checkpoints) {
-                        if (!previousReward && radiant.state.rewardClaimed) checkpoint = 'radiant-reward';
-                        else if (previousMoons !== 127 && radiant.state.moons === 127) checkpoint = 'radiant-ready';
-                        if (checkpoint) return currentRoll;
+                currentRoll += count;
+                if (deterministic) {
+                    segmentRoll += count;
+                    if (segmentRoll === segment?.count) {
+                        segmentIndex++;
+                        segmentRoll = 0;
+                        position = segments[segmentIndex]?.position || 0;
                     }
                 }
+                if (checkpoint) return currentRoll;
             } while (currentRoll < total && now() < deadline);
             return currentRoll;
         }

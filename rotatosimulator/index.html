@@ -116,7 +116,7 @@
                         || latestHtml.match(/const buildCacheKey = '([\w.-]+)'/)?.[1];
                     if (latestBuild && latestBuild !== buildCacheKey) {
                         if (new URL(window.location.href).searchParams.get(BUILD_QUERY_PARAMETER) === latestBuild) {
-                            throw new Error('The host returned an outdated page. Use Preferences → Reset Cache to reload app files.');
+                            throw new Error('The host returned an outdated page. Use Preferences → Clear Cache to reload app files.');
                         }
                         return navigateToFreshBuild(latestBuild);
                     }
@@ -152,16 +152,14 @@
     </script>
     <link rel="stylesheet" href="styles/core/base.css?v=2.235.snow6">
     <link rel="stylesheet" href="styles/core/layout.css?v=2.235.masthead1">
-    <link rel="stylesheet" href="styles/components/components.css?v=2.235">
-    <link rel="stylesheet" href="styles/core/utilities.css?v=2.235.masthead1">
-    <link rel="stylesheet" href="styles/titles/wiki-title-fonts.css?v=2.235.ado2">
-    <link rel="stylesheet" href="styles/core/utilities.css?v=2.235.tabs1">
-    <link rel="stylesheet" href="styles/titles/wiki-title-fonts.css?v=2.235">
+    <link rel="stylesheet" href="styles/components/components.css?v=2.235.select1">
+    <link rel="stylesheet" href="styles/core/utilities.css?v=2.235.reset1">
+    <link rel="stylesheet" href="styles/titles/wiki-title-fonts.css?v=2.235.directory1">
     <link rel="stylesheet" href="styles/titles/wiki-title-effects.css?v=2.235">
     <link rel="stylesheet" href="styles/titles/wiki-title-repairs.css?v=2.235.ado2">
     <link rel="stylesheet" href="styles/titles/wiki-titles.css?v=2.235">
     <link rel="stylesheet" href="styles/components/equipment.css?v=2.235">
-    <link rel="stylesheet" href="styles/components/help-footer.css?v=2.235">
+    <link rel="stylesheet" href="styles/components/help-footer.css?v=2.235.credits1">
     <link rel="stylesheet" href="styles/auras/aura-video-player.css?v=2.235">
     <link rel="stylesheet" href="styles/events/events.css?v=2.235.tabs1">
     <link rel="stylesheet" href="styles/events/ado-collab.css?v=2.235.tabs1">
@@ -169,32 +167,35 @@
     <link rel="stylesheet" href="styles/events/ado-theme.css?v=2.235.ado4">
     <link rel="stylesheet" href="styles/components/result-summary.css?v=2.235">
     <link rel="stylesheet" href="styles/core/simulator-tabs.css?v=2.235.tabs3">
-    <script src="scripts/core/utils.js?v=2.235.sliders1" defer></script>
+    <link rel="stylesheet" href="styles/components/unknown.css?v=2.235.unknown3">
+    <script src="scripts/core/utils.js?v=2.235.unknown1" defer></script>
     <script src="scripts/core/runtime.js?v=2.235" defer></script>
-    <script src="scripts/core/app-cache.js?v=2.235" defer></script>
+    <script src="scripts/core/app-cache.js?v=2.235.reset1" defer></script>
     <script src="scripts/simulator/gear-luck.js?v=2.235" defer></script>
     <script src="scripts/ui/equipment-presentation.js?v=2.235" defer></script>
     <script src="scripts/events/event-data.js?v=2.235.snow4" defer></script>
     <script src="scripts/events/event-controls.js?v=2.235.tabs2" defer></script>
     <script src="scripts/events/ado-concert-music.js?v=2.235" defer></script>
-    <script src="scripts/simulator/simulation-core.js?v=2.235" defer></script>
+    <script id="simulationCoreScript" src="scripts/simulator/simulation-core.js?v=2.235.unknown1" defer></script>
     <script src="scripts/core/state.js?v=2.235" defer></script>
     <script src="scripts/core/media-loader.js?v=2.235" defer></script>
     <script src="scripts/ui/overlays.js?v=2.235.tabs3" defer></script>
     <script src="scripts/ui/simulator-tabs.js?v=2.235.tabs3" defer></script>
-    <script src="scripts/titles/wiki-title-data.js?v=2.235.ado2" defer></script>
+    <script src="scripts/titles/wiki-title-data.js?v=2.235.directory1" defer></script>
+    <script src="scripts/titles/directory-title-data.js?v=2.235.directory1" defer></script>
     <script src="scripts/titles/wiki-title-repairs.js?v=2.235" defer></script>
-    <script src="scripts/titles/wiki-titles.js?v=2.235" defer></script>
+    <script src="scripts/titles/wiki-titles.js?v=2.235.directory1" defer></script>
     <script src="scripts/auras/aura-routes.js?v=2.235" defer></script>
     <script src="scripts/auras/aura-links.js?v=2.235" defer></script>
-    <script src="scripts/ui/interface-select.js?v=2.235" defer></script>
-    <script src="scripts/auras/aura-title-layout.js?v=2.235" defer></script>
+    <script src="scripts/ui/interface-select.js?v=2.235.select1" defer></script>
+    <script src="scripts/auras/aura-title-layout.js?v=2.235.directory1" defer></script>
     <script src="scripts/ui/biome-background.js?v=2.235" defer></script>
     <script src="scripts/ui/result-summary.js?v=2.235" defer></script>
-    <script src="scripts/simulator/main.js?v=2.235.tabs1" defer></script>
+    <script src="scripts/simulator/main.js?v=2.235.equinox1" defer></script>
+    <script src="scripts/ui/unknown.js?v=2.235.unknown3" defer></script>
     <script src="scripts/core/session-return.js?v=2.235.tabs2" defer></script>
     <script src="scripts/ui/potato-portal.js?v=2.235.tabs2" defer></script>
-    <script src="scripts/auras/aura-video-player.js?v=2.235" defer></script>
+    <script src="scripts/auras/aura-video-player.js?v=2.235.reset1" defer></script>
     <script src="scripts/auras/aura-directory-preferences.js?v=2.235" defer></script>
     <link rel="stylesheet" href="styles/core/minimal.css?v=2.235.layout2">
 </head>
@@ -259,6 +260,9 @@
     </video>
     <video id="equinox-cutscene" class="cutscene-video" preload="none" data-audio-channel="cutscene">
         <source data-src="files/videos/cutscenes/equinoxCutscene.webm" type="video/webm">
+    </video>
+    <video id="equinoxGoat-cutscene" class="cutscene-video" preload="none" data-audio-channel="cutscene">
+        <source data-src="files/videos/cutscenes/equinoxGoatCutscene.webm" type="video/webm">
     </video>
     <video id="graftshifter-cutscene" class="cutscene-video" preload="none" data-audio-channel="cutscene">
         <source data-src="files/videos/cutscenes/graftshifterCutscene.webm" type="video/webm">
@@ -393,6 +397,28 @@
             <span>Loading cutscene&hellip;</span>
         </div>
     </div>
+
+    <dialog id="unknown" class="unknown" aria-label="Unknown" aria-describedby="unknown-instructions">
+        <p id="unknown-instructions" class="sr-only">Drag or use the arrow keys to explore. Follow the light. Escape returns to the simulator.</p>
+        <div class="unknown__view" tabindex="0" autofocus>
+            <div class="unknown__world"></div>
+            <button class="unknown__jump" type="button" aria-label="Jump up">
+                <svg viewBox="0 0 34 36" aria-hidden="true"><path d="M2 23 17 3l15 20-15-7z"/><path d="m6 31 11-9 11 9-11-4z"/></svg>
+                <span>Jump</span>
+            </button>
+            <button class="unknown__back" type="button" aria-label="Return to simulator" title="Return to simulator">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 2 11l7 7M3 11h12a6 6 0 0 1 6 6v3"/></svg>
+            </button>
+            <button class="unknown__tilt" type="button" aria-label="Tilt to look around" aria-pressed="false" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2" transform="rotate(25 12 12)"/><path d="M2 12a10 10 0 0 1 4-8m16 8a10 10 0 0 1-4 8"/></svg>
+            </button>
+            <span class="unknown__hint">Drag to look around</span>
+        </div>
+        <div class="unknown__arrival" role="status" hidden>
+            <i></i><strong></strong><i></i><span></span><i></i>
+        </div>
+        <div class="unknown__veil"></div>
+    </dialog>
 
     <div class="interface-shell">
         <header class="surface interface-header masthead-console" role="banner">
@@ -695,8 +721,8 @@
                             <input class="feed-search__input" id="rollFeedSearch" type="search" placeholder="Search auras or tiers..." autocomplete="off" spellcheck="false">
                         </label>
                         <div class="form-field feed-sort" id="rollFeedSortControl" hidden>
-                            <label class="sr-only" id="rollFeedSortCaption" for="rollFeedSortSelect">Sort roll feed</label>
-                            <select class="form-field__input form-field__input--native" id="rollFeedSortSelect" tabindex="-1" aria-hidden="true">
+                            <span class="sr-only" id="rollFeedSortCaption">Sort roll feed</span>
+                            <select class="form-field__input form-field__input--native" id="rollFeedSortSelect" hidden>
                                 <option value="rarity" selected>Rarity · highest to lowest</option>
                                 <option value="rarity-ascending">Rarity · lowest to highest</option>
                                 <option value="alphabetical">Alphabetical · A–Z</option>
@@ -836,24 +862,24 @@
                             <span class="roll-console__module-hint">Apply optional multipliers to the final luck total.</span>
                         </span>
                     </div>
-                    <label class="form-field form-field--select" for="vip-dropdown">
-                        <span class="form-field__label">VIP Luck</span>
+                    <div class="form-field form-field--select">
+                        <span class="form-field__label" id="vip-dropdown-label">VIP Luck</span>
                         <span class="form-field__select-shell form-field__select-shell--custom">
-                            <select id="vip-dropdown" class="form-field__input form-field__input--native">
+                            <select id="vip-dropdown" class="form-field__input form-field__input--native" hidden>
                                 <option value="1">None</option>
                                 <option value="1.2">VIP or VIP+ (1.2×)</option>
                                 <option value="1.3">VIP and VIP+ (1.3×)</option>
                             </select>
                             <details class="interface-select interface-select--single" data-select="vip-dropdown">
-                                <summary class="form-field__input interface-select__summary" role="button" aria-haspopup="listbox" aria-expanded="false">None</summary>
-                                <div class="interface-select__menu" role="listbox"></div>
+                                <summary id="vip-dropdown-summary" aria-labelledby="vip-dropdown-label vip-dropdown-summary" class="form-field__input interface-select__summary" role="button" aria-haspopup="listbox" aria-expanded="false">None</summary>
+                                <div class="interface-select__menu" role="listbox" aria-labelledby="vip-dropdown-label"></div>
                             </details>
                         </span>
-                    </label>
+                    </div>
                     <div id="dave-luck-wrapper" class="form-field form-field--select" data-feature-boot="row" style="display:none;">
-                        <label class="form-field__label" for="dave-luck-dropdown">Dave's Luck</label>
+                        <span class="form-field__label" id="dave-luck-dropdown-label">Dave's Luck</span>
                         <span class="form-field__select-shell form-field__select-shell--custom">
-                            <select id="dave-luck-dropdown" class="form-field__input form-field__input--native">
+                            <select id="dave-luck-dropdown" class="form-field__input form-field__input--native" hidden>
                                 <option value="1">None</option>
                                 <option value="1.2">Dave's Luck 1 (1.2×)</option>
                                 <option value="1.4">Dave's Luck 2 (1.4×)</option>
@@ -862,8 +888,8 @@
                                 <option value="2">Dave's Luck 5 (2×)</option>
                             </select>
                             <details class="interface-select interface-select--single" data-select="dave-luck-dropdown">
-                                <summary class="form-field__input interface-select__summary" role="button" aria-haspopup="listbox" aria-expanded="false">None</summary>
-                                <div class="interface-select__menu" role="listbox"></div>
+                                <summary id="dave-luck-dropdown-summary" aria-labelledby="dave-luck-dropdown-label dave-luck-dropdown-summary" class="form-field__input interface-select__summary" role="button" aria-haspopup="listbox" aria-expanded="false">None</summary>
+                                <div class="interface-select__menu" role="listbox" aria-labelledby="dave-luck-dropdown-label"></div>
                             </details>
                         </span>
                     </div>
@@ -908,9 +934,9 @@
                         </label>
                     </div>
                     <div class="form-field form-field--select form-field--ado">
-                        <label class="form-field__label sigil-outline-ado" id="ado-ticket-label" for="ado-ticket-select">Ado concert ticket</label>
+                        <span class="form-field__label sigil-outline-ado" id="ado-ticket-label">Ado concert ticket</span>
                         <span class="form-field__select-shell form-field__select-shell--custom">
-                            <select id="ado-ticket-select" class="form-field__input form-field__input--native" tabindex="-1" aria-hidden="true" disabled>
+                            <select id="ado-ticket-select" class="form-field__input form-field__input--native" disabled hidden>
                                 <option value="none">No ticket</option>
                                 <option value="concert">Ado's Concert · 1.2×</option>
                                 <option value="concert-plus">Ado's Concert+ · 1.5×</option>
@@ -1090,10 +1116,10 @@
                         </header>
                     <p id="ado-biome-lock-note" class="ado-biome-lock-note sigil-outline-ado" hidden>Biome selection is locked during Ado's TAKEOVER.</p>
                     <div class="biome-selector-row">
-                        <label class="form-field form-field--select" for="biome-primary-dropdown">
-                            <span class="form-field__label">Biome/Dimension</span>
+                        <div class="form-field form-field--select">
+                            <span class="form-field__label" id="biome-primary-dropdown-label">Biome/Dimension</span>
                             <span class="form-field__select-shell form-field__select-shell--biome form-field__select-shell--custom">
-                                <select id="biome-primary-dropdown" class="form-field__input form-field__input--native">
+                                <select id="biome-primary-dropdown" class="form-field__input form-field__input--native" hidden>
                                     <option value="normal" selected>Normal</option>
                                     <option value="windy">Windy</option>
                                     <option value="snowy">Snowy</option>
@@ -1111,6 +1137,7 @@
                                     <option value="dreamspace">Dreamspace</option>
                                     <option value="glitch">Glitch</option>
                                     <option value="limbo">Limbo</option>
+                                    <option value="shelter" disabled>???</option>
                                     <option value="pumpkinMoon">Pumpkin Moon</option>
                                     <option value="graveyard">Graveyard</option>
                                     <option value="bloodRain">Blood Rain</option>
@@ -1123,16 +1150,16 @@
                                     <option value="fullMoon">The Red Full Moon</option>
                                 </select>
                                 <details class="interface-select interface-select--single" data-select="biome-primary-dropdown">
-                                    <summary class="form-field__input interface-select__summary" role="button" aria-haspopup="listbox" aria-expanded="false">Normal</summary>
-                                    <div class="interface-select__menu" role="listbox"></div>
+                                    <summary id="biome-primary-dropdown-summary" aria-labelledby="biome-primary-dropdown-label biome-primary-dropdown-summary" class="form-field__input interface-select__summary" role="button" aria-haspopup="listbox" aria-expanded="false">Normal</summary>
+                                    <div class="interface-select__menu" role="listbox" aria-labelledby="biome-primary-dropdown-label"></div>
                                 </details>
                                 <span id="ado-biome-readout" class="ado-biome-readout form-field__input" hidden><span class="ado-concert-biome" lang="ja" data-ado-biome-name></span></span>
                             </span>
-                        </label>
-                        <label class="form-field form-field--select" for="biome-other-dropdown">
-                            <span class="form-field__label">Rune</span>
+                        </div>
+                        <div class="form-field form-field--select">
+                            <span class="form-field__label" id="biome-other-dropdown-label">Rune</span>
                             <span class="form-field__select-shell form-field__select-shell--biome form-field__select-shell--custom">
-                                <select id="biome-other-dropdown" class="form-field__input form-field__input--native">
+                                <select id="biome-other-dropdown" class="form-field__input form-field__input--native" hidden>
                                     <option value="none" selected>None</option>
                                     <option value="windyRune">Rune of Wind</option>
                                     <option value="snowyRune">Rune of Frost</option>
@@ -1147,26 +1174,26 @@
                                     <option value="roe">Rune of Everything</option>
                                 </select>
                                 <details class="interface-select interface-select--single" data-select="biome-other-dropdown">
-                                    <summary class="form-field__input interface-select__summary" role="button" aria-haspopup="listbox" aria-expanded="false">None</summary>
-                                    <div class="interface-select__menu" role="listbox"></div>
+                                    <summary id="biome-other-dropdown-summary" aria-labelledby="biome-other-dropdown-label biome-other-dropdown-summary" class="form-field__input interface-select__summary" role="button" aria-haspopup="listbox" aria-expanded="false">None</summary>
+                                    <div class="interface-select__menu" role="listbox" aria-labelledby="biome-other-dropdown-label"></div>
                                 </details>
                             </span>
-                        </label>
-                        <label class="form-field form-field--select" for="biome-time-dropdown">
-                            <span class="form-field__label">Time</span>
+                        </div>
+                        <div class="form-field form-field--select">
+                            <span class="form-field__label" id="biome-time-dropdown-label">Time</span>
                             <span class="form-field__select-shell form-field__select-shell--biome form-field__select-shell--custom">
-                                <select id="biome-time-dropdown" class="form-field__input form-field__input--native">
+                                <select id="biome-time-dropdown" class="form-field__input form-field__input--native" hidden>
                                     <option value="day" selected>Day</option>
                                     <option value="night">Night</option>
                                 </select>
                                 <details class="interface-select interface-select--single" data-select="biome-time-dropdown">
-                                    <summary class="form-field__input interface-select__summary" role="button" aria-haspopup="listbox" aria-expanded="false">Neutral</summary>
-                                    <div class="interface-select__menu" role="listbox"></div>
+                                    <summary id="biome-time-dropdown-summary" aria-labelledby="biome-time-dropdown-label biome-time-dropdown-summary" class="form-field__input interface-select__summary" role="button" aria-haspopup="listbox" aria-expanded="false">Neutral</summary>
+                                    <div class="interface-select__menu" role="listbox" aria-labelledby="biome-time-dropdown-label"></div>
                                 </details>
                             </span>
-                        </label>
+                        </div>
                     </div>
-                    <select id="biome-dropdown" class="form-field__input form-field__input--native" hidden aria-hidden="true" tabindex="-1">
+                    <select id="biome-dropdown" class="form-field__input form-field__input--native" hidden>
                             <option value="normal" selected>Normal</option>
                             <option value="windy">Windy</option>
                             <option value="snowy">Snowy</option>
@@ -1194,6 +1221,7 @@
                             <option value="incinerator">Incinerator</option>
                             <option value="aurora">Aurora</option>
                             <option value="limbo">Limbo</option>
+                            <option value="shelter" disabled>???</option>
                             <option value="roe">Rune of Everything</option>
                             <option value="day">Day</option>
                             <option value="night">Night</option>
@@ -1698,7 +1726,7 @@
                     <strong>People behind the simulator</strong>
                     <span>Explore cutscenes, music, biome media and wiki artwork</span>
                 </span>
-                <span class="footer-credits__summary-count">38 contributions</span>
+                <span class="footer-credits__summary-count">44 contributions</span>
                 <i class="fa-solid fa-chevron-down footer-credits__summary-chevron" aria-hidden="true"></i>
             </summary>
             <div class="footer-credits__panel">
@@ -1763,6 +1791,7 @@
                 <li class="footer-credits__item"><span class="footer-credits__item-heading"><span class="changelog-aura-sigil" data-changelog-aura-sigil="Show"><span class="ado-type sigil-outline-ado">Show</span></span></span><span class="footer-credits__item-source">cutscene courtesy of <a href="https://discord.com/users/848614538873405480" target="_blank" rel="noopener">xqberx</a></span></li>
                 <li class="footer-credits__item"><span class="footer-credits__item-heading"><span class="changelog-aura-sigil" data-changelog-aura-sigil="Usseewa"><span class="ado-type sigil-outline-ado">Usseewa</span></span><span class="footer-credits__item-source">cutscene courtesy of <a href="https://discord.com/users/848614538873405480" target="_blank" rel="noopener">xqberx</a></span></li>
                 <li class="footer-credits__item"><span class="footer-credits__item-heading"><span class="changelog-aura-sigil" data-changelog-aura-sigil="Vivarium"><span class="ado-type sigil-outline-ado">Vivarium</span></span></span><span class="footer-credits__item-source">cutscene courtesy of <a href="https://discord.com/users/848614538873405480" target="_blank" rel="noopener">xqberx</a></span></li>
+                <li class="footer-credits__item"><span class="footer-credits__item-heading"><span class="changelog-aura-sigil" data-changelog-aura-sigil="Unnamed's Equinox">Unnamed's Equinox</span></span><span class="footer-credits__item-source">cutscene courtesy of <a href="https://www.youtube.com/watch?v=W3ucQtxmpKw" target="_blank" rel="noopener">たっくん / TaKun</a></span></li>
                 <li class="footer-credits__item"><span class="footer-credits__item-heading"><span class="sigil-outline-cyberspace">Cyberspace</span></span><span class="footer-credits__item-source">song courtesy of <a href="https://open.spotify.com/track/1ZyGEzIDZgwWZucfoCPq9h" target="_blank" rel="noopener">Veens</a></span></li>
                 <li class="footer-credits__item"><span class="footer-credits__item-heading"><span class="sigil-outline-dreamspace">Dreamspace</span></span><span class="footer-credits__item-source">song courtesy of <a href="https://www.youtube.com/watch?v=nVvKPZ2soyU" target="_blank" rel="noopener">53_Axis</a></span></li>
                 <li class="footer-credits__item"><span class="footer-credits__item-heading"><span class="biome-sigil--red-full-moon">[ 赤い満月 ]</span></span><span class="footer-credits__item-source">song courtesy of <a href="https://www.youtube.com/watch?v=LLng8n_1eOY" target="_blank" rel="noopener">Derpcat</a></span></li>
@@ -2105,9 +2134,12 @@
             <div class="filter-modal__header">
                 <div class="filter-modal__header-row">
                     <h2 class="filter-modal__title" id="qualityPreferencesTitle">Preferences</h2>
-                    <button type="button" class="interface-button interface-button--ghost filter-modal__reset" id="resetAppCacheButton" aria-describedby="resetAppCacheStatus">Reset Cache</button>
+                    <div class="preferences-actions">
+                        <button type="button" class="interface-button interface-button--ghost filter-modal__reset" id="resetAppCacheButton" aria-describedby="resetAppCacheStatus">Clear Cache</button>
+                        <button type="button" class="interface-button interface-button--ghost filter-modal__reset" id="resetDataButton" aria-haspopup="dialog" aria-controls="resetDataDialog">Reset Data</button>
+                    </div>
                 </div>
-                <p class="filter-modal__hint" id="resetAppCacheStatus" role="status">Visual effects and animations stay off in Rotato Simulator. Reset Cache reloads app files while keeping your saved preferences and session.</p>
+                <p class="filter-modal__hint" id="resetAppCacheStatus" role="status">Visual effects and animations stay off in Rotato Simulator. Clear Cache reloads app files and keeps your saved settings and session.</p>
             </div>
             <div class="quality-settings__menu" id="qualityPreferencesMenu" hidden>
             </div>
@@ -2132,6 +2164,41 @@
             </div>
         </div>
     </div>
+    <dialog class="data-reset" id="resetDataDialog" aria-labelledby="resetDataTitle" aria-describedby="resetDataHint" closedby="any">
+        <form class="surface surface--modal" id="resetDataForm" autocomplete="off">
+            <header class="filter-modal__header">
+                <h2 class="filter-modal__title" id="resetDataTitle" tabindex="-1" autofocus>Reset Data</h2>
+                <p class="filter-modal__hint" id="resetDataHint">Choose what to reset on this device. This can’t be undone.</p>
+            </header>
+            <div class="data-reset__options" role="group" aria-label="Data to reset">
+                <label class="interface-select__option--checkbox">
+                    <input type="checkbox" name="group" value="audio">
+                    <span><strong>Audio settings</strong>Volume and mute for the simulator and aura directory.</span>
+                </label>
+                <label class="interface-select__option--checkbox">
+                    <input type="checkbox" name="group" value="rolling">
+                    <span><strong>Rolling settings</strong>Roll speed, aura and tier filters, and cutscene settings.</span>
+                </label>
+                <label class="interface-select__option--checkbox">
+                    <input type="checkbox" name="group" value="preferences">
+                    <span><strong>Preferences</strong>Visual effects, animations, aura styles and auras per page.</span>
+                </label>
+                <label class="interface-select__option--checkbox">
+                    <input type="checkbox" name="group" value="general">
+                    <span><strong>General settings</strong>Background rolling, true chance display, sticky roll controls and dismissed prompts.</span>
+                </label>
+                <label class="interface-select__option--checkbox" hidden>
+                    <input type="checkbox" name="group" value="secrets" disabled>
+                    <span><strong>Secrets</strong>Lock hidden places again until you rediscover them.</span>
+                </label>
+            </div>
+            <p id="resetDataError" role="alert" hidden></p>
+            <footer class="filter-modal__actions">
+                <button type="button" class="interface-button interface-button--ghost" id="cancelDataReset">Cancel</button>
+                <button type="submit" class="interface-button" id="confirmDataReset" disabled>Confirm Reset</button>
+            </footer>
+        </form>
+    </dialog>
 
 
 
@@ -2320,10 +2387,14 @@
                 <button type="button" class="interface-button interface-button--ghost changelog-nav-button" data-changelog-nav="newer" aria-label="View newer version updates">Newer</button>
                 <div class="changelog-modal__tabbar" role="tablist" aria-label="Changelog versions" data-changelog-tablist></div>
                 <button type="button" class="interface-button interface-button--ghost changelog-nav-button" data-changelog-nav="older" aria-label="View older version updates">Older</button>
-                <label class="changelog-version-picker">
-                    <span class="changelog-version-picker__label">Jump to version</span>
-                    <select class="form-field__input form-field__input--native changelog-version-picker__select" data-changelog-jump></select>
-                </label>
+                <div class="changelog-version-picker">
+                    <span class="changelog-version-picker__label" id="changelog-jump-label">Jump to version</span>
+                    <select class="form-field__input form-field__input--native" id="changelog-jump" data-changelog-jump hidden></select>
+                    <details class="interface-select interface-select--single" data-select="changelog-jump">
+                        <summary class="form-field__input interface-select__summary" id="changelog-jump-summary" role="button" aria-labelledby="changelog-jump-label changelog-jump-summary" aria-haspopup="listbox" aria-expanded="false"></summary>
+                        <div class="interface-select__menu" role="listbox" aria-labelledby="changelog-jump-label"></div>
+                    </details>
+                </div>
             </div>
 
             <div class="changelog-modal__panels" data-changelog-panels>
@@ -2392,6 +2463,27 @@
                                 <li>Enable Ado's TAKEOVER alongside Winter to combine the concert and winter themes.</li>
                                 <li>Biome selection stays locked while Ado's TAKEOVER is enabled.</li>
                                 <li>Rolled Ado auras appear first in grouped results and at the top of live roll history.</li>
+                            </ul>
+                        </li>
+                        <li class="changelog-release-group changelog-release-group--featured-ui changelog-eon130__section">
+                            <div class="changelog-featured-ui__header">
+                                <span class="changelog-featured-ui__icon" aria-hidden="true"><i class="fa-solid fa-arrow-rotate-left"></i></span>
+                                <div class="changelog-featured-ui__heading"><h3 class="largeClass">Reset Data</h3></div>
+                            </div>
+                            <ul class="changelog-release-group__list">
+                                <li>Open Settings → Preferences → Reset Data to restore defaults for audio, rolling, visual preferences or general settings. Select one or more groups and choose Confirm Reset.</li>
+                                <li>Clear Cache reloads the app files and keeps your settings and recent session.</li>
+                            </ul>
+                        </li>
+                        <li class="changelog-release-group changelog-release-group--featured-ui changelog-eon130__section changelog-unknown">
+                            <div class="changelog-featured-ui__header">
+                                <span class="changelog-featured-ui__icon" aria-hidden="true"><span class="unknown-sigil"></span></span>
+                                <div class="changelog-featured-ui__heading"><h3 class="largeClass">????????? ???????</h3></div>
+                            </div>
+                            <ul class="changelog-release-group__list">
+                                <li>???? ??? ?????? ?????? ?? ??? ???????? ????????</li>
+                                <li>????? ??? ?????? ??? ?????? ??? ???????? ?????</li>
+                                <li>???? ??? ????? ???? ??????? ???? ??? ?????????</li>
                             </ul>
                         </li>
                     </ul>
@@ -2716,7 +2808,7 @@
                                     <li>Numeric inputs and calculated luck totals display at most two decimal places. For example, 12.13581 displays as 12.14 while calculations keep their full precision.</li>
                                     <li>Cutscenes now fade smoothly from the paused roll into black while the video loads, then start playback without a sudden black flash before the fade.</li>
                                     <li>Normal refreshes check the published build before rolling and load updated app files without automatically clearing the cache or saved settings.</li>
-                                    <li>Renamed Quality Preferences to Preferences and added Reset Cache at the top right. Use it to reload app files while keeping your preferences and recent session.</li>
+                                    <li>Renamed Quality Preferences to Preferences and added the cache control, now called Clear Cache. Use it to reload app files while keeping your preferences and recent session.</li>
                                 </ul>
                                 <p class="credits-text">Thanks to <a href="https://discord.com/users/1327300393226604630" class="subtitleClass" target="_blank" rel="noopener">lvmi.01</a> for reporting the “Rolling could not finish” issue.</p>
                             </article>
@@ -4679,9 +4771,9 @@
                 <strong>Cor Lunae's Blessing</strong>
                 <p><span data-lunae-multiplier>×1.15</span> Final Luck Multiplier while The Radiant Forest is active.</p>
                 <div class="biome-buffs__choices form-field form-field--select">
-                    <label class="form-field__label" for="cor-lunae-blessing-dropdown">Choose your blessing</label>
+                    <span class="form-field__label" id="cor-lunae-blessing-dropdown-label">Choose your blessing</span>
                     <span class="form-field__select-shell form-field__select-shell--custom">
-                        <select id="cor-lunae-blessing-dropdown" class="form-field__input form-field__input--native" data-lunae-choice aria-label="Cor Lunae's Blessing multiplier" aria-hidden="true" tabindex="-1">
+                        <select id="cor-lunae-blessing-dropdown" class="form-field__input form-field__input--native" data-lunae-choice aria-label="Cor Lunae's Blessing multiplier" hidden>
                             <option value="1">×1 · No extra luck</option>
                             <option value="1.01">×1.01</option>
                             <option value="1.03">×1.03</option>

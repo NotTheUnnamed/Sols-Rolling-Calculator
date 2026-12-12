@@ -35,6 +35,7 @@ function details(version,entry,current=false) {
     return `<section class="changelog-release-group aura-version-facts" data-aura-details><h2>${current?'Aura details':'Version details'}</h2>${facts.length?`<dl>${factMarkup}</dl>`:'<p>No separate rarity or obtainment details are recorded for this version.</p>'}<a class="aura-source-link" href="${escape(revisionUrl(version))}" target="_blank" rel="noopener">View ${current?'aura':'archived'} details on the wiki ↗</a></section>`;
 }
 function oldContent(version,index,entry) {
+    if (version.sourceKind === 'documented-description') return description(version,'aura-description-version-'+index);
     return `<header class="aura-version-heading"><h2>${escape(version.label+' version')}</h2>${version.before?`<p>Archived details from before <time datetime="${version.before}">${version.before}</time>.</p>`:''}</header><div class="aura-detail__body">${description(version,'aura-description-version-'+index)}${details(version,entry)}</div>`;
 }
 function soundtrackPlayers(version) {
@@ -58,12 +59,18 @@ function renderHistory(entry,currentContent,profile,reviewedOn,backgroundFor=()=
         const availability = entry.events.length ? 'Event limited' : 'Currently obtainable';
         return `<section class="aura-history" data-aura-profile aria-label="Aura profile"><div class="aura-version-panel" data-aura-panel><div class="aura-version-information">${currentContent}<section class="changelog-release-group aura-version-facts" data-aura-details><h2>Aura details</h2><dl><div><dt>Tier</dt><dd>${escape(tier)}</dd></div><div><dt>Availability</dt><dd>${availability}</dd></div></dl><p>Wiki images and further details are still in progress.</p></section></div></div></section>`;
     }
-    const multiple=profile.versions.length>1;
-    const tabs=multiple?`<div class="aura-version-selector"><span class="form-field__label" id="aura-versions-label">Version</span><div class="aura-version-tabs" role="tablist" aria-labelledby="aura-versions-label">${profile.versions.map((version,index)=>`<button class="interface-button interface-button--ghost aura-version-tab" role="tab" type="button" id="aura-version-tab-${index}" aria-controls="aura-version-panel-${index}" aria-selected="${index===0}" tabindex="${index===0?'0':'-1'}">${escape(version.label)}</button>`).join('')}</div></div>`:'';
-    const panels=profile.versions.map((version,index)=>{
+    // Preserve the archived source record, but avoid a duplicate tab when a
+    // labeled gallery has been identified as the current appearance.
+    const currentFiles = new Set(profile.versions[0].media.map(item => item.file));
+    const versions = profile.versions.filter(version => version.sourceKind !== 'documented-gallery'
+        || version.description || !version.media.every(item => currentFiles.has(item.file)));
+    const multiple=versions.length>1;
+    const tabs=multiple?`<div class="aura-version-selector"><span class="form-field__label" id="aura-versions-label">Version</span><div class="aura-version-tabs" role="tablist" aria-labelledby="aura-versions-label">${versions.map((version,index)=>`<button class="interface-button interface-button--ghost aura-version-tab" role="tab" type="button" id="aura-version-tab-${index}" aria-controls="aura-version-panel-${index}" aria-selected="${index===0}" tabindex="${index===0?'0':'-1'}">${escape(version.label)}</button>`).join('')}</div></div>`:'';
+    const panels=versions.map((version,index)=>{
         const background=backgroundFor(version);
         const music=musicFor(background);
-        return `<section class="aura-version-panel" data-aura-panel data-aura-background="${background?'../../'+escape(background):''}" data-aura-music="${music?'../../'+escape(music):''}"${multiple?' role="tabpanel"':''} id="aura-version-panel-${index}"${multiple?` aria-labelledby="aura-version-tab-${index}" tabindex="0"`:''}${index?' hidden':''}><div class="aura-version-visuals">${gallery(entry,version,index)}${showcasePlayers(version)}</div><div class="aura-version-information">${index?oldContent(version,index,entry):currentContent+details(version,entry,true)}${soundtrackPlayers(version)}</div></section>`;
+        const visuals = version.sourceKind === 'documented-description' ? '' : `<div class="aura-version-visuals">${gallery(entry,version,index)}${showcasePlayers(version)}</div>`;
+        return `<section class="aura-version-panel" data-aura-panel data-aura-background="${background?'../../'+escape(background):''}" data-aura-music="${music?'../../'+escape(music):''}"${multiple?' role="tabpanel"':''} id="aura-version-panel-${index}"${multiple?` aria-labelledby="aura-version-tab-${index}" tabindex="0"`:''}${index?' hidden':''}>${visuals}<div class="aura-version-information">${index?oldContent(version,index,entry):currentContent+details(version,entry,true)}${soundtrackPlayers(version)}</div></section>`;
     }).join('');
     return `<section class="aura-history" data-aura-profile${multiple?' data-aura-history':''} aria-label="Aura profile${multiple?' versions':''}">${tabs}${panels}<p class="aura-history-attribution">${multiple?'Version':'Image'} references reviewed ${reviewedOn}. Images and descriptions from <a href="${escape(profile.source)}" target="_blank" rel="noopener">Sol’s RNG Wiki</a>; each preview and description links to its source.</p></section>`;
 }

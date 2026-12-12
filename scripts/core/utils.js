@@ -56,7 +56,13 @@
     })();
 
     function drawEntropy() {
-        return randomToolkit.sample();
+        // Each sample has 32 bits. Refine only the rare end of the distribution
+        // so chances smaller than 1 / 2^32 don't all win on the same zero draw.
+        const high = randomToolkit.sample();
+        if (high >= 1 / 65536) return high;
+        const low = randomToolkit.sample();
+        const fraction = high === 0 ? low + randomToolkit.sample() / 0x100000000 : low;
+        return high + fraction / 0x100000000;
     }
 
     function randomIntegerBetween(min, max) {

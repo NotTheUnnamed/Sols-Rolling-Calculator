@@ -95,7 +95,7 @@
                 button.classList.toggle(multiple ? 'interface-select__option--active' : 'interface-select__option-button--active', active);
             });
         }
-        details.addEventListener('toggle', update);
+        details.addEventListener('toggle', () => summary.setAttribute('aria-expanded', String(details.open)));
         summary.addEventListener('click', event => {
             if (select.disabled) { event.preventDefault(); return; }
             if (!details.open) {
@@ -114,9 +114,16 @@
             details.addEventListener('toggle', () => { if (!details.open) details.classList.remove('interface-select--booting'); });
         }
         details.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && details.open) {
+                event.preventDefault();
+                event.stopPropagation();
+                close();
+                summary.focus();
+                return;
+            }
+            if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key) || select.disabled) return;
             const available = buttons.filter(({ button, control }) => !button.hidden && !control.disabled).map(({ control }) => control);
-            if (event.key === 'Escape') { event.preventDefault(); close(); summary.focus(); return; }
-            if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key) || !available.length) return;
+            if (!available.length) return;
             event.preventDefault();
             details.open = true;
             const current = available.indexOf(document.activeElement);
@@ -128,7 +135,7 @@
         details.addEventListener('focusout', event => {
             if (event.relatedTarget && !details.contains(event.relatedTarget)) close();
         });
-        document.addEventListener('click', event => { if (!details.contains(event.target)) close(); });
+        document.addEventListener('click', event => { if (details.open && !details.contains(event.target)) close(); });
         select.addEventListener('change', update);
         widgets.set(id, { update });
         update();

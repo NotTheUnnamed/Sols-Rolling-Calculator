@@ -346,6 +346,7 @@ globalThis.AuraRoutes = Object.freeze({
   "紅月の観測者": "observer-of-the-crimson-moon",
   "obsidian": "obsidian",
   "oculus": "oculus",
+  "odo": "odo",
   "oni": "oni",
   "oppression": "oppression",
   "origin": "origin",
@@ -548,7 +549,6 @@ globalThis.AuraRoutes = Object.freeze({
   "yuyo": "yuyo",
   "zeus": "zeus",
   "zilch": "zilch",
-  "odo": "odo",
   "formergarden": "former-gardens",
   "phasmophobia": "wraith-phasmophobia"
 });

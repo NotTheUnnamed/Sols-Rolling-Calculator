@@ -53,7 +53,7 @@ Object.assign(globalThis.WikiTitleData.auras, {
   },
   "Butcher": {
     "source": "https://sol-rng.fandom.com/wiki/Butcher",
-    "markup": "Butcher‎‎"
+    "markup": "<span style=\"font-family:'Merriweather';letter-spacing:.3em;font-weight:bold;font-weight:bold;display:inline-block\"><span class=\"wiki-ref-TextStroke\" data-text=\"BUTCHER\" style=\"-webkit-text-stroke:1.5px #7d2928\"></span><span style=\"position:relative;-webkit-background-clip:text !important;-webkit-text-fill-color:transparent;background:linear-gradient(180deg, #ffffff 25%, #a65b5a 60%, #460605 95%)\">BUTCHER</span></span>"
   },
   "Calamity of the Crimson Moon": {
     "source": "https://sol-rng.fandom.com/wiki/Calamity_of_the_Crimson_Moon",
@@ -222,10 +222,6 @@ Object.assign(globalThis.WikiTitleData.auras, {
   "Morning Star": {
     "source": "https://sol-rng.fandom.com/wiki/Morning_Star",
     "markup": "<span style=\"font-weight:bold;font-style:italic;display:inline-block\"><span style=\"position:absolute;-webkit-background-clip:text !important;-webkit-text-fill-color:transparent;background:linear-gradient(to bottom, #5b479f 35%, #d981f2 50%, #2d0b4c 50%, #2d0b4c 57%, #542ab2 65%, #2d0b4c 67%);font-family:'Caesar Dressing';filter:opacity(50%);transform:scale(1.15) translate(.85em, 0em)\">MORNING STAR ‎</span><span style=\"position:relative;-webkit-background-clip:text !important;-webkit-text-fill-color:transparent;background:linear-gradient(10deg, #ecb5ec 23%, #da73ed 25%, #030018 26%, #04005b 30%, #4207a1 31%, #030018 34%, #171a99 35%, #030018 46%, #da73ed 47%, #ead9ea 48%, #1f20d0 60%, #000024 66%, #1f20d0 68%, #000024 70%, #1f20d0 71%, #8e20ec 78%, #e8b9eb 79%);font-family:'Sarpanch';-webkit-text-stroke:.025em rgb(220 116 255 / 40%)\">MORNING STAR ‎</span></span>"
-  },
-  "Nightshade": {
-    "source": "https://sol-rng.fandom.com/wiki/Nightshade",
-    "markup": "<span style=\"background:linear-gradient(180deg, #ffedb8 50%, #35152c 50%);-webkit-background-clip:text !important;-webkit-text-stroke:.2px #8920A8;-webkit-text-fill-color:transparent;font-family:'Playfair Display';font-style:italic\">Nightshade</span>"
   },
   "Null Egg": {
     "source": "https://sol-rng.fandom.com/wiki/Null_Egg",

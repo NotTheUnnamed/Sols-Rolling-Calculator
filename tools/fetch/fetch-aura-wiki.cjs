@@ -57,6 +57,14 @@ function plainText(text = '') {
         .replace(/&#(\d+);/g, (_, value) => String.fromCodePoint(Number(value)))
         .replace(/[\u200e\u200f]/g, '').replace(/\s+/g, ' ').trim();
 }
+function eventObtainment(profile) {
+    // An ended event's infobox often replaces its requirements with "Unobtainable".
+    const text = plainText(profile);
+    const purchase = /\bbought from ([^.!?]+?) for ([\d,]+ Hallow Points)\b/i.exec(text);
+    if (purchase) return `Bought from ${purchase[1]} for ${purchase[2]}.`;
+    const item = /\bafter us(?:ing|ed) ([^.?!]+)\./i.exec(text);
+    return item ? `Used the ${item[1]}.` : '';
+}
 function extract(page, { fullDescription = false } = {}) {
     const revision = page.revisions?.[0];
     const text = revision?.slots.main.content || '';
@@ -75,6 +83,7 @@ function extract(page, { fullDescription = false } = {}) {
     const categories = [...text.matchAll(/\[\[Category:([^\]|]+)/gi)].map(match => match[1].trim());
     const notices = templates(text, 'Aura Notice').map(body => fields(body));
     const rarity = plainText(infobox.aura_rarity || infobox.chance);
+    const tier = plainText(infobox.rarity_name);
     const prerequisite = /^(?:Obtainable|Obtained)\s+after\s+(.+?)(?=\s+1\s*(?:in|\/)|$)/i.exec(rarity)?.[1];
     const biomeTemplates = [infobox.required || '', infobox.aura_rarity || ''].flatMap(value => templates(value, 'Biome').map(body => plainText(fields(body)[1] || ''))).filter(Boolean);
     const required = biomeTemplates.length ? [...new Set(biomeTemplates)].join(' or ') : plainText(infobox.required || infobox.biome);
@@ -95,9 +104,10 @@ function extract(page, { fullDescription = false } = {}) {
         descriptionTruncated: !fullDescription && words.length > 25,
         rarity,
         nativeRarity: plainText(infobox.native_rarity),
-        tier: plainText(infobox.rarity_name),
+        tier,
         required,
-        obtainment: plainText(infobox.obtainment) || (prerequisite ? 'After ' + prerequisite : ''),
+        obtainment: plainText(infobox.obtainment) || (prerequisite ? 'After ' + prerequisite : '')
+            || (rarity === 'Unobtainable' && tier === 'Event' ? eventObtainment(profile) : ''),
         categories,
         notice: plainText(notices[0]?.reason || ''),
         status: notices[0]?.type || '',

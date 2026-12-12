@@ -2488,6 +2488,7 @@ body.quality-no-ui-animations .audio-slider__input::-moz-range-thumb {
 
 .changelog-modal__controls {
     display: grid;
+    z-index: 2;
     grid-template-columns: auto minmax(0, 1fr) auto;
     grid-template-areas:
         "newer tabs older"
@@ -2535,8 +2536,17 @@ body.quality-no-ui-animations .audio-slider__input::-moz-range-thumb {
     text-transform: uppercase;
 }
 
-.changelog-version-picker__select {
-    min-width: min(320px, 100%);
+.changelog-version-picker .interface-select {
+    width: min(320px, 100%);
+}
+
+.changelog-version-picker .interface-select__menu {
+    width: 100%;
+    max-height: min(290px, 40vh);
+}
+
+.changelog-version-picker .interface-select__summary::after {
+    margin-left: auto;
 }
 
 .changelog-tab {
@@ -3763,9 +3773,132 @@ body.quality-no-ui-animations .audio-slider__input::-moz-range-thumb {
     align-items: center;
 }
 
-.quality-settings__modal #resetAppCacheButton {
-    width: auto;
-    flex-shrink: 0;
+.preferences-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+.preferences-actions .filter-modal__reset {
+    width: 100%;
+    min-height: 38px;
+    letter-spacing: .1em;
+}
+.preferences-actions #resetDataButton {
+    --button-accent: #ff697d;
+    --button-border-color: #ef586b99;
+    --button-background: linear-gradient(115deg, #471a28, #27121f);
+    color: #ff909c;
+}
+.preferences-actions #resetDataButton:is(:hover,:focus-visible) {
+    color: #fff;
+    border-color: #ff8290;
+    --button-background: linear-gradient(115deg, #992337, #631628);
+    box-shadow: 0 0 16px #ff415333;
+}
+@media (max-width: 560px) {
+    .quality-settings__modal .filter-modal__header-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .preferences-actions .filter-modal__reset { padding-inline: 6px; font-size: 11px; }
+}
+
+.data-reset {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(520px, calc(100vw - 28px));
+    max-width: none;
+    max-height: calc(100dvh - 28px);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text-primary);
+    overflow: visible;
+    overscroll-behavior: contain;
+}
+.data-reset::backdrop { background: #010610cc; }
+#resetDataForm {
+    --popup-accent-rgb: 255 107 127;
+    width: 100%;
+    max-height: inherit;
+    padding: clamp(15px, 4vw, 24px);
+    gap: 12px;
+}
+#resetDataTitle { outline: none; }
+.data-reset__options {
+    display: grid;
+    gap: 8px;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    overscroll-behavior: contain;
+}
+.data-reset label:not([hidden]) {
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    align-items: center;
+    gap: 13px;
+    cursor: pointer;
+}
+#resetDataForm label:has(:checked) {
+    --button-accent: var(--popup-accent);
+    --button-background: linear-gradient(120deg, #421b2b, #1b1120);
+    border-color: rgb(var(--popup-accent-rgb) / .62);
+}
+#resetDataForm input[type="checkbox"] { margin: 0; cursor: pointer; }
+#resetDataForm input:checked {
+    border-color: var(--popup-accent);
+    background: #541a2b;
+    box-shadow: 0 0 12px rgb(var(--popup-accent-rgb) / .25);
+}
+#resetDataForm input:checked::after { background: var(--popup-accent); }
+.data-reset label span { color: var(--text-secondary); font-size: 13px; line-height: 1.38; }
+.data-reset label strong { display: block; margin-bottom: 3px; color: var(--text-primary); font-size: 15px; }
+#resetDataError { margin: 0; font-size: 14px; color: #ff9ca7; }
+.data-reset footer {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 10px;
+}
+.data-reset button {
+    min-height: 44px;
+    padding-inline: 6px;
+    letter-spacing: .12em;
+}
+#confirmDataReset:disabled {
+    --button-accent: #58697e;
+    --button-background: linear-gradient(160deg, #162032, #101927);
+    color: #8b9bb0;
+    border-color: #2b3b50;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+#confirmDataReset:enabled {
+    --button-accent: #ff98a6;
+    --button-background: linear-gradient(150deg, #cf1f3e, #901028);
+    --button-border-color: #ff7487;
+    color: #fff;
+    box-shadow: 0 0 19px #ff335445, inset 0 0 12px #ff536b59;
+}
+#confirmDataReset:enabled:is(:hover,:focus-visible) {
+    border-color: #ffc2ca;
+    --button-background: linear-gradient(150deg, #ed3452, #ba1532);
+}
+@media (max-height: 480px) {
+    #resetDataForm { padding-block: 10px; gap: 6px; }
+    .data-reset .popup-console__rail { display: none; }
+    .data-reset .filter-modal__header { padding-bottom: 6px; gap: 3px; }
+    .data-reset footer { min-height: 0; padding-top: 6px; }
+    .data-reset p { font-size: 12px; }
+    .data-reset label:not([hidden]) { padding-block: 7px; }
+}
+@media (min-width: 580px) and (max-height: 480px) {
+    .data-reset { width: min(720px, calc(100vw - 28px)); }
+    .data-reset__options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .data-reset label:not([hidden]) { padding: 6px 9px; gap: 8px; }
+    .data-reset label span { font-size: 12px; line-height: 1.25; }
+    .data-reset label strong { font-size: 14px; }
 }
 
 .rolling-settings__modal {
