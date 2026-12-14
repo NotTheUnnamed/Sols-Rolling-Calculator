@@ -84,9 +84,10 @@ const VISUAL_SETTINGS_STORAGE_KEY = MINIMAL_SIMULATOR
 const PERFORMANCE_DEFAULTS_STORAGE_KEY = 'solsRollingCalculator:performanceDefaults:v2';
 const AURA_TIER_FILTERS_STORAGE_KEY = 'solsRollingCalculator:auraTierFilters';
 const ROLLING_SETTINGS_STORAGE_KEY = 'solsRollingCalculator:rollingSettings:v1';
-const SOLS_LIKE_ROLLS_PER_SECOND_MIN = 1;
+const SOLS_LIKE_ROLLS_PER_SECOND_MIN = 0.5;
 const SOLS_LIKE_ROLLS_PER_SECOND_MAX = 1000;
 const SOLS_LIKE_ROLLS_PER_SECOND_DEFAULT = 120;
+const EDEN_ODDS_PER_SECOND = 50_000 * 120; // One 1-in-50,000 check every two minutes.
 const ROLL_FEED_SORT_MODE = Object.freeze({
     RECENT: 'recent',
     RARITY: 'rarity',
@@ -513,13 +514,13 @@ function hydrateRollingSettings() {
 }
 
 function normalizeSolsLikeRollsPerSecond(value) {
-    const numericValue = Number.parseInt(value, 10);
+    const numericValue = Number.parseFloat(value);
     if (!Number.isFinite(numericValue)) {
         return SOLS_LIKE_ROLLS_PER_SECOND_DEFAULT;
     }
     return Math.min(
         SOLS_LIKE_ROLLS_PER_SECOND_MAX,
-        Math.max(SOLS_LIKE_ROLLS_PER_SECOND_MIN, numericValue)
+        Math.max(SOLS_LIKE_ROLLS_PER_SECOND_MIN, Math.round(numericValue * 2) / 2)
     );
 }
 
@@ -1494,6 +1495,7 @@ function hideAudioSettingsOverlay() {
 }
 
 function syncRollingSettingsControls() {
+    syncEdenRollControl();
     const fullscreenToggle = document.getElementById('rollingFullscreenCutscenesToggle');
     if (fullscreenToggle) {
         fullscreenToggle.setAttribute('aria-checked', String(rollingSettingsPreference.fullscreenCutscenes));
@@ -1594,6 +1596,13 @@ function initializeRollingSettingsPanel() {
     const fullscreenToggle = document.getElementById('rollingFullscreenCutscenesToggle');
     if (!overlay || !openButton) return;
 
+    if (speedSlider) {
+        speedSlider.min = String(SOLS_LIKE_ROLLS_PER_SECOND_MIN);
+        speedSlider.step = '0.5';
+        overlay.querySelector('.rolling-settings__speed-range span').textContent = '1 roll / 2 s';
+        document.getElementById('solsLikeRollingSpeedDescription').textContent =
+            'Speed affects Eden’s spawn chance per roll in Limbo. You can adjust the speed while paused. The new speed applies on resume.';
+    }
     hydrateRollingSettings();
     syncRollingSettingsControls();
 
@@ -5909,6 +5918,18 @@ function isSolsLikeSimulationMethod() {
     return simulationMethod === SIMULATION_METHOD.SOLS_LIKE;
 }
 
+function syncEdenRollControl() {
+    const wrapper = document.getElementById('eden-roll-wrapper');
+    if (!wrapper) return;
+    const available = isSolsLikeSimulationMethod() && document.getElementById(BIOME_PRIMARY_SELECT_ID)?.value === 'limbo';
+    wrapper.style.display = available ? '' : 'none';
+    document.getElementById('eden-roll-toggle').disabled = !available || simulationActive;
+    if (available) {
+        const chance = EDEN_ODDS_PER_SECOND * rollingSettingsPreference.solsLikeRollsPerSecond;
+        document.getElementById('eden-roll-odds').textContent = `1 in ${formatWithCommas(chance)} per roll\nUnaffected by luck`;
+    }
+}
+
 function syncSimulationMethodControls() {
     const solsLikeSelected = isSolsLikeSimulationMethod();
     const { rollTriggerButton, pauseRollButton, followRollFeedButton } = uiHandles;
@@ -6136,6 +6157,19 @@ function setupWikiResourceHubSpin() {
 }
 
 function setupSimulationMethodControls() {
+    document.getElementById('dorcelessness-luck-wrapper')?.insertAdjacentHTML('beforebegin', `
+        <div id="eden-roll-wrapper" class="form-field form-field--toggle" style="display:none; grid-column:1 / -1">
+            <div class="roll-console__module-copy">
+                <label class="form-field__label" for="eden-roll-toggle">Enable Eden spawns</label>
+                <span class="roll-console__module-hint" id="eden-roll-odds" style="font-size:10px; color:var(--text-secondary); text-transform:none; white-space:pre-line"></span>
+            </div>
+            <label class="toggle">
+                <input type="checkbox" id="eden-roll-toggle" class="toggle__input" aria-describedby="eden-roll-odds" autocomplete="off">
+                <span class="toggle__track"></span>
+                <span class="toggle__thumb"></span>
+            </label>
+        </div>`);
+
     document.querySelectorAll('[data-simulation-method]').forEach(button => {
         button.addEventListener('click', () => {
             setSimulationMethod(button.dataset.simulationMethod);
@@ -6226,6 +6260,7 @@ function formatRollEffect(batch, styled = false) {
 }
 
 function formatRollResultDetails(trueChanceValue, batch, { styled = false, aura = null } = {}) {
+    if (aura === EDEN_AURA) return '';
     if (aura?.concertSong) {
         const multiplier = batch?.adoAuraMultiplier ?? 1;
         return multiplier > 1 ? `Concert+ · 1 in ${formatWithCommas(aura.chance / multiplier)}` : 'Fixed odds';
@@ -6962,7 +6997,6 @@ function unlockShelter() {
 
 function refreshShelterAccess() {
     syncShelterChangelog();
-    // Lists are populated lazily. Rediscover their contents after either access change.
     document.querySelectorAll('[data-aura-filter-list], [data-cutscene-pause-filter-list], [data-cutscene-playback-filter-list]').forEach(list => {
         list.replaceChildren();
         delete list.dataset.populated;
@@ -7010,6 +7044,7 @@ function resetBiomeChoice() {
 function initializeBiomeInterface() {
     const selectionState = collectBiomeSelectionState();
     const biome = selectionState.canonicalBiome;
+    syncEdenRollControl();
     const daveLuckContainer = document.getElementById('dave-luck-wrapper');
     const sorryLuckContainer = document.getElementById('sorry-luck-wrapper');
     const dorcelessnessLuckContainer = document.getElementById('dorcelessness-luck-wrapper');
@@ -7515,8 +7550,6 @@ function playAuraVideo(videoId, options = {}) {
                         overlay.classList.remove('cinematic-overlay--fading');
                     });
                 }
-                // Use the roll's user activation before the longer fade. Native video
-                // fullscreen on iOS needs metadata, so it waits for preparation.
                 const shelterEquinox = videoId === SHELTER_EQUINOX_CUTSCENE;
                 const earlyFullscreen = shelterEquinox && supportsDocumentFullscreen()
                     ? enterCutsceneFullscreen(video) : null;
@@ -7524,7 +7557,6 @@ function playAuraVideo(videoId, options = {}) {
                 if (cleanedUp) return;
                 const fullscreen = await (earlyFullscreen ?? enterCutsceneFullscreen(video));
                 if (cleanedUp) return;
-                // An automatic roll may have no recent gesture. Offer a direct retry.
                 if (shelterEquinox && !fullscreen && !cutsceneFullscreenDismissed
                     && (supportsDocumentFullscreen() || video.webkitSupportsFullscreen)) {
                     fullscreenButton = document.createElement('button');
@@ -7984,7 +8016,7 @@ function normalizeAuraTierName(auraName) {
 function isForcedChallengedPlusAura(auraName) {
     const normalizedAuraName = normalizeAuraTierName(auraName);
     return normalizedAuraName === RADIANT_REWARD_AURA_NAME
-        || ['Oppression', 'Monarch', 'Hellborn', 'Illusionary', 'Dreammetric', 'Astraios', 'Oblivion'].includes(normalizedAuraName);
+        || ['Oppression', 'Monarch', 'Hellborn', 'Illusionary', 'Dreammetric', 'Astraios', 'Oblivion', 'Eden'].includes(normalizedAuraName);
 }
 
 function getForcedStandardAuraTierKey(auraName) {
@@ -8666,7 +8698,7 @@ function formatAuraNameText(aura, overrideName) {
 
 function formatRollFeedAuraNameMarkup(aura, overrideName, biome = null) {
     const markup = formatAuraNameMarkup(aura, overrideName, biome);
-    return globalThis.AuraLinks?.wrap(aura?.name || overrideName, markup) || markup;
+    return globalThis.AuraLinks?.wrap(aura?.wikiName || aura?.name || overrideName, markup) || markup;
 }
 
 const layeredTextSigilClasses = ['sigil-outline-lamenthyr', 'sigil-outline-edict', 'sigil-effect-clockwork'];
@@ -9259,20 +9291,45 @@ const AURA_BLUEPRINT_SOURCE = Object.freeze([
     { name: "Nothing - 1", chance: 1, nativeBiomes: ["limbo"] },
 ]);
 
-// Simulator-only odds stay out of the wiki directory generator. The two former
-// commented entries retain their chances, as do the three historical roll rates.
 const SHELTER_AURAS = [
-    { name: "Unnamed Needs Equinox RIGHT NOW!!!!!!!!!!!!! - 2,500,000,000,000,000,000", chance: 2500000000000000000, cutscene: "equinoxGoat-cutscene" },
-    { name: "Godslayer - 1,100,100,100", chance: 1100100100, cutscene: "godslayer-cutscene" },
-    { name: "Astral : Legendarium - 267,200,000", chance: 267200000 },
-    { name: "Chromatic : Exotic - 99,999,999", chance: 99999999 },
-    { name: "Lightning - 40,000", chance: 40000 },
-    { name: "Sol - 5,300,000,000", chance: 5300000000 },
-    { name: "Mastermind - 1,000,000,000", chance: 1000000000 },
-    { name: "Edict - 777,777,777", chance: 777777777 },
-    { name: "Stellar - 1,000,000", chance: 1000000 },
-    { name: "The Rock - 64", chance: 64 }
-].map(aura => ({ ...aura, nativeBiomes: ['shelter'] }));
+    { name: "Unnamed Needs Equinox RIGHT NOW!!!!!!!!!!!!!", chance: 2_500_000_000_000, cutscene: "equinoxGoat-cutscene" },
+    { name: "Godslayer", chance: 1_100_100_100, cutscene: "godslayer-cutscene" },
+    { name: "Lightning", chance: 40_000 },
+
+    { name: "THE RAREST AURA", chance: 16_000_000_000_000_000_000_000_000 },
+    { name: "Sol", chance: 5_300_000_000 },
+    { name: "Another Realm", chance: 3_000_000_000 },
+    { name: "Red Full Moon", chance: 2_000_000_000, cutscene: "redFullMoon-cutscene" },
+    { name: "Abomination", chance: 1_500_000_000 },
+    { name: "Mastermind", chance: 1_000_000_000 },
+    { name: "Edict", chance: 777_777_777 },
+    { name: "Cruel", chance: 666_666_666 },
+    { name: "Find the probability of this aura.", chance: 314_159_265 },
+    { name: "Kanade", chance: 250_000_000 },
+    { name: "Yuyo", chance: 100_000_000 },
+    { name: "Samgong", chance: 30_000_000 },
+    { name: "Stardust", chance: 10_000_000 },
+
+    { name: "Layers", chance: 2_500_000_000 },
+    { name: "Kyawthuite : Iridescent Memory", chance: 450_000_000 },
+    { name: "Astral : Legendarium", chance: 267_200_000 },
+    { name: "Therma", chance: 150_000_000 },
+    { name: "Chromatic : Exotic", chance: 99_999_999 },
+    { name: "Twilight : Viridescent Memory", chance: 60_000_000 },
+    { name: "Hallucination", chance: 50_000_000 },
+    { name: "Lunatic", chance: 25_000_000 },
+    { name: "SIRIUS", wikiName: "Sirius (Removed)", chance: 14_000_000 },
+    { name: "Sapphire : Peace", chance: 11_000_500 },
+    { name: "Galaxy Contact", chance: 5_000_000 },
+    { name: "Stella", wikiName: "Stella (Aura)", chance: 3_000_000 },
+    { name: "Stellar", chance: 1_000_000 },
+    { name: "Deepwoken", chance: 500_000 },
+    { name: "Duke", chance: 250_000 },
+    { name: "Road Trip", chance: 12_345 },
+    { name: "Smiro", chance: 10_000 },
+    { name: "The Rock", chance: 64 },
+    { name: "ConstraintTest", chance: 1 },
+].map(aura => ({ ...aura, name: `${aura.name} - ${formatWithCommas(aura.chance)}`, nativeBiomes: ['shelter'] }));
 
 function isDiscoveredAura(aura) {
     return shelterUnlocked || !isAuraNativeTo(aura, 'shelter');
@@ -9329,9 +9386,27 @@ function createAuraRegistry(definitions) {
     return Object.freeze(catalog);
 }
 
-const AURA_REGISTRY = createAuraRegistry([...AURA_BLUEPRINT_SOURCE, ...SHELTER_AURAS]);
+const AURA_REGISTRY = createAuraRegistry([
+    ...AURA_BLUEPRINT_SOURCE,
+    ...SHELTER_AURAS,
+    // Eden is an NPC encounter. Like Tomorrow, it has no numeric aura rarity or rarity XP.
+    { name: 'Eden', chance: 1, nativeBiomes: ['limbo'], ignoreLuck: true, disableRarityClass: true }
+]);
 const AURA_BY_NAME = new Map(AURA_REGISTRY.map(aura => [aura.name, aura]));
+const EDEN_AURA = AURA_BY_NAME.get('Eden');
 const AURA_BY_CANONICAL_NAME = new Map(AURA_REGISTRY.map(aura => [aura.name.split(' - ')[0].trim(), aura]));
+
+// Keep the removed SIRIUS separate from the Starfall title and its filters.
+WikiTitleData.auras.SIRIUS = {
+    ...WikiTitleData.auras['Sirius (Removed)'],
+    markup: `<span style="display:inline-block;font-family:Blaka,Impact,fantasy;font-size:1.3em;font-weight:900;line-height:1.1;letter-spacing:.015em;background:linear-gradient(#fff 26%,#dbd7de 49%,#736c7a 85%);background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px #271d29) drop-shadow(0 -1px #150f19) drop-shadow(1px 0 #100d18)">SIRIUS</span>`
+};
+WikiTitleData.auras.Stella = {
+    ...WikiTitleData.auras['Stella (Aura)'],
+    markup: `<span style="display:inline-block;font-family:Tangerine,cursive;font-size:1.65em;line-height:1;font-weight:700;letter-spacing:-.03em;color:#c383dc;-webkit-text-stroke:.15em #24062f;paint-order:stroke fill;filter:drop-shadow(0 0 .045em #080212)">[ Stella ]</span>`
+};
+WikiTitleData.auras['Another Realm'].markup =
+    `<span style="display:inline-block;font-family:Sarpanch,sans-serif;font-weight:900;letter-spacing:.04em;transform:skewX(-10deg);background:linear-gradient(#eefaff 20%,#509aff 46%,#123eae 49%,#5c9bff 57%,#bcedff 78%);background-clip:text;-webkit-text-fill-color:transparent">Another Realm</span>`;
 
 // Reuse both animated text layers for the Shelter roll and its shorter credit.
 const shelterEquinoxName = SHELTER_AURAS.find(aura => aura.cutscene === SHELTER_EQUINOX_CUTSCENE).name.split(' - ')[0];
@@ -9692,7 +9767,7 @@ const CUTSCENE_PRIORITY_SEQUENCE = [
             "memory-cutscene", "neferkhaf-cutscene", "blood-cutscene",
             'tree-house-cutscene', "monarch-cutscene", "centaurus-cutscene", "hellborn-cutscene", "idiot-cutscene", "equinox-cutscene", "catcher-cutscene",
             "dream-traveler-cutscene", "skyFestival-cutscene", "breakthrough-cutscene", "yolk-cutscene", "astraios-cutscene",
-            "leviathan-cutscene", "winter-garden-cutscene", "taverna-cutscene", "crabtropica-cutscene", "erebus-cutscene", "luminosity-cutscene", "eggis-cutscene", "godslayer-cutscene",
+            "leviathan-cutscene", "winter-garden-cutscene", "taverna-cutscene", "crabtropica-cutscene", "erebus-cutscene", "luminosity-cutscene", "eggis-cutscene", "redFullMoon-cutscene", "godslayer-cutscene",
             "pixelation-cutscene", "nyctophobia-cutscene", "solsLoadingScreen-cutscene", "pukekoGod-cutscene", "frostveil-cutscene",
             "eostre-cutscene", "lamenthyr-cutscene", "vivarium-cutscene", "usseewa-cutscene", "odo-cutscene", "show-cutscene", "monstruo-cutscene", "verdict-cutscene", "prowler-cutscene", "clockwork-cutscene", "attorney-cutscene"
 ];
@@ -10625,6 +10700,23 @@ function ensureChangelogTabsReady() {
 
     const template = document.getElementById('changelogPanelsTemplate');
     if (template) template.replaceWith(template.content);
+    const shelterSection = document.querySelector('.changelog-unknown');
+    const poolNote = shelterSection?.querySelector('li[data-shelter-note]:last-of-type');
+    if (poolNote) {
+        poolNote.dataset.shelterNote = 'You can roll every developer-exclusive and removed aura here, plus Nothing. Auras without a roll rate use simulator odds.';
+    }
+    shelterSection?.insertAdjacentHTML('beforebegin', `
+        <li class="changelog-release-group changelog-release-group--featured-ui changelog-eon130__section">
+            <div class="changelog-featured-ui__header">
+                <span class="changelog-featured-ui__icon" aria-hidden="true"><i class="fa-solid fa-hourglass-half"></i></span>
+                <div class="changelog-featured-ui__heading"><h3 class="largeClass">Eden in Limbo</h3></div>
+            </div>
+            <ul class="changelog-release-group__list">
+                <li>Choose Sol’s-Like and enter Limbo. Turn on <strong>Enable Eden spawns</strong> next to Dorcelessness in the Simulation Console. Luck has no effect on Eden.</li>
+                <li>In Sol’s RNG, Eden is an NPC with a 1 in 50,000 chance to spawn every two minutes. The simulator checks each roll instead. At one roll per second, the chance is 1 in 6,000,000. At two rolls per second, it’s 1 in 12,000,000.</li>
+                <li>The switch shows the current spawn chance. If you change speed while paused, the new chance applies on resume. A successful encounter shows <strong>Eden · Obtained</strong> in the feed without a rarity.</li>
+            </ul>
+        </li>`);
     syncShelterChangelog();
     const panels = document.querySelector('[data-changelog-panels]');
     if (panels) {
@@ -12932,21 +13024,15 @@ const XP_RARITY_ROWS = Object.freeze([
     ['tier-99k', 99999, 999998, 2500, '1 in 99,999 – 999,998'],
     ['tier-999k', 999999, 9999998, 5000, '1 in 999,999 – 9,999,998'],
     ['tier-9m', 9999999, 99999998, 7500, '1 in 9,999,999 – 99,999,998'],
-    ['tier-99m', 99999999, 999999998, 15000, '1 in 99,999,999 – 999,999,998'],
-    ['tier-999m', 999999999, Number.POSITIVE_INFINITY, 30000, '1 in 999,999,999+']
+    ['tier-99m', 99999999, 999999999, 15000, '1 in 99,999,999 – 999,999,999'],
+    ['tier-1b', 1000000000, Number.POSITIVE_INFINITY, 30000, '1 in 1,000,000,000+']
 ]);
 
 const XP_RARITY_TABLE = Object.freeze(XP_RARITY_ROWS.map(([key, min, max, xp, label]) => Object.freeze({ key, min, max, xp, label })));
 
 function resolveXpTierForChance(chance) {
     if (!Number.isFinite(chance)) return null;
-    if (chance >= 999999999) return XP_RARITY_TABLE[5];
-    if (chance >= 99999999) return XP_RARITY_TABLE[4];
-    if (chance >= 9999999) return XP_RARITY_TABLE[3];
-    if (chance >= 999999) return XP_RARITY_TABLE[2];
-    if (chance >= 99999) return XP_RARITY_TABLE[1];
-    if (chance >= 9999) return XP_RARITY_TABLE[0];
-    return null;
+    return XP_RARITY_TABLE.find(tier => chance >= tier.min && chance <= tier.max) || null;
 }
 
 const auraXpTierKeysByIndex = new Array(AURA_REGISTRY.length);
@@ -13122,7 +13208,7 @@ function isCyberspaceExclusiveLucklessAura(aura) {
 }
 
 function isFixedLuckResultAura(aura) {
-    return Boolean(aura?.concertSong) || isCyberspaceExclusiveLucklessAura(aura)
+    return aura === EDEN_AURA || Boolean(aura?.concertSong) || isCyberspaceExclusiveLucklessAura(aura)
         || aura?.name?.trim().split(' - ')[0] === 'Cryogenic';
 }
 
@@ -13260,10 +13346,14 @@ function isVampireHunterAura(aura, context) {
 }
 
 function determineAuraEffectiveChance(aura, context) {
+    // Eden is checked separately on live rolls so a paused speed change applies immediately.
+    if (aura === EDEN_AURA) return Infinity;
     // Check before events, blessings, Glitch or Rune of Everything can expand the pool.
     const shelterAura = isAuraNativeTo(aura, 'shelter');
     if (context.biome === 'shelter') {
-        return shelterUnlocked && (shelterAura || aura.name === 'Nothing - 1') ? aura.chance : Infinity;
+        // Defined became a developer exclusive after April Fools 2024.
+        const sharedAura = aura.name === 'Nothing - 1' || aura.name === 'Undefined : Defined - 2,222,000';
+        return shelterUnlocked && (shelterAura || sharedAura) ? aura.chance : Infinity;
     }
     if (shelterAura) return Infinity;
     if (aura.concertSong) {
@@ -13387,6 +13477,12 @@ function buildComputedAuraEntries(registry, context, luckValue, breakthroughStat
         evaluated.push({ aura, successRatio, breakthroughStats, effectiveChance });
     }
 
+    if (context.biome === 'shelter') {
+        // Each rate is conditional on earlier misses. Split the fallback evenly
+        // so a guaranteed Nothing cannot consume every ConstraintTest roll.
+        const fallbacks = evaluated.filter(entry => entry.effectiveChance === 1 && entry.successRatio === 1);
+        fallbacks.forEach((entry, index) => { entry.successRatio = 1 / (fallbacks.length - index); });
+    }
     evaluated.sort((a, b) => b.effectiveChance - a.effectiveChance);
     return evaluated;
 }
@@ -13421,6 +13517,7 @@ function formatRealChanceValue(chanceValue, luckValue) {
 }
 
 const TRUE_CHANCE_HIDDEN_AURA_PREFIXES = Object.freeze([
+    'Eden',
     'Oblivion',
     'Memory',
     'Neferkhaf',
@@ -14128,6 +14225,7 @@ function buildResultEntries(
         }
         const isBreakthroughAura = aura.name.startsWith('Breakthrough');
 
+        const countLabel = aura === EDEN_AURA ? 'Times Obtained' : 'Times Rolled';
         const createShareVisualRecord = (baseName, countValue, options = {}) => ({
             aura,
             biome,
@@ -14139,7 +14237,7 @@ function buildResultEntries(
             prefix: typeof options.prefix === 'string' && options.prefix.length > 0 ? options.prefix : null,
             variant: options.variant || 'standard',
             count: countValue,
-            countLabel: isBreakthroughAura ? null : `Times Rolled: ${formatWithCommas(countValue)}`,
+            countLabel: isBreakthroughAura ? null : `${countLabel}: ${formatWithCommas(countValue)}`,
             classes: {
                 rarity: rarityClass || null,
                 special: shareSpecialTokens,
@@ -14210,8 +14308,8 @@ function buildResultEntries(
             pushVisualEntry(
                 isBreakthrough
                     ? `<span class="${classAttr}">${breakthroughLabel}</span>`
-                    : `<span class="${classAttr}">${formattedName}<span class="aura-count ${countClass}"> | Times Rolled: ${formatWithCommas(winCount)}</span></span>`,
-                `${formattedTextName} | Times Rolled: ${formatWithCommas(winCount)}`,
+                    : `<span class="${classAttr}">${formattedName}<span class="aura-count ${countClass}"> | ${countLabel}: ${formatWithCommas(winCount)}</span></span>`,
+                `${formattedTextName} | ${countLabel}: ${formatWithCommas(winCount)}`,
                 determineResultPriority(aura, aura.chance),
                 createShareVisualRecord(aura.name, winCount, { variant: 'standard' }),
                 aura.name,
@@ -14308,7 +14406,9 @@ function buildLiveRollMarkup(
         && !shouldHideSelectiveTrueChanceForAura(aura.name)
         ? formatRealChanceValue(nativeChance, luckValue)
         : null;
-    const resultDetailsMarkup = formatRollResultSuffix(trueChanceValue, potionBatch || { luckValue }, '', aura);
+    const resultDetailsMarkup = aura === EDEN_AURA
+        ? ' <span class="tinyClass">· Obtained</span>'
+        : formatRollResultSuffix(trueChanceValue, potionBatch || { luckValue }, '', aura);
 
     const tierKey = resolveAuraDisplayTierKey(aura, biome);
     const alphabeticalName = getAuraAlphabeticalSortName(aura.name);
@@ -15440,11 +15540,8 @@ function startRollSimulation(options = {}) {
     };
 
     const startSolsLikeMainThreadSimulation = () => {
-        const getCurrentRollIntervalMs = () => (
-            1000 / normalizeSolsLikeRollsPerSecond(
-                rollingSettingsPreference.solsLikeRollsPerSecond
-            )
-        );
+        const edenEnabled = biome === 'limbo' && document.getElementById('eden-roll-toggle')?.checked;
+        const getRollSpeed = () => normalizeSolsLikeRollsPerSecond(rollingSettingsPreference.solsLikeRollsPerSecond);
         const maxFrameDuration = shouldScheduleBackgroundWork() ? 20 : 12;
         const liveCursor = SimulationCore.createRollCursor(simulationBatches, sequencePlan);
         const radiantSelect = radiantRun ? SimulationCore.createRadiantSelector(radiantRun.config, radiantRun.state, sampleEntropy, radiantRun) : null;
@@ -15507,7 +15604,7 @@ function startRollSimulation(options = {}) {
             syncRollingSettingsControls();
         };
 
-        const performSingleLiveRoll = () => {
+        const performSingleLiveRoll = edenProbability => {
             currentBatchIndex = liveCursor.next(sampleEntropy);
             if (radiantRun && !radiantRun.deferReward && radiantRun.state.moons === 127 && !radiantRun.state.rewardClaimed) {
                 currentBatchIndex = radiantRun.rewardBatchIndex;
@@ -15517,18 +15614,21 @@ function startRollSimulation(options = {}) {
                 return null;
             }
 
+            // Check before the luck-weighted pool, even if luck guarantees another aura.
+            const specialResult = edenProbability > 0 && sampleEntropy() < edenProbability
+                ? { auraIndex: EDEN_AURA.index, breakthroughIndex: -1 }
+                : radiantSelect?.(activeBatch);
             const songId = activeBatch.getSelectionForSong && globalThis.AdoConcertMusic?.playingSong?.id;
             const combinedSelectionConfig = songId ? activeBatch.getSelectionForSong(songId) : activeBatch.combinedSelection;
-            const radiantResult = radiantSelect ? radiantSelect(activeBatch) : null;
-            const selectedIndex = radiantSelect ? -1 : selectWeightedIndex(combinedSelectionConfig.selection, sampleEntropy());
-            const auraIndex = radiantResult ? radiantResult.auraIndex : selectedIndex < 0 ? -1 : combinedSelectionConfig.auraIndices[selectedIndex];
+            const selectedIndex = specialResult ? -1 : selectWeightedIndex(combinedSelectionConfig.selection, sampleEntropy());
+            const auraIndex = specialResult?.auraIndex ?? combinedSelectionConfig.auraIndices[selectedIndex];
             if (!(Number.isInteger(auraIndex) && auraIndex >= 0 && auraIndex < AURA_REGISTRY.length)) {
                 return null;
             }
 
             auraWinCounts[auraIndex] += 1;
             activeBatch.winCounts[auraIndex] += 1;
-            const breakthroughIndex = radiantResult ? radiantResult.breakthroughIndex : combinedSelectionConfig.breakthroughIndices[selectedIndex];
+            const breakthroughIndex = specialResult?.breakthroughIndex ?? combinedSelectionConfig.breakthroughIndices[selectedIndex];
             const isNativeRoll = Number.isInteger(breakthroughIndex)
                 && breakthroughIndex >= 0
                 && breakthroughIndex < activeBatch.breakthroughCounts.length;
@@ -15600,7 +15700,9 @@ function startRollSimulation(options = {}) {
 
             processing = true;
             const frameDeadline = frameStartTime + maxFrameDuration;
-            const rollIntervalMs = getCurrentRollIntervalMs();
+            const rollSpeed = getRollSpeed();
+            const rollIntervalMs = 1000 / rollSpeed;
+            const edenProbability = edenEnabled ? 1 / (EDEN_ODDS_PER_SECOND * rollSpeed) : 0;
             const rollsDue = Math.min(
                 1000,
                 Math.max(1, Math.floor((frameStartTime - nextRollDueAt) / rollIntervalMs) + 1)
@@ -15612,7 +15714,7 @@ function startRollSimulation(options = {}) {
             let pendingCutsceneEntry = null;
 
             while (currentRoll < total && processedThisFrame < rollsDue) {
-                const rollResult = performSingleLiveRoll();
+                const rollResult = performSingleLiveRoll(edenProbability);
                 currentRoll += 1;
                 processedThisFrame += 1;
 
@@ -15696,7 +15798,7 @@ function startRollSimulation(options = {}) {
                 if (runFinished) return;
                 if (pendingCutsceneEntry) appendLiveMarkup([pendingCutsceneEntry]);
                 cutsceneActive = false;
-                nextRollDueAt = performance.now() + getCurrentRollIntervalMs();
+                nextRollDueAt = performance.now() + 1000 / getRollSpeed();
                 if (
                     isAuraCutscenePauseEnabled(pendingCutsceneAura)
                     && !cancelRollRequested
