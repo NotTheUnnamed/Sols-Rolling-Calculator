@@ -9334,9 +9334,10 @@ const AURA_BY_CANONICAL_NAME = new Map(AURA_REGISTRY.map(aura => [aura.name.spli
 const shelterEquinoxName = SHELTER_AURAS.find(aura => aura.cutscene === SHELTER_EQUINOX_CUTSCENE).name.split(' - ')[0];
 const equinoxIdiotTitle = WikiTitleData.auras['Equinox : You Are An Idiot'];
 for (const name of [shelterEquinoxName, "Unnamed's Equinox"]) {
+    const lettering = name.toUpperCase().replace(' RIGHT NOW', ' <br class="shelter-equinox-break">RIGHT NOW');
     WikiTitleData.auras[name] = {
         ...equinoxIdiotTitle,
-        markup: equinoxIdiotTitle.markup.replaceAll('YOU ARE AN IDIOT', name.toUpperCase())
+        markup: equinoxIdiotTitle.markup.replaceAll('YOU ARE AN IDIOT', lettering)
     };
 }
 const wikiAuraSigilNames = new Set(Object.keys(WikiTitleData.auras));

@@ -2143,6 +2143,18 @@ body.quality-no-roll-sigil-animations .sigil-glitch-flicker {
     white-space: nowrap;
 }
 
+.shelter-equinox-break { display: none; }
+@media (max-width: 580px) {
+    .filter-tier-toggle .shelter-equinox-break { display: revert; }
+    .filter-tier-toggle:has(.cutscene-filter-toggle__aura .shelter-equinox-break) {
+        min-height: 108px;
+    }
+    .filter-tier-toggle .wiki-title__art > span > span:has(> .shelter-equinox-break) {
+        display: inline-block;
+        text-align: center;
+    }
+}
+
 @media (max-width: 480px) {
     .filter-tier-toggle.cutscene-pause-toggle,
     .filter-tier-toggle.cutscene-playback-toggle {
