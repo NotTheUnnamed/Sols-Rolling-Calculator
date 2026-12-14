@@ -9293,8 +9293,7 @@ const AURA_BLUEPRINT_SOURCE = Object.freeze([
 
 const SHELTER_AURAS = [
     { name: "Unnamed Needs Equinox RIGHT NOW!!!!!!!!!!!!!", chance: 2_500_000_000_000, cutscene: "equinoxGoat-cutscene" },
-    { name: "Godslayer", chance: 1_100_100_100, cutscene: "godslayer-cutscene" },
-    { name: "Lightning", chance: 40_000 },
+    { name: "Qbert", chance: 69_333_444 },
 
     { name: "THE RAREST AURA", chance: 16_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000 },
     { name: "Sol", chance: 5_300_000_000 },
@@ -9309,8 +9308,10 @@ const SHELTER_AURAS = [
     { name: "Yuyo", chance: 100_000_000 },
     { name: "Samgong", chance: 30_000_000 },
     { name: "Stardust", chance: 10_000_000 },
+    { name: "Lightning", chance: 40_000 },
 
     { name: "Layers", chance: 2_500_000_000 },
+    { name: "Godslayer", chance: 1_100_100_100, cutscene: "godslayer-cutscene" },
     { name: "Kyawthuite : Iridescent Memory", chance: 450_000_000 },
     { name: "Astral : Legendarium", chance: 267_200_000 },
     { name: "Therma", chance: 150_000_000 },
