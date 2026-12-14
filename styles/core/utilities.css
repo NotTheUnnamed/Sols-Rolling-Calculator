@@ -3830,6 +3830,7 @@ body.quality-no-ui-animations .audio-slider__input::-moz-range-thumb {
     overscroll-behavior: contain;
 }
 .data-reset::backdrop { background: #010610cc; }
+.data-reset > [hidden] { display: none; }
 #resetDataForm {
     --popup-accent-rgb: 255 107 127;
     width: 100%;
@@ -3897,6 +3898,113 @@ body.quality-no-ui-animations .audio-slider__input::-moz-range-thumb {
     border-color: #ffc2ca;
     --button-background: linear-gradient(150deg, #ed3452, #ba1532);
 }
+
+@font-face {
+    font-family: "Reset Clock";
+    src: url("../../files/fonts/reset-clock.woff2") format("woff2");
+    font-display: swap;
+}
+
+.reset-countdown {
+    max-width: 520px;
+    margin-inline: auto;
+    max-height: inherit;
+    overflow: auto;
+    padding: clamp(14px, 3.6vmin, 26px);
+    color: #fff3f4;
+    text-align: center;
+    border: 1px solid #b3434b;
+    background:
+        linear-gradient(#ff5962, #ff5962) top left / 28px 2px no-repeat,
+        linear-gradient(#ff5962, #ff5962) top right / 28px 2px no-repeat,
+        radial-gradient(ellipse at top, #50202c80, transparent 72%),
+        #100d17;
+    box-shadow: 0 26px 78px #000c, 0 0 42px #e91f331f, inset 0 0 28px #f7354212;
+}
+.reset-countdown:not([hidden]) ~ .snow-interaction-canvas {
+    z-index: -1;
+}
+#resetCompleteTitle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 0 0 clamp(12px, 2.6vmin, 20px);
+    outline: none;
+    font: 600 clamp(18px, 4.5vw, 24px)/1.2 var(--font-base);
+    letter-spacing: .035em;
+}
+#resetCompleteTitle::before {
+    content: "";
+    width: .68em;
+    height: .34em;
+    margin-bottom: .16em;
+    transform: rotate(-45deg);
+    border: solid #ff6470;
+    border-width: 0 0 3px 3px;
+}
+.reset-countdown__display {
+    padding: clamp(12px, 2.6vmin, 22px) 0;
+    border: 1px solid #52252e;
+    background:
+        repeating-linear-gradient(#fff0 0 3px, #ff696905 3px 4px),
+        radial-gradient(ellipse at center, #30080e99, transparent 80%),
+        #080409;
+    box-shadow: inset 0 3px 14px #000b, 0 1px #ffffff0d;
+    font-size: min(23vw, 114px, 32dvh);
+}
+#resetReloadHint {
+    margin: 0 0 .8em;
+    color: #ffc0c4;
+    font: 600 clamp(11px, 2.6vw, 13px)/1.3 var(--font-base);
+    letter-spacing: .24em;
+    text-transform: uppercase;
+}
+.reset-countdown__digits {
+    position: relative;
+    isolation: isolate;
+    transform: skewX(-4deg);
+    font: 1em/1 "Reset Clock", Consolas, monospace;
+    letter-spacing: 0;
+    color: #ff474d;
+    text-shadow: 0 0 .045em #ff192acf, 0 0 .18em #fc001a80, 0 0 .36em #ff163133;
+}
+.reset-countdown__digits::before {
+    content: "88.888" / "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    color: #3b1017;
+    text-shadow: none;
+}
+.reset-countdown__units {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: .188em;
+    width: 3.018em;
+    margin: .04em auto 0;
+}
+.reset-countdown__units span {
+    color: #e09ca2;
+    font: 600 clamp(9px, 2.4vw, 11px)/1.4 var(--font-base);
+    text-transform: uppercase;
+    letter-spacing: .12em;
+}
+.reset-countdown__track {
+    height: 7px;
+    margin-top: clamp(12px, 2.6vmin, 20px);
+    background: #48212c;
+    mask: repeating-linear-gradient(90deg, #000 0 calc(2.5% - 2px), transparent 0 2.5%);
+}
+.reset-countdown__track::before {
+    content: "";
+    display: block;
+    height: 100%;
+    background: #ff4651;
+    transform-origin: left;
+    transform: scaleX(var(--remaining, 1));
+}
+
 @media (max-height: 480px) {
     #resetDataForm { padding-block: 10px; gap: 6px; }
     .data-reset .popup-console__rail { display: none; }
@@ -4285,18 +4393,19 @@ body.quality-no-ui-animations .cutscene-warning-overlay[data-closing] .surface--
 .feed-console {
     --feed-console-accent-rgb: 103 222 255;
     --feed-console-accent: rgb(var(--feed-console-accent-rgb));
+    --surface-edge-accent: var(--feed-console-accent);
     isolation: isolate;
     z-index: 8;
     overflow: visible;
     background:
-        linear-gradient(var(--feed-console-accent), var(--feed-console-accent)) top left / var(--corner-size) var(--corner-thickness) no-repeat,
-        linear-gradient(var(--feed-console-accent), var(--feed-console-accent)) top left / var(--corner-thickness) var(--corner-size) no-repeat,
-        linear-gradient(var(--feed-console-accent), var(--feed-console-accent)) top right / var(--corner-size) var(--corner-thickness) no-repeat,
-        linear-gradient(var(--feed-console-accent), var(--feed-console-accent)) top right / var(--corner-thickness) var(--corner-size) no-repeat,
-        linear-gradient(var(--feed-console-accent), var(--feed-console-accent)) bottom left / var(--corner-size) var(--corner-thickness) no-repeat,
-        linear-gradient(var(--feed-console-accent), var(--feed-console-accent)) bottom left / var(--corner-thickness) var(--corner-size) no-repeat,
-        linear-gradient(var(--feed-console-accent), var(--feed-console-accent)) bottom right / var(--corner-size) var(--corner-thickness) no-repeat,
-        linear-gradient(var(--feed-console-accent), var(--feed-console-accent)) bottom right / var(--corner-thickness) var(--corner-size) no-repeat,
+        linear-gradient(var(--surface-edge-accent), var(--surface-edge-accent)) top left / var(--corner-size) var(--corner-thickness) no-repeat,
+        linear-gradient(var(--surface-edge-accent), var(--surface-edge-accent)) top left / var(--corner-thickness) var(--corner-size) no-repeat,
+        linear-gradient(var(--surface-edge-accent), var(--surface-edge-accent)) top right / var(--corner-size) var(--corner-thickness) no-repeat,
+        linear-gradient(var(--surface-edge-accent), var(--surface-edge-accent)) top right / var(--corner-thickness) var(--corner-size) no-repeat,
+        linear-gradient(var(--surface-edge-accent), var(--surface-edge-accent)) bottom left / var(--corner-size) var(--corner-thickness) no-repeat,
+        linear-gradient(var(--surface-edge-accent), var(--surface-edge-accent)) bottom left / var(--corner-thickness) var(--corner-size) no-repeat,
+        linear-gradient(var(--surface-edge-accent), var(--surface-edge-accent)) bottom right / var(--corner-size) var(--corner-thickness) no-repeat,
+        linear-gradient(var(--surface-edge-accent), var(--surface-edge-accent)) bottom right / var(--corner-thickness) var(--corner-size) no-repeat,
         linear-gradient(90deg, rgb(var(--feed-console-accent-rgb) / 0.025) 1px, transparent 1px) 0 0 / 20px 20px,
         linear-gradient(0deg, rgb(var(--feed-console-accent-rgb) / 0.022) 1px, transparent 1px) 0 0 / 20px 20px,
         var(--surface-gradient);

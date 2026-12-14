@@ -215,6 +215,7 @@
         drawSnowflake(design);
         colorSnowflake(design);
         spriteDirty = true;
+        globalThis.SnowParticles?.refreshStillField();
         for (const control of branchControls) control.disabled = design.branches === 0;
         for (const [pattern, related] of patternControls) {
             for (const control of related) control.disabled = !design[pattern];

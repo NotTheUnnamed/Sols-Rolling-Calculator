@@ -11,6 +11,10 @@
     portrait.append(portal);
 
     const dialog = document.getElementById('unknown');
+    const instructions = document.getElementById('unknown-instructions');
+    const explorationInstructions = instructions.textContent;
+    const shelterInstructions = 'Click or press Escape to return to the simulator.';
+    const shelterName = "Unnamed's Shelter";
     const view = dialog.querySelector('.unknown__view');
     const world = view.querySelector('.unknown__world');
     const jump = view.querySelector('.unknown__jump');
@@ -19,6 +23,9 @@
     const hint = view.querySelector('.unknown__hint');
     const arrival = dialog.querySelector('.unknown__arrival');
     const veil = dialog.querySelector('.unknown__veil');
+    const primaryBiome = document.getElementById(BIOME_PRIMARY_SELECT_ID);
+    const atmosphere = document.querySelectorAll('.event-atmosphere, #snowField');
+    const atmosphereAnchor = document.getElementById('ambientMusic');
     // Original fragments based on the named auras in data/auras/history.json.
     // Each echo is anchored to a landmark in the unmarked scene.
     const scenes = [
@@ -50,6 +57,7 @@
     const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
     const camera = { x: 0, y: 0, toX: 0, toY: 0 };
     let stage = -1, busy = false, still = false;
+    let playbackRate = 1;
     let width, height, imageWidth, imageHeight, echoes, pointer, drag, orientation;
     let frame = 0, lastFrame = 0, titleTimer, hintTimer;
     let images = [];
@@ -166,11 +174,15 @@
         }
         arrival.hidden = false;
         dialog.classList.add('is-arriving');
+        // Scale the title, its decorative lines and the typing delays together.
+        for (const animation of arrival.getAnimations({ subtree: true })) {
+            animation.playbackRate = playbackRate;
+        }
         titleTimer = setTimeout(() => {
             hideTitle();
             if (stage === scenes.length) finish();
             else showHint();
-        }, still ? 2550 : 5600);
+        }, (still ? 2550 : 5600) / playbackRate);
     }
 
     function showHint() {
@@ -209,6 +221,7 @@
 
     function animate(element, keyframes, duration, easing = 'ease-in-out') {
         const animation = element.animate(keyframes, { duration, easing, fill: 'forwards' });
+        animation.playbackRate = playbackRate;
         return animation.finished;
     }
 
@@ -260,8 +273,10 @@
                 stopTilt();
                 world.replaceChildren(images[stage]);
                 world.removeAttribute('style');
-                enterShelter();
-                title("Unnamed's Shelter", 'a home for names the world forgot');
+                // The picker has already applied the biome. Only discovery grants access.
+                if (exploringUnknown) enterShelter();
+                instructions.textContent = shelterInstructions;
+                title(shelterName, 'a home for names the world forgot');
             } else {
                 prepareScene();
                 if (stage === 0) title('Unknown', 'no one has rolled this far before');
@@ -280,27 +295,38 @@
         }
     }
 
-    function open() {
+    function open({ shelterOnly = false } = {}) {
         if (simulationActive || isAuraCutscenePlaybackActive() || rememberClaimInProgress || dialog.open || busy) return;
-        const box = portal.firstElementChild.getBoundingClientRect();
-        dialog.style.setProperty('--origin', (box.left + box.width / 2) + 'px ' + (box.top + box.height / 2) + 'px');
+        playbackRate = shelterOnly ? 1.5 : 1;
+        if (shelterOnly) {
+            dialog.setAttribute('aria-label', shelterName);
+            instructions.textContent = shelterInstructions;
+        } else {
+            const box = portal.firstElementChild.getBoundingClientRect();
+            dialog.style.setProperty('--origin', (box.left + box.width / 2) + 'px ' + (box.top + box.height / 2) + 'px');
+        }
         still = MINIMAL_SIMULATOR || appState.reduceMotion || appState.qualityPreferences.disableUiAnimations
             || matchMedia('(prefers-reduced-motion: reduce)').matches;
         dialog.classList.toggle('is-still', still);
-        images = [...scenes, biomeAssets.shelter].map(asset => {
+        const start = shelterOnly ? scenes.length : 0;
+        images = [...scenes, biomeAssets.shelter].map((asset, index) => {
+            if (index < start) return null;
             const image = new Image();
             image.alt = '';
             image.draggable = false;
             image.src = asset.src || asset.image;
             return image;
         });
-        hint.hidden = false;
-        tilt.hidden = !navigator.maxTouchPoints || !window.DeviceOrientationEvent || !window.isSecureContext;
+        hint.hidden = shelterOnly;
+        tilt.hidden = shelterOnly || !navigator.maxTouchPoints || !window.DeviceOrientationEvent || !window.isSecureContext;
         view.classList.remove('is-dragging');
         dialog.showModal();
-        window.addEventListener('resize', resize);
-        setExploringUnknown(true);
-        travel(0);
+        arrival.before(...atmosphere);
+        if (!shelterOnly) {
+            window.addEventListener('resize', resize);
+            setExploringUnknown(true);
+        }
+        travel(start);
     }
 
     function close() {
@@ -313,10 +339,12 @@
         stage = -1;
         dialog.classList.remove('is-moving', 'is-landed', 'is-gold', 'is-rising');
         dialog.setAttribute('aria-label', 'Unknown');
+        instructions.textContent = explorationInstructions;
         world.replaceChildren();
         echoes = [];
         images = [];
         dialog.close();
+        atmosphereAnchor.before(...atmosphere);
         for (const element of [dialog, view, veil]) resetMotion(element);
         if (exploringUnknown) setExploringUnknown(false);
     }
@@ -329,7 +357,16 @@
         busy = false;
     }
 
-    portal.addEventListener('click', open);
+    portal.addEventListener('click', () => open());
+    primaryBiome.addEventListener('change', () => {
+        if (primaryBiome.value !== 'shelter') return;
+        // Let biome constraints settle and return focus to the picker before opening the dialog.
+        queueMicrotask(() => {
+            if (shelterUnlocked && !primaryBiome.disabled && primaryBiome.value === 'shelter') {
+                open({ shelterOnly: true });
+            }
+        });
+    });
     dialog.addEventListener('cancel', event => { event.preventDefault(); finish(); });
     back.addEventListener('click', finish);
     dialog.addEventListener('click', () => { if (stage === scenes.length) finish(); });

@@ -92,12 +92,13 @@
     const confirm = form.querySelector('#confirmDataReset');
     const secret = form.querySelector('input[value="secrets"]');
     const error = form.querySelector('#resetDataError');
+    const countdown = dialog.querySelector('#resetCountdown');
     const prefix = 'solsRollingCalculator:';
     const keys = {
         audio: ['audioSettings', 'auraSoundtrackVolume', 'auraVideoVolume'],
         rolling: ['rollingSettings:v1', 'auraFilters', 'auraTierFilters'],
         preferences: ['performanceDefaults:v2', 'auraDirectoryPageSize', 'biomeBackgroundTime'],
-        general: ['backgroundRollingPreference', 'lastSeenChangelogVersion', 'photosensitivityWarningAcknowledged',
+        prompts: ['lastSeenChangelogVersion', 'photosensitivityWarningAcknowledged',
             'hideCyberspaceIllusionaryWarning', 'fullscreenCutscenePrompt:v2.216'],
         secrets: ['unnamedsShelter']
     };
@@ -117,30 +118,77 @@
             // Browsers deliver this event to other tabs only. Refresh this tab too.
             global.dispatchEvent(new StorageEvent('storage', { key, oldValue, newValue, storageArea: storage }));
         }
-        for (const group of groups) {
-            for (const name of keys[group]) update(prefix + name);
-        }
-        if (groups.includes('general')) update('solsCutsceneWarningDismissed');
-        const fields = groups.flatMap(group => visualFields[group] || []);
-        if (!fields.length) return;
-        for (const name of ['visualSettings', 'potatoVisualSettings']) {
+        function resetFields(name, fields, { discardUnreadable = false, metadata } = {}) {
+            if (!fields.length) return;
             const key = prefix + name;
             const raw = storage.getItem(key);
-            if (!raw) continue;
+            if (!raw) return;
             let saved;
             try { saved = JSON.parse(raw); }
             catch {
-                if (groups.includes('preferences')) update(key);
-                continue;
+                if (discardUnreadable) update(key);
+                return;
             }
-            if (!saved || !fields.some(field => Object.hasOwn(saved, field))) continue;
+            if (!saved || !fields.some(field => Object.hasOwn(saved, field))) return;
             for (const field of fields) delete saved[field];
-            const hasSettings = Object.keys(saved).some(field => field !== 'potatoPresentationVersion');
+            const hasSettings = Object.keys(saved).some(field => field !== metadata);
             update(key, hasSettings ? JSON.stringify(saved) : null);
+        }
+
+        for (const group of groups) {
+            for (const name of keys[group] || []) update(prefix + name);
+        }
+        const resetPrompts = groups.includes('prompts');
+        if (resetPrompts) update('solsCutsceneWarningDismissed');
+
+        const backgroundFields = [];
+        if (groups.includes('general')) backgroundFields.push('allowed');
+        if (resetPrompts) backgroundFields.push('suppressPrompt');
+        resetFields('backgroundRollingPreference', backgroundFields, { discardUnreadable: true });
+
+        const fields = groups.flatMap(group => visualFields[group] || []);
+        for (const name of ['visualSettings', 'potatoVisualSettings']) {
+            resetFields(name, fields, { discardUnreadable: groups.includes('preferences'), metadata: 'potatoPresentationVersion' });
         }
     }
 
+    function startReloadCountdown() {
+        const delay = 2000;
+        const deadline = performance.now() + delay;
+        const digits = countdown.querySelector('[role="timer"]');
+        const track = countdown.querySelector('.reset-countdown__track');
+        let frame;
+
+        function render(remaining) {
+            digits.textContent = (remaining / 1000).toFixed(3).padStart(6, '0');
+            track.style.setProperty('--remaining', remaining / delay);
+        }
+
+        function tick() {
+            const remaining = Math.max(0, Math.ceil(deadline - performance.now()));
+            render(remaining);
+            if (remaining > 0) frame = requestAnimationFrame(tick);
+        }
+
+        // Background tabs can pause animation frames. Schedule the reload independently.
+        global.setTimeout(() => {
+            cancelAnimationFrame(frame);
+            render(0);
+            global.location.reload();
+        }, delay);
+
+        confirm.disabled = true;
+        dialog.setAttribute('closedby', 'none');
+        dialog.setAttribute('aria-labelledby', 'resetCompleteTitle');
+        dialog.setAttribute('aria-describedby', 'resetReloadHint');
+        form.hidden = true;
+        countdown.hidden = false;
+        countdown.querySelector('h2').focus({ preventScroll: true });
+        frame = requestAnimationFrame(tick);
+    }
+
     resetButton.addEventListener('click', event => {
+        document.fonts?.load('1em "Reset Clock"').catch(() => {});
         form.reset();
         confirm.disabled = true;
         error.hidden = true;
@@ -153,6 +201,9 @@
     });
     // Keep the Preferences overlay underneath this native modal open on Escape.
     dialog.addEventListener('keydown', event => event.stopPropagation());
+    dialog.addEventListener('cancel', event => {
+        if (!countdown.hidden) event.preventDefault();
+    });
     dialog.addEventListener('close', () => {
         secret.disabled = true;
         secret.closest('label').hidden = true;
@@ -164,15 +215,15 @@
     form.addEventListener('submit', event => {
         event.preventDefault();
         const groups = new FormData(form).getAll('group');
-        if (!dialog.open || confirm.disabled || !groups.length) return;
+        if (!dialog.open || form.hidden || confirm.disabled || !groups.length) return;
         try {
             resetSelectedData(global.localStorage, groups);
-            dialog.close();
-            status.textContent = 'Reset complete. Your selected settings have been restored to their defaults.';
         } catch (reason) {
             console.warn('Unable to reset saved data.', reason);
             error.textContent = 'Could not finish the reset. Check that this site can access local storage and try again.';
             error.hidden = false;
+            return;
         }
+        startReloadCountdown();
     });
 })(globalThis);

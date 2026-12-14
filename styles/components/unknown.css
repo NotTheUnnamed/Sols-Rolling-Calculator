@@ -3,7 +3,7 @@
     --release-rgb: 255 224 102;
     --release-title: #ffe066;
 }
-.changelog-unknown .changelog-release-group__list > li {
+.changelog-unknown:not(.is-unlocked) .changelog-release-group__list > li {
     color: #ffe066;
     letter-spacing: .07em;
     overflow-wrap: anywhere;
@@ -58,18 +58,21 @@
     filter: grayscale(1);
     padding-inline-start: 48px;
 }
-body.biome--shelter {
+body.biome--shelter:not(.has-event-theme) {
     --accent: #ffe066;
     --accent-strong: #fff2ba;
     --accent-rgb: 255 224 102;
     --surface-border: #ffe06661;
     --surface-glow: #fbb73632;
 }
-body.biome--shelter:not(.biome--glitch) .interface-backdrop__veil,
-.unknown.is-landed .unknown__world::after {
+body.biome--shelter:not(.biome--glitch, .has-event-theme) .interface-backdrop__veil {
     background: none;
 }
-body.biome--shelter .event-atmosphere { visibility: hidden; }
+/* Color just the outer frames. Nested controls keep the event's border and accent. */
+body.biome--shelter .surface:is([data-simulator-view], .interface-header) {
+    --surface-edge-accent: #ffe066;
+    border-color: #ffe0668f;
+}
 
 /* A native modal keeps the entire simulator inert, including the mobile dock. */
 html:has(#unknown[open]) { overflow: hidden; }
@@ -96,6 +99,14 @@ html:has(#unknown[open]) { overflow: hidden; }
 }
 .unknown::backdrop { background: transparent; }
 .unknown.is-gold { --light: #ffe066; --ink: #ffe066; }
+.has-event-theme .unknown:not(.is-gold) {
+    --light: var(--accent);
+    --ink: var(--accent-strong);
+}
+.unknown > :is(.event-atmosphere, .snow-field) {
+    position: absolute;
+    z-index: auto;
+}
 .unknown [hidden] { display: none; }
 .unknown button {
     position: absolute;
@@ -115,7 +126,8 @@ html:has(#unknown[open]) { overflow: hidden; }
 .unknown__world { pointer-events: none; }
 .unknown__world:empty { display: none; }
 .unknown__world img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.unknown__world::after { content: ""; background: radial-gradient(ellipse, transparent 51%, #00071466); }
+.unknown__world::after { content: ""; background: var(--event-backdrop-veil, radial-gradient(ellipse, transparent 51%, #00071466)); }
+.unknown.is-landed .unknown__world::after { background: var(--event-backdrop-veil, none); }
 .unknown__veil { background: #000; pointer-events: none; }
 .unknown.is-rising .unknown__veil::before {
     content: "";

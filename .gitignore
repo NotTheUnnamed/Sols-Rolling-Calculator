@@ -218,6 +218,7 @@ FakesAssemblies/
 
 .ntvs_analysis.dat
 node_modules/
+/data/auras/refresh-report.json
 
 *.plg
 

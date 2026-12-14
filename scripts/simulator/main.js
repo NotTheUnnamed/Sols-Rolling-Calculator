@@ -302,7 +302,7 @@ function showStartupNotices() {
     const finish = () => {
         maybeShowChangelogOnFirstVisit();
         cutsceneWarningManager.initialize();
-        if (!MINIMAL_SIMULATOR && snowEffectState.mode === 'snow') startSnowEffect();
+        startSnowEffect();
     };
     const warning = document.getElementById('photosensitivityWarning');
     const storageKey = 'solsRollingCalculator:photosensitivityWarningAcknowledged';
@@ -321,6 +321,8 @@ function showStartupNotices() {
 }
 
 function hydrateBackgroundRollingPreference() {
+    backgroundRollingPreference.allowed = false;
+    backgroundRollingPreference.suppressPrompt = false;
     if (typeof window === 'undefined') {
         return;
     }
@@ -2715,6 +2717,11 @@ const cutsceneWarningManager = (() => {
     let forcePending = false;
     let initialized = false;
 
+    window.addEventListener('storage', ({ key, newValue }) => {
+        if (key === storageKey) suppressed = newValue === 'true';
+        if (key === updateKey) promptShown = newValue === 'true';
+    });
+
     const getOverlay = () => document.getElementById('cutsceneWarningOverlay');
 
     function hasShownPrompt() {
@@ -2982,6 +2989,10 @@ const rotationPromptManager = (() => {
 
 const cyberspaceIllusionaryWarningManager = (() => {
     let suppressed = null;
+
+    window.addEventListener('storage', ({ key, newValue }) => {
+        if (key === CYBERSPACE_ILLUSIONARY_WARNING_STORAGE_KEY) suppressed = newValue === 'true';
+    });
 
     const getOverlay = () => document.getElementById('cyberspaceIllusionaryOverlay');
 
@@ -3863,7 +3874,7 @@ function isGlitchBiomeSelected() {
 
 function updateGlitchPresentation() {
     ensureQualityPreferences();
-    const glitchBiomeActive = isGlitchBiomeSelected();
+    const glitchBiomeActive = resolveEventThemeVariant() === 'default' && isGlitchBiomeSelected();
     const removeGlitchEffects = appState.qualityPreferences.removeGlitchEffects;
     const enableGlitch = appState.glitch && glitchBiomeActive && !appState.reduceMotion && !removeGlitchEffects;
     applyGlitchVisuals(enableGlitch, { forceTheme: glitchBiomeActive });
@@ -4253,6 +4264,13 @@ function createParticleNode(mode) {
     }
 
     const particle = document.createElement('span');
+    if (mode === 'snow') {
+        particle.className = 'snowflake-particle';
+        particle.textContent = '\u2744\uFE0E';
+        particle.style.setProperty('--size', `${randomDecimalBetween(9, 18)}px`);
+        particle.style.setProperty('--x', `${randomDecimalBetween(2, 98)}%`);
+        return particle;
+    }
     particle.className = 'heart-particle';
 
     const size = randomDecimalBetween(1.35, 2.1);
@@ -4289,13 +4307,13 @@ function createParticleNode(mode) {
     return particle;
 }
 
-function hideSeasonalEffects() {
-    return exploringUnknown || pageBody.classList.contains('biome--shelter');
+function useStillEventParticles() {
+    return MINIMAL_SIMULATOR || appState.reduceMotion || appState.qualityPreferences?.removeParticles;
 }
 
 function snowInteractionEffectsEnabled() {
-    return !hideSeasonalEffects() && snowEffectState.mode === 'snow' && !appState.reduceMotion
-        && !appState.qualityPreferences?.removeParticles && !appState.qualityPreferences?.disableUiAnimations;
+    return snowEffectState.mode === 'snow' && !useStillEventParticles()
+        && !appState.qualityPreferences?.disableUiAnimations && Boolean(globalThis.WinterSnowflake && globalThis.SnowParticles);
 }
 
 function spawnSnowClickBurst(event) {
@@ -4363,25 +4381,22 @@ function observeSnowDrags(options) {
     window.addEventListener('blur', () => { snowTrailDrag = null; });
 }
 
-function clearSnowField() {
-    globalThis.SnowParticles?.setField(null);
-    const container = document.getElementById('snowField');
-    if (!container) return;
-
-    container.dataset.active = 'false';
-    if (container.childElementCount > 0) {
-        container.replaceChildren();
-    }
-}
-
 function renderSnowField() {
     const container = document.getElementById('snowField');
-    const mode = snowEffectState.mode;
-    if (!container || hideSeasonalEffects() || mode === 'none' || appState.reduceMotion || appState.qualityPreferences?.removeParticles) return;
+    if (!container) return;
+    const { requested, mode } = snowEffectState;
+    const active = requested && mode !== 'none';
+    container.dataset.active = String(active);
+    if (!active) {
+        globalThis.SnowParticles?.setField(null);
+        container.replaceChildren();
+        return;
+    }
 
-    container.dataset.active = 'true';
-    if (mode === 'snow') {
-        SnowParticles.setField(container);
+    const still = useStillEventParticles();
+    container.classList.toggle('snow-field--still', still);
+    if (mode === 'snow' && globalThis.WinterSnowflake && globalThis.SnowParticles) {
+        SnowParticles.setField(container, !still);
         return;
     }
     globalThis.SnowParticles?.setField(null);
@@ -4394,18 +4409,18 @@ function renderSnowField() {
     }
 
     const viewportArea = viewportWidth * viewportHeight;
-    const particleTotal = mode === 'halloween-lights'
-        ? Math.min(28, Math.max(9, Math.floor(viewportArea / 140000)))
-        : Math.min(48, Math.max(12, Math.floor(viewportArea / 90000)));
-
-    container.replaceChildren();
+    const particleTotal = mode === 'hearts'
+        ? Math.min(48, Math.max(12, Math.floor(viewportArea / 90000)))
+        : Math.min(28, Math.max(9, Math.floor(viewportArea / 140000)));
 
     const fragment = document.createDocumentFragment();
     for (let i = 0; i < particleTotal; i++) {
-        fragment.appendChild(createParticleNode(mode));
+        const particle = createParticleNode(mode);
+        particle.style.setProperty('--y', `${randomDecimalBetween(3, 97)}%`);
+        fragment.appendChild(particle);
     }
 
-    container.appendChild(fragment);
+    container.replaceChildren(fragment);
 }
 
 function syncSnowEffect() {
@@ -4414,11 +4429,6 @@ function syncSnowEffect() {
         snowTrailDrag = null;
         globalThis.SnowParticles?.clearEffects();
     }
-    if (hideSeasonalEffects() || !snowEffectState.requested || snowEffectState.mode === 'none' || appState.reduceMotion || appState.qualityPreferences?.removeParticles) {
-        clearSnowField();
-        return;
-    }
-
     renderSnowField();
 }
 
@@ -4434,11 +4444,7 @@ function startSnowEffect() {
 }
 
 if (typeof window !== 'undefined') {
-    window.addEventListener('resize', () => {
-        if (snowEffectState.requested && !appState.reduceMotion && !appState.qualityPreferences?.removeParticles) {
-            renderSnowField();
-        }
-    });
+    window.addEventListener('resize', renderSnowField);
 }
 
 const biomeAssets = {
@@ -5182,11 +5188,7 @@ function applyBiomeBackdrop(image) {
 
 function applyBiomeTheme(biome, selectionState = null) {
     const selection = selectionState || collectBiomeSelectionState();
-    const inShelter = biome === 'shelter' && !enabledEvents.has('ado26');
-    if (pageBody.classList.contains('biome--shelter') !== inShelter) {
-        pageBody.classList.toggle('biome--shelter', inShelter);
-        syncSnowEffect();
-    }
+    pageBody.classList.toggle('biome--shelter', biome === 'shelter' && !enabledEvents.has('ado26'));
     if (enabledEvents.has('ado26')) {
         BiomeBackground.setTime(selection.timeBiome);
         ++biomeBackgroundRequestId;
@@ -5202,7 +5204,8 @@ function applyBiomeTheme(biome, selectionState = null) {
     const night = selection.timeBiome === 'night' || selection.activeBiomes?.includes('night') || assetKey === 'night';
     const request = ++biomeBackgroundRequestId;
     BiomeBackground.setTime(night ? 'night' : 'day');
-    const backgroundImage = MINIMAL_SIMULATOR && BiomeBackground.isVideo(assets.image)
+    const useStillBackground = MINIMAL_SIMULATOR || pageBody.classList.contains('has-event-theme');
+    const backgroundImage = useStillBackground && assetKey === 'glitch'
         ? 'files/images/backgrounds/minimal/glitchBiomeImage.webp' : assets.image;
     BiomeBackground.resolve(backgroundImage, { night }).then(image => {
         if (request === biomeBackgroundRequestId) applyBiomeBackdrop(image);
@@ -6939,7 +6942,6 @@ function setLimboPreset() {
 
 function setExploringUnknown(active) {
     exploringUnknown = active;
-    syncSnowEffect();
     const music = document.getElementById('ambientMusic');
     if (active) music?.pause();
     else startBackgroundMusic(music);
@@ -6959,6 +6961,7 @@ function unlockShelter() {
 }
 
 function refreshShelterAccess() {
+    syncShelterChangelog();
     // Lists are populated lazily. Rediscover their contents after either access change.
     document.querySelectorAll('[data-aura-filter-list], [data-cutscene-pause-filter-list], [data-cutscene-playback-filter-list]').forEach(list => {
         list.replaceChildren();
@@ -6973,12 +6976,12 @@ function refreshShelterAccess() {
 
 function enterShelter() {
     unlockShelter();
-    // The concert owns both the biome picker and the music while it is active.
-    if (enabledEvents.has('ado26')) setEventToggleState('ado26', false);
-    setPrimaryBiomeSelection('shelter');
-    setOtherBiomeSelection('none');
-    setTimeBiomeSelection('day');
-    updateBiomeControlConstraints({ source: BIOME_PRIMARY_SELECT_ID });
+    if (!enabledEvents.has('ado26')) {
+        setPrimaryBiomeSelection('shelter');
+        setOtherBiomeSelection('none');
+        setTimeBiomeSelection('day');
+        updateBiomeControlConstraints({ source: BIOME_PRIMARY_SELECT_ID });
+    }
     setExploringUnknown(false);
 }
 
@@ -9498,10 +9501,6 @@ function hasAnyEnabledEvent(eventIds) {
     return eventIds.some(eventId => enabledEvents.has(eventId));
 }
 
-function hasCombinedEventsEnabled() {
-    return enabledEvents.size > 1;
-}
-
 function syncAprilFoolsCopy(active) {
     if (active === aprilFoolsCopyActive || typeof document === 'undefined') {
         return;
@@ -9538,7 +9537,9 @@ function syncAprilFoolsCopy(active) {
 
 function resolveEventThemeVariant() {
     if (hasAnyEnabledEvent(ADO_EVENT_IDS)) return 'ado';
-    if (hasCombinedEventsEnabled()) return 'default';
+    const liveTheme = EVENT_LIST.find(event => event.theme !== 'default'
+        && enabledEvents.has(event.id) && EventControls.locked(event));
+    if (liveTheme) return liveTheme.theme;
     if (hasAnyEnabledEvent(VALENTINE_EVENT_IDS)) return 'valentine';
     if (hasAnyEnabledEvent(APRIL_FOOLS_EVENT_IDS)) return 'april-fools';
     if (hasAnyEnabledEvent(EASTER_EVENT_IDS)) return 'easter';
@@ -9548,12 +9549,10 @@ function resolveEventThemeVariant() {
     return 'default';
 }
 
-function resolveParticleMode() {
-    if (EventControls.hasAdoWinterPair(enabledEvents)) return 'snow';
-    if (hasCombinedEventsEnabled()) return 'none';
-    if (hasAnyEnabledEvent(VALENTINE_EVENT_IDS)) return 'hearts';
-    if (hasAnyEnabledEvent(WINTER_EVENT_IDS)) return 'snow';
-    if (hasAnyEnabledEvent(HALLOWEEN_EVENT_IDS)) return 'halloween-lights';
+function resolveParticleMode(variant) {
+    if (variant === 'winter' || (variant === 'ado' && enabledEvents.has('winter27'))) return 'snow';
+    if (variant === 'valentine') return 'hearts';
+    if (variant === 'halloween') return 'halloween-lights';
     return 'none';
 }
 
@@ -9563,6 +9562,7 @@ function syncEventVisualPresentation() {
     }
 
     const variant = resolveEventThemeVariant();
+    pageBody.classList.toggle('has-event-theme', variant !== 'default');
     pageBody.classList.toggle('theme-event-valentine', variant === 'valentine');
     pageBody.classList.toggle('theme-event-winter', variant === 'winter');
     pageBody.classList.toggle('theme-event-halloween', variant === 'halloween');
@@ -9571,12 +9571,13 @@ function syncEventVisualPresentation() {
     pageBody.classList.toggle('theme-event-april-fools', variant === 'april-fools');
     pageBody.classList.toggle('theme-event-ado', variant === 'ado');
 
-    snowEffectState.mode = resolveParticleMode();
+    snowEffectState.mode = resolveParticleMode(variant);
     pageBody.classList.toggle('theme-event-winter-2027', snowEffectState.mode === 'snow' && enabledEvents.has('winter27'));
     syncSnowEffect();
     syncAprilFoolsCopy(variant === 'april-fools');
     const selection = collectBiomeSelectionState();
     applyBiomeTheme(selection.canonicalBiome, selection);
+    updateGlitchPresentation();
 }
 
 function biomeEventRequirementsMet(biomeId) {
@@ -10607,6 +10608,16 @@ function setupChangelogTabs() {
     }
 }
 
+function syncShelterChangelog() {
+    const section = document.querySelector('.changelog-unknown');
+    if (!section) return;
+    section.classList.toggle('is-unlocked', shelterUnlocked);
+    for (const line of section.querySelectorAll('[data-shelter-note]')) {
+        const note = line.dataset.shelterNote;
+        line.textContent = shelterUnlocked ? note : note.replace(/\p{L}/gu, '?');
+    }
+}
+
 function ensureChangelogTabsReady() {
     if (versionChangelogOverlayState.tabsInitialized) {
         return;
@@ -10614,6 +10625,7 @@ function ensureChangelogTabsReady() {
 
     const template = document.getElementById('changelogPanelsTemplate');
     if (template) template.replaceWith(template.content);
+    syncShelterChangelog();
     const panels = document.querySelector('[data-changelog-panels]');
     if (panels) {
         initializeChangelogAuraSigils(panels);
@@ -11331,9 +11343,9 @@ window.addEventListener('storage', event => {
         setMasterMuteState(event.newValue !== null && appState.audio.masterMuted, { force: true, persist: false });
         return;
     }
-    if (event.newValue === null && event.key === BACKGROUND_ROLLING_STORAGE_KEY) {
-        backgroundRollingPreference.suppressPrompt = false;
-        setBackgroundRollingEnabled(false, { persistPreference: false });
+    if (event.key === BACKGROUND_ROLLING_STORAGE_KEY) {
+        hydrateBackgroundRollingPreference();
+        setBackgroundRollingEnabled(backgroundRollingPreference.allowed, { persistPreference: false });
         return;
     }
     if (event.newValue === null && event.key === ROLLING_SETTINGS_STORAGE_KEY) {
@@ -12046,8 +12058,9 @@ function initializeSingleSelectControl(selectId) {
                 showConditionOverlay();
                 return;
             }
-            const valueChanged = select.value !== option.value;
-            if (valueChanged) {
+            // Picking the current Shelter again also plays its arrival.
+            const repeatable = selectId === BIOME_PRIMARY_SELECT_ID && option.value === 'shelter';
+            if (select.value !== option.value || repeatable) {
                 select.value = option.value;
                 select.dispatchEvent(new Event('change', { bubbles: true }));
             }

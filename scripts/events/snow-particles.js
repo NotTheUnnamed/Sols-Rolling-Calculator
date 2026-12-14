@@ -9,6 +9,7 @@
     const field = createLayer('snow-field__canvas');
     const foreground = createLayer('snow-interaction-canvas');
     let fieldFlakes = [];
+    let animateField = true;
     const interactionFlakes = [];
     let frame = 0;
 
@@ -46,7 +47,7 @@
         context.drawImage(sprite, -size / 2, -size / 2, size, size);
     }
 
-    function setField(container) {
+    function setField(container, animate = true) {
         if (!container) {
             field.canvas.remove();
             fieldFlakes = [];
@@ -63,7 +64,9 @@
             }));
         }
         if (field.canvas.parentElement !== container) container.replaceChildren(field.canvas);
-        requestDraw();
+        animateField = animate;
+        if (animate) requestDraw();
+        else refreshStillField();
     }
 
     function drawField(now, sprite) {
@@ -76,6 +79,12 @@
             paintFlake(field, sprite, x, y, flake.size, flake.angle + fullTurn * progress, opacity);
         }
         field.lastDraw = now;
+    }
+
+    function refreshStillField() {
+        if (animateField || !field.canvas.isConnected) return;
+        const sprite = WinterSnowflake.getSprite();
+        if (sprite) drawField(0, sprite);
     }
 
     function clearEffects() {
@@ -166,14 +175,14 @@
     }
 
     function requestDraw() {
-        if (!frame && !document.hidden && (field.canvas.isConnected || interactionFlakes.length)) {
+        if (!frame && !document.hidden && ((animateField && field.canvas.isConnected) || interactionFlakes.length)) {
             frame = requestAnimationFrame(draw);
         }
     }
 
     function draw(now) {
         frame = 0;
-        const drawAmbient = field.canvas.isConnected && now - field.lastDraw >= 32.5;
+        const drawAmbient = animateField && field.canvas.isConnected && now - field.lastDraw >= 32.5;
         const drawForeground = interactionFlakes.length && now - foreground.lastDraw >= 15.8;
         if (drawAmbient || drawForeground) {
             const sprite = WinterSnowflake.getSprite();
@@ -197,5 +206,5 @@
         }
     });
 
-    globalThis.SnowParticles = Object.freeze({ setField, burst, trail, clearEffects });
+    globalThis.SnowParticles = Object.freeze({ setField, refreshStillField, burst, trail, clearEffects });
 })();

@@ -22,7 +22,7 @@ function buildPotatoPage() {
     html = html.replace('<html lang="en">', '<html lang="en" data-simulator-mode="minimal">')
         .replace('<head>', '<head>\n    <base href="../">')
         .replace(/<title>[^<]*<\/title>/, '<title>Rotato Simulator</title>')
-        .replace('</head>', `    <link rel="stylesheet" href="styles/core/minimal.css?v=${version}.layout2">\n</head>`)
+        .replace('</head>', `    <link rel="stylesheet" href="styles/core/minimal.css?v=${version}.event-theme1">\n</head>`)
         .replace('<body>', '<body class="reduce-motion quality-no-particles quality-no-ui-animations quality-no-shakes quality-no-roll-sigil-animations quality-no-glitch">')
         .replace(/\s*<script src="scripts\/events\/(?:ado-collab|snowflake-editor|snowflake-patterns|snowflake-dropdowns|snow-particles)\.js[^>]*><\/script>/g, '')
         .replace(/\s*<link rel="stylesheet" href="styles\/events\/snowflake-editor\.css[^>]*>/g, '')
@@ -33,13 +33,13 @@ function buildPotatoPage() {
         .replace('<span>Simulation Interface</span>', '<span>Rotato Simulator</span>');
     html = replaceBlock(html, /<div\b[^>]*class="interface-backdrop"[^>]*>/,
         '<div class="interface-backdrop" aria-hidden="true"><div class="interface-backdrop__veil"></div></div>');
-    for (const name of ['glitch-signal', 'glitch-entry-errors', 'event-atmosphere', 'snow-field']) {
+    for (const name of ['glitch-signal', 'glitch-entry-errors']) {
         html = replaceBlock(html, new RegExp(`<div\\b[^>]*class="${name}(?: [^"]*)?"[^>]*>`));
     }
     html = replaceBlock(html, /<aside\b[^>]*id="ado-decoration"[^>]*>/);
     html = html.replace(/\s*<button\b[^>]*data-quality-option="(?:removeParticles|disableUiAnimations|disableShakes|disableRollAndSigilAnimations|reduceGlitchEffects|removeGlitchEffects)"[^>]*>[\s\S]*?<\/button>/g, '')
         .replace('<div class="quality-settings__menu" id="qualityPreferencesMenu" role="menu">', '<div class="quality-settings__menu" id="qualityPreferencesMenu" hidden>')
-        .replace('Fine tune visual performance settings and effects.', 'Visual effects and animations stay off in Rotato Simulator.')
+        .replace('Fine tune visual performance settings and effects.', 'Rotato Simulator uses still event visuals.')
         .replace(/<input\b[^>]*data-potato-switch[^>]*>/g, input => input
             .replace('data-potato-target="rotatosimulator/"', 'data-potato-target="./"')
             .replace(/>$/, ' checked>'));

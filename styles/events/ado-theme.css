@@ -27,6 +27,7 @@ body.theme-event-ado {
     --scrollbar-track: #040817;
     --scrollbar-track-outline: #719dff29;
     --shadow-strong: 0 28px 60px #010311ad;
+    --event-backdrop-veil: radial-gradient(ellipse at 8% 0%, #225eff33, transparent 48%), radial-gradient(ellipse at 94% 10%, #5f3aff26, transparent 38%), linear-gradient(135deg, #02051833, #02051866);
 }
 body.theme-event-ado .interface-backdrop::after {
     content: ''; position: absolute; inset: 0; z-index: 1;
@@ -37,7 +38,6 @@ body.theme-event-ado .interface-backdrop { background-position: center; backgrou
 body.theme-event-ado::before, body.theme-event-ado::after { display: none; }
 body.theme-event-ado .interface-backdrop__veil {
     z-index: 2;
-    background: radial-gradient(ellipse at 8% 0%, #225eff33, transparent 48%), radial-gradient(ellipse at 94% 10%, #5f3aff26, transparent 38%), linear-gradient(135deg, #02051833, #02051866);
 }
 .ado-theme-banner { display: none; }
 .theme-event-ado .ado-theme-banner {
@@ -226,10 +226,10 @@ body > .ado-fullscreen-player { position: fixed; inset: 0; z-index: 11000; width
 .ado-stage__rose--right { top: 54%; right: -38px; transform: rotate(22deg) scaleX(-1); }
 .ado-stage__petals { position: absolute; inset: 0; }
 .ado-stage__petals span { position: absolute; left: 4%; bottom: -30px; width: 9px; height: 16px; border-radius: 90% 5% 70% 35%; background: linear-gradient(135deg, #448bff, #142a71); opacity: 0; animation: ado-petal 19s linear infinite; }
-.ado-stage__petals span:nth-child(2) { left: 96%; animation-delay: -4s; animation-duration: 24s; }
-.ado-stage__petals span:nth-child(3) { left: 8%; animation-delay: -11s; animation-duration: 22s; }
-.ado-stage__petals span:nth-child(4) { left: 92%; animation-delay: -15s; animation-duration: 27s; }
-.ado-stage__petals span:nth-child(5) { left: 50%; animation-delay: -7s; animation-duration: 29s; }
+.ado-stage__petals span:nth-child(2) { left: 96%; animation-delay: -4s; animation-duration: 24s; --petal-height: 25%; }
+.ado-stage__petals span:nth-child(3) { left: 8%; animation-delay: -11s; animation-duration: 22s; --petal-height: 50%; }
+.ado-stage__petals span:nth-child(4) { left: 92%; animation-delay: -15s; animation-duration: 27s; --petal-height: 72%; }
+.ado-stage__petals span:nth-child(5) { left: 50%; animation-delay: -7s; animation-duration: 29s; --petal-height: 92%; }
 .theme-event-ado .masthead-console__rail { border-color: #6c91ed44; }
 .theme-event-ado .banner__title { text-shadow: 0 0 24px #6495ff38; }
 .theme-event-ado .roll-trigger { border-color: #83adff99; background: linear-gradient(160deg, #1b3372, #0b1538); color: #deebff; box-shadow: inset 0 0 22px #3c69e52b, 0 0 24px #3062cc1c; }
@@ -265,5 +265,10 @@ body > .ado-fullscreen-player { position: fixed; inset: 0; z-index: 11000; width
     .ado-stage__rose { opacity: .18; }
 }
 @media (prefers-reduced-motion: reduce) { .ado-stage__petals { display: none; } }
-.quality-no-particles .ado-stage__petals, .quality-no-ui-animations .ado-stage__petals, .reduce-motion .ado-stage__petals { display: none; }
+:is(.quality-no-particles, .quality-no-ui-animations, .reduce-motion) .ado-stage__petals span {
+    bottom: var(--petal-height, 14%);
+    animation: none;
+    opacity: .35;
+    transform: rotate(-22deg);
+}
 html[data-simulator-mode="minimal"] .interface-backdrop::after { display: none; }

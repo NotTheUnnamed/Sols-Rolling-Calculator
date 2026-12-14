@@ -150,10 +150,10 @@
             });
         })();
     </script>
-    <link rel="stylesheet" href="styles/core/base.css?v=2.235.snow6">
+    <link rel="stylesheet" href="styles/core/base.css?v=2.235.event-theme1">
     <link rel="stylesheet" href="styles/core/layout.css?v=2.235.masthead1">
     <link rel="stylesheet" href="styles/components/components.css?v=2.235.select1">
-    <link rel="stylesheet" href="styles/core/utilities.css?v=2.235.equinox2">
+    <link rel="stylesheet" href="styles/core/utilities.css?v=2.235.shelter3">
     <link rel="stylesheet" href="styles/titles/wiki-title-fonts.css?v=2.235.directory1">
     <link rel="stylesheet" href="styles/titles/wiki-title-effects.css?v=2.235">
     <link rel="stylesheet" href="styles/titles/wiki-title-repairs.css?v=2.235.ado2">
@@ -161,16 +161,16 @@
     <link rel="stylesheet" href="styles/components/equipment.css?v=2.235">
     <link rel="stylesheet" href="styles/components/help-footer.css?v=2.235.credits1">
     <link rel="stylesheet" href="styles/auras/aura-video-player.css?v=2.235">
-    <link rel="stylesheet" href="styles/events/events.css?v=2.235.tabs1">
+    <link rel="stylesheet" href="styles/events/events.css?v=2.235.event-theme1">
     <link rel="stylesheet" href="styles/events/ado-collab.css?v=2.235.tabs1">
     <link rel="stylesheet" href="styles/events/ado-labels.css?v=2.235">
-    <link rel="stylesheet" href="styles/events/ado-theme.css?v=2.235.ado4">
+    <link rel="stylesheet" href="styles/events/ado-theme.css?v=2.235.event-theme1">
     <link rel="stylesheet" href="styles/components/result-summary.css?v=2.235">
     <link rel="stylesheet" href="styles/core/simulator-tabs.css?v=2.235.tabs3">
-    <link rel="stylesheet" href="styles/components/unknown.css?v=2.235.unknown3">
+    <link rel="stylesheet" href="styles/components/unknown.css?v=2.235.shelter3">
     <script src="scripts/core/utils.js?v=2.235.unknown1" defer></script>
     <script src="scripts/core/runtime.js?v=2.235" defer></script>
-    <script src="scripts/core/app-cache.js?v=2.235.reset1" defer></script>
+    <script src="scripts/core/app-cache.js?v=2.235.reset3" defer></script>
     <script src="scripts/simulator/gear-luck.js?v=2.235" defer></script>
     <script src="scripts/ui/equipment-presentation.js?v=2.235" defer></script>
     <script src="scripts/events/event-data.js?v=2.235.snow4" defer></script>
@@ -191,13 +191,13 @@
     <script src="scripts/auras/aura-title-layout.js?v=2.235.directory1" defer></script>
     <script src="scripts/ui/biome-background.js?v=2.235" defer></script>
     <script src="scripts/ui/result-summary.js?v=2.235" defer></script>
-    <script src="scripts/simulator/main.js?v=2.235.equinox2" defer></script>
-    <script src="scripts/ui/unknown.js?v=2.235.unknown3" defer></script>
+    <script src="scripts/simulator/main.js?v=2.235.shelter4" defer></script>
+    <script src="scripts/ui/unknown.js?v=2.235.shelter3" defer></script>
     <script src="scripts/core/session-return.js?v=2.235.tabs2" defer></script>
     <script src="scripts/ui/potato-portal.js?v=2.235.tabs2" defer></script>
     <script src="scripts/auras/aura-video-player.js?v=2.235.reset1" defer></script>
     <script src="scripts/auras/aura-directory-preferences.js?v=2.235" defer></script>
-    <link rel="stylesheet" href="styles/core/minimal.css?v=2.235.layout2">
+    <link rel="stylesheet" href="styles/core/minimal.css?v=2.235.event-theme1">
 </head>
 <body class="reduce-motion quality-no-particles quality-no-ui-animations quality-no-shakes quality-no-roll-sigil-animations quality-no-glitch">
     <dialog class="photosensitivity-warning" id="photosensitivityWarning" aria-labelledby="photosensitivityWarningTitle" aria-describedby="photosensitivityWarningMessage">
@@ -216,8 +216,23 @@
     <div class="interface-backdrop" aria-hidden="true"><div class="interface-backdrop__veil"></div></div>
     
     
-    
-    
+    <div class="event-atmosphere" aria-hidden="true">
+        <div class="event-sun">
+            <span class="event-sun__core"></span>
+        </div>
+        <div class="halloween-scene">
+            <span class="event-cobweb event-cobweb--top-left"></span>
+            <span class="event-cobweb event-cobweb--top-right"></span>
+            <span class="event-cobweb event-cobweb--side-left"></span>
+            <span class="event-cobweb event-cobweb--side-right"></span>
+        </div>
+        <div class="ado-stage">
+            <svg class="ado-stage__rose ado-stage__rose--left" viewBox="0 0 120 160" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M61 75C22 76 12 44 29 25 37 7 63 7 74 15 98 11 114 38 95 58 93 74 78 80 61 75Z"/><path d="M61 75C37 62 30 35 48 25 69 13 93 28 89 47 87 62 65 68 52 54 39 39 58 30 69 39 81 49 63 57 58 47M29 25C30 54 62 65 89 47M74 15C61 21 50 37 52 54M95 58C73 58 55 71 61 75M61 75C55 101 72 120 56 153M59 113C35 111 29 93 31 91 52 89 66 101 59 113ZM62 130C89 124 94 106 91 103 70 102 57 116 62 130Z"/></svg>
+            <svg class="ado-stage__rose ado-stage__rose--right" viewBox="0 0 120 160" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M61 75C22 76 12 44 29 25 37 7 63 7 74 15 98 11 114 38 95 58 93 74 78 80 61 75Z"/><path d="M61 75C37 62 30 35 48 25 69 13 93 28 89 47 87 62 65 68 52 54 39 39 58 30 69 39 81 49 63 57 58 47M29 25C30 54 62 65 89 47M74 15C61 21 50 37 52 54M95 58C73 58 55 71 61 75M61 75C55 101 72 120 56 153M59 113C35 111 29 93 31 91 52 89 66 101 59 113ZM62 130C89 124 94 106 91 103 70 102 57 116 62 130Z"/></svg>
+            <div class="ado-stage__petals"><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+    </div>
+    <div class="snow-field" id="snowField" aria-hidden="true"></div>
 
     <audio id="ambientMusic" loop muted preload="none" data-src="files/music/biomes/normalBiomeMusic.mp3" type="audio/mpeg" data-volume="0.10" data-audio-channel="music"></audio>
     <audio id="singularitySummonSound" muted preload="none" data-src="files/sounds/other/singularitySummon.mp3" type="audio/mpeg" data-volume="1" data-audio-channel="effects"></audio>
@@ -1677,7 +1692,7 @@
                         <h3>Audio, quality, and advanced settings</h3>
                         <ul>
                             <li>Mute controls all sound. Audio Settings separately adjust music, cutscenes, obtain sounds, and UI sounds.</li>
-                            <li>Preferences can remove particles, UI animations, shake effects, roll/sigil animation, or reduce/remove glitch effects.</li>
+                        <li>Preferences can reduce particle effects or turn off UI animations, shakes, roll and sigil animations, and Glitch effects. Reduced particle effects keep event particles still.</li>
                             <li>Allow Background Rolling keeps active simulations processing when the tab is not focused, which may use more CPU or battery.</li>
                             <li>True Chance Display adds eligible real-chance context without modifying results. The luck used on each roll is always shown.</li>
                             <li>On desktop, <strong>Sticky roll button</strong> keeps roll controls within reach while you scroll. In the tabbed layout, the roll controls stay in the bottom bar.</li>
@@ -2139,7 +2154,7 @@
                         <button type="button" class="interface-button interface-button--ghost filter-modal__reset" id="resetDataButton" aria-haspopup="dialog" aria-controls="resetDataDialog">Reset Data</button>
                     </div>
                 </div>
-                <p class="filter-modal__hint" id="resetAppCacheStatus" role="status">Visual effects and animations stay off in Rotato Simulator. Clear Cache reloads app files and keeps your saved settings and session.</p>
+                <p class="filter-modal__hint" id="resetAppCacheStatus" role="status">Rotato Simulator uses still event visuals. Clear Cache reloads app files and keeps your saved settings and session.</p>
             </div>
             <div class="quality-settings__menu" id="qualityPreferencesMenu" hidden>
             </div>
@@ -2168,7 +2183,7 @@
         <form class="surface surface--modal" id="resetDataForm" autocomplete="off">
             <header class="filter-modal__header">
                 <h2 class="filter-modal__title" id="resetDataTitle" tabindex="-1" autofocus>Reset Data</h2>
-                <p class="filter-modal__hint" id="resetDataHint">Choose what to reset on this device. This can’t be undone.</p>
+                <p class="filter-modal__hint" id="resetDataHint">Choose what to reset on this device. This can’t be undone. The page reloads 2 seconds after you confirm.</p>
             </header>
             <div class="data-reset__options" role="group" aria-label="Data to reset">
                 <label class="interface-select__option--checkbox">
@@ -2185,7 +2200,11 @@
                 </label>
                 <label class="interface-select__option--checkbox">
                     <input type="checkbox" name="group" value="general">
-                    <span><strong>General settings</strong>Background rolling, true chance display, sticky roll controls and dismissed prompts.</span>
+                    <span><strong>General Settings</strong>Background rolling, true chance display, and sticky roll controls.</span>
+                </label>
+                <label class="interface-select__option--checkbox">
+                    <input type="checkbox" name="group" value="prompts">
+                    <span><strong>Dismissed Prompts</strong>Show skipped warnings, confirmations, and update notices again.</span>
                 </label>
                 <label class="interface-select__option--checkbox" hidden>
                     <input type="checkbox" name="group" value="secrets" disabled>
@@ -2198,6 +2217,15 @@
                 <button type="submit" class="interface-button" id="confirmDataReset" disabled>Confirm Reset</button>
             </footer>
         </form>
+        <div class="reset-countdown" id="resetCountdown" hidden>
+            <h2 id="resetCompleteTitle" tabindex="-1" aria-describedby="resetReloadHint">Reset complete</h2>
+            <div class="reset-countdown__display">
+                <p id="resetReloadHint">Reloading in <span class="sr-only">2 seconds</span></p>
+                <div class="reset-countdown__digits" role="timer" aria-label="Seconds until reload">02.000</div>
+                <div class="reset-countdown__units" aria-hidden="true"><span>Seconds</span><span>Milliseconds</span></div>
+            </div>
+            <div class="reset-countdown__track" aria-hidden="true"></div>
+        </div>
     </dialog>
 
 
@@ -2402,7 +2430,7 @@
                 <section id="changelog-panel-v2235" class="changelog-modal__panel changelog-winter27" data-changelog-panel="v2.235" data-changelog-label="v2.235" role="tabpanel" tabindex="0" hidden>
                     <header class="changelog-modal__header">
                         <h2 class="changelog-modal__title">Version 2.235 Update Notes</h2>
-                        <p class="changelog-modal__meta">Updated 2026/12/12</p>
+                        <p class="changelog-modal__meta">Updated 2026/12/19</p>
                     </header>
                     <div class="changelog-winter27__hero">
                         <img src="files/images/icons/biomes/snowyBiomeIcon.webp" width="78" height="78" alt="" loading="lazy" decoding="async">
@@ -2471,19 +2499,19 @@
                                 <div class="changelog-featured-ui__heading"><h3 class="largeClass">Reset Data</h3></div>
                             </div>
                             <ul class="changelog-release-group__list">
-                                <li>Open Settings → Preferences → Reset Data to restore defaults for audio, rolling, visual preferences or general settings. Select one or more groups and choose Confirm Reset.</li>
+                                <li>Open Settings → Preferences → Reset Data to restore settings or show dismissed prompts again. Select one or more groups and choose Confirm Reset.</li>
                                 <li>Clear Cache reloads the app files and keeps your settings and recent session.</li>
                             </ul>
                         </li>
                         <li class="changelog-release-group changelog-release-group--featured-ui changelog-eon130__section changelog-unknown">
                             <div class="changelog-featured-ui__header">
                                 <span class="changelog-featured-ui__icon" aria-hidden="true"><span class="unknown-sigil"></span></span>
-                                <div class="changelog-featured-ui__heading"><h3 class="largeClass">????????? ???????</h3></div>
+                                <div class="changelog-featured-ui__heading"><h3 class="largeClass" data-shelter-note="Unnamed's Shelter"></h3></div>
                             </div>
                             <ul class="changelog-release-group__list">
-                                <li>???? ??? ?????? ?????? ?? ??? ???????? ????????</li>
-                                <li>????? ??? ?????? ??? ?????? ??? ???????? ?????</li>
-                                <li>???? ??? ????? ???? ??????? ???? ??? ?????????</li>
+                                <li data-shelter-note="The gold diamond on the creator’s portrait opens a hidden path through the Unknown."></li>
+                                <li data-shelter-note="Return to the Shelter from the Biome/Dimension menu. It’s always Day inside, and runes have no effect."></li>
+                                <li data-shelter-note="The Shelter has some exclusive auras. You can also roll Nothing."></li>
                             </ul>
                         </li>
                     </ul>

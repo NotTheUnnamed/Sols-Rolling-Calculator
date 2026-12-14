@@ -12,8 +12,8 @@
             </div>
             <div class="quality-settings__menu" id="qualityPreferencesMenu" role="menu">
                 <button class="interface-button quality-settings__item" type="button" role="menuitemcheckbox" aria-checked="false" data-quality-option="removeParticles">
-                    <span class="quality-settings__name">Remove particles</span>
-                    <span class="quality-settings__description">Disables floating hearts and other particle visuals.</span>
+                    <span class="quality-settings__name">Reduce particle effects</span>
+                    <span class="quality-settings__description">Hides interface particles and keeps event particles still.</span>
                 </button>
                 <button class="interface-button quality-settings__item" type="button" role="menuitemcheckbox" aria-checked="false" data-quality-option="disableUiAnimations">
                     <span class="quality-settings__name">Disable UI Animations</span>
@@ -61,7 +61,7 @@
         <form class="surface surface--modal" id="resetDataForm" autocomplete="off">
             <header class="filter-modal__header">
                 <h2 class="filter-modal__title" id="resetDataTitle" tabindex="-1" autofocus>Reset Data</h2>
-                <p class="filter-modal__hint" id="resetDataHint">Choose what to reset on this device. This can’t be undone.</p>
+                <p class="filter-modal__hint" id="resetDataHint">Choose what to reset on this device. This can’t be undone. The page reloads 2 seconds after you confirm.</p>
             </header>
             <div class="data-reset__options" role="group" aria-label="Data to reset">
                 <label class="interface-select__option--checkbox">
@@ -78,7 +78,11 @@
                 </label>
                 <label class="interface-select__option--checkbox">
                     <input type="checkbox" name="group" value="general">
-                    <span><strong>General settings</strong>Background rolling, true chance display, sticky roll controls and dismissed prompts.</span>
+                    <span><strong>General Settings</strong>Background rolling, true chance display, and sticky roll controls.</span>
+                </label>
+                <label class="interface-select__option--checkbox">
+                    <input type="checkbox" name="group" value="prompts">
+                    <span><strong>Dismissed Prompts</strong>Show skipped warnings, confirmations, and update notices again.</span>
                 </label>
                 <label class="interface-select__option--checkbox" hidden>
                     <input type="checkbox" name="group" value="secrets" disabled>
@@ -91,4 +95,13 @@
                 <button type="submit" class="interface-button" id="confirmDataReset" disabled>Confirm Reset</button>
             </footer>
         </form>
+        <div class="reset-countdown" id="resetCountdown" hidden>
+            <h2 id="resetCompleteTitle" tabindex="-1" aria-describedby="resetReloadHint">Reset complete</h2>
+            <div class="reset-countdown__display">
+                <p id="resetReloadHint">Reloading in <span class="sr-only">2 seconds</span></p>
+                <div class="reset-countdown__digits" role="timer" aria-label="Seconds until reload">02.000</div>
+                <div class="reset-countdown__units" aria-hidden="true"><span>Seconds</span><span>Milliseconds</span></div>
+            </div>
+            <div class="reset-countdown__track" aria-hidden="true"></div>
+        </div>
     </dialog>
