@@ -87,7 +87,7 @@ const ROLLING_SETTINGS_STORAGE_KEY = 'solsRollingCalculator:rollingSettings:v1';
 const SOLS_LIKE_ROLLS_PER_SECOND_MIN = 0.5;
 const SOLS_LIKE_ROLLS_PER_SECOND_MAX = 1000;
 const SOLS_LIKE_ROLLS_PER_SECOND_DEFAULT = 120;
-const EDEN_ODDS_PER_SECOND = 50_000 * 120; // One 1-in-50,000 check every two minutes.
+const EDEN_ODDS_PER_SECOND = 50_000 * 120;
 const ROLL_FEED_SORT_MODE = Object.freeze({
     RECENT: 'recent',
     RARITY: 'rarity',
@@ -9390,14 +9390,12 @@ function createAuraRegistry(definitions) {
 const AURA_REGISTRY = createAuraRegistry([
     ...AURA_BLUEPRINT_SOURCE,
     ...SHELTER_AURAS,
-    // Eden is an NPC encounter. Like Tomorrow, it has no numeric aura rarity or rarity XP.
     { name: 'Eden', chance: 1, nativeBiomes: ['limbo'], ignoreLuck: true, disableRarityClass: true }
 ]);
 const AURA_BY_NAME = new Map(AURA_REGISTRY.map(aura => [aura.name, aura]));
 const EDEN_AURA = AURA_BY_NAME.get('Eden');
 const AURA_BY_CANONICAL_NAME = new Map(AURA_REGISTRY.map(aura => [aura.name.split(' - ')[0].trim(), aura]));
 
-// Keep the removed SIRIUS separate from the Starfall title and its filters.
 WikiTitleData.auras.SIRIUS = {
     ...WikiTitleData.auras['Sirius (Removed)'],
     markup: `<span style="display:inline-block;font-family:Blaka,Impact,fantasy;font-size:1.3em;font-weight:900;line-height:1.1;letter-spacing:.015em;background:linear-gradient(#fff 26%,#dbd7de 49%,#736c7a 85%);background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px #271d29) drop-shadow(0 -1px #150f19) drop-shadow(1px 0 #100d18)">SIRIUS</span>`
@@ -9409,7 +9407,6 @@ WikiTitleData.auras.Stella = {
 WikiTitleData.auras['Another Realm'].markup =
     `<span style="display:inline-block;font-family:Sarpanch,sans-serif;font-weight:900;letter-spacing:.04em;transform:skewX(-10deg);background:linear-gradient(#eefaff 20%,#509aff 46%,#123eae 49%,#5c9bff 57%,#bcedff 78%);background-clip:text;-webkit-text-fill-color:transparent">Another Realm</span>`;
 
-// Reuse both animated text layers for the Shelter roll and its shorter credit.
 const shelterEquinoxName = SHELTER_AURAS.find(aura => aura.cutscene === SHELTER_EQUINOX_CUTSCENE).name.split(' - ')[0];
 const equinoxIdiotTitle = WikiTitleData.auras['Equinox : You Are An Idiot'];
 for (const name of [shelterEquinoxName, "Unnamed's Equinox"]) {
@@ -11465,7 +11462,6 @@ window.addEventListener('storage', event => {
         return;
     }
     if (event.key !== VISUAL_SETTINGS_STORAGE_KEY) return;
-    // Missing fields have been reset. Hydrate only the settings that remain.
     appState.qualityPreferences = {};
     appState.glitch = true;
     appState.reduceMotion = Boolean(reduceMotionMediaQuery?.matches);
@@ -12151,7 +12147,6 @@ function initializeSingleSelectControl(selectId) {
                 showConditionOverlay();
                 return;
             }
-            // Picking the current Shelter again also plays its arrival.
             const repeatable = selectId === BIOME_PRIMARY_SELECT_ID && option.value === 'shelter';
             if (select.value !== option.value || repeatable) {
                 select.value = option.value;
@@ -13347,12 +13342,9 @@ function isVampireHunterAura(aura, context) {
 }
 
 function determineAuraEffectiveChance(aura, context) {
-    // Eden is checked separately on live rolls so a paused speed change applies immediately.
     if (aura === EDEN_AURA) return Infinity;
-    // Check before events, blessings, Glitch or Rune of Everything can expand the pool.
     const shelterAura = isAuraNativeTo(aura, 'shelter');
     if (context.biome === 'shelter') {
-        // Defined became a developer exclusive after April Fools 2024.
         const sharedAura = aura.name === 'Nothing - 1' || aura.name === 'Undefined : Defined - 2,222,000';
         return shelterUnlocked && (shelterAura || sharedAura) ? aura.chance : Infinity;
     }
@@ -13479,8 +13471,6 @@ function buildComputedAuraEntries(registry, context, luckValue, breakthroughStat
     }
 
     if (context.biome === 'shelter') {
-        // Each rate is conditional on earlier misses. Split the fallback evenly
-        // so a guaranteed Nothing cannot consume every ConstraintTest roll.
         const fallbacks = evaluated.filter(entry => entry.effectiveChance === 1 && entry.successRatio === 1);
         fallbacks.forEach((entry, index) => { entry.successRatio = 1 / (fallbacks.length - index); });
     }
@@ -14597,7 +14587,6 @@ function queueSimulationWork(callback) {
     setTimeout(callback, 16);
 }
 
-// The worker forwards its own query string when importing the simulation core.
 const SIMULATION_WORKER_PATH = document.getElementById('simulationCoreScript').src
     .replace('simulation-core.js', 'simulation-worker.js');
 const WORKER_PROGRESS_UPDATE_INTERVAL_MS = 100;
@@ -14771,7 +14760,6 @@ function prepareSimulationBatch(batch, selectionState, eventContext) {
         }
     }
 
-    // Potion luck still applies in the Shelter, but its pool has no potion-exclusive pre-rolls.
     const shelter = evaluationContext.biome === 'shelter';
     const activeDuneAura = !shelter && batch.dune ? duneAuraData : null;
     const activeBloodPresets = shelter ? [] : (Array.isArray(batch.bloodPresets) && batch.bloodPresets.length > 0
@@ -15615,7 +15603,6 @@ function startRollSimulation(options = {}) {
                 return null;
             }
 
-            // Check before the luck-weighted pool, even if luck guarantees another aura.
             const specialResult = edenProbability > 0 && sampleEntropy() < edenProbability
                 ? { auraIndex: EDEN_AURA.index, breakthroughIndex: -1 }
                 : radiantSelect?.(activeBatch);
