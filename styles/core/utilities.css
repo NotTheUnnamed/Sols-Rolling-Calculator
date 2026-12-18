@@ -3220,6 +3220,12 @@ body.quality-no-ui-animations .audio-slider__input::-moz-range-thumb {
     padding-left: 1.2em;
 }
 
+.tinyClass-upper {
+    color: gray;
+    font-size: small;
+    margin-top: -1em;
+}
+
 .tinyClass-unmoved {
     color: gray;
     font-size: small;
