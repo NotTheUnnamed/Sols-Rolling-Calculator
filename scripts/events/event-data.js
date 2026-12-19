@@ -1341,9 +1341,9 @@ globalThis.EventData = Object.freeze({
     "order": 16,
     "theme": "winter",
     "sigilClass": "sigil-outline-winter",
-    "status": "upcoming",
-    "upcomingLabel": "Delayed until December 26, 2026",
-    "defaultEnabled": false,
+    "status": "active",
+    "defaultEnabled": true,
+    "biomes": [],
     "auras": []
   }
 });

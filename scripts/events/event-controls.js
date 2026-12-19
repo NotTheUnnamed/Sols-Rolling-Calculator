@@ -45,7 +45,9 @@
     function badgeText(event) {
         if (event.status === 'upcoming') return event.upcomingLabel || 'Upcoming';
         if (scheduled(event)) return `${defaultEnabled(event) ? 'Concert day · on by default (CET)' : 'Optional · concert-day defaults (CET)'}${event.auras.length ? '' : ' · Aura details pending'}`;
-        if (event.status === 'active' && !locked(event) && !event.auras.length) return 'Preview · Aura details pending';
+        if (event.status === 'active' && !event.auras.length) {
+            return locked(event) ? 'Live · Aura details pending' : 'Preview · Aura details pending';
+        }
         return locked(event) ? 'Live · stays enabled until the event ends' : event.status === 'active' ? 'Live' : 'Historical';
     }
     function update() {

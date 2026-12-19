@@ -26,6 +26,10 @@ html[data-simulator-mode="minimal"] .snowflake-launcher {
     display: none;
 }
 
+body:has(.parameter-console__module--environment .interface-select[open]) .support-float .snowflake-launcher {
+    visibility: hidden;
+}
+
 .snowflake-launcher svg {
     display: block;
     width: clamp(84px, 8vw, 116px);
