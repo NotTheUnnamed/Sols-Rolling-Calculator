@@ -308,6 +308,7 @@
 
     function setActive(active) {
         launcher.hidden = !active;
+        launcher.disabled = !active;
         if (active) return;
         dropdowns.close();
         if (shareDialog.open) shareDialog.close();

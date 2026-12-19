@@ -1614,7 +1614,7 @@ function initializeRollingSettingsPanel() {
         }
     });
     const reflectFullscreen = () => {
-        if (cutsceneFullscreenOwned && !getFullscreenElement() && !cutsceneFullscreenTransition) {
+        if ((cutsceneFullscreenOwned || appState.videoPlaying) && !getFullscreenElement() && !cutsceneFullscreenTransition) {
             cutsceneFullscreenOwned = false;
             cutsceneFullscreenDismissed = true;
         }
@@ -4267,31 +4267,32 @@ function createHalloweenLightParticleNode() {
     return particle;
 }
 
-function createParticleNode(mode) {
+function createParticleNode(mode, still) {
     if (mode === 'halloween-lights') {
         return createHalloweenLightParticleNode();
     }
 
+    const isSnow = mode === 'snow';
     const particle = document.createElement('span');
-    if (mode === 'snow') {
+    if (isSnow && still) {
         particle.className = 'snowflake-particle';
         particle.textContent = '\u2744\uFE0E';
         particle.style.setProperty('--size', `${randomDecimalBetween(9, 18)}px`);
         particle.style.setProperty('--x', `${randomDecimalBetween(2, 98)}%`);
         return particle;
     }
-    particle.className = 'heart-particle';
+    particle.className = isSnow ? 'snow-particle' : 'heart-particle';
 
-    const size = randomDecimalBetween(1.35, 2.1);
-    const opacity = randomDecimalBetween(0.44, 0.88);
+    const size = randomDecimalBetween(isSnow ? 0.8 : 1.35, isSnow ? 1.7 : 2.1);
+    const opacity = randomDecimalBetween(isSnow ? 0.5 : 0.44, isSnow ? 0.92 : 0.88);
     const drift = randomDecimalBetween(-32, 32);
-    const duration = randomDecimalBetween(8, 16);
-    const delay = randomDecimalBetween(0, 20);
+    const duration = randomDecimalBetween(isSnow ? 9 : 8, isSnow ? 17 : 16);
+    const delay = randomDecimalBetween(0, isSnow ? duration : 20);
     const x = randomDecimalBetween(0, 100);
-    const swayDistance = randomDecimalBetween(8, 24);
-    const swayDuration = randomDecimalBetween(3.8, 7.4);
-    const popHeight = randomDecimalBetween(42, 142);
-    const glow = randomDecimalBetween(0.42, 0.8);
+    const swayDistance = randomDecimalBetween(isSnow ? 6 : 8, isSnow ? 18 : 24);
+    const swayDuration = randomDecimalBetween(isSnow ? 4.8 : 3.8, isSnow ? 8.4 : 7.4);
+    const popHeight = randomDecimalBetween(isSnow ? 5 : 42, isSnow ? 26 : 142);
+    const glow = randomDecimalBetween(isSnow ? 0.24 : 0.42, isSnow ? 0.6 : 0.8);
 
     particle.style.setProperty('--size', size.toFixed(2));
     particle.style.setProperty('--opacity', opacity.toFixed(2));
@@ -4305,10 +4306,13 @@ function createParticleNode(mode) {
     particle.style.setProperty('--glow-strength', glow.toFixed(2));
 
     const sway = document.createElement('span');
-    sway.className = 'heart-particle__sway';
+    sway.className = isSnow ? 'snow-particle__sway' : 'heart-particle__sway';
 
-    const icon = document.createElement('i');
-    icon.className = 'fa-solid fa-heart heart-particle__icon';
+    const icon = document.createElement(isSnow ? 'span' : 'i');
+    icon.className = isSnow
+        ? 'snow-particle__icon'
+        : 'fa-solid fa-heart heart-particle__icon';
+    if (isSnow) icon.textContent = '❄︎';
     icon.setAttribute('aria-hidden', 'true');
 
     sway.appendChild(icon);
@@ -4320,8 +4324,12 @@ function useStillEventParticles() {
     return MINIMAL_SIMULATOR || appState.reduceMotion || appState.qualityPreferences?.removeParticles;
 }
 
+function isWinter2027SnowActive() {
+    return snowEffectState.mode === 'snow' && enabledEvents.has('winter27');
+}
+
 function snowInteractionEffectsEnabled() {
-    return snowEffectState.mode === 'snow' && !useStillEventParticles()
+    return isWinter2027SnowActive() && !useStillEventParticles()
         && !appState.qualityPreferences?.disableUiAnimations && Boolean(globalThis.WinterSnowflake && globalThis.SnowParticles);
 }
 
@@ -4404,7 +4412,7 @@ function renderSnowField() {
 
     const still = useStillEventParticles();
     container.classList.toggle('snow-field--still', still);
-    if (mode === 'snow' && globalThis.WinterSnowflake && globalThis.SnowParticles) {
+    if (isWinter2027SnowActive() && globalThis.WinterSnowflake && globalThis.SnowParticles) {
         SnowParticles.setField(container, !still);
         return;
     }
@@ -4418,13 +4426,13 @@ function renderSnowField() {
     }
 
     const viewportArea = viewportWidth * viewportHeight;
-    const particleTotal = mode === 'hearts'
+    const particleTotal = mode === 'hearts' || (mode === 'snow' && !still)
         ? Math.min(48, Math.max(12, Math.floor(viewportArea / 90000)))
         : Math.min(28, Math.max(9, Math.floor(viewportArea / 140000)));
 
     const fragment = document.createDocumentFragment();
     for (let i = 0; i < particleTotal; i++) {
-        const particle = createParticleNode(mode);
+        const particle = createParticleNode(mode, still);
         particle.style.setProperty('--y', `${randomDecimalBetween(3, 97)}%`);
         fragment.appendChild(particle);
     }
@@ -4433,7 +4441,7 @@ function renderSnowField() {
 }
 
 function syncSnowEffect() {
-    globalThis.WinterSnowflake?.setActive(snowEffectState.mode === 'snow');
+    globalThis.WinterSnowflake?.setActive(isWinter2027SnowActive());
     if (!snowInteractionEffectsEnabled()) {
         snowTrailDrag = null;
         globalThis.SnowParticles?.clearEffects();
@@ -7244,6 +7252,18 @@ function playAuraVideo(videoId, options = {}) {
             return;
         }
 
+        // A fullscreen concert sits above every normal page element, including fixed videos.
+        const player = document.querySelector('.ado-fullscreen-player.aura-video-player--expanded') || getFullscreenElement();
+        let cutsceneLayer = null;
+        if (player && !player.contains(video)) {
+            cutsceneLayer = document.createElement('dialog');
+            cutsceneLayer.className = 'cutscene-layer';
+            cutsceneLayer.setAttribute('aria-label', 'Cutscene');
+            cutsceneLayer.addEventListener('cancel', event => event.preventDefault());
+            document.body.appendChild(cutsceneLayer);
+            cutsceneLayer.append(overlay, video, controls);
+        }
+
         ensureDeferredMediaSource(video);
 
         applyMediaGain(video, { category: 'cutscene' });
@@ -7286,6 +7306,7 @@ function playAuraVideo(videoId, options = {}) {
         controls.style.display = 'flex';
         skipButton.style.display = 'block';
         skipAllButton.style.display = 'block';
+        cutsceneLayer?.showModal();
         if (!appState.scrollLock && document.body) {
             const body = document.body;
             const previousOverflow = body.style.overflow;
@@ -7394,6 +7415,11 @@ function playAuraVideo(videoId, options = {}) {
             skipButton.style.display = 'none';
             skipAllButton.style.display = 'none';
             fullscreenButton?.remove();
+            if (cutsceneLayer) {
+                cutsceneLayer.close();
+                document.body.append(overlay, video, controls);
+                cutsceneLayer.remove();
+            }
             if (appState.scrollLock && document.body) {
                 const body = document.body;
                 body.style.overflow = appState.scrollLock.overflow;
@@ -7550,27 +7576,27 @@ function playAuraVideo(videoId, options = {}) {
                         overlay.classList.remove('cinematic-overlay--fading');
                     });
                 }
-                const shelterEquinox = videoId === SHELTER_EQUINOX_CUTSCENE;
-                const earlyFullscreen = shelterEquinox && supportsDocumentFullscreen()
+                // Request document fullscreen while the roll gesture is still active.
+                const earlyFullscreen = wantsCutsceneFullscreen(video) && supportsDocumentFullscreen()
                     ? enterCutsceneFullscreen(video) : null;
                 await Promise.all([prepareCutsceneVideo(video), fade]);
                 if (cleanedUp) return;
+                safelyResetVideo();
+                video.style.display = 'block';
+                // Native WebKit fullscreen needs a loaded, visible video.
                 const fullscreen = await (earlyFullscreen ?? enterCutsceneFullscreen(video));
                 if (cleanedUp) return;
-                if (shelterEquinox && !fullscreen && !cutsceneFullscreenDismissed
-                    && (supportsDocumentFullscreen() || video.webkitSupportsFullscreen)) {
+                if (!fullscreen && wantsCutsceneFullscreen(video)
+                    && (supportsDocumentFullscreen() || supportsNativeCutsceneFullscreen(video))) {
                     fullscreenButton = document.createElement('button');
                     fullscreenButton.type = 'button';
-                    fullscreenButton.className = 'skip-cinematic-button';
+                    fullscreenButton.className = 'skip-cinematic-button skip-cinematic-button--fullscreen';
                     fullscreenButton.textContent = 'Enter fullscreen';
-                    fullscreenButton.style.display = 'block';
                     fullscreenButton.onclick = async () => {
                         if (await enterCutsceneFullscreen(video)) fullscreenButton.remove();
                     };
-                    actions.prepend(fullscreenButton);
+                    controls.insertBefore(fullscreenButton, actions);
                 }
-                safelyResetVideo();
-                video.style.display = 'block';
                 await startPreparedCutscenePlayback(video);
                 if (cleanedUp) return;
                 handlePlaying();
@@ -7651,17 +7677,24 @@ function supportsDocumentFullscreen() {
     return document.fullscreenEnabled !== false && Boolean(root.requestFullscreen || root.webkitRequestFullscreen || root.mozRequestFullScreen || root.msRequestFullscreen);
 }
 
+function supportsNativeCutsceneFullscreen(video) {
+    return video.readyState >= 1 && typeof video.webkitEnterFullscreen === 'function' && video.webkitSupportsFullscreen !== false;
+}
+
+function wantsCutsceneFullscreen(video) {
+    return !cutsceneFullscreenDismissed && (rollingSettingsPreference.fullscreenCutscenes || video.id === SHELTER_EQUINOX_CUTSCENE);
+}
+
 function enterCutsceneFullscreen(video) {
     if (getFullscreenElement()) return Promise.resolve(true);
-    const wantsFullscreen = video.id === SHELTER_EQUINOX_CUTSCENE || rollingSettingsPreference.fullscreenCutscenes;
-    if (!wantsFullscreen || !appState.videoPlaying || cutsceneFullscreenDismissed) {
+    if (!wantsCutsceneFullscreen(video) || !appState.videoPlaying) {
         return Promise.resolve(false);
     }
     if (cutsceneFullscreenTransition) return cutsceneFullscreenTransition;
     let operation;
     if (supportsDocumentFullscreen()) {
         operation = requestFullscreen(document.documentElement);
-    } else if (video?.readyState >= 1 && typeof video.webkitEnterFullscreen === 'function' && video.webkitSupportsFullscreen !== false) {
+    } else if (supportsNativeCutsceneFullscreen(video)) {
         try {
             video.webkitEnterFullscreen();
             cutsceneNativeFullscreenVideo = video;
@@ -7672,7 +7705,7 @@ function enterCutsceneFullscreen(video) {
     }
     cutsceneFullscreenTransition = operation.then(success => {
         cutsceneFullscreenOwned = success && Boolean(getFullscreenElement() || cutsceneNativeFullscreenVideo);
-        return success;
+        return cutsceneFullscreenOwned;
     }).finally(() => {
         cutsceneFullscreenTransition = null;
         syncRollingSettingsControls();
@@ -7731,7 +7764,8 @@ async function playAuraSequence(queue, options = {}) {
                 }
             });
             if (result === 'skipped-all') break;
-            if (videoId === SHELTER_EQUINOX_CUTSCENE && nextVideo && !rollingSettingsPreference.fullscreenCutscenes) {
+            // Document fullscreen spans the queue. Native fullscreen belongs to one video.
+            if (nextVideo && (cutsceneNativeFullscreenVideo || !rollingSettingsPreference.fullscreenCutscenes)) {
                 await releaseCutsceneFullscreen({ preserveFullscreen: wasFullscreenAtStart });
             }
         }
@@ -9645,7 +9679,7 @@ function syncEventVisualPresentation() {
     pageBody.classList.toggle('theme-event-ado', variant === 'ado');
 
     snowEffectState.mode = resolveParticleMode(variant);
-    pageBody.classList.toggle('theme-event-winter-2027', snowEffectState.mode === 'snow' && enabledEvents.has('winter27'));
+    pageBody.classList.toggle('theme-event-winter-2027', isWinter2027SnowActive());
     syncSnowEffect();
     syncAprilFoolsCopy(variant === 'april-fools');
     const selection = collectBiomeSelectionState();

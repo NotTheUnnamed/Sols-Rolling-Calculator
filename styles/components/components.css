@@ -4852,6 +4852,19 @@ body.quality-no-ui-animations .preset-console__bank {
     100% { content: ""; }
 }
 
+.cutscene-layer {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    max-width: none;
+    max-height: none;
+}
+
 .cutscene-video {
     display: none;
     position: fixed;
@@ -4985,6 +4998,13 @@ body.quality-no-ui-animations .preset-console__bank {
     white-space: nowrap;
     box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45);
     transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, background 0.25s ease;
+}
+
+.skip-cinematic-button--fullscreen {
+    display: block;
+    position: fixed;
+    right: max(14px, env(safe-area-inset-right, 0px));
+    bottom: max(14px, env(safe-area-inset-bottom, 0px));
 }
 
 .skip-cinematic-button:hover,

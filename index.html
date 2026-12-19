@@ -151,7 +151,7 @@
     </script>
     <link rel="stylesheet" href="styles/core/base.css?v=2.235.event-theme1">
     <link rel="stylesheet" href="styles/core/layout.css?v=2.235.masthead1">
-    <link rel="stylesheet" href="styles/components/components.css?v=2.235.select1">
+    <link rel="stylesheet" href="styles/components/components.css?v=2.235.fullscreen1">
     <link rel="stylesheet" href="styles/core/utilities.css?v=2.235.shelter3">
     <link rel="stylesheet" href="styles/titles/wiki-title-fonts.css?v=2.235.directory1">
     <link rel="stylesheet" href="styles/titles/wiki-title-effects.css?v=2.235">
@@ -160,7 +160,7 @@
     <link rel="stylesheet" href="styles/components/equipment.css?v=2.235">
     <link rel="stylesheet" href="styles/components/help-footer.css?v=2.235.credits1">
     <link rel="stylesheet" href="styles/auras/aura-video-player.css?v=2.235">
-    <link rel="stylesheet" href="styles/events/events.css?v=2.235.event-theme1">
+    <link rel="stylesheet" href="styles/events/events.css?v=2.235.delay3">
     <link rel="stylesheet" href="styles/events/snowflake-editor.css?v=2.235.tabs1">
     <link rel="stylesheet" href="styles/events/ado-collab.css?v=2.235.tabs1">
     <link rel="stylesheet" href="styles/events/ado-labels.css?v=2.235">
@@ -173,11 +173,11 @@
     <script src="scripts/core/app-cache.js?v=2.235.reset3" defer></script>
     <script src="scripts/simulator/gear-luck.js?v=2.235" defer></script>
     <script src="scripts/ui/equipment-presentation.js?v=2.235" defer></script>
-    <script src="scripts/events/event-data.js?v=2.235.snow4" defer></script>
-    <script src="scripts/events/event-controls.js?v=2.235.tabs2" defer></script>
+    <script src="scripts/events/event-data.js?v=2.235.delay1" defer></script>
+    <script src="scripts/events/event-controls.js?v=2.235.delay1" defer></script>
     <script src="scripts/events/snowflake-patterns.js?v=2.235.choices1" defer></script>
     <script src="scripts/events/snowflake-dropdowns.js?v=2.235" defer></script>
-    <script src="scripts/events/snowflake-editor.js?v=2.235.event-theme1" defer></script>
+    <script src="scripts/events/snowflake-editor.js?v=2.235.delay3" defer></script>
     <script src="scripts/events/snow-particles.js?v=2.235.event-theme1" defer></script>
     <script src="scripts/events/ado-collab.js?v=2.235.tabs2" defer></script>
     <script src="scripts/events/ado-concert-music.js?v=2.235" defer></script>
@@ -196,7 +196,7 @@
     <script src="scripts/auras/aura-title-layout.js?v=2.235.directory1" defer></script>
     <script src="scripts/ui/biome-background.js?v=2.235" defer></script>
     <script src="scripts/ui/result-summary.js?v=2.235" defer></script>
-    <script src="scripts/simulator/main.js?v=2.235.shelter4" defer></script>
+    <script src="scripts/simulator/main.js?v=2.235.delay3" defer></script>
     <script src="scripts/ui/unknown.js?v=2.235.shelter3" defer></script>
     <script src="scripts/core/session-return.js?v=2.235.tabs2" defer></script>
     <script src="scripts/ui/potato-portal.js?v=2.235.tabs2" defer></script>
@@ -353,7 +353,7 @@
     <video id="ashraem-cutscene" class="cutscene-video" preload="none" data-audio-channel="cutscene">
         <source data-src="files/videos/cutscenes/ashraemCutscene.webm" type="video/webm">
     </video>
-    <video id="death-cutscene" class="cutscene-video" preload="none" data-audio-channel="cutscene">
+    <video id="death-cutscene" class="cutscene-video" preload="none" data-audio-channel="cutscene" data-cutscene-pending="true" data-auto-enable-cutscene>
         <source data-src="files/videos/cutscenes/deathCutscene.webm" type="video/webm">
     </video>
     <video id="hollow-cutscene" class="cutscene-video" preload="none" data-audio-channel="cutscene">
@@ -553,7 +553,7 @@
                                 <small>Game build</small>
                                 <span class="banner__subtitle-game-version">
                                     <a href="https://www.roblox.com/games/15532962292/Sols-RNG" target="_blank" rel="noopener">
-                                        <span class="banner__game-version-name sigil-outline-winter">Sol's RNG Eon 1-32</span>
+                                        <span class="banner__game-version-name">Sol's RNG Eon 1-31</span>
                                     </a>
                                 </span>
                             </span>
@@ -1727,7 +1727,7 @@
                         <span class="help-card__kicker">Cinematic playback</span>
                         <h3>Cutscenes</h3>
                         <ul>
-                            <li>Use Fullscreen cutscenes in Rolling Settings to automatically enter fullscreen when a cutscene starts. Playback continues in the page if fullscreen is unavailable. Turn it off or press Esc to leave fullscreen.</li>
+                            <li>Turn on Fullscreen cutscenes in Rolling Settings to enter fullscreen when a cutscene starts. If your browser requires a click, select Enter fullscreen during playback. Press Esc to leave fullscreen.</li>
                             <li>During Sol's-Like rolling, a cutscene pauses rolling and progress at that exact aura, then resumes at the next roll in sequence.</li>
                             <li>Automatically pause rolling after cutscene leaves the run paused until you press Resume yourself.</li>
                             <li>Cutscene controls can skip the current cinematic or all remaining cinematics without restarting the roll sequence.</li>
@@ -2318,7 +2318,7 @@
             </p>
             <p class="cutscene-warning__message">Cutscenes can enter fullscreen automatically and return to the page when playback ends. If you were already in fullscreen, you will stay there.</p>
             <p class="cutscene-warning__message photosensitivity-note">Cutscenes can contain flashing lights and patterns that may trigger photosensitive seizures.</p>
-            <p class="cutscene-warning__message cutscene-warning__message--subtle">If your browser blocks fullscreen, the cutscene will still play in the page. You can change this anytime in Rolling Settings.</p>
+            <p class="cutscene-warning__message cutscene-warning__message--subtle">If your browser requires a click, select Enter fullscreen during playback. You can change this setting anytime in Rolling Settings.</p>
             <div class="cutscene-warning__actions">
                 <button type="button" class="interface-button interface-button--minor" id="cutsceneWarningConfirm">Yes, enable</button>
                 <button type="button" class="interface-button interface-button--ghost" id="cutsceneWarningDismiss">Not now</button>
@@ -2684,7 +2684,7 @@
                 <button class="interface-button quality-settings__item quality-settings__aura-switch" type="button" role="switch" aria-checked="false" aria-labelledby="rollingFullscreenCutscenesLabel" aria-describedby="rollingFullscreenCutscenesDescription" id="rollingFullscreenCutscenesToggle">
                     <span>
                         <span class="quality-settings__name" id="rollingFullscreenCutscenesLabel">Fullscreen cutscenes</span>
-                        <span class="quality-settings__description" id="rollingFullscreenCutscenesDescription">Automatically enter fullscreen for cutscenes, then return afterward. If your browser blocks fullscreen, playback continues in the page. If you were already fullscreen, stay fullscreen.</span>
+                        <span class="quality-settings__description" id="rollingFullscreenCutscenesDescription">Enter fullscreen for every cutscene, then return to your previous view. If your browser requires a click, select Enter fullscreen during playback.</span>
                     </span>
                     <span class="quality-settings__switch-track" aria-hidden="true"></span>
                 </button>
@@ -2819,30 +2819,43 @@
                 <section id="changelog-panel-v2235" class="changelog-modal__panel changelog-winter27" data-changelog-panel="v2.235" data-changelog-label="v2.235" role="tabpanel" tabindex="0" hidden>
                     <header class="changelog-modal__header">
                         <h2 class="changelog-modal__title">Version 2.235 Update Notes</h2>
-                        <span class="changelog-tab__subtitle"><span class="sigil-outline-winter">Winter Event 2027 - Part 1</span></span>
+                        <span class="changelog-tab__subtitle">Mobile tabs &amp; cutscenes</span>
                         <p class="changelog-modal__meta">Updated 2026/12/19</p>
                     </header>
                     <div class="changelog-winter27__hero">
                         <img src="files/images/icons/biomes/snowyBiomeIcon.webp" width="78" height="78" alt="" loading="lazy" decoding="async">
                         <div>
-                            <h3><span class="sigil-outline-winter">Winter Event 2027 - Part 1</span></h3>
-                            <p>Winter is enabled automatically. Aura details are still pending.</p>
+                            <h3><s>Winter Event 2027 – Part 1</s></h3>
+                            <p><strong>Christmas event delayed until <time datetime="2026-12-26">December 26</time></strong></p>
+                            <p>The simulator update still releases today, <time datetime="2026-12-19">December 19</time>. Winter Event 2027 stays disabled in the event picker until next week.</p>
                         </div>
                     </div>
                     <ul class="changelog-modal__list changelog-modal__list--grouped">
-                        <li class="changelog-release-group changelog-release-group--featured-ui changelog-eon130__section">
+                        <li class="changelog-release-group changelog-release-group--featured-ui changelog-eon130__section changelog-winter27__delayed">
                             <div class="changelog-featured-ui__header">
                                 <span class="changelog-featured-ui__icon" aria-hidden="true"><i class="fa-solid fa-snowflake"></i></span>
                                 <div class="changelog-featured-ui__heading">
-                                    <h3 class="largeClass">Snowflake editor</h3>
+                                    <h3 class="largeClass"><s>Snowflake editor</s></h3>
                                     <p>Open the snowflake on the left of the phone action bar or above the desktop support button.</p>
                                 </div>
+                                <time class="changelog-featured-ui__badge" datetime="2026-12-26">Coming December 26</time>
                             </div>
                             <ul class="changelog-featured-ui__grid">
                                 <li><i class="fa-solid fa-shapes" aria-hidden="true"></i><span><strong>Pattern previews</strong><span>Browse 259 advanced patterns in groups with a drawing of each choice.</span></span></li>
                                 <li><i class="fa-solid fa-sliders" aria-hidden="true"></i><span><strong>Shape and color</strong><span>Edit the center, arm sections, connections, tips, and colors separately.</span></span></li>
                                 <li><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i><span><strong>Presets and saving</strong><span>Start with a preset like Frost Lace or Ice Web. Your design is saved on this device.</span></span></li>
                                 <li><i class="fa-brands fa-discord" aria-hidden="true"></i><span><strong>Share to Discord</strong><span>Download a transparent PNG or one with the preview background and open the snowflake channel.</span></span></li>
+                            </ul>
+                        </li>
+                        <li class="changelog-release-group changelog-release-group--featured-ui changelog-eon130__section changelog-winter27__delayed">
+                            <div class="changelog-featured-ui__header">
+                                <span class="changelog-featured-ui__icon" aria-hidden="true"><i class="fa-solid fa-wind"></i></span>
+                                <div class="changelog-featured-ui__heading"><h3 class="largeClass"><s>Snow in motion</s></h3></div>
+                                <time class="changelog-featured-ui__badge" datetime="2026-12-26">Coming December 26</time>
+                            </div>
+                            <ul class="changelog-release-group__list">
+                                <li>Your snowflake appears in the snowfall and scatters into a gentle drift when you click or tap.</li>
+                                <li>Drag or swipe to leave a trail. The snow effects use one cached image of your design to keep the motion smooth.</li>
                             </ul>
                         </li>
                         <li class="changelog-release-group changelog-release-group--featured-ui changelog-eon130__section">
@@ -2854,31 +2867,31 @@
                                 </div>
                             </div>
                             <ul class="changelog-featured-ui__grid">
-                                <li><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i><span><strong>Six dedicated tabs</strong><span>Open Feed, Controls, Parameters, Presets, Resources or Credits from the bottom bar. Each page remembers its scroll position as you switch.</span></span></li>
+                                <li><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i><span><strong>Six dedicated tabs</strong><span>Open Feed, Controls, Parameters, Presets, Resources or Credits from the bottom bar.</span></span></li>
                                 <li><i class="fa-solid fa-dice" aria-hidden="true"></i><span><strong>Roll from any tab</strong><span>Roll stays at the bottom on every tab. Pause and cancel are available there during a run.</span></span></li>
                                 <li><i class="fa-solid fa-window-maximize" aria-hidden="true"></i><span><strong>Pinned navigation</strong><span>Tab content scrolls between the full header and the bottom bar, with both bars fixed in place.</span></span></li>
-                                <li><i class="fa-solid fa-snowflake" aria-hidden="true"></i><span><strong>Snowflake editor on the left</strong><span>The Rolling Simulator keeps the winter launcher on the left of the action bar, clear of Ado’s portrait.</span></span></li>
+                                <li><i class="fa-solid fa-bookmark" aria-hidden="true"></i><span><strong>Saved scroll position</strong><span>Switch tabs and come back to where you left off.</span></span></li>
                                 <li><i class="fa-solid fa-image" aria-hidden="true"></i><span><strong>Centered biome backgrounds</strong><span>Backgrounds fill the screen from the center while keeping their original proportions.</span></span></li>
                                 <li><i class="fa-solid fa-hand-pointer" aria-hidden="true"></i><span><strong>Easier controls</strong><span>Tap anywhere on an event card to select it. Ado tickets use the standard dropdown, and Reset Everything fits in the bottom bar.</span></span></li>
                             </ul>
                         </li>
-                        <li class="changelog-release-group changelog-release-group--featured-ui changelog-eon130__section changelog-eon130__section--moons">
+                        <li class="changelog-release-group changelog-release-group--featured-ui changelog-eon130__section">
                             <div class="changelog-featured-ui__header">
-                                <span class="changelog-featured-ui__icon" aria-hidden="true"><i class="fa-solid fa-wind"></i></span>
-                                <div class="changelog-featured-ui__heading"><h3 class="largeClass">Snow in motion</h3></div>
+                                <span class="changelog-featured-ui__icon" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+                                <div class="changelog-featured-ui__heading"><h3 class="largeClass">Cutscenes</h3></div>
                             </div>
                             <ul class="changelog-release-group__list">
-                                <li>Your snowflake appears in the snowfall and scatters into a gentle drift when you click or tap.</li>
-                                <li>Drag or swipe to leave a trail. The snow effects use one cached image of your design to keep the motion smooth.</li>
+                                <li>With Fullscreen cutscenes on, every cutscene now tries to enter fullscreen as soon as it starts loading. If your browser requires a click, select Enter fullscreen during playback.</li>
+                                <li>I FINALLY rolled <span data-changelog-aura-sigil="Equinox">Equinox</span> after 174M rolls and 799 days, so I gave its cutscene a little edit :3 <img src="files/images/emojis/aga.png" height="20" width="20" alt=""></li>
                             </ul>
                         </li>
                         <li class="changelog-release-group changelog-release-group--featured-ui changelog-eon130__section changelog-winter27__ado">
                             <div class="changelog-featured-ui__header">
                                 <span class="changelog-featured-ui__icon" aria-hidden="true"><i class="fa-solid fa-music"></i></span>
-                                <div class="changelog-featured-ui__heading"><h3 class="largeClass"><span class="ado-event-title">Ado's TAKEOVER</span> meets Winter</h3></div>
+                                <div class="changelog-featured-ui__heading"><h3 class="largeClass"><span class="ado-event-title">Ado's TAKEOVER</span></h3></div>
                             </div>
                             <ul class="changelog-release-group__list">
-                                <li>Enable Ado's TAKEOVER alongside Winter to combine the concert and winter themes.</li>
+                                <li><s>Combine the concert and Winter 2027 themes</s> · Coming December 26</li>
                                 <li>Biome selection stays locked while Ado's TAKEOVER is enabled.</li>
                                 <li>Rolled Ado auras appear first in grouped results and at the top of live roll history.</li>
                             </ul>
@@ -2891,16 +2904,6 @@
                             <ul class="changelog-release-group__list">
                                 <li>Open Settings → Preferences → Reset Data to restore settings or show dismissed prompts again. Select one or more groups and choose Confirm Reset.</li>
                                 <li>Clear Cache reloads the app files and keeps your settings and recent session.</li>
-                            </ul>
-                        </li>
-                        <li class="changelog-release-group changelog-release-group--featured-ui changelog-eon130__section">
-                            <div class="changelog-featured-ui__header">
-                                <span class="changelog-featured-ui__icon" aria-hidden="true"><i class="fa-solid fa-arrow-rotate-left"></i></span>
-                                <div class="changelog-featured-ui__heading"><h3 class="largeClass"><span data-changelog-aura-sigil="Equinox">Equinox</span> change</h3></div>
-                            </div>
-                            <ul class="changelog-release-group__list">
-                                <li>Updated the cutscene for <span data-changelog-aura-sigil="Equinox">Equinox</span> after FINALLY roling it taking me 174m rolls ands 799 days... <img src="files/images/emojis/aga.png" height="20" width="20"></li>
-                                <p class="tinyClass-upper">+ a slight edit of the cutscene :3</p>
                             </ul>
                         </li>
                         <li class="changelog-release-group changelog-release-group--featured-ui changelog-eon130__section changelog-unknown">
