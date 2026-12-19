@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Sol's RNG Rolling Simulator</title>
-    <meta name="app-build" content="2.232">
+    <meta name="app-build" content="2.235">
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css" crossorigin="anonymous">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,7 +34,7 @@
             const documentModifiedAt = Number.isFinite(parsedDocumentModifiedAt)
                 ? parsedDocumentModifiedAt
                 : Date.now();
-            const buildCacheKey = '2.232';
+            const buildCacheKey = '2.235';
 
             window.appBuildCacheKey = buildCacheKey;
             window.getVersionedAppAssetUrl = path => {
@@ -115,7 +115,7 @@
                         || latestHtml.match(/const buildCacheKey = '([\w.-]+)'/)?.[1];
                     if (latestBuild && latestBuild !== buildCacheKey) {
                         if (new URL(window.location.href).searchParams.get(BUILD_QUERY_PARAMETER) === latestBuild) {
-                            throw new Error('The host returned an outdated page. Use Preferences → Reset Cache to reload app files.');
+                            throw new Error('The host returned an outdated page. Use Preferences → Clear Cache to reload app files.');
                         }
                         return navigateToFreshBuild(latestBuild);
                     }
@@ -149,51 +149,59 @@
             });
         })();
     </script>
-    <link rel="stylesheet" href="styles/core/base.css?v=2.232">
-    <link rel="stylesheet" href="styles/core/layout.css?v=2.232.masthead1">
-    <link rel="stylesheet" href="styles/components/components.css?v=2.232">
-    <link rel="stylesheet" href="styles/core/utilities.css?v=2.232.masthead1">
-    <link rel="stylesheet" href="styles/titles/wiki-title-fonts.css?v=2.232.ado2">
-    <link rel="stylesheet" href="styles/core/utilities.css?v=2.232.masthead2">
-    <link rel="stylesheet" href="styles/titles/wiki-title-fonts.css?v=2.232">
-    <link rel="stylesheet" href="styles/titles/wiki-title-effects.css?v=2.232">
-    <link rel="stylesheet" href="styles/titles/wiki-title-repairs.css?v=2.232.ado2">
-    <link rel="stylesheet" href="styles/titles/wiki-titles.css?v=2.232">
-    <link rel="stylesheet" href="styles/components/equipment.css?v=2.232">
-    <link rel="stylesheet" href="styles/components/help-footer.css?v=2.232">
-    <link rel="stylesheet" href="styles/auras/aura-video-player.css?v=2.232">
-    <link rel="stylesheet" href="styles/events/events.css?v=2.232">
-    <link rel="stylesheet" href="styles/events/ado-collab.css?v=2.232">
-    <link rel="stylesheet" href="styles/events/ado-labels.css?v=2.232">
-    <link rel="stylesheet" href="styles/events/ado-theme.css?v=2.232">
-    <link rel="stylesheet" href="styles/components/result-summary.css?v=2.232">
-    <script src="scripts/core/utils.js?v=2.232" defer></script>
-    <script src="scripts/core/runtime.js?v=2.232" defer></script>
-    <script src="scripts/core/app-cache.js?v=2.232" defer></script>
-    <script src="scripts/simulator/gear-luck.js?v=2.232" defer></script>
-    <script src="scripts/ui/equipment-presentation.js?v=2.232" defer></script>
-    <script src="scripts/events/event-data.js?v=2.232.ado1" defer></script>
-    <script src="scripts/events/event-controls.js?v=2.232" defer></script>
-    <script src="scripts/events/ado-collab.js?v=2.232" defer></script>
-    <script src="scripts/events/ado-concert-music.js?v=2.232" defer></script>
-    <script src="scripts/simulator/simulation-core.js?v=2.232" defer></script>
-    <script src="scripts/core/state.js?v=2.232" defer></script>
-    <script src="scripts/core/media-loader.js?v=2.232" defer></script>
-    <script src="scripts/ui/overlays.js?v=2.232.masthead1" defer></script>
-    <script src="scripts/titles/wiki-title-data.js?v=2.232.ado2" defer></script>
-    <script src="scripts/titles/wiki-title-repairs.js?v=2.232" defer></script>
-    <script src="scripts/titles/wiki-titles.js?v=2.232" defer></script>
-    <script src="scripts/auras/aura-routes.js?v=2.232" defer></script>
-    <script src="scripts/auras/aura-links.js?v=2.232" defer></script>
-    <script src="scripts/ui/interface-select.js?v=2.232" defer></script>
-    <script src="scripts/auras/aura-title-layout.js?v=2.232" defer></script>
-    <script src="scripts/ui/biome-background.js?v=2.232" defer></script>
-    <script src="scripts/ui/result-summary.js?v=2.232" defer></script>
-    <script src="scripts/simulator/main.js?v=2.232.ado2" defer></script>
-    <script src="scripts/core/session-return.js?v=2.232.ado1" defer></script>
-    <script src="scripts/ui/potato-portal.js?v=2.232" defer></script>
-    <script src="scripts/auras/aura-video-player.js?v=2.232" defer></script>
-    <script src="scripts/auras/aura-directory-preferences.js?v=2.232" defer></script>
+    <link rel="stylesheet" href="styles/core/base.css?v=2.235.event-theme1">
+    <link rel="stylesheet" href="styles/core/layout.css?v=2.235.masthead1">
+    <link rel="stylesheet" href="styles/components/components.css?v=2.235.fullscreen1">
+    <link rel="stylesheet" href="styles/core/utilities.css?v=2.235.shelter3">
+    <link rel="stylesheet" href="styles/titles/wiki-title-fonts.css?v=2.235.directory1">
+    <link rel="stylesheet" href="styles/titles/wiki-title-effects.css?v=2.235">
+    <link rel="stylesheet" href="styles/titles/wiki-title-repairs.css?v=2.235.ado2">
+    <link rel="stylesheet" href="styles/titles/wiki-titles.css?v=2.235">
+    <link rel="stylesheet" href="styles/components/equipment.css?v=2.235">
+    <link rel="stylesheet" href="styles/components/help-footer.css?v=2.235.credits1">
+    <link rel="stylesheet" href="styles/auras/aura-video-player.css?v=2.235">
+    <link rel="stylesheet" href="styles/events/events.css?v=2.235.delay3">
+    <link rel="stylesheet" href="styles/events/snowflake-editor.css?v=2.235.tabs1">
+    <link rel="stylesheet" href="styles/events/ado-collab.css?v=2.235.tabs1">
+    <link rel="stylesheet" href="styles/events/ado-labels.css?v=2.235">
+    <link rel="stylesheet" href="styles/events/ado-theme.css?v=2.235.event-theme1">
+    <link rel="stylesheet" href="styles/components/result-summary.css?v=2.235">
+    <link rel="stylesheet" href="styles/core/simulator-tabs.css?v=2.235.tabs3">
+    <link rel="stylesheet" href="styles/components/unknown.css?v=2.235.shelter3">
+    <script src="scripts/core/utils.js?v=2.235.unknown1" defer></script>
+    <script src="scripts/core/runtime.js?v=2.235" defer></script>
+    <script src="scripts/core/app-cache.js?v=2.235.reset3" defer></script>
+    <script src="scripts/simulator/gear-luck.js?v=2.235" defer></script>
+    <script src="scripts/ui/equipment-presentation.js?v=2.235" defer></script>
+    <script src="scripts/events/event-data.js?v=2.235.delay1" defer></script>
+    <script src="scripts/events/event-controls.js?v=2.235.delay1" defer></script>
+    <script src="scripts/events/snowflake-patterns.js?v=2.235.choices1" defer></script>
+    <script src="scripts/events/snowflake-dropdowns.js?v=2.235" defer></script>
+    <script src="scripts/events/snowflake-editor.js?v=2.235.delay3" defer></script>
+    <script src="scripts/events/snow-particles.js?v=2.235.event-theme1" defer></script>
+    <script src="scripts/events/ado-collab.js?v=2.235.tabs2" defer></script>
+    <script src="scripts/events/ado-concert-music.js?v=2.235" defer></script>
+    <script id="simulationCoreScript" src="scripts/simulator/simulation-core.js?v=2.235.unknown1" defer></script>
+    <script src="scripts/core/state.js?v=2.235" defer></script>
+    <script src="scripts/core/media-loader.js?v=2.235" defer></script>
+    <script src="scripts/ui/overlays.js?v=2.235.tabs3" defer></script>
+    <script src="scripts/ui/simulator-tabs.js?v=2.235.tabs3" defer></script>
+    <script src="scripts/titles/wiki-title-data.js?v=2.235.directory1" defer></script>
+    <script src="scripts/titles/directory-title-data.js?v=2.235.directory1" defer></script>
+    <script src="scripts/titles/wiki-title-repairs.js?v=2.235" defer></script>
+    <script src="scripts/titles/wiki-titles.js?v=2.235.directory1" defer></script>
+    <script src="scripts/auras/aura-routes.js?v=2.235" defer></script>
+    <script src="scripts/auras/aura-links.js?v=2.235" defer></script>
+    <script src="scripts/ui/interface-select.js?v=2.235.select1" defer></script>
+    <script src="scripts/auras/aura-title-layout.js?v=2.235.directory1" defer></script>
+    <script src="scripts/ui/biome-background.js?v=2.235" defer></script>
+    <script src="scripts/ui/result-summary.js?v=2.235" defer></script>
+    <script src="scripts/simulator/main.js?v=2.235.delay3" defer></script>
+    <script src="scripts/ui/unknown.js?v=2.235.shelter3" defer></script>
+    <script src="scripts/core/session-return.js?v=2.235.tabs2" defer></script>
+    <script src="scripts/ui/potato-portal.js?v=2.235.tabs2" defer></script>
+    <script src="scripts/auras/aura-video-player.js?v=2.235.reset1" defer></script>
+    <script src="scripts/auras/aura-directory-preferences.js?v=2.235" defer></script>
 </head>
 <body>
     <dialog class="photosensitivity-warning" id="photosensitivityWarning" aria-labelledby="photosensitivityWarningTitle" aria-describedby="photosensitivityWarningMessage">
@@ -327,11 +335,17 @@
     <video id="godslayer-cutscene" class="cutscene-video" preload="none" data-audio-channel="cutscene">
         <source data-src="files/videos/cutscenes/godslayerCutscene.webm" type="video/webm">
     </video>
+    <video id="redFullMoon-cutscene" class="cutscene-video" preload="none" data-audio-channel="cutscene">
+        <source data-src="files/videos/cutscenes/redFullMoonCutscene.webm" type="video/webm">
+    </video>
     <video id="blood-cutscene" class="cutscene-video" preload="none" data-audio-channel="cutscene">
         <source data-src="files/videos/cutscenes/bloodCutscene.webm" type="video/webm">
     </video>
     <video id="equinox-cutscene" class="cutscene-video" preload="none" data-audio-channel="cutscene">
         <source data-src="files/videos/cutscenes/equinoxCutscene.webm" type="video/webm">
+    </video>
+    <video id="equinoxGoat-cutscene" class="cutscene-video" preload="none" data-audio-channel="cutscene">
+        <source data-src="files/videos/cutscenes/equinoxGoatCutscene.webm" type="video/webm">
     </video>
     <video id="graftshifter-cutscene" class="cutscene-video" preload="none" data-audio-channel="cutscene">
         <source data-src="files/videos/cutscenes/graftshifterCutscene.webm" type="video/webm">
@@ -339,7 +353,7 @@
     <video id="ashraem-cutscene" class="cutscene-video" preload="none" data-audio-channel="cutscene">
         <source data-src="files/videos/cutscenes/ashraemCutscene.webm" type="video/webm">
     </video>
-    <video id="death-cutscene" class="cutscene-video" preload="none" data-audio-channel="cutscene">
+    <video id="death-cutscene" class="cutscene-video" preload="none" data-audio-channel="cutscene" data-cutscene-pending="true" data-auto-enable-cutscene>
         <source data-src="files/videos/cutscenes/deathCutscene.webm" type="video/webm">
     </video>
     <video id="hollow-cutscene" class="cutscene-video" preload="none" data-audio-channel="cutscene">
@@ -467,6 +481,28 @@
         </div>
     </div>
 
+    <dialog id="unknown" class="unknown" aria-label="Unknown" aria-describedby="unknown-instructions">
+        <p id="unknown-instructions" class="sr-only">Drag or use the arrow keys to explore. Follow the light. Escape returns to the simulator.</p>
+        <div class="unknown__view" tabindex="0" autofocus>
+            <div class="unknown__world"></div>
+            <button class="unknown__jump" type="button" aria-label="Jump up">
+                <svg viewBox="0 0 34 36" aria-hidden="true"><path d="M2 23 17 3l15 20-15-7z"/><path d="m6 31 11-9 11 9-11-4z"/></svg>
+                <span>Jump</span>
+            </button>
+            <button class="unknown__back" type="button" aria-label="Return to simulator" title="Return to simulator">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 2 11l7 7M3 11h12a6 6 0 0 1 6 6v3"/></svg>
+            </button>
+            <button class="unknown__tilt" type="button" aria-label="Tilt to look around" aria-pressed="false" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2" transform="rotate(25 12 12)"/><path d="M2 12a10 10 0 0 1 4-8m16 8a10 10 0 0 1-4 8"/></svg>
+            </button>
+            <span class="unknown__hint">Drag to look around</span>
+        </div>
+        <div class="unknown__arrival" role="status" hidden>
+            <i></i><strong></strong><i></i><span></span><i></i>
+        </div>
+        <div class="unknown__veil"></div>
+    </dialog>
+
     <div class="interface-shell">
         <header class="surface interface-header masthead-console" role="banner">
             <div class="masthead__brand">
@@ -483,9 +519,9 @@
                         <h1 class="banner__title">Sol's RNG Rolling Simulator</h1>
                     </div>
                     <div class="banner__subtitle masthead-console__metadata">
-                        <button type="button" class="banner__version-button masthead-console__meta-card masthead-console__meta-card--version masthead-console__version" id="versionInfoButton" aria-haspopup="dialog" aria-expanded="false" data-version-id="v2.232">
+                        <button type="button" class="banner__version-button masthead-console__meta-card masthead-console__meta-card--version masthead-console__version" id="versionInfoButton" aria-haspopup="dialog" aria-expanded="false" data-version-id="v2.235">
                             <i class="fa-solid fa-code-branch" aria-hidden="true"></i>
-                            <span><small>Current build</small><strong>Version 2.232</strong></span>
+                            <span><small>Current build</small><strong>Version 2.235</strong></span>
                         </button>
                         <span class="masthead-console__meta-card banner__subtitle-author">
                             <span class="masthead-console__creator-avatar-flip" aria-hidden="true">
@@ -539,7 +575,7 @@
                         <button class="interface-toggle options-menu__item" id="qualityPreferencesToggle" type="button">Preferences</button>
                         <button class="interface-toggle options-menu__item" id="backgroundRollingButton" type="button" aria-pressed="false">Allow background rolling: Off</button>
                         <button class="interface-toggle options-menu__item" id="trueChanceDisplayButton" type="button" aria-pressed="false">True chance display: Off</button>
-                        <button class="interface-toggle options-menu__item" id="stickyRollButtonToggle" type="button" aria-pressed="true" title="Keep the roll controls visible while scrolling">Sticky roll button: On</button>
+                        <button class="interface-toggle options-menu__item" id="stickyRollButtonToggle" type="button" aria-pressed="true" title="Keep the roll controls visible while scrolling in the wide layout">Sticky roll button (desktop): On</button>
                     </div>
                 </div>
 
@@ -566,6 +602,21 @@
             </dialog>
         </header>
 
+        <div class="simulator-dock" id="simulatorDock" hidden>
+            <div class="simulator-dock__buffs" id="simulatorDockBuffs"></div>
+            <div class="simulator-dock__actions" id="simulatorDockActions">
+                <div class="simulator-dock__roll" id="simulatorDockRoll"></div>
+            </div>
+            <div class="simulator-dock__tabs" role="tablist" aria-label="Simulator pages">
+                <button type="button" id="simulator-tab-feed" role="tab" aria-selected="true" aria-controls="simulator-page-feed" data-simulator-tab="feed"><i class="fa-solid fa-list-ol" aria-hidden="true"></i><span>Feed</span></button>
+                <button type="button" id="simulator-tab-controls" role="tab" aria-selected="false" aria-controls="simulator-page-controls" data-simulator-tab="controls" tabindex="-1"><i class="fa-solid fa-dice" aria-hidden="true"></i><span>Controls</span></button>
+                <button type="button" id="simulator-tab-parameters" role="tab" aria-selected="false" aria-controls="simulator-page-parameters" data-simulator-tab="parameters" tabindex="-1"><i class="fa-solid fa-sliders" aria-hidden="true"></i><span>Parameters</span></button>
+                <button type="button" id="simulator-tab-presets" role="tab" aria-selected="false" aria-controls="simulator-page-presets" data-simulator-tab="presets" tabindex="-1"><i class="fa-solid fa-bolt" aria-hidden="true"></i><span>Presets</span></button>
+                <button type="button" id="simulator-tab-resources" role="tab" aria-selected="false" aria-controls="simulator-page-resources" data-simulator-tab="resources" tabindex="-1"><i class="fa-solid fa-compass" aria-hidden="true"></i><span>Resources</span></button>
+                <button type="button" id="simulator-tab-credits" role="tab" aria-selected="false" aria-controls="simulator-page-credits" data-simulator-tab="credits" tabindex="-1"><i class="fa-solid fa-users" aria-hidden="true"></i><span>Credits</span></button>
+            </div>
+        </div>
+        <div class="simulator-pages" id="simulatorScroll" hidden></div>
 
 
 
@@ -580,7 +631,8 @@
 
 
 
-        <section class="ado-theme-banner" aria-label="Ado's TAKEOVER">
+
+        <section class="ado-theme-banner" data-simulator-related="controls" aria-label="Ado's TAKEOVER">
             <div class="ado-theme-banner__backdrop" aria-hidden="true">
                 <img src="files/images/events/ado/hibana-artwork.webp" alt="" loading="lazy" decoding="async">
             </div>
@@ -634,7 +686,7 @@
             </section>
         </section>
         <div class="interface-layout">
-            <aside class="surface surface--side resource-panel" aria-labelledby="resources-heading">
+            <aside class="surface surface--side resource-panel" data-simulator-view="resources" aria-labelledby="resources-heading">
                 <header class="surface__header resource-panel__header">
                     <div class="resource-panel__heading-row">
                         <span class="resource-panel__count">8 destinations</span>
@@ -721,7 +773,7 @@
                 <div class="potato-portal-row"><div class="potato-portal" data-potato-portal><span class="potato-portal__label">Rotato Simulator<span class="potato-portal__description">Low-end simulator</span></span><label class="toggle potato-portal__switch"><input class="toggle__input" type="checkbox" role="switch" aria-label="Rotato Simulator low-end mode" data-potato-switch data-potato-target="rotatosimulator/"><span class="toggle__track" aria-hidden="true"></span><span class="toggle__thumb" aria-hidden="true"></span></label></div></div>
             </aside>
 
-            <main class="surface surface--results feed-console" aria-labelledby="results-heading">
+            <main class="surface surface--results feed-console" data-simulator-view="feed" aria-labelledby="results-heading">
                 <header class="surface__header feed-console__header">
                     <div class="feed-console__eyebrow" aria-hidden="true">
                         <span>Output // 01</span>
@@ -752,8 +804,8 @@
                             <input class="feed-search__input" id="rollFeedSearch" type="search" placeholder="Search auras or tiers..." autocomplete="off" spellcheck="false">
                         </label>
                         <div class="form-field feed-sort" id="rollFeedSortControl" hidden>
-                            <label class="sr-only" id="rollFeedSortCaption" for="rollFeedSortSelect">Sort roll feed</label>
-                            <select class="form-field__input form-field__input--native" id="rollFeedSortSelect" tabindex="-1" aria-hidden="true">
+                            <span class="sr-only" id="rollFeedSortCaption">Sort roll feed</span>
+                            <select class="form-field__input form-field__input--native" id="rollFeedSortSelect" hidden>
                                 <option value="rarity" selected>Rarity · highest to lowest</option>
                                 <option value="rarity-ascending">Rarity · lowest to highest</option>
                                 <option value="alphabetical">Alphabetical · A–Z</option>
@@ -822,7 +874,7 @@
                 </div>
             </main>
 
-            <aside class="surface surface--controls roll-console" aria-labelledby="controls-heading">
+            <aside class="surface surface--controls roll-console" data-simulator-view="controls" aria-labelledby="controls-heading">
                 <header class="surface__header roll-console__header">
                     <div class="roll-console__eyebrow" aria-hidden="true">
                         <span>RNG // 02</span>
@@ -859,12 +911,13 @@
                     </div>
                 </div>
 
+                <div class="roll-trigger-dock-anchor" id="rollTriggerDockAnchor" aria-hidden="true"></div>
                 <div class="control-section control-section--cta roll-console__module roll-console__module--launch">
                     <div class="roll-console__module-heading roll-console__module-heading--compact">
                         <span class="roll-console__step" aria-hidden="true">02</span>
                         <span class="roll-console__module-copy">
                             <span class="form-field__label">Launch Sequence</span>
-                            <span class="roll-console__module-hint">Uses the parameters configured below.</span>
+                            <span class="roll-console__module-hint">Uses your run parameters.</span>
                         </span>
                         <span class="roll-console__armed" id="rollConsoleStatus" data-state="ready" aria-live="polite">
                             <span class="roll-console__armed-dot" aria-hidden="true"></span>
@@ -892,24 +945,24 @@
                             <span class="roll-console__module-hint">Apply optional multipliers to the final luck total.</span>
                         </span>
                     </div>
-                    <label class="form-field form-field--select" for="vip-dropdown">
-                        <span class="form-field__label">VIP Luck</span>
+                    <div class="form-field form-field--select">
+                        <span class="form-field__label" id="vip-dropdown-label">VIP Luck</span>
                         <span class="form-field__select-shell form-field__select-shell--custom">
-                            <select id="vip-dropdown" class="form-field__input form-field__input--native">
+                            <select id="vip-dropdown" class="form-field__input form-field__input--native" hidden>
                                 <option value="1">None</option>
                                 <option value="1.2">VIP or VIP+ (1.2×)</option>
                                 <option value="1.3">VIP and VIP+ (1.3×)</option>
                             </select>
                             <details class="interface-select interface-select--single" data-select="vip-dropdown">
-                                <summary class="form-field__input interface-select__summary" role="button" aria-haspopup="listbox" aria-expanded="false">None</summary>
-                                <div class="interface-select__menu" role="listbox"></div>
+                                <summary id="vip-dropdown-summary" aria-labelledby="vip-dropdown-label vip-dropdown-summary" class="form-field__input interface-select__summary" role="button" aria-haspopup="listbox" aria-expanded="false">None</summary>
+                                <div class="interface-select__menu" role="listbox" aria-labelledby="vip-dropdown-label"></div>
                             </details>
                         </span>
-                    </label>
+                    </div>
                     <div id="dave-luck-wrapper" class="form-field form-field--select" data-feature-boot="row" style="display:none;">
-                        <label class="form-field__label" for="dave-luck-dropdown">Dave's Luck</label>
+                        <span class="form-field__label" id="dave-luck-dropdown-label">Dave's Luck</span>
                         <span class="form-field__select-shell form-field__select-shell--custom">
-                            <select id="dave-luck-dropdown" class="form-field__input form-field__input--native">
+                            <select id="dave-luck-dropdown" class="form-field__input form-field__input--native" hidden>
                                 <option value="1">None</option>
                                 <option value="1.2">Dave's Luck 1 (1.2×)</option>
                                 <option value="1.4">Dave's Luck 2 (1.4×)</option>
@@ -918,8 +971,8 @@
                                 <option value="2">Dave's Luck 5 (2×)</option>
                             </select>
                             <details class="interface-select interface-select--single" data-select="dave-luck-dropdown">
-                                <summary class="form-field__input interface-select__summary" role="button" aria-haspopup="listbox" aria-expanded="false">None</summary>
-                                <div class="interface-select__menu" role="listbox"></div>
+                                <summary id="dave-luck-dropdown-summary" aria-labelledby="dave-luck-dropdown-label dave-luck-dropdown-summary" class="form-field__input interface-select__summary" role="button" aria-haspopup="listbox" aria-expanded="false">None</summary>
+                                <div class="interface-select__menu" role="listbox" aria-labelledby="dave-luck-dropdown-label"></div>
                             </details>
                         </span>
                     </div>
@@ -964,13 +1017,17 @@
                         </label>
                     </div>
                     <div class="form-field form-field--select form-field--ado">
-                        <label class="form-field__label sigil-outline-ado" for="ado-ticket-select">Ado concert ticket</label>
-                        <span class="form-field__select-shell">
-                            <select id="ado-ticket-select" class="form-field__input" aria-describedby="ado-buff-note" disabled>
+                        <span class="form-field__label sigil-outline-ado" id="ado-ticket-label">Ado concert ticket</span>
+                        <span class="form-field__select-shell form-field__select-shell--custom">
+                            <select id="ado-ticket-select" class="form-field__input form-field__input--native" disabled hidden>
                                 <option value="none">No ticket</option>
                                 <option value="concert">Ado's Concert · 1.2×</option>
                                 <option value="concert-plus">Ado's Concert+ · 1.5×</option>
                             </select>
+                            <details class="interface-select interface-select--single" data-select="ado-ticket-select">
+                                <summary class="form-field__input interface-select__summary" id="ado-ticket-summary" role="button" aria-labelledby="ado-ticket-label ado-ticket-summary" aria-describedby="ado-buff-note" aria-haspopup="listbox" aria-expanded="false" aria-disabled="true">No ticket</summary>
+                                <div class="interface-select__menu" role="listbox" aria-labelledby="ado-ticket-label"></div>
+                            </details>
                         </span>
                         <small id="ado-buff-note">Enable Ado's TAKEOVER in Events to use these buffs.</small>
                         <div id="ado-mobile-buff-dock"></div>
@@ -985,7 +1042,7 @@
         </div>
 
         <div class="interface-subgrid">
-            <section class="surface surface--parameters parameter-console" aria-labelledby="parameters-heading">
+            <section class="surface surface--parameters parameter-console" data-simulator-view="parameters" aria-labelledby="parameters-heading">
                 <header class="surface__header parameter-console__header">
                     <div class="parameter-console__eyebrow" aria-hidden="true">
                         <span>Run Config // 04 Systems</span>
@@ -1140,12 +1197,12 @@
                                 <span>Set the biome, rune modifier, time of day, and active events.</span>
                             </span>
                         </header>
-                    <p id="ado-biome-lock-note" class="ado-biome-lock-note sigil-outline-ado" hidden>Ado's TAKEOVER locks the biome. You can still choose time and runes.</p>
+                    <p id="ado-biome-lock-note" class="ado-biome-lock-note sigil-outline-ado" hidden>Biome selection is locked during Ado's TAKEOVER.</p>
                     <div class="biome-selector-row">
-                        <label class="form-field form-field--select" for="biome-primary-dropdown">
-                            <span class="form-field__label">Biome/Dimension</span>
+                        <div class="form-field form-field--select">
+                            <span class="form-field__label" id="biome-primary-dropdown-label">Biome/Dimension</span>
                             <span class="form-field__select-shell form-field__select-shell--biome form-field__select-shell--custom">
-                                <select id="biome-primary-dropdown" class="form-field__input form-field__input--native">
+                                <select id="biome-primary-dropdown" class="form-field__input form-field__input--native" hidden>
                                     <option value="normal" selected>Normal</option>
                                     <option value="windy">Windy</option>
                                     <option value="snowy">Snowy</option>
@@ -1163,6 +1220,7 @@
                                     <option value="dreamspace">Dreamspace</option>
                                     <option value="glitch">Glitch</option>
                                     <option value="limbo">Limbo</option>
+                                    <option value="shelter" disabled>???</option>
                                     <option value="pumpkinMoon">Pumpkin Moon</option>
                                     <option value="graveyard">Graveyard</option>
                                     <option value="bloodRain">Blood Rain</option>
@@ -1175,16 +1233,16 @@
                                     <option value="fullMoon">The Red Full Moon</option>
                                 </select>
                                 <details class="interface-select interface-select--single" data-select="biome-primary-dropdown">
-                                    <summary class="form-field__input interface-select__summary" role="button" aria-haspopup="listbox" aria-expanded="false">Normal</summary>
-                                    <div class="interface-select__menu" role="listbox"></div>
+                                    <summary id="biome-primary-dropdown-summary" aria-labelledby="biome-primary-dropdown-label biome-primary-dropdown-summary" class="form-field__input interface-select__summary" role="button" aria-haspopup="listbox" aria-expanded="false">Normal</summary>
+                                    <div class="interface-select__menu" role="listbox" aria-labelledby="biome-primary-dropdown-label"></div>
                                 </details>
                                 <span id="ado-biome-readout" class="ado-biome-readout form-field__input" hidden><span class="ado-concert-biome" lang="ja" data-ado-biome-name></span></span>
                             </span>
-                        </label>
-                        <label class="form-field form-field--select" for="biome-other-dropdown">
-                            <span class="form-field__label">Rune</span>
+                        </div>
+                        <div class="form-field form-field--select">
+                            <span class="form-field__label" id="biome-other-dropdown-label">Rune</span>
                             <span class="form-field__select-shell form-field__select-shell--biome form-field__select-shell--custom">
-                                <select id="biome-other-dropdown" class="form-field__input form-field__input--native">
+                                <select id="biome-other-dropdown" class="form-field__input form-field__input--native" hidden>
                                     <option value="none" selected>None</option>
                                     <option value="windyRune">Rune of Wind</option>
                                     <option value="snowyRune">Rune of Frost</option>
@@ -1199,26 +1257,26 @@
                                     <option value="roe">Rune of Everything</option>
                                 </select>
                                 <details class="interface-select interface-select--single" data-select="biome-other-dropdown">
-                                    <summary class="form-field__input interface-select__summary" role="button" aria-haspopup="listbox" aria-expanded="false">None</summary>
-                                    <div class="interface-select__menu" role="listbox"></div>
+                                    <summary id="biome-other-dropdown-summary" aria-labelledby="biome-other-dropdown-label biome-other-dropdown-summary" class="form-field__input interface-select__summary" role="button" aria-haspopup="listbox" aria-expanded="false">None</summary>
+                                    <div class="interface-select__menu" role="listbox" aria-labelledby="biome-other-dropdown-label"></div>
                                 </details>
                             </span>
-                        </label>
-                        <label class="form-field form-field--select" for="biome-time-dropdown">
-                            <span class="form-field__label">Time</span>
+                        </div>
+                        <div class="form-field form-field--select">
+                            <span class="form-field__label" id="biome-time-dropdown-label">Time</span>
                             <span class="form-field__select-shell form-field__select-shell--biome form-field__select-shell--custom">
-                                <select id="biome-time-dropdown" class="form-field__input form-field__input--native">
+                                <select id="biome-time-dropdown" class="form-field__input form-field__input--native" hidden>
                                     <option value="day" selected>Day</option>
                                     <option value="night">Night</option>
                                 </select>
                                 <details class="interface-select interface-select--single" data-select="biome-time-dropdown">
-                                    <summary class="form-field__input interface-select__summary" role="button" aria-haspopup="listbox" aria-expanded="false">Neutral</summary>
-                                    <div class="interface-select__menu" role="listbox"></div>
+                                    <summary id="biome-time-dropdown-summary" aria-labelledby="biome-time-dropdown-label biome-time-dropdown-summary" class="form-field__input interface-select__summary" role="button" aria-haspopup="listbox" aria-expanded="false">Neutral</summary>
+                                    <div class="interface-select__menu" role="listbox" aria-labelledby="biome-time-dropdown-label"></div>
                                 </details>
                             </span>
-                        </label>
+                        </div>
                     </div>
-                    <select id="biome-dropdown" class="form-field__input form-field__input--native" hidden aria-hidden="true" tabindex="-1">
+                    <select id="biome-dropdown" class="form-field__input form-field__input--native" hidden>
                             <option value="normal" selected>Normal</option>
                             <option value="windy">Windy</option>
                             <option value="snowy">Snowy</option>
@@ -1246,6 +1304,7 @@
                             <option value="incinerator">Incinerator</option>
                             <option value="aurora">Aurora</option>
                             <option value="limbo">Limbo</option>
+                            <option value="shelter" disabled>???</option>
                             <option value="roe">Rune of Everything</option>
                             <option value="day">Day</option>
                             <option value="night">Night</option>
@@ -1302,7 +1361,7 @@
                 </div>
             </section>
 
-            <section class="surface surface--presets preset-console" aria-labelledby="presets-heading">
+            <section class="surface surface--presets preset-console" data-simulator-view="presets" aria-labelledby="presets-heading">
                 <header class="surface__header preset-console__header">
                     <div class="preset-console__eyebrow" aria-hidden="true">
                         <span>03 Banks // Equipment & Presets</span>
@@ -1668,7 +1727,7 @@
                         <span class="help-card__kicker">Cinematic playback</span>
                         <h3>Cutscenes</h3>
                         <ul>
-                            <li>Use Fullscreen cutscenes in Rolling Settings to automatically enter fullscreen when a cutscene starts. Playback continues in the page if fullscreen is unavailable. Turn it off or press Esc to leave fullscreen.</li>
+                            <li>Turn on Fullscreen cutscenes in Rolling Settings to enter fullscreen when a cutscene starts. If your browser requires a click, select Enter fullscreen during playback. Press Esc to leave fullscreen.</li>
                             <li>During Sol's-Like rolling, a cutscene pauses rolling and progress at that exact aura, then resumes at the next roll in sequence.</li>
                             <li>Automatically pause rolling after cutscene leaves the run paused until you press Resume yourself.</li>
                             <li>Cutscene controls can skip the current cinematic or all remaining cinematics without restarting the roll sequence.</li>
@@ -1701,10 +1760,10 @@
                         <h3>Audio, quality, and advanced settings</h3>
                         <ul>
                             <li>Mute controls all sound. Audio Settings separately adjust music, cutscenes, obtain sounds, and UI sounds.</li>
-                            <li>Preferences can remove particles, UI animations, shake effects, roll/sigil animation, or reduce/remove glitch effects.</li>
+                        <li>Preferences can reduce particle effects or turn off UI animations, shakes, roll and sigil animations, and Glitch effects. Reduced particle effects keep event particles still.</li>
                             <li>Allow Background Rolling keeps active simulations processing when the tab is not focused, which may use more CPU or battery.</li>
                             <li>True Chance Display adds eligible real-chance context without modifying results. The luck used on each roll is always shown.</li>
-                            <li>Turn <strong>Sticky roll button</strong> off to keep the roll controls in the Simulation Console while you scroll. This preference is remembered between visits.</li>
+                            <li>On desktop, <strong>Sticky roll button</strong> keeps roll controls within reach while you scroll. In the tabbed layout, the roll controls stay in the bottom bar.</li>
                         </ul>
                     </div>
                 </article>
@@ -1730,7 +1789,7 @@
         </span>
     </button>
 
-    <footer class="surface interface-footer" role="contentinfo">
+    <footer class="surface interface-footer" data-simulator-view="credits" role="contentinfo">
         <header class="site-footer__header">
             <div class="site-footer__identity">
                 <span class="site-footer__mark" aria-hidden="true"><i class="fa-solid fa-dice"></i></span>
@@ -1750,7 +1809,7 @@
                     <strong>People behind the simulator</strong>
                     <span>Explore cutscenes, music, biome media and wiki artwork</span>
                 </span>
-                <span class="footer-credits__summary-count">38 contributions</span>
+                <span class="footer-credits__summary-count">44 contributions</span>
                 <i class="fa-solid fa-chevron-down footer-credits__summary-chevron" aria-hidden="true"></i>
             </summary>
             <div class="footer-credits__panel">
@@ -1787,7 +1846,6 @@
                 <li class="footer-credits__item"><span class="footer-credits__item-heading"><span class="changelog-aura-sigil" data-changelog-aura-sigil="Erebus">Erebus</span></span><span class="footer-credits__item-source">cutscene courtesy of <a href="https://www.youtube.com/watch?v=ift10zMOVRk" target="_blank" rel="noopener">4zell</a></span></li>
                 <li class="footer-credits__item"><span class="footer-credits__item-heading"><span class="changelog-aura-sigil" data-changelog-aura-sigil="Lamenthyr">Lamenthyr</span></span><span class="footer-credits__item-source">cutscene courtesy of <a href="https://www.youtube.com/watch?v=DwEzY_nA054" target="_blank" rel="noopener">Ray</a></span></li>
                 <li class="footer-credits__item"><span class="footer-credits__item-heading"><span class="changelog-aura-sigil" data-changelog-aura-sigil="Dreammetric">Dreammetric</span></span><span class="footer-credits__item-source">cutscene courtesy of <a href="https://www.youtube.com/watch?v=Qo0P0LYAenQ" target="_blank" rel="noopener">Bocchi</a></span></li>
-                <li class="footer-credits__item"><span class="footer-credits__item-heading"><span class="changelog-aura-sigil" data-changelog-aura-sigil="Equinox">Equinox</span></span><span class="footer-credits__item-source">cutscene courtesy of <a href="https://discord.com/users/1148667348253933649" target="_blank" rel="noopener">ploqoo</a></span></li>
                 <li class="footer-credits__item"><span class="footer-credits__item-heading"><span class="changelog-aura-sigil" data-changelog-aura-sigil="Oppression">Oppression</span></span><span class="footer-credits__item-source">cutscene courtesy of <a href="https://www.youtube.com/watch?v=dgqkpBYNxiU" target="_blank" rel="noopener">SorrVriety</a></span></li>
                 <li class="footer-credits__item"><span class="footer-credits__item-heading"><span class="changelog-aura-sigil" data-changelog-aura-sigil="Oblivion">Oblivion</span></span><span class="footer-credits__item-source">cutscene courtesy of <a href="https://discord.com/users/1008360412632322088" target="_blank" rel="noopener">antigodthesans</a></span></li>
                 <li class="footer-credits__item"><span class="footer-credits__item-heading"><span class="changelog-aura-sigil" data-changelog-aura-sigil="Neferkhaf">Neferkhaf</span></span><span class="footer-credits__item-source">cutscene courtesy of <a href="https://www.reddit.com/r/SolsRNG/comments/1n3wot3/new_neferkhaf_cutscene/" target="_blank" rel="noopener">Sirothereal</a></span></li>
@@ -1802,7 +1860,6 @@
                 <li class="footer-credits__item"><span class="footer-credits__item-heading"><span class="changelog-aura-sigil" data-changelog-aura-sigil="P.U.K.E.K.O.G.O.D.">P.U.K.E.K.O.G.O.D.</span></span><span class="footer-credits__item-source">cutscene courtesy of <a href="https://discord.com/users/462990696182448150" target="_blank" rel="noopener">kutay1000</a></span></li>
                 <li class="footer-credits__item"><span class="footer-credits__item-heading"><span class="changelog-aura-sigil" data-changelog-aura-sigil="Astraios">Astraios</span></span><span class="footer-credits__item-source">cutscene courtesy of <a href="https://discord.com/users/1010402510994935929" target="_blank" rel="noopener">remixcodeszz11</a></span></li>
                 <li class="footer-credits__item"><span class="footer-credits__item-heading"><span class="changelog-aura-sigil" data-changelog-aura-sigil="Dream Catcher">Dream Catcher</span></span><span class="footer-credits__item-source">cutscene courtesy of <a href="https://discord.com/users/1169345672047247401" target="_blank" rel="noopener">flopstero</a></span></li>
-                <li class="footer-credits__item"><span class="footer-credits__item-heading"><span class="changelog-aura-sigil" data-changelog-aura-sigil="Crabtropica">Crabtropica</span></span><span class="footer-credits__item-source">cutscene courtesy of <a href="https://discord.com/users/754022230480126073" target="_blank" rel="noopener">temychh</a></span></li>
                 <li class="footer-credits__item"><span class="footer-credits__item-heading"><span class="changelog-aura-sigil" data-changelog-aura-sigil="Osteria">Osteria</span></span><span class="footer-credits__item-source">cutscene courtesy of <a href="https://discord.com/users/520694876480733184" target="_blank" rel="noopener">feabrey</a></span></li>
                 <li class="footer-credits__item"><span class="footer-credits__item-heading"><span class="changelog-aura-sigil" data-changelog-aura-sigil="Tree House">Tree House</span></span><span class="footer-credits__item-source">cutscene courtesy of <a href="https://discord.com/users/893233296388026409" target="_blank" rel="noopener">fractur_nil</a></span></li>
                 <li class="footer-credits__item"><span class="footer-credits__item-heading"><span class="changelog-aura-sigil" data-changelog-aura-sigil="Tomorrow">Tomorrow</span></span><span class="footer-credits__item-source">cutscene courtesy of <a href="https://discord.com/users/1198963932866555965" target="_blank" rel="noopener">thwpluywr</a></span></li>
@@ -1810,11 +1867,7 @@
                 <li class="footer-credits__item"><span class="footer-credits__item-heading"><span class="changelog-aura-sigil" data-changelog-aura-sigil="Death">Death</span></span><span class="footer-credits__item-source">cutscene courtesy of <a href="https://discord.com/users/996145080010297475" target="_blank" rel="noopener">weep1276</a></span></li>
                 <li class="footer-credits__item"><span class="footer-credits__item-heading"><span class="changelog-aura-sigil" data-changelog-aura-sigil="Ashraem">Ashraem</span></span><span class="footer-credits__item-source">cutscene courtesy of <a href="https://discord.com/users/976749808998055967" target="_blank" rel="noopener">wtthy</a></span></li>
                 <li class="footer-credits__item"><span class="footer-credits__item-heading"><span class="changelog-aura-sigil" data-changelog-aura-sigil="Hollow">Hollow</span></span><span class="footer-credits__item-source">cutscene courtesy of <a href="https://discord.com/users/1279488136728281205" target="_blank" rel="noopener">m4mbaasols</a></span></li>
-                <li class="footer-credits__item"><span class="footer-credits__item-heading"><span class="changelog-aura-sigil" data-changelog-aura-sigil="Monstruo"><span class="ado-type sigil-outline-ado">Monstruo</span></span></span><span class="footer-credits__item-source">cutscene courtesy of <a href="https://discord.com/users/848614538873405480" target="_blank" rel="noopener">xqberx</a></span></li>
-                <li class="footer-credits__item"><span class="footer-credits__item-heading"><span class="changelog-aura-sigil" data-changelog-aura-sigil="Odo"><span class="ado-type sigil-outline-ado">Odo</span></span></span><span class="footer-credits__item-source">cutscene courtesy of <a href="https://discord.com/users/848614538873405480" target="_blank" rel="noopener">xqberx</a></span></li>
-                <li class="footer-credits__item"><span class="footer-credits__item-heading"><span class="changelog-aura-sigil" data-changelog-aura-sigil="Show"><span class="ado-type sigil-outline-ado">Show</span></span></span><span class="footer-credits__item-source">cutscene courtesy of <a href="https://discord.com/users/848614538873405480" target="_blank" rel="noopener">xqberx</a></span></li>
-                <li class="footer-credits__item"><span class="footer-credits__item-heading"><span class="changelog-aura-sigil" data-changelog-aura-sigil="Usseewa"><span class="ado-type sigil-outline-ado">Usseewa</span></span><span class="footer-credits__item-source">cutscene courtesy of <a href="https://discord.com/users/848614538873405480" target="_blank" rel="noopener">xqberx</a></span></li>
-                <li class="footer-credits__item"><span class="footer-credits__item-heading"><span class="changelog-aura-sigil" data-changelog-aura-sigil="Vivarium"><span class="ado-type sigil-outline-ado">Vivarium</span></span></span><span class="footer-credits__item-source">cutscene courtesy of <a href="https://discord.com/users/848614538873405480" target="_blank" rel="noopener">xqberx</a></span></li>
+                <li class="footer-credits__item"><span class="footer-credits__item-heading"><span class="changelog-aura-sigil" data-changelog-aura-sigil="Unnamed's Equinox">Unnamed's Equinox</span></span><span class="footer-credits__item-source">cutscene courtesy of <a href="https://www.youtube.com/watch?v=W3ucQtxmpKw" target="_blank" rel="noopener">たっくん / TaKun</a></span></li>
                 <li class="footer-credits__item"><span class="footer-credits__item-heading"><span class="sigil-outline-cyberspace">Cyberspace</span></span><span class="footer-credits__item-source">song courtesy of <a href="https://open.spotify.com/track/1ZyGEzIDZgwWZucfoCPq9h" target="_blank" rel="noopener">Veens</a></span></li>
                 <li class="footer-credits__item"><span class="footer-credits__item-heading"><span class="sigil-outline-dreamspace">Dreamspace</span></span><span class="footer-credits__item-source">song courtesy of <a href="https://www.youtube.com/watch?v=nVvKPZ2soyU" target="_blank" rel="noopener">53_Axis</a></span></li>
                 <li class="footer-credits__item"><span class="footer-credits__item-heading"><span class="biome-sigil--red-full-moon">[ 赤い満月 ]</span></span><span class="footer-credits__item-source">song courtesy of <a href="https://www.youtube.com/watch?v=LLng8n_1eOY" target="_blank" rel="noopener">Derpcat</a></span></li>
@@ -1825,7 +1878,10 @@
         </details>
     </footer>
 
-    <div class="support-float" id="supportFloat">
+    <div class="support-float" id="supportFloat" data-simulator-related="resources">
+        <button type="button" class="snowflake-launcher" id="snowflake-launcher" aria-label="Customize snow" aria-haspopup="dialog" aria-controls="snowflake-editor" hidden>
+            <span>Customize snow</span>
+        </button>
         <button
             type="button"
             class="support-float__qr-button"
@@ -1900,7 +1956,308 @@
         </div>
     </div>
 
-    <div class="donation-float" id="donationFloat">
+    <dialog class="snowflake-editor" id="snowflake-editor" aria-labelledby="snowflake-editor-title" aria-describedby="snowflake-editor-hint" closedby="any">
+        <header class="snowflake-editor__header">
+            <div>
+                <h2 id="snowflake-editor-title">Snowflake editor</h2>
+                <p id="snowflake-editor-hint">Falling snow, bursts, and trails update as you edit.</p>
+            </div>
+            <button type="button" class="interface-button interface-button--ghost snowflake-editor__close" data-snowflake-close aria-label="Close snowflake editor" autofocus>×</button>
+        </header>
+        <div class="snowflake-editor__workbench">
+            <div class="snowflake-editor__preview">
+                <div class="snowflake-editor__stage" aria-hidden="true"></div>
+                <label for="snowflake-preset">Preset
+                    <select id="snowflake-preset">
+                        <option value="" disabled>Custom</option>
+                        <optgroup label="Classic presets">
+                            <option value="classic" selected>Classic</option>
+                            <option value="fern">Alpine Fern</option>
+                            <option value="crystal">Ice Crystal</option>
+                            <option value="needle">Needle Star</option>
+                            <option value="aurora">Aurora</option>
+                        </optgroup>
+                        <optgroup label="Advanced presets">
+                            <option value="lace">Frost Lace</option>
+                            <option value="web">Ice Web</option>
+                        </optgroup>
+                    </select>
+                </label>
+            </div>
+            <form class="snowflake-editor__controls" id="snowflake-controls">
+                <fieldset>
+                    <legend>Shape</legend>
+                    <label>Arms
+                        <select name="arms">
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6" selected>6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                            <option value="11">11</option>
+                            <option value="12">12</option>
+                        </select>
+                    </label>
+                    <label>Branch layout
+                        <select name="layout">
+                            <option value="forks">Straight forks</option>
+                            <option value="curves">Curved fans</option>
+                            <option value="barbs">Stepped barbs</option>
+                            <option value="crystals">Crystal loops</option>
+                        </select>
+                    </label>
+                    <label>Arm tips
+                        <select name="tips">
+                            <option value="plain">Plain</option>
+                            <option value="forked" selected>Forked</option>
+                            <option value="diamond">Diamonds</option>
+                            <option value="bead">Beads</option>
+                        </select>
+                    </label>
+                    <label for="snowflake-branches">
+                        <span class="snowflake-editor__range-label">Branch rows <output for="snowflake-branches" aria-hidden="true"></output></span>
+                        <span class="audio-slider__control">
+                            <input type="range" class="audio-slider__input" id="snowflake-branches" name="branches" min="0" max="4" value="2">
+                            <span class="audio-slider__thumb" aria-hidden="true"></span>
+                        </span>
+                    </label>
+                    <label for="snowflake-length">
+                        <span class="snowflake-editor__range-label">Branch length <output for="snowflake-length" aria-hidden="true"></output></span>
+                        <span class="audio-slider__control">
+                            <input type="range" class="audio-slider__input" id="snowflake-length" name="length" min="6" max="20" value="17">
+                            <span class="audio-slider__thumb" aria-hidden="true"></span>
+                        </span>
+                    </label>
+                    <label for="snowflake-angle">
+                        <span class="snowflake-editor__range-label">Branch angle <output for="snowflake-angle" aria-hidden="true"></output></span>
+                        <span class="audio-slider__control">
+                            <input type="range" class="audio-slider__input" id="snowflake-angle" name="angle" min="25" max="75" value="52">
+                            <span class="audio-slider__thumb" aria-hidden="true"></span>
+                        </span>
+                    </label>
+                </fieldset>
+                <fieldset>
+                    <legend>Details</legend>
+                    <label>Center
+                        <select name="center">
+                            <option value="plain" selected>Joined lines</option>
+                            <option value="ring">Ring</option>
+                            <option value="polygon">Polygon</option>
+                            <option value="star">Star</option>
+                        </select>
+                    </label>
+                    <label>Line ends
+                        <select name="ends">
+                            <option value="round" selected>Rounded</option>
+                            <option value="square">Square</option>
+                        </select>
+                    </label>
+                    <label for="snowflake-thickness">
+                        <span class="snowflake-editor__range-label">Line thickness <output for="snowflake-thickness" aria-hidden="true"></output></span>
+                        <span class="audio-slider__control">
+                            <input type="range" class="audio-slider__input" id="snowflake-thickness" name="thickness" min="1" max="6" step="0.25" value="4">
+                            <span class="audio-slider__thumb" aria-hidden="true"></span>
+                        </span>
+                    </label>
+                </fieldset>
+                <details class="snowflake-editor__advanced">
+                    <summary>Advanced patterns</summary>
+                    <fieldset>
+                        <legend>Center</legend>
+                        <label>Center pattern
+                            <select name="centerPattern" data-snowflake-pattern="center">
+                                <option value="">Use basic center</option>
+                            </select>
+                        </label>
+                        <label for="snowflake-center-size">
+                            <span class="snowflake-editor__range-label">Center size <output for="snowflake-center-size" aria-hidden="true"></output></span>
+                            <span class="audio-slider__control">
+                                <input type="range" class="audio-slider__input" id="snowflake-center-size" name="centerSize" min="5" max="16" value="10">
+                                <span class="audio-slider__thumb" aria-hidden="true"></span>
+                            </span>
+                        </label>
+                        <label for="snowflake-center-rotation">
+                            <span class="snowflake-editor__range-label">Center rotation <output for="snowflake-center-rotation" aria-hidden="true"></output></span>
+                            <span class="audio-slider__control">
+                                <input type="range" class="audio-slider__input" id="snowflake-center-rotation" name="centerRotation" data-unit="°" min="0" max="359" value="0">
+                                <span class="audio-slider__thumb" aria-hidden="true"></span>
+                            </span>
+                        </label>
+                    </fieldset>
+                    <fieldset>
+                        <legend>Arm stems</legend>
+                        <label>Stem profile
+                            <select name="stemPattern" data-snowflake-pattern="stem">
+                                <option value="">Straight</option>
+                            </select>
+                        </label>
+                        <label for="snowflake-stem-width">
+                            <span class="snowflake-editor__range-label">Stem width <output for="snowflake-stem-width" aria-hidden="true"></output></span>
+                            <span class="audio-slider__control">
+                                <input type="range" class="audio-slider__input" id="snowflake-stem-width" name="stemWidth" min="1" max="6" step="0.5" value="3">
+                                <span class="audio-slider__thumb" aria-hidden="true"></span>
+                            </span>
+                        </label>
+                        <label>Stem spine
+                            <select name="stemCore">
+                                <option value="solid">With straight spine</option>
+                                <option value="open">Pattern only</option>
+                            </select>
+                        </label>
+                    </fieldset>
+                    <fieldset>
+                        <legend>Arm sections</legend>
+                        <label>Inner pattern
+                            <select name="innerPattern" data-snowflake-pattern="section">
+                                <option value="">None</option>
+                            </select>
+                        </label>
+                        <label for="snowflake-inner-scale">
+                            <span class="snowflake-editor__range-label">Inner size <output for="snowflake-inner-scale" aria-hidden="true"></output></span>
+                            <span class="audio-slider__control">
+                                <input type="range" class="audio-slider__input" id="snowflake-inner-scale" name="innerScale" data-unit="%" min="50" max="145" step="5" value="100">
+                                <span class="audio-slider__thumb" aria-hidden="true"></span>
+                            </span>
+                        </label>
+                        <label>Middle pattern
+                            <select name="middlePattern" data-snowflake-pattern="section">
+                                <option value="">None</option>
+                            </select>
+                        </label>
+                        <label for="snowflake-middle-scale">
+                            <span class="snowflake-editor__range-label">Middle size <output for="snowflake-middle-scale" aria-hidden="true"></output></span>
+                            <span class="audio-slider__control">
+                                <input type="range" class="audio-slider__input" id="snowflake-middle-scale" name="middleScale" data-unit="%" min="50" max="145" step="5" value="100">
+                                <span class="audio-slider__thumb" aria-hidden="true"></span>
+                            </span>
+                        </label>
+                        <label>Outer pattern
+                            <select name="outerPattern" data-snowflake-pattern="section">
+                                <option value="">None</option>
+                            </select>
+                        </label>
+                        <label for="snowflake-outer-scale">
+                            <span class="snowflake-editor__range-label">Outer size <output for="snowflake-outer-scale" aria-hidden="true"></output></span>
+                            <span class="audio-slider__control">
+                                <input type="range" class="audio-slider__input" id="snowflake-outer-scale" name="outerScale" data-unit="%" min="50" max="145" step="5" value="100">
+                                <span class="audio-slider__thumb" aria-hidden="true"></span>
+                            </span>
+                        </label>
+                    </fieldset>
+                    <fieldset>
+                        <legend>Connections</legend>
+                        <label>Link pattern
+                            <select name="linkPattern" data-snowflake-pattern="links">
+                                <option value="">None</option>
+                            </select>
+                        </label>
+                        <label for="snowflake-link-position">
+                            <span class="snowflake-editor__range-label">Link position <output for="snowflake-link-position" aria-hidden="true"></output></span>
+                            <span class="audio-slider__control">
+                                <input type="range" class="audio-slider__input" id="snowflake-link-position" name="linkPosition" min="18" max="38" value="29">
+                                <span class="audio-slider__thumb" aria-hidden="true"></span>
+                            </span>
+                        </label>
+                        <label for="snowflake-link-bands">
+                            <span class="snowflake-editor__range-label">Link bands <output for="snowflake-link-bands" aria-hidden="true"></output></span>
+                            <span class="audio-slider__control">
+                                <input type="range" class="audio-slider__input" id="snowflake-link-bands" name="linkBands" min="1" max="3" value="1">
+                                <span class="audio-slider__thumb" aria-hidden="true"></span>
+                            </span>
+                        </label>
+                    </fieldset>
+                    <fieldset>
+                        <legend>Tip details</legend>
+                        <label>Tip ornament
+                            <select name="tipPattern" data-snowflake-pattern="tip">
+                                <option value="">Use basic tips</option>
+                            </select>
+                        </label>
+                        <label for="snowflake-tip-scale">
+                            <span class="snowflake-editor__range-label">Ornament size <output for="snowflake-tip-scale" aria-hidden="true"></output></span>
+                            <span class="audio-slider__control">
+                                <input type="range" class="audio-slider__input" id="snowflake-tip-scale" name="tipScale" data-unit="%" min="60" max="135" step="5" value="100">
+                                <span class="audio-slider__thumb" aria-hidden="true"></span>
+                            </span>
+                        </label>
+                    </fieldset>
+                </details>
+                <fieldset>
+                    <legend>Color</legend>
+                    <label>Finish
+                        <select name="finish">
+                            <option value="solid">Solid</option>
+                            <option value="frosted" selected>Frosted</option>
+                            <option value="iridescent">Iridescent</option>
+                        </select>
+                    </label>
+                    <label for="snowflake-hue">
+                        <span class="snowflake-editor__range-label">Hue <output for="snowflake-hue" aria-hidden="true"></output></span>
+                        <span class="audio-slider__control">
+                            <input type="range" class="audio-slider__input" id="snowflake-hue" name="hue" min="0" max="359" value="199">
+                            <span class="audio-slider__thumb" aria-hidden="true"></span>
+                        </span>
+                    </label>
+                    <label for="snowflake-saturation">
+                        <span class="snowflake-editor__range-label">Saturation <output for="snowflake-saturation" aria-hidden="true"></output></span>
+                        <span class="audio-slider__control">
+                            <input type="range" class="audio-slider__input" id="snowflake-saturation" name="saturation" min="0" max="100" value="78">
+                            <span class="audio-slider__thumb" aria-hidden="true"></span>
+                        </span>
+                    </label>
+                    <label for="snowflake-lightness">
+                        <span class="snowflake-editor__range-label">Lightness <output for="snowflake-lightness" aria-hidden="true"></output></span>
+                        <span class="audio-slider__control">
+                            <input type="range" class="audio-slider__input" id="snowflake-lightness" name="lightness" min="35" max="98" value="87">
+                            <span class="audio-slider__thumb" aria-hidden="true"></span>
+                        </span>
+                    </label>
+                </fieldset>
+            </form>
+        </div>
+        <footer class="snowflake-editor__footer">
+            <button type="button" class="interface-button interface-button--ghost" id="snowflake-reset" aria-label="Reset to Classic">Reset</button>
+            <div class="snowflake-editor__actions">
+                <button type="button" class="interface-button interface-button--ghost" id="snowflake-share" aria-haspopup="dialog" aria-controls="snowflake-share-options">Share to Discord</button>
+                <button type="button" class="interface-button" data-snowflake-close>Done</button>
+            </div>
+            <p class="snowflake-editor__share-status" id="snowflake-share-status" role="status"></p>
+        </footer>
+    </dialog>
+
+    <dialog class="snowflake-editor snowflake-editor--choices" id="snowflake-choice-dialog" aria-labelledby="snowflake-choice-title" closedby="any">
+        <header class="snowflake-editor__header">
+            <h2 id="snowflake-choice-title"></h2>
+            <button type="button" class="interface-button interface-button--ghost snowflake-editor__close" data-snowflake-choice-close aria-label="Close choices">×</button>
+        </header>
+        <label class="snowflake-choice__search" for="snowflake-choice-search" hidden>
+            <span class="sr-only">Search choices</span>
+            <input type="search" id="snowflake-choice-search" placeholder="Search patterns…" autocomplete="off">
+        </label>
+        <div class="snowflake-choice__options" id="snowflake-choice-options" role="listbox" aria-labelledby="snowflake-choice-title"></div>
+        <p class="snowflake-choice__empty" id="snowflake-choice-empty" role="status" hidden>No matching choices.</p>
+    </dialog>
+
+    <dialog class="snowflake-editor snowflake-editor--share" id="snowflake-share-options" aria-labelledby="snowflake-share-title" aria-describedby="snowflake-share-hint" closedby="any" data-discord-channel="https://canary.discord.com/channels/1263989148092469259/1578320351304089661">
+        <header class="snowflake-editor__header">
+            <div>
+                <h2 id="snowflake-share-title">Choose a PNG background</h2>
+                <p id="snowflake-share-hint">Discord opens so you can upload the image.</p>
+            </div>
+        </header>
+        <div class="snowflake-editor__share-choices">
+            <a class="interface-button" data-snowflake-background="transparent" target="_blank" rel="noopener" autofocus>Transparent PNG</a>
+            <a class="interface-button" data-snowflake-background="preview" target="_blank" rel="noopener">PNG with background</a>
+        </div>
+        <form method="dialog" class="snowflake-editor__footer">
+            <p class="snowflake-editor__share-status" id="snowflake-share-error" role="status"></p>
+            <button type="submit" class="interface-button interface-button--ghost">Cancel</button>
+        </form>
+    </dialog>
+
+    <div class="donation-float" id="donationFloat" data-simulator-related="credits">
         <button
             type="button"
             class="donation-float__toggle"
@@ -1961,7 +2318,7 @@
             </p>
             <p class="cutscene-warning__message">Cutscenes can enter fullscreen automatically and return to the page when playback ends. If you were already in fullscreen, you will stay there.</p>
             <p class="cutscene-warning__message photosensitivity-note">Cutscenes can contain flashing lights and patterns that may trigger photosensitive seizures.</p>
-            <p class="cutscene-warning__message cutscene-warning__message--subtle">If your browser blocks fullscreen, the cutscene will still play in the page. You can change this anytime in Rolling Settings.</p>
+            <p class="cutscene-warning__message cutscene-warning__message--subtle">If your browser requires a click, select Enter fullscreen during playback. You can change this setting anytime in Rolling Settings.</p>
             <div class="cutscene-warning__actions">
                 <button type="button" class="interface-button interface-button--minor" id="cutsceneWarningConfirm">Yes, enable</button>
                 <button type="button" class="interface-button interface-button--ghost" id="cutsceneWarningDismiss">Not now</button>
@@ -2157,14 +2514,17 @@
             <div class="filter-modal__header">
                 <div class="filter-modal__header-row">
                     <h2 class="filter-modal__title" id="qualityPreferencesTitle">Preferences</h2>
-                    <button type="button" class="interface-button interface-button--ghost filter-modal__reset" id="resetAppCacheButton" aria-describedby="resetAppCacheStatus">Reset Cache</button>
+                    <div class="preferences-actions">
+                        <button type="button" class="interface-button interface-button--ghost filter-modal__reset" id="resetAppCacheButton" aria-describedby="resetAppCacheStatus">Clear Cache</button>
+                        <button type="button" class="interface-button interface-button--ghost filter-modal__reset" id="resetDataButton" aria-haspopup="dialog" aria-controls="resetDataDialog">Reset Data</button>
+                    </div>
                 </div>
-                <p class="filter-modal__hint" id="resetAppCacheStatus" role="status">Fine tune visual performance settings and effects. Reset Cache reloads app files while keeping your saved preferences and session.</p>
+                <p class="filter-modal__hint" id="resetAppCacheStatus" role="status">Fine tune visual performance settings and effects. Clear Cache reloads app files and keeps your saved settings and session.</p>
             </div>
             <div class="quality-settings__menu" id="qualityPreferencesMenu" role="menu">
                 <button class="interface-button quality-settings__item" type="button" role="menuitemcheckbox" aria-checked="false" data-quality-option="removeParticles">
-                    <span class="quality-settings__name">Remove particles</span>
-                    <span class="quality-settings__description">Disables floating hearts and other particle visuals.</span>
+                    <span class="quality-settings__name">Reduce particle effects</span>
+                    <span class="quality-settings__description">Hides interface particles and keeps event particles still.</span>
                 </button>
                 <button class="interface-button quality-settings__item" type="button" role="menuitemcheckbox" aria-checked="false" data-quality-option="disableUiAnimations">
                     <span class="quality-settings__name">Disable UI Animations</span>
@@ -2208,6 +2568,54 @@
             </div>
         </div>
     </div>
+    <dialog class="data-reset" id="resetDataDialog" aria-labelledby="resetDataTitle" aria-describedby="resetDataHint" closedby="any">
+        <form class="surface surface--modal" id="resetDataForm" autocomplete="off">
+            <header class="filter-modal__header">
+                <h2 class="filter-modal__title" id="resetDataTitle" tabindex="-1" autofocus>Reset Data</h2>
+                <p class="filter-modal__hint" id="resetDataHint">Choose what to reset on this device. This can’t be undone. The page reloads 2 seconds after you confirm.</p>
+            </header>
+            <div class="data-reset__options" role="group" aria-label="Data to reset">
+                <label class="interface-select__option--checkbox">
+                    <input type="checkbox" name="group" value="audio">
+                    <span><strong>Audio settings</strong>Volume and mute for the simulator and aura directory.</span>
+                </label>
+                <label class="interface-select__option--checkbox">
+                    <input type="checkbox" name="group" value="rolling">
+                    <span><strong>Rolling settings</strong>Roll speed, aura and tier filters, and cutscene settings.</span>
+                </label>
+                <label class="interface-select__option--checkbox">
+                    <input type="checkbox" name="group" value="preferences">
+                    <span><strong>Preferences</strong>Visual effects, animations, aura styles and auras per page.</span>
+                </label>
+                <label class="interface-select__option--checkbox">
+                    <input type="checkbox" name="group" value="general">
+                    <span><strong>General Settings</strong>Background rolling, true chance display, and sticky roll controls.</span>
+                </label>
+                <label class="interface-select__option--checkbox">
+                    <input type="checkbox" name="group" value="prompts">
+                    <span><strong>Dismissed Prompts</strong>Show skipped warnings, confirmations, and update notices again.</span>
+                </label>
+                <label class="interface-select__option--checkbox" hidden>
+                    <input type="checkbox" name="group" value="secrets" disabled>
+                    <span><strong>Secrets</strong>Lock hidden places again until you rediscover them.</span>
+                </label>
+            </div>
+            <p id="resetDataError" role="alert" hidden></p>
+            <footer class="filter-modal__actions">
+                <button type="button" class="interface-button interface-button--ghost" id="cancelDataReset">Cancel</button>
+                <button type="submit" class="interface-button" id="confirmDataReset" disabled>Confirm Reset</button>
+            </footer>
+        </form>
+        <div class="reset-countdown" id="resetCountdown" hidden>
+            <h2 id="resetCompleteTitle" tabindex="-1" aria-describedby="resetReloadHint">Reset complete</h2>
+            <div class="reset-countdown__display">
+                <p id="resetReloadHint">Reloading in <span class="sr-only">2 seconds</span></p>
+                <div class="reset-countdown__digits" role="timer" aria-label="Seconds until reload">02.000</div>
+                <div class="reset-countdown__units" aria-hidden="true"><span>Seconds</span><span>Milliseconds</span></div>
+            </div>
+            <div class="reset-countdown__track" aria-hidden="true"></div>
+        </div>
+    </dialog>
 
 
 
@@ -2276,7 +2684,7 @@
                 <button class="interface-button quality-settings__item quality-settings__aura-switch" type="button" role="switch" aria-checked="false" aria-labelledby="rollingFullscreenCutscenesLabel" aria-describedby="rollingFullscreenCutscenesDescription" id="rollingFullscreenCutscenesToggle">
                     <span>
                         <span class="quality-settings__name" id="rollingFullscreenCutscenesLabel">Fullscreen cutscenes</span>
-                        <span class="quality-settings__description" id="rollingFullscreenCutscenesDescription">Automatically enter fullscreen for cutscenes, then return afterward. If your browser blocks fullscreen, playback continues in the page. If you were already fullscreen, stay fullscreen.</span>
+                        <span class="quality-settings__description" id="rollingFullscreenCutscenesDescription">Enter fullscreen for every cutscene, then return to your previous view. If your browser requires a click, select Enter fullscreen during playback.</span>
                     </span>
                     <span class="quality-settings__switch-track" aria-hidden="true"></span>
                 </button>
@@ -2396,14 +2804,122 @@
                 <button type="button" class="interface-button interface-button--ghost changelog-nav-button" data-changelog-nav="newer" aria-label="View newer version updates">Newer</button>
                 <div class="changelog-modal__tabbar" role="tablist" aria-label="Changelog versions" data-changelog-tablist></div>
                 <button type="button" class="interface-button interface-button--ghost changelog-nav-button" data-changelog-nav="older" aria-label="View older version updates">Older</button>
-                <label class="changelog-version-picker">
-                    <span class="changelog-version-picker__label">Jump to version</span>
-                    <select class="form-field__input form-field__input--native changelog-version-picker__select" data-changelog-jump></select>
-                </label>
+                <div class="changelog-version-picker">
+                    <span class="changelog-version-picker__label" id="changelog-jump-label">Jump to version</span>
+                    <select class="form-field__input form-field__input--native" id="changelog-jump" data-changelog-jump hidden></select>
+                    <details class="interface-select interface-select--single" data-select="changelog-jump">
+                        <summary class="form-field__input interface-select__summary" id="changelog-jump-summary" role="button" aria-labelledby="changelog-jump-label changelog-jump-summary" aria-haspopup="listbox" aria-expanded="false"></summary>
+                        <div class="interface-select__menu" role="listbox" aria-labelledby="changelog-jump-label"></div>
+                    </details>
+                </div>
             </div>
 
             <div class="changelog-modal__panels" data-changelog-panels>
                 <template id="changelogPanelsTemplate">
+                <section id="changelog-panel-v2235" class="changelog-modal__panel changelog-winter27" data-changelog-panel="v2.235" data-changelog-label="v2.235" role="tabpanel" tabindex="0" hidden>
+                    <header class="changelog-modal__header">
+                        <h2 class="changelog-modal__title">Version 2.235 Update Notes</h2>
+                        <span class="changelog-tab__subtitle">Mobile tabs &amp; cutscenes</span>
+                        <p class="changelog-modal__meta">Updated 2026/12/19</p>
+                    </header>
+                    <div class="changelog-winter27__hero">
+                        <img src="files/images/icons/biomes/snowyBiomeIcon.webp" width="78" height="78" alt="" loading="lazy" decoding="async">
+                        <div>
+                            <h3><s>Winter Event 2027 – Part 1</s></h3>
+                            <p><strong>Christmas event delayed until <time datetime="2026-12-26">December 26</time></strong></p>
+                            <p>The simulator update still releases today, <time datetime="2026-12-19">December 19</time>. Winter Event 2027 stays disabled in the event picker until next week.</p>
+                        </div>
+                    </div>
+                    <ul class="changelog-modal__list changelog-modal__list--grouped">
+                        <li class="changelog-release-group changelog-release-group--featured-ui changelog-eon130__section changelog-winter27__delayed">
+                            <div class="changelog-featured-ui__header">
+                                <span class="changelog-featured-ui__icon" aria-hidden="true"><i class="fa-solid fa-snowflake"></i></span>
+                                <div class="changelog-featured-ui__heading">
+                                    <h3 class="largeClass"><s>Snowflake editor</s></h3>
+                                    <p>Open the snowflake on the left of the phone action bar or above the desktop support button.</p>
+                                </div>
+                                <time class="changelog-featured-ui__badge" datetime="2026-12-26">Coming December 26</time>
+                            </div>
+                            <ul class="changelog-featured-ui__grid">
+                                <li><i class="fa-solid fa-shapes" aria-hidden="true"></i><span><strong>Pattern previews</strong><span>Browse 259 advanced patterns in groups with a drawing of each choice.</span></span></li>
+                                <li><i class="fa-solid fa-sliders" aria-hidden="true"></i><span><strong>Shape and color</strong><span>Edit the center, arm sections, connections, tips, and colors separately.</span></span></li>
+                                <li><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i><span><strong>Presets and saving</strong><span>Start with a preset like Frost Lace or Ice Web. Your design is saved on this device.</span></span></li>
+                                <li><i class="fa-brands fa-discord" aria-hidden="true"></i><span><strong>Share to Discord</strong><span>Download a transparent PNG or one with the preview background and open the snowflake channel.</span></span></li>
+                            </ul>
+                        </li>
+                        <li class="changelog-release-group changelog-release-group--featured-ui changelog-eon130__section changelog-winter27__delayed">
+                            <div class="changelog-featured-ui__header">
+                                <span class="changelog-featured-ui__icon" aria-hidden="true"><i class="fa-solid fa-wind"></i></span>
+                                <div class="changelog-featured-ui__heading"><h3 class="largeClass"><s>Snow in motion</s></h3></div>
+                                <time class="changelog-featured-ui__badge" datetime="2026-12-26">Coming December 26</time>
+                            </div>
+                            <ul class="changelog-release-group__list">
+                                <li>Your snowflake appears in the snowfall and scatters into a gentle drift when you click or tap.</li>
+                                <li>Drag or swipe to leave a trail. The snow effects use one cached image of your design to keep the motion smooth.</li>
+                            </ul>
+                        </li>
+                        <li class="changelog-release-group changelog-release-group--featured-ui changelog-eon130__section">
+                            <div class="changelog-featured-ui__header">
+                                <span class="changelog-featured-ui__icon" aria-hidden="true"><i class="fa-solid fa-mobile-screen-button"></i></span>
+                                <div class="changelog-featured-ui__heading">
+                                    <h3 class="largeClass">Phone and portrait layout</h3>
+                                    <p>New in both the Rolling Simulator and Rotato Simulator.</p>
+                                </div>
+                            </div>
+                            <ul class="changelog-featured-ui__grid">
+                                <li><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i><span><strong>Six dedicated tabs</strong><span>Open Feed, Controls, Parameters, Presets, Resources or Credits from the bottom bar.</span></span></li>
+                                <li><i class="fa-solid fa-dice" aria-hidden="true"></i><span><strong>Roll from any tab</strong><span>Roll stays at the bottom on every tab. Pause and cancel are available there during a run.</span></span></li>
+                                <li><i class="fa-solid fa-window-maximize" aria-hidden="true"></i><span><strong>Pinned navigation</strong><span>Tab content scrolls between the full header and the bottom bar, with both bars fixed in place.</span></span></li>
+                                <li><i class="fa-solid fa-bookmark" aria-hidden="true"></i><span><strong>Saved scroll position</strong><span>Switch tabs and come back to where you left off.</span></span></li>
+                                <li><i class="fa-solid fa-image" aria-hidden="true"></i><span><strong>Centered biome backgrounds</strong><span>Backgrounds fill the screen from the center while keeping their original proportions.</span></span></li>
+                                <li><i class="fa-solid fa-hand-pointer" aria-hidden="true"></i><span><strong>Easier controls</strong><span>Tap anywhere on an event card to select it. Ado tickets use the standard dropdown, and Reset Everything fits in the bottom bar.</span></span></li>
+                            </ul>
+                        </li>
+                        <li class="changelog-release-group changelog-release-group--featured-ui changelog-eon130__section">
+                            <div class="changelog-featured-ui__header">
+                                <span class="changelog-featured-ui__icon" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+                                <div class="changelog-featured-ui__heading"><h3 class="largeClass">Cutscenes</h3></div>
+                            </div>
+                            <ul class="changelog-release-group__list">
+                                <li>With Fullscreen cutscenes on, every cutscene now tries to enter fullscreen as soon as it starts loading. If your browser requires a click, select Enter fullscreen during playback.</li>
+                                <li>I FINALLY rolled <span data-changelog-aura-sigil="Equinox">Equinox</span> after 174M rolls and 799 days, so I gave its cutscene a little edit :3 <img src="files/images/emojis/aga.png" height="20" width="20" alt=""></li>
+                            </ul>
+                        </li>
+                        <li class="changelog-release-group changelog-release-group--featured-ui changelog-eon130__section changelog-winter27__ado">
+                            <div class="changelog-featured-ui__header">
+                                <span class="changelog-featured-ui__icon" aria-hidden="true"><i class="fa-solid fa-music"></i></span>
+                                <div class="changelog-featured-ui__heading"><h3 class="largeClass"><span class="ado-event-title">Ado's TAKEOVER</span></h3></div>
+                            </div>
+                            <ul class="changelog-release-group__list">
+                                <li><s>Combine the concert and Winter 2027 themes</s> · Coming December 26</li>
+                                <li>Biome selection stays locked while Ado's TAKEOVER is enabled.</li>
+                                <li>Rolled Ado auras appear first in grouped results and at the top of live roll history.</li>
+                            </ul>
+                        </li>
+                        <li class="changelog-release-group changelog-release-group--featured-ui changelog-eon130__section">
+                            <div class="changelog-featured-ui__header">
+                                <span class="changelog-featured-ui__icon" aria-hidden="true"><i class="fa-solid fa-arrow-rotate-left"></i></span>
+                                <div class="changelog-featured-ui__heading"><h3 class="largeClass">Reset Data</h3></div>
+                            </div>
+                            <ul class="changelog-release-group__list">
+                                <li>Open Settings → Preferences → Reset Data to restore settings or show dismissed prompts again. Select one or more groups and choose Confirm Reset.</li>
+                                <li>Clear Cache reloads the app files and keeps your settings and recent session.</li>
+                            </ul>
+                        </li>
+                        <li class="changelog-release-group changelog-release-group--featured-ui changelog-eon130__section changelog-unknown">
+                            <div class="changelog-featured-ui__header">
+                                <span class="changelog-featured-ui__icon" aria-hidden="true"><span class="unknown-sigil"></span></span>
+                                <div class="changelog-featured-ui__heading"><h3 class="largeClass" data-shelter-note="Unnamed's Shelter"></h3></div>
+                            </div>
+                            <ul class="changelog-release-group__list">
+                                <li data-shelter-note="The gold diamond on the creator’s portrait opens a hidden path through the Unknown."></li>
+                                <li data-shelter-note="Return to the Shelter from the Biome/Dimension menu. It’s always Day inside, and runes have no effect."></li>
+                                <li data-shelter-note="The Shelter has some exclusive auras. You can also roll Nothing."></li>
+                                <p><span class="tinyClass">Wouldn't you like to know?</span></p>
+                            </ul>
+                        </li>
+                    </ul>
+                </section>
                 <section id="changelog-panel-v223" class="changelog-modal__panel changelog-ado" data-changelog-panel="v2.23" data-changelog-label="v2.23" role="tabpanel" tabindex="0" hidden>
                     <header class="changelog-modal__header">
                         <h2 class="changelog-modal__title">Version 2.23 Update Notes</h2>
@@ -2724,7 +3240,7 @@
                                     <li>Numeric inputs and calculated luck totals display at most two decimal places. For example, 12.13581 displays as 12.14 while calculations keep their full precision.</li>
                                     <li>Cutscenes now fade smoothly from the paused roll into black while the video loads, then start playback without a sudden black flash before the fade.</li>
                                     <li>Normal refreshes check the published build before rolling and load updated app files without automatically clearing the cache or saved settings.</li>
-                                    <li>Renamed Quality Preferences to Preferences and added Reset Cache at the top right. Use it to reload app files while keeping your preferences and recent session.</li>
+                                    <li>Renamed Quality Preferences to Preferences and added the cache control, now called Clear Cache. Use it to reload app files while keeping your preferences and recent session.</li>
                                 </ul>
                                 <p class="credits-text">Thanks to <a href="https://discord.com/users/1327300393226604630" class="subtitleClass" target="_blank" rel="noopener">lvmi.01</a> for reporting the “Rolling could not finish” issue.</p>
                             </article>
@@ -4655,7 +5171,7 @@
     </div>
 
     <div id="appNotifications" class="app-notifications" role="status" aria-live="polite" aria-atomic="false" aria-relevant="additions text"></div>
-    <section id="radiantMoons" class="radiant-moons" aria-label="The Seven Radiant Moons" hidden>
+    <section id="radiantMoons" class="radiant-moons" data-simulator-related="feed" aria-label="The Seven Radiant Moons" hidden>
         <ol class="radiant-moons__sky">
             <li class="radiant-moons__moon" data-moon-index="0" style="--moon-index:0" role="img" aria-label="Jade: not yet rolled" title="Jade: not yet rolled"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><mask id="radiant-phase-0"><circle cx="20" cy="20" r="18" fill="white"/><ellipse cx="9" cy="20" rx="24" ry="21" fill="black"/></mask></defs><path class="radiant-moons__unrolled" d="M20 1 Q21 18 39 20 Q21 22 20 39 Q19 22 1 20 Q19 18 20 1Z"/><circle class="radiant-moons__phase" cx="20" cy="20" r="18" fill="currentColor" mask="url(#radiant-phase-0)"/></svg></li>
             <li class="radiant-moons__moon" data-moon-index="1" style="--moon-index:1" role="img" aria-label="Jade : Purity: not yet rolled" title="Jade : Purity: not yet rolled"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><mask id="radiant-phase-1"><circle cx="20" cy="20" r="18" fill="white"/><rect x="0" y="0" width="20" height="40" fill="black"/></mask></defs><path class="radiant-moons__unrolled" d="M20 1 Q21 18 39 20 Q21 22 20 39 Q19 22 1 20 Q19 18 20 1Z"/><circle class="radiant-moons__phase" cx="20" cy="20" r="18" fill="currentColor" mask="url(#radiant-phase-1)"/></svg></li>
@@ -4687,9 +5203,9 @@
                 <strong>Cor Lunae's Blessing</strong>
                 <p><span data-lunae-multiplier>×1.15</span> Final Luck Multiplier while The Radiant Forest is active.</p>
                 <div class="biome-buffs__choices form-field form-field--select">
-                    <label class="form-field__label" for="cor-lunae-blessing-dropdown">Choose your blessing</label>
+                    <span class="form-field__label" id="cor-lunae-blessing-dropdown-label">Choose your blessing</span>
                     <span class="form-field__select-shell form-field__select-shell--custom">
-                        <select id="cor-lunae-blessing-dropdown" class="form-field__input form-field__input--native" data-lunae-choice aria-label="Cor Lunae's Blessing multiplier" aria-hidden="true" tabindex="-1">
+                        <select id="cor-lunae-blessing-dropdown" class="form-field__input form-field__input--native" data-lunae-choice aria-label="Cor Lunae's Blessing multiplier" hidden>
                             <option value="1">×1 · No extra luck</option>
                             <option value="1.01">×1.01</option>
                             <option value="1.03">×1.03</option>
@@ -4803,7 +5319,7 @@
             <img src="files/images/icons/buffs/usseewaBuff.webp" alt="" width="28" height="28" loading="lazy"><span></span>
         </button>
         <button type="button" class="biome-buff biome-buffs__reset" id="resetAllLuckButton" aria-label="Reset Everything" title="Reset all luck presets, equipment, and optional buffs" onclick="resetAllLuckPresets()">
-            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i><span>Reset<br>Everything</span>
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i><span>Reset Everything</span>
         </button>
     </section>
     <section class="session-return" id="sessionReturnPrompt" role="region" aria-label="Previous session" hidden>

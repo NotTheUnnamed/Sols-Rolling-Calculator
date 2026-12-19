@@ -1,0 +1,303 @@
+.interface-backdrop {
+    background-position: center;
+    background-size: cover;
+}
+
+.interface-backdrop__video { object-fit: cover; object-position: center; }
+
+.simulator-tabbed {
+    --simulator-page-width: 840px;
+    --simulator-gutter: clamp(9px, 2.8vw, 20px);
+    --simulator-left-gutter: max(var(--simulator-gutter), env(safe-area-inset-left));
+    --simulator-right-gutter: max(var(--simulator-gutter), env(safe-area-inset-right));
+    --simulator-dock-height: 64px;
+    block-size: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
+.simulator-tabbed body {
+    position: fixed;
+    inset: 0;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
+.simulator-tabbed .interface-shell {
+    position: fixed;
+    inset: calc(var(--masthead-scroll-offset, 110px) - 12px) 0 var(--simulator-dock-height);
+    width: auto;
+    min-height: 0;
+    margin: 0;
+    overflow: hidden;
+    zoom: 1;
+}
+
+.simulator-tabbed .simulator-pages {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden auto;
+    overscroll-behavior: none;
+    touch-action: pan-y pinch-zoom;
+    padding: var(--interface-shell-gap) var(--simulator-right-gutter) var(--simulator-gutter) var(--simulator-left-gutter);
+    scroll-padding-block: var(--simulator-gutter);
+    scrollbar-width: none;
+}
+
+.simulator-tabbed .simulator-pages::-webkit-scrollbar { display: none; }
+
+.simulator-tabbed .masthead-slot {
+    --masthead-action-size: 44px;
+    position: fixed;
+    inset-block-start: max(var(--simulator-gutter), env(safe-area-inset-top));
+    inset-inline: var(--simulator-left-gutter) var(--simulator-right-gutter);
+    width: auto;
+    max-width: var(--simulator-page-width);
+    margin-inline: auto;
+    z-index: 180;
+    zoom: 1;
+}
+
+.simulator-tabbed :is(.masthead-console, .simulator-dock) { touch-action: pinch-zoom; }
+
+.simulator-tabbed .masthead-slot > .masthead-console {
+    padding: 10px;
+    gap: 8px;
+    background-color: var(--bg-base);
+}
+
+.simulator-tabbed .masthead-slot .banner__title {
+    font-size: clamp(.925rem, 3.25vw, 1.35rem);
+    letter-spacing: .035em;
+}
+
+@media (min-width: 1280px) {
+    .simulator-tabbed .masthead-slot > .surface.masthead-console {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-areas: "emblem title controls" "metadata metadata metadata";
+    }
+}
+
+.simulator-tabbed :is(.interface-layout, .interface-subgrid, .roll-trigger-dock-anchor, .masthead-spacer) {
+    display: none;
+}
+
+.simulator-tabbed .surface--parameters { scroll-margin-block-start: 0; }
+
+.simulator-page {
+    display: grid;
+    gap: var(--simulator-gutter);
+    min-width: 0;
+    max-width: var(--simulator-page-width);
+    margin-inline: auto;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.simulator-page > .surface { grid-area: auto; }
+
+.simulator-page[hidden],
+.simulator-tabbed :is(.feed-console__eyebrow, .feed-console__signal, .feed-toolbar__heading, .feed__meta, .roll-console__eyebrow) {
+    display: none;
+}
+
+.simulator-page:focus-visible {
+    outline: 2px solid var(--accent-strong);
+    outline-offset: -2px;
+}
+
+.simulator-page .feed-console__header { padding-bottom: 10px; }
+.simulator-page .feed-toolbar { grid-template-columns: minmax(0, 1fr); padding: 8px; }
+.simulator-page .feed-console .feed__viewport-shell { height: clamp(245px, 53dvh, 580px); }
+.simulator-page .feed-follow-button { border-radius: 0; }
+.simulator-page :is(.interface-select--single .interface-select__menu, .event-picker__panel.interface-select__menu) {
+    width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+}
+
+.simulator-page .interface-footer {
+    width: 100%;
+    margin: 0;
+    zoom: 1;
+    content-visibility: visible;
+}
+
+.simulator-page .footer-credits { order: -1; }
+.simulator-page :is(.support-float, .donation-float) {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    display: block;
+    z-index: auto;
+}
+
+.simulator-page :is(.support-float__toggle, .donation-float__toggle) { display: none; }
+.simulator-page .support-float__qr-button { right: 10px; }
+.simulator-page .ado-decoration { position: static; justify-self: end; }
+.simulator-page :is(.ado-decoration__link:focus-visible, .ado-decoration__portrait) { border-radius: 0; }
+.simulator-page .ado-theme-banner__portrait-dock:not(:empty) { display: block; flex: 0 0 64px; }
+.simulator-page .ado-theme-banner__portrait-dock .ado-decoration { position: static; width: 100%; }
+.simulator-page .ado-theme-banner__portrait-dock .ado-decoration__portrait { width: 47px; height: 58px; }
+.simulator-page .radiant-moons { position: static; order: -1; padding: 0; transform: none; }
+
+.simulator-dock:not([hidden]) {
+    position: fixed;
+    z-index: 110;
+    inset: auto 0 0;
+    display: grid;
+    gap: 5px;
+    width: min(100%, var(--simulator-page-width));
+    margin-inline: auto;
+    padding: 6px max(6px, env(safe-area-inset-right)) max(5px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+    border: 1px solid rgb(var(--accent-rgb) / .36);
+    border-bottom: 0;
+    background: linear-gradient(170deg, rgb(var(--accent-rgb) / .13), transparent 125px), var(--bg-base);
+    box-shadow: 0 -8px 30px #0006;
+}
+
+.simulator-dock__tabs {
+    display: grid;
+    grid-template-columns: .85fr 1fr 1.24fr .9fr 1.1fr .91fr;
+    gap: 2px;
+}
+
+.simulator-dock__tabs button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+    min-height: 48px;
+    padding: 4px 1px;
+    border: 1px solid transparent;
+    color: var(--text-secondary);
+    background: transparent;
+    font: 600 clamp(.625rem, 2.55vw, .75rem)/1.15 system-ui, sans-serif;
+    cursor: pointer;
+    touch-action: manipulation;
+    overflow-wrap: anywhere;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.simulator-dock__tabs button i { font-size: 1rem; line-height: 1; }
+.simulator-dock__tabs button[aria-selected="true"] {
+    border-color: rgb(var(--accent-rgb) / .46);
+    color: var(--accent-strong);
+    background: rgb(var(--accent-rgb) / .13);
+}
+
+.simulator-dock__tabs button:active { background-color: rgb(var(--accent-rgb) / .25); }
+.simulator-dock :is(.simulator-dock__tabs button, .snowflake-launcher):focus-visible {
+    outline: 2px solid var(--accent-strong);
+    outline-offset: -2px;
+}
+
+.simulator-dock__actions { display: flex; align-items: end; gap: 6px; }
+.simulator-dock__roll { flex: 1; min-width: 0; }
+.simulator-dock__buffs { display: contents; }
+
+.simulator-dock .snowflake-launcher:not([hidden]) {
+    position: static;
+    place-items: center;
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    border: 1px solid rgb(var(--accent-rgb) / .39);
+    background: rgb(var(--accent-rgb) / .1);
+    touch-action: manipulation;
+}
+
+.simulator-dock .snowflake-launcher svg { width: 32px; }
+.simulator-dock .snowflake-launcher span { display: none; }
+
+.simulator-dock .control-section--cta.roll-console__module {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 5px;
+    position: relative;
+    inset: auto;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+}
+
+.simulator-dock .control-section--cta:has(.roll-cancel:not([hidden])) { grid-template-columns: minmax(0, 1fr) auto; }
+.simulator-dock .roll-console__module-heading--compact { display: none; }
+.simulator-dock .roll-console__module-heading--compact:has(.roll-console__armed:not([data-state="ready"])) {
+    display: flex;
+    grid-column: 1 / -1;
+    justify-content: center;
+}
+
+.simulator-dock :is(.roll-console__step, .roll-console__module-copy, .roll-dock__parameters) { display: none; }
+.simulator-dock .roll-console__armed { margin: 0; font-size: .65rem; }
+.simulator-dock .roll-split-control--active { grid-template-columns: minmax(0, 1fr) 46px; }
+.simulator-dock :is(.roll-trigger, .roll-pause, .roll-cancel) { min-height: 46px; touch-action: manipulation; }
+.simulator-dock .roll-trigger {
+    padding: 6px 8px;
+    font-size: clamp(.85rem, 3.3vw, 1.1rem);
+    letter-spacing: .12em;
+    --button-scale: 1;
+    --button-raise: 0px;
+}
+
+.simulator-dock .roll-trigger::after { display: none; }
+.simulator-dock .roll-cancel { margin: 0; padding: 6px 9px; font-size: .7rem; letter-spacing: .04em; }
+.simulator-dock .biome-buffs { position: relative; inset: auto; transform: none; max-width: none; }
+.simulator-dock .biome-buff { height: auto; min-height: 44px; }
+.simulator-dock .biome-buff img { width: 20px; height: 20px; }
+.simulator-dock .biome-buffs__reset {
+    flex: 0 1 auto;
+    flex-direction: row;
+    gap: 7px;
+    width: auto;
+    max-width: 100%;
+    padding-inline: 9px;
+    font-size: .72rem;
+    line-height: 1.2;
+}
+
+.simulator-dock .biome-buffs__reset > i { font-size: .9rem; }
+.simulator-dock .biome-buffs__tooltip {
+    max-height: max(100px, calc(100dvh - var(--simulator-dock-height) - var(--masthead-scroll-offset, 110px) - 12px));
+}
+
+.simulator-tabbed :is(.help-tour-resume, .session-return) { bottom: calc(var(--simulator-dock-height) + 10px); }
+.simulator-tabbed .help-tour-resume { left: auto; }
+.simulator-tabbed .app-notifications { top: var(--masthead-scroll-offset, 110px); }
+
+@media (pointer: coarse) {
+    .simulator-page input:is([type="text"], [type="number"], [type="search"]) { font-size: 16px; }
+}
+
+@media (max-width: 600px) {
+    .simulator-page .feed-toolbar__controls { grid-template-columns: minmax(0, 1fr) auto; gap: 6px; }
+    .simulator-page .feed-toolbar__controls:has(.feed-sort:not([hidden])) .feed-search { grid-column: 1 / -1; }
+    .simulator-page .feed-sort { padding: 0; }
+    .simulator-page .feed-sort .interface-select__menu { inset-inline: 0 auto; }
+    .simulator-page .feed-share__trigger { min-width: 0; padding-inline: 8px; font-size: .71rem; }
+    .simulator-page .feed-share__menu { left: auto; width: min(270px, calc(100vw - 60px)); }
+    .simulator-page .feed-search__input { font-size: 16px; letter-spacing: normal; }
+    .simulator-page .feed-console__stream-header { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .simulator-tabbed body:not(.reduce-motion, .quality-no-ui-animations) .simulator-page:not([hidden]) {
+        animation: simulator-page-enter 170ms cubic-bezier(.2, .7, .25, 1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .simulator-dock__tabs button { transition: none; }
+}
+
+@keyframes simulator-page-enter {
+    from { opacity: .65; transform: translateY(5px); }
+    to { opacity: 1; transform: none; }
+}

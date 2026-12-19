@@ -5,9 +5,13 @@
     const pending = new Set();
     const containerWidths = new WeakMap();
     const containerTitles = new WeakMap();
+    // Moving a prepared card from the buffer to the grid usually keeps its width.
+    let fittedCardWidths = new WeakMap();
     const visible = new WeakSet();
     const fontRequests = new Map();
     const preloadRequests = new WeakMap();
+    let stylesReady = false;
+    Promise.resolve(globalThis.AuraPageLayout?.titleAssetsReady).then(() => { stylesReady = true; });
     const visibility = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
         if (isIntersecting) visible.add(target);
         else visible.delete(target);
@@ -33,7 +37,7 @@
             fitTitles(batch);
         });
     }
-    function measure(title, container) {
+    function measure(title, container, containerWidth) {
         const origin = title.getBoundingClientRect();
         const zoom = origin.width / title.offsetWidth || 1;
         let left = 0, top = 0, right = origin.width / zoom, bottom = origin.height / zoom;
@@ -48,7 +52,7 @@
         const padding = container.closest('.aura-mutations') ? 8 : 3;
         const width = right - left + padding * 2;
         const height = bottom - top + padding * 2;
-        const available = container.getBoundingClientRect().width / zoom;
+        const available = containerWidth / zoom;
         const scale = Math.min(1, available / width);
         return { title, width, height, padding, left, top, scale };
     }
@@ -69,14 +73,21 @@
         return container && (eager || visible.has(container) || container.closest('[data-aura-title-preload]')) ? container : null;
     }
     function fitTitles(batch, eager = false) {
-        const entries = batch.map(title => ({ title, container: fittingContainer(title, eager) }))
-            .filter(({ container }) => container && container.getBoundingClientRect().width);
+        const entries = [];
+        for (const title of batch) {
+            const container = fittingContainer(title, eager);
+            if (!container) continue;
+            const containerWidth = container.getBoundingClientRect().width;
+            if (!containerWidth || fittedCardWidths.get(title) === containerWidth) continue;
+            if (stylesReady && container.closest('.aura-card')) fittedCardWidths.set(title, containerWidth);
+            entries.push({ title, container, containerWidth });
+        }
         entries.forEach(({ title }) => {
             title.style.transform = 'none';
             title.style.left = '0px';
             title.style.top = '0px';
         });
-        const measurements = entries.map(({ title, container }) => measure(title, container));
+        const measurements = entries.map(({ title, container, containerWidth }) => measure(title, container, containerWidth));
         measurements.forEach(({ title, width, height, padding, left, top, scale }) => {
             const frame = title.parentElement;
             frame.style.width = `${width * scale}px`;
@@ -91,39 +102,37 @@
         const found = [...root.querySelectorAll?.('.wiki-title--aura') || []];
         if (root.matches?.('.wiki-title--aura')) found.unshift(root);
         found.forEach(title => {
+            if (titles.has(title)) return;
             const container = title.closest(containerSelector);
-            if (!container || titles.has(title)) return;
-            if (!titles.has(title)) {
-                const existingFrame = title.parentElement.matches('.aura-title-frame');
-                const frame = existingFrame ? title.parentElement : document.createElement('span');
-                frame.className = 'aura-title-frame';
-                frame.dataset.auraTitleVisibility = visible.has(container) ? 'visible' : 'paused';
-                if (!existingFrame) { title.before(frame); frame.append(title); }
-                titles.add(title);
-                if (!containerTitles.has(container)) { containerTitles.set(container, new Set()); resize.observe(container); visibility.observe(container); }
-                containerTitles.get(container).add(title);
-            }
+            if (!container) return;
+            const existingFrame = title.parentElement.matches('.aura-title-frame');
+            const frame = existingFrame ? title.parentElement : document.createElement('span');
+            frame.className = 'aura-title-frame';
+            frame.dataset.auraTitleVisibility = visible.has(container) ? 'visible' : 'paused';
+            if (!existingFrame) { title.before(frame); frame.append(title); }
+            titles.add(title);
+            if (!containerTitles.has(container)) { containerTitles.set(container, new Set()); resize.observe(container); visibility.observe(container); }
+            containerTitles.get(container).add(title);
             queue(title);
         });
+        return found;
     }
-    function prepare(root) {
-        initialize(root);
-        const batch = [...root.querySelectorAll('.wiki-title--aura')];
+    function prepare(root, batch = initialize(root)) {
         batch.forEach(title => pending.delete(title));
         fitTitles(batch, true);
     }
     async function preload(root = document) {
         const request = {};
         preloadRequests.set(root, request);
-        initialize(root);
+        const batch = initialize(root);
         await globalThis.AuraPageLayout?.titleAssetsReady;
         if (preloadRequests.get(root) !== request) return;
         if (!document.fonts?.load) {
-            prepare(root);
+            prepare(root, batch);
             return;
         }
         const fonts = new Map();
-        root.querySelectorAll('.wiki-title--aura').forEach(title => {
+        batch.forEach(title => {
             [title, ...title.querySelectorAll('span')].forEach(layer => {
                 const style = getComputedStyle(layer);
                 if (style.display === 'none' || !layer.textContent.trim()) return;
@@ -135,16 +144,24 @@
         await Promise.all([...fonts].map(([font, letters]) => {
             const text = [...letters].sort().join('');
             const key = `${font}\n${text}`;
-            if (!fontRequests.has(key)) fontRequests.set(key, document.fonts.load(font, text).catch(()=>[]));
+            if (!fontRequests.has(key)) {
+                fontRequests.set(key, document.fonts.load(font, text).catch(()=>[]).finally(() => fontRequests.delete(key)));
+            }
             return fontRequests.get(key);
         }));
-        if (preloadRequests.get(root) === request) prepare(root);
+        if (preloadRequests.get(root) === request) prepare(root, batch);
     }
-    function refresh() { titles.forEach(queue); }
+    function refresh() {
+        fittedCardWidths = new WeakMap();
+        titles.forEach(queue);
+    }
     function observeTitles() {
         initialize();
         new MutationObserver(records => records.forEach(record => {
-            record.addedNodes.forEach(node => { if (node.nodeType === Node.ELEMENT_NODE) initialize(node); });
+            // Directory batches already initialize their titles explicitly in preload().
+            record.addedNodes.forEach(node => {
+                if (node.nodeType === Node.ELEMENT_NODE && node.isConnected && !node.closest('.aura-card')) initialize(node);
+            });
             record.removedNodes.forEach(node => {
                 if (node.nodeType !== Node.ELEMENT_NODE || node.isConnected) return;
                 if (node.matches('.wiki-title--aura')) queue(node);

@@ -1,0 +1,11 @@
+{
+  "id": "winter27",
+  "label": "Winter Event 2027",
+  "order": 16,
+  "theme": "winter",
+  "sigilClass": "sigil-outline-winter",
+  "status": "upcoming",
+  "upcomingLabel": "Delayed until December 26, 2026",
+  "defaultEnabled": false,
+  "auras": []
+}

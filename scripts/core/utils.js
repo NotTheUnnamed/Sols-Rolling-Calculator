@@ -56,7 +56,13 @@
     })();
 
     function drawEntropy() {
-        return randomToolkit.sample();
+        // Each sample has 32 bits. Refine only the rare end of the distribution
+        // so chances smaller than 1 / 2^32 don't all win on the same zero draw.
+        const high = randomToolkit.sample();
+        if (high >= 1 / 65536) return high;
+        const low = randomToolkit.sample();
+        const fraction = high === 0 ? low + randomToolkit.sample() / 0x100000000 : low;
+        return high + fraction / 0x100000000;
     }
 
     function randomIntegerBetween(min, max) {
@@ -258,6 +264,16 @@
         return Math.max(0, Math.min(1, value));
     }
 
+    function syncRangeSliderVisual(input, percent) {
+        if (input?.type !== 'range') return;
+        const min = Number(input.min || 0);
+        const max = Number(input.max || 100);
+        const value = percent ?? 100 * (input.valueAsNumber - min) / (max - min);
+        const progress = `${Number.isFinite(value) ? Math.min(100, Math.max(0, value)) : 0}%`;
+        input.style.setProperty('--audio-slider-progress', progress);
+        input.closest('.audio-slider__control')?.style.setProperty('--audio-slider-thumb-progress', progress);
+    }
+
     global.randomToolkit = randomToolkit;
     global.drawEntropy = drawEntropy;
     global.randomIntegerBetween = randomIntegerBetween;
@@ -272,4 +288,5 @@
     global.getNumericInputValue = getNumericInputValue;
     global.bindNumericInputFormatting = bindNumericInputFormatting;
     global.clamp01 = clamp01;
+    global.syncRangeSliderVisual = syncRangeSliderVisual;
 })(typeof window !== 'undefined' ? window : globalThis);

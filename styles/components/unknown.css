@@ -1,0 +1,366 @@
+/* The small opening on the portrait is the same mark as the one in the release notes. */
+.changelog-unknown {
+    --release-rgb: 255 224 102;
+    --release-title: #ffe066;
+}
+.changelog-unknown:not(.is-unlocked) .changelog-release-group__list > li {
+    color: #ffe066;
+    letter-spacing: .07em;
+    overflow-wrap: anywhere;
+}
+.unknown-sigil {
+    position: relative;
+    display: block;
+    width: 13px;
+    height: 13px;
+    transform: rotate(45deg);
+    border: 1px solid #ffe066;
+    background: #05070c;
+    box-shadow: 0 0 12px #ffe06670, inset 0 0 4px #ffde5844;
+}
+.unknown-sigil::after {
+    content: "";
+    position: absolute;
+    inset: 35%;
+    background: #fff5c3;
+    box-shadow: 0 0 6px #ffe066;
+}
+.masthead-console__creator-avatar-flip { position: relative; }
+.unknown-portal {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: end;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+.unknown-portal .unknown-sigil {
+    opacity: .65;
+    transform: translate(28%, 28%) rotate(45deg) scale(.4);
+    transition: transform .65s cubic-bezier(.2,.8,.18,1), opacity .4s;
+}
+.unknown-portal:is(:hover, :focus-visible) .unknown-sigil {
+    transform: translate(0, 0) rotate(225deg);
+    opacity: 1;
+}
+.unknown-portal:focus-visible { outline: 1px solid #ffe066; }
+@media (pointer: coarse) {
+    .unknown-portal::before { content: ""; position: absolute; inset: -9px -3px -9px -7px; }
+}
+
+.sigil-outline-shelter { color: #ffe066; text-shadow: 0 0 10px #edab3c77; }
+.interface-select__option-button[data-value="shelter"]:disabled {
+    color: #8a93a0;
+    filter: grayscale(1);
+    padding-inline-start: 48px;
+}
+body.biome--shelter:not(.has-event-theme) {
+    --accent: #ffe066;
+    --accent-strong: #fff2ba;
+    --accent-rgb: 255 224 102;
+    --surface-border: #ffe06661;
+    --surface-glow: #fbb73632;
+}
+body.biome--shelter:not(.biome--glitch, .has-event-theme) .interface-backdrop__veil {
+    background: none;
+}
+/* Color just the outer frames. Nested controls keep the event's border and accent. */
+body.biome--shelter .surface:is([data-simulator-view], .interface-header) {
+    --surface-edge-accent: #ffe066;
+    border-color: #ffe0668f;
+}
+
+/* A native modal keeps the entire simulator inert, including the mobile dock. */
+html:has(#unknown[open]) { overflow: hidden; }
+.unknown {
+    --ink: #eef7ff;
+    --light: #cfe6ff;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    overflow: clip;
+    background: transparent;
+    color: var(--ink);
+    font-family: Consolas, "Liberation Mono", "Courier New", monospace;
+    user-select: none;
+    touch-action: none;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+}
+.unknown::backdrop { background: transparent; }
+.unknown.is-gold { --light: #ffe066; --ink: #ffe066; }
+.has-event-theme .unknown:not(.is-gold) {
+    --light: var(--accent);
+    --ink: var(--accent-strong);
+}
+.unknown > :is(.event-atmosphere, .snow-field) {
+    position: absolute;
+    z-index: auto;
+}
+.unknown [hidden] { display: none; }
+.unknown button {
+    position: absolute;
+    padding: 0;
+    border: 0;
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    cursor: pointer;
+}
+.unknown__view, .unknown__world, .unknown__veil, .unknown__world::after {
+    position: absolute;
+    inset: 0;
+}
+.unknown__view { cursor: grab; outline: 0; overflow: clip; }
+.unknown__view.is-dragging { cursor: grabbing; }
+.unknown__world { pointer-events: none; }
+.unknown__world:empty { display: none; }
+.unknown__world img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.unknown__world::after { content: ""; background: var(--event-backdrop-veil, radial-gradient(ellipse, transparent 51%, #00071466)); }
+.unknown.is-landed .unknown__world::after { background: var(--event-backdrop-veil, none); }
+.unknown__veil { background: #000; pointer-events: none; }
+.unknown.is-rising .unknown__veil::before {
+    content: "";
+    position: absolute;
+    inset: -7% 0 100%;
+    background: linear-gradient(transparent, #000b 75%, #000);
+    border-bottom: 1px solid var(--light);
+    mask-image: linear-gradient(90deg, #0006, #000, #0006);
+}
+.unknown.is-moving .unknown__view,
+.unknown.is-landed .unknown__view { cursor: default; pointer-events: none; }
+.unknown:is(.is-moving,.is-landed) .unknown__view > :not(.unknown__world),
+.unknown.is-arriving .unknown__echo,
+.unknown.is-arriving .unknown__view > button { opacity: 0; pointer-events: none; }
+.unknown__back, .unknown__tilt {
+    bottom: max(14px, env(safe-area-inset-bottom));
+    width: 44px;
+    height: 44px;
+    opacity: .32;
+    transition: opacity .4s;
+}
+.unknown__back { left: max(12px, env(safe-area-inset-left)); }
+.unknown__tilt { right: max(12px, env(safe-area-inset-right)); }
+.unknown :is(.unknown__back,.unknown__tilt):is(:hover,:focus-visible,[aria-pressed=true]) { opacity: 1; }
+.unknown :is(.unknown__back,.unknown__tilt) svg {
+    display: block;
+    width: 20px;
+    margin: auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+}
+.unknown__hint {
+    position: absolute;
+    bottom: max(29px, calc(env(safe-area-inset-bottom) + 14px));
+    width: 100%;
+    text-align: center;
+    color: #c6d8ee;
+    font-size: 13px;
+    letter-spacing: .06em;
+    opacity: 0;
+    transition: opacity .8s;
+    pointer-events: none;
+}
+.unknown__hint.is-visible { opacity: .72; }
+@media (max-height: 500px) and (orientation: landscape) {
+    .unknown__hint { top: max(14px, env(safe-area-inset-top)); bottom: auto; }
+}
+
+.unknown__echo {
+    position: absolute;
+    z-index: 1;
+    transition: opacity .6s;
+}
+.unknown__echo.is-near { z-index: 2; }
+.unknown:not(.is-arriving) .unknown__world:has(.is-near) .unknown__echo:not(.is-near) { opacity: .45; }
+.unknown__echo::before, .unknown__echo::after,
+.unknown__jump::before, .unknown__jump::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    border-radius: 50%;
+}
+.unknown__echo::before, .unknown__jump::before {
+    width: 7px;
+    height: 7px;
+    background: #f4faff;
+    box-shadow: 0 0 7px 1px #c2dbffb3, 0 0 18px 3px #93d1ff59;
+    transition: box-shadow .6s;
+}
+.unknown__echo::after, .unknown__jump::after {
+    width: 17px;
+    height: 17px;
+    border: 1px solid #cfe6ff80;
+    transition: scale .5s cubic-bezier(.18,.88,.26,1.2), border-color .5s;
+}
+.unknown__echo.is-near::before {
+    box-shadow: 0 0 10px 2px #cde3ff, 0 0 42px 6px #72b4ff80;
+}
+.unknown__echo.is-near::after, .unknown__jump.is-near::after {
+    scale: 1.42;
+    border-color: #e4f4ffd9;
+}
+.unknown__echo > span {
+    position: absolute;
+    width: min(370px, 84vw);
+    text-align: center;
+    text-wrap: balance;
+    text-shadow: 0 1px 3px #000, 0 0 10px #001129;
+    font-size: clamp(14px, 1.18vw, 17px);
+    line-height: 1.42;
+    opacity: 0;
+    transition: opacity .16s;
+}
+.unknown__echo > span::before {
+    content: "";
+    position: absolute;
+    inset: -20px -30px;
+    z-index: -1;
+    background: radial-gradient(ellipse, #000b1ece 18%, #000d2096 50%, transparent 73%);
+}
+.unknown__echo strong {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 7px;
+    font-size: .86em;
+    text-transform: uppercase;
+    letter-spacing: .18em;
+    color: var(--light);
+}
+.unknown__echo strong::before, .unknown__echo strong::after {
+    content: "";
+    width: 42px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, currentColor);
+}
+.unknown__echo strong::after { rotate: 180deg; }
+.unknown__echo.is-near > span {
+    opacity: 1;
+    transition: opacity .45s .05s;
+}
+@media (max-height: 440px) {
+    .unknown__echo > span { width: min(290px, 84vw); font-size: 13px; }
+}
+
+.unknown .unknown__jump {
+    left: 0;
+    top: 0;
+    width: clamp(72px, 9vmin, 104px);
+    aspect-ratio: 1;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath fill='%23f4faff' stroke='%23021731' stroke-width='1.5' d='M16 2 30 27 16 20 2 27Z'/%3E%3C/svg%3E") 16 2, pointer;
+    transition: opacity .42s;
+}
+.unknown__jump::before {
+    width: 11px;
+    height: 11px;
+    box-shadow: 0 0 8px 2px #fffd, 0 0 27px 5px #8ec6ff8c;
+}
+.unknown__jump::after {
+    width: 24px;
+    height: 24px;
+    border-color: #eef7ffbe;
+}
+.unknown__jump > * {
+    position: absolute;
+    left: 50%;
+    opacity: 0;
+    transition: opacity .35s, translate .55s cubic-bezier(.23,1,.32,1);
+}
+.unknown__jump svg {
+    width: 33px;
+    bottom: calc(50% + 22px);
+    fill: var(--ink);
+    filter: drop-shadow(0 0 8px #aad5ff99);
+    translate: -50% 15px;
+}
+.unknown__jump span { top: calc(50% + 24px); translate: -50% -8px; font-weight: bold; font-size: 15px; }
+.unknown__jump:is(.is-near,:focus-visible) > * { opacity: 1; translate: -50% 0; }
+@media (pointer: fine) {
+    .unknown__jump:hover svg { opacity: 0; }
+}
+@media (pointer: coarse) {
+    .unknown__jump span { display: none; }
+}
+
+/* At 35px the reference has a 42px title row, a 33px subtitle and 23px tips. */
+.unknown__arrival {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    display: grid;
+    grid-template-rows: 0 1.2em 0 .94em 0;
+    justify-items: center;
+    align-items: center;
+    font-size: clamp(17px, min(4.4vw, 7.5vh), 64px);
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    text-shadow: 0 1px 3px #03162b, 0 0 .48em #062144;
+    pointer-events: none;
+    transform: translateY(-50%);
+}
+.unknown__arrival i {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--light) 23% 77%, transparent);
+}
+.unknown__arrival i:nth-of-type(2) { width: 71%; opacity: .52; }
+.unknown__arrival i:first-child::before, .unknown__arrival i:last-child::after {
+    position: absolute;
+    left: 50%;
+    content: "";
+    width: 1.32em;
+    height: .66em;
+    background: var(--ink);
+    clip-path: polygon(0 100%, 50% 0, 100% 100%);
+}
+.unknown__arrival i:first-child::before { bottom: 0; transform: translateX(-50%); }
+.unknown__arrival i:last-child::after { top: 0; transform: translateX(-50%) rotate(180deg); }
+.unknown__arrival strong { font-size: 1em; font-weight: 700; }
+.unknown__arrival span { font-size: .5em; color: #edf5ff; }
+@media (max-width: 800px) {
+    .unknown__arrival { font-size: min(8vw, 35px, 9vh); }
+}
+.unknown.is-gold .unknown__arrival :is(strong, span) {
+    color: var(--ink);
+    text-shadow: 0 2px 6px #140c00, 0 0 .65em #f6ad324d;
+}
+.unknown:not(.is-still) .unknown__arrival { animation: unknown-entry 5.6s linear both; }
+.unknown:not(.is-still) .unknown__arrival i:first-child { animation: unknown-open-top .13s .55s ease-out both; }
+.unknown:not(.is-still) .unknown__arrival i:last-child { animation: unknown-open-bottom .13s .55s ease-out both; }
+.unknown:not(.is-still) .unknown__arrival i:nth-of-type(2) { animation: unknown-middle .1s .55s both; }
+.unknown:not(.is-still) .unknown__arrival i::before,
+.unknown:not(.is-still) .unknown__arrival i::after { animation: unknown-tips .1s .55s both; }
+.unknown:not(.is-still) .unknown__arrival :is(strong,span) {
+    animation: unknown-type .5s 1s steps(var(--letters)) backwards;
+}
+.unknown:not(.is-still) .unknown__arrival span { animation-duration: .65s; animation-delay: 1.29s; }
+@keyframes unknown-entry {
+    0% { transform: translateY(calc(-50vh - 2em)); animation-timing-function: cubic-bezier(.12,.55,.4,1); }
+    10%, 84% { transform: translateY(-50%); animation-timing-function: cubic-bezier(.75,0,1,.34); }
+    100% { transform: translateY(calc(-50vh - 3em)); }
+}
+@keyframes unknown-open-top { from { transform: translateY(1.07em); } }
+@keyframes unknown-open-bottom { from { transform: translateY(-1.07em); } }
+@keyframes unknown-middle { from { opacity: 0; } }
+@keyframes unknown-tips { from { opacity: 0; } }
+@keyframes unknown-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }

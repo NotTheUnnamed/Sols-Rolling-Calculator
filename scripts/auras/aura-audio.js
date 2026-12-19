@@ -4,10 +4,10 @@
     const overlay = document.getElementById('audioSettingsOverlay');
     if (!overlay) return;
     const opener = document.getElementById('audioSettingsButton');
-    const music = document.getElementById('ambientMusic');
+    const ambient = document.getElementById('ambientMusic');
     const click = document.getElementById('clickSoundFx');
     const hover = document.getElementById('hoverSoundFx');
-    const defaultMusic = music.dataset.src;
+    const defaultMusic = ambient.dataset.src;
     const clamp = value => Math.max(0, Math.min(1, value));
     function stored() { try { const value = JSON.parse(localStorage.getItem(key)||'{}'); return value && typeof value==='object' ? value : {}; } catch { return {}; } }
     function read() {
@@ -16,18 +16,30 @@
         return {musicVolume:level(saved.musicVolume),uiVolume:level(saved.uiVolume),serverVolume:level(saved.serverVolume??saved.obtainVolume),effectsVolume:level(saved.effectsVolume??saved.cutsceneVolume),cutsceneVolume:level(saved.cutsceneVolume??saved.effectsVolume),masterMuted:Boolean(saved.masterMuted)};
     }
     let settings = read(), activated = Boolean(navigator.userActivation?.hasBeenActive), previousFocus;
-    let musicSource = '', soundtrackPlaying = false, showcasePlaying = false, floatingPlaying = false, shellActive = false;
+    let music = ambient, musicSource = '', soundtrackPlaying = false, showcasePlaying = false, floatingPlaying = false, shellActive = false;
     function playMusic() {
-        music.volume = settings.musicVolume * Number(music.dataset.volume);
-        music.muted = settings.masterMuted || music.volume===0;
-        if (!activated || music.muted || document.hidden || soundtrackPlaying || showcasePlaying || floatingPlaying || shellActive) { music.pause(); return; }
-        if (!music.getAttribute('src')) music.src = musicSource || defaultMusic;
-        music.play().catch(()=>{});
+        if (!musicSource) return;
+        music.volume = settings.musicVolume * Number(ambient.dataset.volume);
+        music.muted = !activated || settings.masterMuted || music.volume === 0;
+        // A muted concert is still the visible backdrop. Other media take priority.
+        if ((music === ambient && music.muted) || document.hidden || soundtrackPlaying || showcasePlaying || floatingPlaying || shellActive) {
+            music.pause();
+            return;
+        }
+        if (!music.getAttribute('src')) music.src = musicSource;
+        if (music.paused) music.play().catch(() => {});
     }
-    function setMusic(source = '') {
+    function setMusic(source = '', player = ambient) {
         const next = new URL(source || defaultMusic, document.baseURI).href;
-        if (next===musicSource) return;
-        musicSource = next; music.pause(); music.removeAttribute('src'); music.load(); playMusic();
+        if (next === musicSource && player === music) return;
+        if (music.hasAttribute('src')) {
+            music.pause();
+            music.removeAttribute('src');
+            music.load();
+        }
+        music = player;
+        musicSource = next;
+        playMusic();
     }
     function reflect() {
         overlay.querySelectorAll('input[type="range"]').forEach(input=>{
@@ -107,5 +119,6 @@
         else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
     });
     globalThis.AuraAudio=Object.freeze({setMusic,getMasterMuted:()=>settings.masterMuted,getVolume:channel=>settings.masterMuted?0:settings[channel+'Volume']??1});
-    setMusic(document.body.dataset.auraMusic);reflect();
+    // AuraBackground chooses the player once the page's biome is known.
+    reflect();
 })();

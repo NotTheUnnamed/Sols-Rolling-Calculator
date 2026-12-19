@@ -72,6 +72,10 @@ const trueChanceDisplayOverlayState = {
 };
 
 const CHANGELOG_VERSION_STORAGE_KEY = 'solsRollingCalculator:lastSeenChangelogVersion';
+const SHELTER_STORAGE_KEY = 'solsRollingCalculator:unnamedsShelter';
+let shelterUnlocked = false;
+let exploringUnknown = false;
+try { shelterUnlocked = localStorage.getItem(SHELTER_STORAGE_KEY) === 'true'; } catch {}
 const BACKGROUND_ROLLING_STORAGE_KEY = 'solsRollingCalculator:backgroundRollingPreference';
 const AUDIO_SETTINGS_STORAGE_KEY = 'solsRollingCalculator:audioSettings';
 const AURA_FILTERS_STORAGE_KEY = 'solsRollingCalculator:auraFilters';
@@ -80,9 +84,10 @@ const VISUAL_SETTINGS_STORAGE_KEY = MINIMAL_SIMULATOR
 const PERFORMANCE_DEFAULTS_STORAGE_KEY = 'solsRollingCalculator:performanceDefaults:v2';
 const AURA_TIER_FILTERS_STORAGE_KEY = 'solsRollingCalculator:auraTierFilters';
 const ROLLING_SETTINGS_STORAGE_KEY = 'solsRollingCalculator:rollingSettings:v1';
-const SOLS_LIKE_ROLLS_PER_SECOND_MIN = 1;
+const SOLS_LIKE_ROLLS_PER_SECOND_MIN = 0.5;
 const SOLS_LIKE_ROLLS_PER_SECOND_MAX = 1000;
 const SOLS_LIKE_ROLLS_PER_SECOND_DEFAULT = 120;
+const EDEN_ODDS_PER_SECOND = 50_000 * 120;
 const ROLL_FEED_SORT_MODE = Object.freeze({
     RECENT: 'recent',
     RARITY: 'rarity',
@@ -116,12 +121,13 @@ const backgroundRollingPreference = {
     allowed: false,
     suppressPrompt: false
 };
-const rollingSettingsPreference = {
+const defaultRollingSettings = () => ({
     solsLikeRollsPerSecond: SOLS_LIKE_ROLLS_PER_SECOND_DEFAULT,
     fullscreenCutscenes: false,
     cutscenePauseFilters: {},
     cutscenePlaybackFilters: {}
-};
+});
+const rollingSettingsPreference = defaultRollingSettings();
 let cutsceneFullscreenTransition = null;
 let cutsceneFullscreenOwned = false;
 let cutsceneFullscreenDismissed = false;
@@ -297,6 +303,7 @@ function showStartupNotices() {
     const finish = () => {
         maybeShowChangelogOnFirstVisit();
         cutsceneWarningManager.initialize();
+        startSnowEffect();
     };
     const warning = document.getElementById('photosensitivityWarning');
     const storageKey = 'solsRollingCalculator:photosensitivityWarningAcknowledged';
@@ -315,6 +322,8 @@ function showStartupNotices() {
 }
 
 function hydrateBackgroundRollingPreference() {
+    backgroundRollingPreference.allowed = false;
+    backgroundRollingPreference.suppressPrompt = false;
     if (typeof window === 'undefined') {
         return;
     }
@@ -505,13 +514,13 @@ function hydrateRollingSettings() {
 }
 
 function normalizeSolsLikeRollsPerSecond(value) {
-    const numericValue = Number.parseInt(value, 10);
+    const numericValue = Number.parseFloat(value);
     if (!Number.isFinite(numericValue)) {
         return SOLS_LIKE_ROLLS_PER_SECOND_DEFAULT;
     }
     return Math.min(
         SOLS_LIKE_ROLLS_PER_SECOND_MAX,
-        Math.max(SOLS_LIKE_ROLLS_PER_SECOND_MIN, numericValue)
+        Math.max(SOLS_LIKE_ROLLS_PER_SECOND_MIN, Math.round(numericValue * 2) / 2)
     );
 }
 
@@ -770,7 +779,7 @@ function setStickyRollButtonEnabled(enabled, { persistPreference = true } = {}) 
     appState.stickyRollButton = Boolean(enabled);
     const button = document.getElementById('stickyRollButtonToggle');
     if (button) {
-        button.textContent = `Sticky roll button: ${enabled ? 'On' : 'Off'}`;
+        button.textContent = `Sticky roll button (desktop): ${enabled ? 'On' : 'Off'}`;
         button.setAttribute('aria-pressed', enabled ? 'true' : 'false');
     }
     document.dispatchEvent(new Event('sticky-roll-button-change'));
@@ -1033,7 +1042,12 @@ function syncBiomeBuffs(state = radiantForestState) {
     const takeoverToggle = document.getElementById(ADO_TAKEOVER_TOGGLE_ID);
     takeoverToggle.disabled = !adoEnabled;
     takeoverToggle.closest('.form-field').classList.toggle('form-field--buff-disabled', !adoEnabled);
-    document.getElementById(ADO_TICKET_SELECT_ID).disabled = !adoEnabled;
+    const ticketSelect = document.getElementById(ADO_TICKET_SELECT_ID);
+    const ticketUnavailable = !adoEnabled;
+    if (ticketSelect.disabled !== ticketUnavailable) {
+        ticketSelect.disabled = ticketUnavailable;
+        refreshCustomSelect(ADO_TICKET_SELECT_ID);
+    }
     const totalAdoLuck = (takeover?.luckMultiplier ?? 1) * (ticket?.luckMultiplier ?? 1);
     const auraMultiplier = ticket?.auraMultiplier ?? 1;
     const ticketAuraEffect = auraMultiplier > 1 ? ` and ${auraMultiplier}× the active aura's drop chance` : '';
@@ -1166,15 +1180,18 @@ function setupBiomeBuffs() {
     const panel = document.getElementById('biomeBuffs');
     if (!panel) return;
     const mobileDock = document.getElementById('ado-mobile-buff-dock');
+    const tabDock = document.getElementById('simulatorDockBuffs');
     const fixedParent = panel.parentNode;
     const fixedNextSibling = panel.nextSibling;
     const smallScreen = matchMedia('(max-width: 760px)');
     const positionBuffs = () => {
-        const docked = smallScreen.matches && document.body.classList.contains('theme-event-ado');
-        const parent = docked ? mobileDock : fixedParent;
-        if (panel.parentNode !== parent) parent.insertBefore(panel, docked ? null : fixedNextSibling);
+        const adoDocked = smallScreen.matches && document.body.classList.contains('theme-event-ado');
+        const dock = window.SimulatorTabs?.active ? tabDock : (adoDocked ? mobileDock : null);
+        const parent = dock || fixedParent;
+        if (panel.parentNode !== parent) parent.insertBefore(panel, dock ? null : fixedNextSibling);
     };
     smallScreen.addEventListener('change', positionBuffs);
+    document.addEventListener('simulator-layout-change', positionBuffs);
     new MutationObserver(positionBuffs).observe(document.body, { attributes: true, attributeFilter: ['class'] });
     positionBuffs();
     const tooltip = document.getElementById('biomeBuffTooltip');
@@ -1449,7 +1466,7 @@ function showAudioSettingsOverlay() {
     audioOverlayState.lastFocusedElement = document.activeElement;
     revealOverlay(overlay);
     overlay.querySelectorAll('.audio-slider__input').forEach(input => {
-        syncAudioSliderVisual(input, Number.parseFloat(input.value));
+        syncRangeSliderVisual(input);
     });
 
     const firstInput = overlay.querySelector('.audio-slider__input');
@@ -1478,6 +1495,7 @@ function hideAudioSettingsOverlay() {
 }
 
 function syncRollingSettingsControls() {
+    syncEdenRollControl();
     const fullscreenToggle = document.getElementById('rollingFullscreenCutscenesToggle');
     if (fullscreenToggle) {
         fullscreenToggle.setAttribute('aria-checked', String(rollingSettingsPreference.fullscreenCutscenes));
@@ -1578,6 +1596,13 @@ function initializeRollingSettingsPanel() {
     const fullscreenToggle = document.getElementById('rollingFullscreenCutscenesToggle');
     if (!overlay || !openButton) return;
 
+    if (speedSlider) {
+        speedSlider.min = String(SOLS_LIKE_ROLLS_PER_SECOND_MIN);
+        speedSlider.step = '0.5';
+        overlay.querySelector('.rolling-settings__speed-range span').textContent = '1 roll / 2 s';
+        document.getElementById('solsLikeRollingSpeedDescription').textContent =
+            'Speed affects Eden’s spawn chance per roll in Limbo. You can adjust the speed while paused. The new speed applies on resume.';
+    }
     hydrateRollingSettings();
     syncRollingSettingsControls();
 
@@ -1589,7 +1614,7 @@ function initializeRollingSettingsPanel() {
         }
     });
     const reflectFullscreen = () => {
-        if (cutsceneFullscreenOwned && !getFullscreenElement() && !cutsceneFullscreenTransition) {
+        if ((cutsceneFullscreenOwned || appState.videoPlaying) && !getFullscreenElement() && !cutsceneFullscreenTransition) {
             cutsceneFullscreenOwned = false;
             cutsceneFullscreenDismissed = true;
         }
@@ -1735,6 +1760,7 @@ function getCutsceneAuras() {
         return [];
     }
     return AURA_REGISTRY
+        .filter(isDiscoveredAura)
         .filter(aura => typeof aura?.cutscene === 'string' && aura.cutscene.length > 0)
         .sort(compareAurasByDisplayTierThenChance);
 }
@@ -1800,7 +1826,7 @@ function syncCutscenePlaybackStatusPill() {
     }
 }
 
-function syncCinematicStateFromCutsceneFilters({ showEnableWarning = false } = {}) {
+function syncCinematicStateFromCutsceneFilters({ showEnableWarning = false, persist = true } = {}) {
     const enabled = hasAnyCutscenePlaybackEnabled();
     appState.cinematic = enabled;
     syncCutscenePlaybackStatusPill();
@@ -1815,7 +1841,7 @@ function syncCinematicStateFromCutsceneFilters({ showEnableWarning = false } = {
             skipButton.click();
         }
     }
-    persistVisualSettings();
+    if (persist) persistVisualSettings();
 }
 
 function initializeCinematicStateFromCutsceneFilters() {
@@ -2074,7 +2100,7 @@ function populateAuraFilterList() {
     }
 
     list.textContent = '';
-    const displayAuras = [...AURA_REGISTRY].sort(compareAurasByDisplayTierThenChance);
+    const displayAuras = AURA_REGISTRY.filter(isDiscoveredAura).sort(compareAurasByDisplayTierThenChance);
 
     const fragment = document.createDocumentFragment();
     displayAuras.forEach(aura => {
@@ -2332,31 +2358,6 @@ function initializeOptionsMenu(menuId, toggleId, panelId) {
     closeMenu();
 }
 
-function applyAudioSliderVisualPosition(input, percentValue) {
-    if (!(input instanceof HTMLInputElement)) {
-        return;
-    }
-
-    const clampedPercent = Math.min(100, Math.max(0, Number.isFinite(percentValue) ? percentValue : 0));
-    input.style.setProperty('--audio-slider-progress', `${clampedPercent}%`);
-
-    const control = input.closest('.audio-slider__control');
-    if (!control) {
-        return;
-    }
-
-    control.style.setProperty('--audio-slider-thumb-progress', `${clampedPercent}%`);
-}
-
-function syncAudioSliderVisual(input, targetPercent) {
-    if (!(input instanceof HTMLInputElement)) {
-        return;
-    }
-
-    const target = Math.min(100, Math.max(0, Number.isFinite(targetPercent) ? targetPercent : 0));
-    applyAudioSliderVisualPosition(input, target);
-}
-
 function updateAudioSliderLabel(channel, percentValue) {
     const overlay = document.getElementById('audioSettingsOverlay');
     if (!overlay) return;
@@ -2371,7 +2372,7 @@ function updateAudioSliderLabel(channel, percentValue) {
         const clamped = clamp01(percentValue / 100);
         input.value = String(Math.round(clamped * 100));
         input.setAttribute('aria-valuetext', `${Math.round(clamped * 100)} percent`);
-        syncAudioSliderVisual(input, clamped * 100);
+        syncRangeSliderVisual(input, clamped * 100);
     }
 
     const icon = overlay.querySelector(`.audio-slider__icon[data-audio-icon="${channel}"] i`);
@@ -2489,7 +2490,7 @@ function initializeAudioSettingsPanel() {
         const defaultValue = appState.audio[`${channel}Volume`];
         const percent = Math.round(clamp01(defaultValue) * 100);
         input.value = percent;
-        syncAudioSliderVisual(input, percent);
+        syncRangeSliderVisual(input, percent);
         setChannelVolume(channel, percent / 100, { persist: false });
 
         input.addEventListener('input', () => {
@@ -2521,17 +2522,11 @@ function initializeAudioSettingsPanel() {
 
 function initializeRollTriggerFloating() {
     const cta = document.querySelector('.control-section--cta');
-    if (!cta) return;
-
-    const rollConsole = cta.closest('.roll-console');
-    const rollTriggerButton = cta.querySelector('.roll-trigger');
+    const dockAnchor = document.getElementById('rollTriggerDockAnchor');
+    const rollConsole = dockAnchor?.closest('.roll-console');
+    const rollTriggerButton = cta?.querySelector('.roll-trigger');
     const parametersButton = document.getElementById('rollDockParametersButton');
     if (!rollConsole || !rollTriggerButton) return;
-
-    const dockAnchor = document.createElement('div');
-    dockAnchor.className = 'roll-trigger-dock-anchor';
-    dockAnchor.setAttribute('aria-hidden', 'true');
-    cta.before(dockAnchor);
 
     const userAgent = navigator.userAgent || '';
     const mobileDevicePattern = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|Tablet/i;
@@ -2607,7 +2602,7 @@ function initializeRollTriggerFloating() {
 
     const updateDock = () => {
         updateFrame = 0;
-        if (appState.stickyRollButton === false) {
+        if (window.SimulatorTabs?.active || appState.stickyRollButton === false) {
             setFloating(false);
             return;
         }
@@ -2622,13 +2617,13 @@ function initializeRollTriggerFloating() {
     };
 
     const requestDockUpdate = () => {
-        if (updateFrame) return;
+        if (updateFrame || window.SimulatorTabs?.active) return;
         updateFrame = window.requestAnimationFrame(updateDock);
     };
 
     parametersButton?.addEventListener('click', () => {
         const parametersPanel = document.querySelector('.surface--parameters');
-        if (!parametersPanel) return;
+        if (!parametersPanel || window.SimulatorTabs?.showFor(parametersPanel)) return;
 
         parametersPanel.scrollIntoView({
             behavior: appState?.reduceMotion ? 'auto' : 'smooth',
@@ -2643,7 +2638,7 @@ function initializeRollTriggerFloating() {
         if (!shortcutPressed || event.defaultPrevented || event.repeat) return;
 
         const blockingLayerOpen = Boolean(document.querySelector(
-            '.modal-overlay:not([hidden]), .cutscene-warning-overlay:not([hidden]), #introOverlay:not([hidden]), #photosensitivityWarning[open]'
+            '.modal-overlay:not([hidden]), .cutscene-warning-overlay:not([hidden]), #introOverlay:not([hidden]), #photosensitivityWarning[open], #snowflake-editor[open], #unknown[open]'
         ));
         if (blockingLayerOpen || isAuraCutscenePlaybackActive() || simulationActive || rollTriggerButton.disabled) return;
 
@@ -2655,6 +2650,7 @@ function initializeRollTriggerFloating() {
     window.addEventListener('resize', requestDockUpdate, { passive: true });
     window.addEventListener('orientationchange', requestDockUpdate, { passive: true });
     document.addEventListener('sticky-roll-button-change', updateDock);
+    document.addEventListener('simulator-layout-change', updateDock);
 
     if (typeof ResizeObserver === 'function') {
         const dockResizeObserver = new ResizeObserver(requestDockUpdate);
@@ -2729,6 +2725,11 @@ const cutsceneWarningManager = (() => {
     let startupPending = false;
     let forcePending = false;
     let initialized = false;
+
+    window.addEventListener('storage', ({ key, newValue }) => {
+        if (key === storageKey) suppressed = newValue === 'true';
+        if (key === updateKey) promptShown = newValue === 'true';
+    });
 
     const getOverlay = () => document.getElementById('cutsceneWarningOverlay');
 
@@ -2997,6 +2998,10 @@ const rotationPromptManager = (() => {
 
 const cyberspaceIllusionaryWarningManager = (() => {
     let suppressed = null;
+
+    window.addEventListener('storage', ({ key, newValue }) => {
+        if (key === CYBERSPACE_ILLUSIONARY_WARNING_STORAGE_KEY) suppressed = newValue === 'true';
+    });
 
     const getOverlay = () => document.getElementById('cyberspaceIllusionaryOverlay');
 
@@ -3529,7 +3534,8 @@ function computeBackgroundMusicBase(bgMusic) {
 
 function computeEffectiveBackgroundVolume(bgMusic) {
     const base = computeBackgroundMusicBase(bgMusic);
-    return clamp01(base * getChannelVolumeMultiplier('music'));
+    const trackScale = Number(bgMusic?.dataset?.volumeScale ?? 1);
+    return clamp01(base * trackScale * getChannelVolumeMultiplier('music'));
 }
 
 function synchronizeBackgroundRouting(bgMusic) {
@@ -3628,7 +3634,7 @@ function updateAuraMusicPlayback() {
 function syncAdoConcertMusic() {
     globalThis.AdoConcertMusic?.sync({
         active: enabledEvents.has('ado26'),
-        playing: experienceStarted && !auraFloatingPlaybackActive && !auraLocalPlaybackActive
+        playing: experienceStarted && !exploringUnknown && !auraFloatingPlaybackActive && !auraLocalPlaybackActive
             && !auraVideoShellActive && !appState.videoPlaying,
         volume: isSoundChannelActive('music') ? getChannelVolumeMultiplier('music') * 0.25 : 0,
         routeVolume: routeAdoConcertVolume
@@ -3649,6 +3655,7 @@ document.addEventListener('aura-video-shell-state', event => {
     updateAuraMusicPlayback();
 });
 function startBackgroundMusic(bgMusic) {
+    if (exploringUnknown) return;
     if (enabledEvents.has('ado26')) {
         bgMusic?.pause();
         syncAdoConcertMusic();
@@ -3876,7 +3883,7 @@ function isGlitchBiomeSelected() {
 
 function updateGlitchPresentation() {
     ensureQualityPreferences();
-    const glitchBiomeActive = isGlitchBiomeSelected();
+    const glitchBiomeActive = resolveEventThemeVariant() === 'default' && isGlitchBiomeSelected();
     const removeGlitchEffects = appState.qualityPreferences.removeGlitchEffects;
     const enableGlitch = appState.glitch && glitchBiomeActive && !appState.reduceMotion && !removeGlitchEffects;
     applyGlitchVisuals(enableGlitch, { forceTheme: glitchBiomeActive });
@@ -3987,7 +3994,7 @@ function applyQualityPreferencesState() {
         document.querySelectorAll('.feature-boot--active').forEach(cancelFeatureBootAnimation);
         document.querySelectorAll('.feature-shutdown--active').forEach(finishFeatureShutdownAnimation);
         document.querySelectorAll('.audio-slider__input').forEach(input => {
-            syncAudioSliderVisual(input, Number.parseFloat(input.value));
+            syncRangeSliderVisual(input);
         });
     }
 
@@ -4217,6 +4224,7 @@ const snowEffectState = {
     requested: false,
     mode: 'none'
 };
+let snowTrailDrag = null;
 
 const HALLOWEEN_LIGHT_COLORS = Object.freeze([
     '255 151 57',
@@ -4259,24 +4267,31 @@ function createHalloweenLightParticleNode() {
     return particle;
 }
 
-function createParticleNode(mode) {
+function createParticleNode(mode, still) {
     if (mode === 'halloween-lights') {
         return createHalloweenLightParticleNode();
     }
 
     const isSnow = mode === 'snow';
     const particle = document.createElement('span');
+    if (isSnow && still) {
+        particle.className = 'snowflake-particle';
+        particle.textContent = '\u2744\uFE0E';
+        particle.style.setProperty('--size', `${randomDecimalBetween(9, 18)}px`);
+        particle.style.setProperty('--x', `${randomDecimalBetween(2, 98)}%`);
+        return particle;
+    }
     particle.className = isSnow ? 'snow-particle' : 'heart-particle';
 
     const size = randomDecimalBetween(isSnow ? 0.8 : 1.35, isSnow ? 1.7 : 2.1);
     const opacity = randomDecimalBetween(isSnow ? 0.5 : 0.44, isSnow ? 0.92 : 0.88);
     const drift = randomDecimalBetween(-32, 32);
     const duration = randomDecimalBetween(isSnow ? 9 : 8, isSnow ? 17 : 16);
-    const delay = randomDecimalBetween(0, 20);
+    const delay = randomDecimalBetween(0, isSnow ? duration : 20);
     const x = randomDecimalBetween(0, 100);
     const swayDistance = randomDecimalBetween(isSnow ? 6 : 8, isSnow ? 18 : 24);
     const swayDuration = randomDecimalBetween(isSnow ? 4.8 : 3.8, isSnow ? 8.4 : 7.4);
-    const popHeight = randomDecimalBetween(42, 142);
+    const popHeight = randomDecimalBetween(isSnow ? 5 : 42, isSnow ? 26 : 142);
     const glow = randomDecimalBetween(isSnow ? 0.24 : 0.42, isSnow ? 0.6 : 0.8);
 
     particle.style.setProperty('--size', size.toFixed(2));
@@ -4293,10 +4308,11 @@ function createParticleNode(mode) {
     const sway = document.createElement('span');
     sway.className = isSnow ? 'snow-particle__sway' : 'heart-particle__sway';
 
-    const icon = document.createElement('i');
+    const icon = document.createElement(isSnow ? 'span' : 'i');
     icon.className = isSnow
-        ? 'fa-solid fa-snowflake snow-particle__icon'
+        ? 'snow-particle__icon'
         : 'fa-solid fa-heart heart-particle__icon';
+    if (isSnow) icon.textContent = '❄︎';
     icon.setAttribute('aria-hidden', 'true');
 
     sway.appendChild(icon);
@@ -4304,20 +4320,103 @@ function createParticleNode(mode) {
     return particle;
 }
 
-function clearSnowField() {
-    const container = document.getElementById('snowField');
-    if (!container) return;
+function useStillEventParticles() {
+    return MINIMAL_SIMULATOR || appState.reduceMotion || appState.qualityPreferences?.removeParticles;
+}
 
-    container.dataset.active = 'false';
-    if (container.childElementCount > 0) {
-        container.replaceChildren();
-    }
+function isWinter2027SnowActive() {
+    return snowEffectState.mode === 'snow' && enabledEvents.has('winter27');
+}
+
+function snowInteractionEffectsEnabled() {
+    return isWinter2027SnowActive() && !useStillEventParticles()
+        && !appState.qualityPreferences?.disableUiAnimations && Boolean(globalThis.WinterSnowflake && globalThis.SnowParticles);
+}
+
+function spawnSnowClickBurst(event) {
+    if (event.button !== 0 || event.detail === 0 || !event.isTrusted || !snowInteractionEffectsEnabled()) return;
+    const surface = event.target.closest?.('dialog[open]') || document.body;
+    SnowParticles.burst(surface, event.clientX, event.clientY);
+}
+
+function extendSnowTrail(point, target) {
+    if (!snowInteractionEffectsEnabled()) return;
+    const { x, y } = snowTrailDrag;
+    const dx = point.clientX - x;
+    const dy = point.clientY - y;
+    const distance = Math.hypot(dx, dy);
+    const spacing = 15;
+    const steps = Math.floor(distance / spacing);
+    if (steps === 0) return;
+
+    const surface = target.closest?.('dialog[open]') || document.body;
+    const stepX = dx / distance * spacing;
+    const stepY = dy / distance * spacing;
+    const count = Math.min(steps, 8);
+    const firstStep = steps - count + 1;
+    SnowParticles.trail(surface, x + stepX * firstStep, y + stepY * firstStep, stepX, stepY, count);
+    snowTrailDrag.x = x + stepX * steps;
+    snowTrailDrag.y = y + stepY * steps;
+}
+
+function observeSnowDrags(options) {
+    document.addEventListener('pointerdown', event => {
+        if (!event.isTrusted || !event.isPrimary || event.pointerType === 'touch' || event.button !== 0
+            || !snowInteractionEffectsEnabled()) return;
+        snowTrailDrag = { source: 'pointer', id: event.pointerId, x: event.clientX, y: event.clientY };
+    }, options);
+    document.addEventListener('pointermove', event => {
+        if (!event.isTrusted || snowTrailDrag?.source !== 'pointer' || event.pointerId !== snowTrailDrag.id) return;
+        if (event.buttons & 1) extendSnowTrail(event, event.target);
+        else snowTrailDrag = null;
+    }, options);
+    const stopPointerDrag = event => {
+        if (snowTrailDrag?.source === 'pointer' && event.pointerId === snowTrailDrag.id) snowTrailDrag = null;
+    };
+    document.addEventListener('pointerup', stopPointerDrag, options);
+    document.addEventListener('pointercancel', stopPointerDrag, options);
+
+    const stopTouchDrag = () => {
+        if (snowTrailDrag?.source === 'touch') snowTrailDrag = null;
+    };
+    document.addEventListener('touchstart', event => {
+        if (!event.isTrusted) return;
+        if (event.touches.length !== 1 || !snowInteractionEffectsEnabled()) {
+            stopTouchDrag();
+            return;
+        }
+        const touch = event.touches[0];
+        snowTrailDrag = { source: 'touch', id: touch.identifier, x: touch.clientX, y: touch.clientY };
+    }, options);
+    document.addEventListener('touchmove', event => {
+        if (!event.isTrusted || snowTrailDrag?.source !== 'touch' || event.touches.length !== 1) return;
+        const touch = event.touches[0];
+        if (touch.identifier === snowTrailDrag.id) extendSnowTrail(touch, event.target);
+    }, options);
+    document.addEventListener('touchend', stopTouchDrag, options);
+    document.addEventListener('touchcancel', stopTouchDrag, options);
+    window.addEventListener('blur', () => { snowTrailDrag = null; });
 }
 
 function renderSnowField() {
     const container = document.getElementById('snowField');
-    const mode = snowEffectState.mode;
-    if (!container || mode === 'none' || appState.reduceMotion || appState.qualityPreferences?.removeParticles) return;
+    if (!container) return;
+    const { requested, mode } = snowEffectState;
+    const active = requested && mode !== 'none';
+    container.dataset.active = String(active);
+    if (!active) {
+        globalThis.SnowParticles?.setField(null);
+        container.replaceChildren();
+        return;
+    }
+
+    const still = useStillEventParticles();
+    container.classList.toggle('snow-field--still', still);
+    if (isWinter2027SnowActive() && globalThis.WinterSnowflake && globalThis.SnowParticles) {
+        SnowParticles.setField(container, !still);
+        return;
+    }
+    globalThis.SnowParticles?.setField(null);
 
     let viewportWidth = 1280;
     let viewportHeight = 720;
@@ -4327,41 +4426,42 @@ function renderSnowField() {
     }
 
     const viewportArea = viewportWidth * viewportHeight;
-    const particleTotal = mode === 'halloween-lights'
-        ? Math.min(28, Math.max(9, Math.floor(viewportArea / 140000)))
-        : Math.min(48, Math.max(12, Math.floor(viewportArea / 90000)));
-
-    container.dataset.active = 'true';
-    container.replaceChildren();
+    const particleTotal = mode === 'hearts' || (mode === 'snow' && !still)
+        ? Math.min(48, Math.max(12, Math.floor(viewportArea / 90000)))
+        : Math.min(28, Math.max(9, Math.floor(viewportArea / 140000)));
 
     const fragment = document.createDocumentFragment();
     for (let i = 0; i < particleTotal; i++) {
-        fragment.appendChild(createParticleNode(mode));
+        const particle = createParticleNode(mode, still);
+        particle.style.setProperty('--y', `${randomDecimalBetween(3, 97)}%`);
+        fragment.appendChild(particle);
     }
 
-    container.appendChild(fragment);
+    container.replaceChildren(fragment);
 }
 
 function syncSnowEffect() {
-    if (!snowEffectState.requested || snowEffectState.mode === 'none' || appState.reduceMotion || appState.qualityPreferences?.removeParticles) {
-        clearSnowField();
-        return;
+    globalThis.WinterSnowflake?.setActive(isWinter2027SnowActive());
+    if (!snowInteractionEffectsEnabled()) {
+        snowTrailDrag = null;
+        globalThis.SnowParticles?.clearEffects();
     }
-
     renderSnowField();
 }
 
 function startSnowEffect() {
+    if (snowEffectState.requested) return;
     snowEffectState.requested = true;
+    if (!MINIMAL_SIMULATOR) {
+        const options = { capture: true, passive: true };
+        document.addEventListener('click', spawnSnowClickBurst, options);
+        observeSnowDrags(options);
+    }
     syncSnowEffect();
 }
 
 if (typeof window !== 'undefined') {
-    window.addEventListener('resize', () => {
-        if (snowEffectState.requested && !appState.reduceMotion && !appState.qualityPreferences?.removeParticles) {
-            renderSnowField();
-        }
-    });
+    window.addEventListener('resize', renderSnowField);
 }
 
 const biomeAssets = {
@@ -4393,6 +4493,7 @@ const biomeAssets = {
     pumpkinMoon: { image: 'files/images/backgrounds/pumpkinMoonBiomeImage.png', music: 'files/music/biomes/pumpkinMoonBiomeMusic.mp3' },
     bloodRain: { image: 'files/images/backgrounds/bloodRainBiomeImage.png', music: 'files/music/biomes/bloodRainBiomeMusic.mp3' },
     limbo: { image: 'files/images/backgrounds/limboImage.jpg', music: 'files/music/biomes/limboMusic.mp3' },
+    shelter: { image: 'files/images/backgrounds/unnamedsShelter.png', music: 'files/music/biomes/unnamedsShelterBackgroundMusic.mp3', volumeScale: 0.45 },
     blazing: { image: 'files/images/backgrounds/blazingBiomeImage.png', music: 'files/music/biomes/blazingBiomeMusic.mp3' },
     incinerator: { image: 'files/images/backgrounds/blazingBiomeImage.png', music: 'files/music/biomes/blazingBiomeMusic.mp3' }
 };
@@ -4517,7 +4618,6 @@ function scheduleGlitchWarbleCycle(music, chain) {
         const now = chain.context.currentTime;
         const gainParam = chain.gainNode.gain;
         const { filter, panner, noiseGain } = chain.effect;
-        // Stutter the video soundtrack without changing its playback speed.
         const volumeScale = musicHasVideo ? randomDecimalBetween(reducedGlitch ? 0.76 : 0.28, 1) : 1;
         gainParam.cancelScheduledValues(now);
         gainParam.setTargetAtTime(chain.baseGain * volumeScale, now, 0.008);
@@ -4536,7 +4636,6 @@ function scheduleGlitchWarbleCycle(music, chain) {
         noiseGain.gain.cancelScheduledValues(now);
         noiseGain.gain.setTargetAtTime(ditherLevel, now, reducedGlitch ? 0.08 : 0.012);
     } else if (musicHasVideo) {
-        // A local file can still stutter through its media volume without a Web Audio source.
         const dropout = reducedGlitch ? randomDecimalBetween(0.42, 0.65) : randomDecimalBetween(0.02, 0.12);
         const scale = music.volume < adoConcertBaseVolume * 0.8 ? 1 : dropout;
         music.volume = adoConcertBaseVolume * scale;
@@ -5106,6 +5205,7 @@ function applyBiomeBackdrop(image) {
 
 function applyBiomeTheme(biome, selectionState = null) {
     const selection = selectionState || collectBiomeSelectionState();
+    pageBody.classList.toggle('biome--shelter', biome === 'shelter' && !enabledEvents.has('ado26'));
     if (enabledEvents.has('ado26')) {
         BiomeBackground.setTime(selection.timeBiome);
         ++biomeBackgroundRequestId;
@@ -5121,7 +5221,8 @@ function applyBiomeTheme(biome, selectionState = null) {
     const night = selection.timeBiome === 'night' || selection.activeBiomes?.includes('night') || assetKey === 'night';
     const request = ++biomeBackgroundRequestId;
     BiomeBackground.setTime(night ? 'night' : 'day');
-    const backgroundImage = MINIMAL_SIMULATOR && BiomeBackground.isVideo(assets.image)
+    const useStillBackground = MINIMAL_SIMULATOR || pageBody.classList.contains('has-event-theme');
+    const backgroundImage = useStillBackground && assetKey === 'glitch'
         ? 'files/images/backgrounds/minimal/glitchBiomeImage.webp' : assets.image;
     BiomeBackground.resolve(backgroundImage, { night }).then(image => {
         if (request === biomeBackgroundRequestId) applyBiomeBackdrop(image);
@@ -5146,6 +5247,7 @@ function applyBiomeTheme(biome, selectionState = null) {
             bgMusic.removeAttribute('src');
             if (bgMusic.dataset) {
                 bgMusic.dataset.src = assets.music;
+                bgMusic.dataset.volumeScale = assets.volumeScale ?? 1;
             }
             bgMusic.setAttribute('data-current-src', assets.music);
             if (experienceStarted && appState.audio.roll) {
@@ -5824,6 +5926,18 @@ function isSolsLikeSimulationMethod() {
     return simulationMethod === SIMULATION_METHOD.SOLS_LIKE;
 }
 
+function syncEdenRollControl() {
+    const wrapper = document.getElementById('eden-roll-wrapper');
+    if (!wrapper) return;
+    const available = isSolsLikeSimulationMethod() && document.getElementById(BIOME_PRIMARY_SELECT_ID)?.value === 'limbo';
+    wrapper.style.display = available ? '' : 'none';
+    document.getElementById('eden-roll-toggle').disabled = !available || simulationActive;
+    if (available) {
+        const chance = EDEN_ODDS_PER_SECOND * rollingSettingsPreference.solsLikeRollsPerSecond;
+        document.getElementById('eden-roll-odds').textContent = `1 in ${formatWithCommas(chance)} per roll\nUnaffected by luck`;
+    }
+}
+
 function syncSimulationMethodControls() {
     const solsLikeSelected = isSolsLikeSimulationMethod();
     const { rollTriggerButton, pauseRollButton, followRollFeedButton } = uiHandles;
@@ -6051,6 +6165,19 @@ function setupWikiResourceHubSpin() {
 }
 
 function setupSimulationMethodControls() {
+    document.getElementById('dorcelessness-luck-wrapper')?.insertAdjacentHTML('beforebegin', `
+        <div id="eden-roll-wrapper" class="form-field form-field--toggle" style="display:none; grid-column:1 / -1">
+            <div class="roll-console__module-copy">
+                <label class="form-field__label" for="eden-roll-toggle">Enable Eden spawns</label>
+                <span class="roll-console__module-hint" id="eden-roll-odds" style="font-size:10px; color:var(--text-secondary); text-transform:none; white-space:pre-line"></span>
+            </div>
+            <label class="toggle">
+                <input type="checkbox" id="eden-roll-toggle" class="toggle__input" aria-describedby="eden-roll-odds" autocomplete="off">
+                <span class="toggle__track"></span>
+                <span class="toggle__thumb"></span>
+            </label>
+        </div>`);
+
     document.querySelectorAll('[data-simulation-method]').forEach(button => {
         button.addEventListener('click', () => {
             setSimulationMethod(button.dataset.simulationMethod);
@@ -6141,6 +6268,7 @@ function formatRollEffect(batch, styled = false) {
 }
 
 function formatRollResultDetails(trueChanceValue, batch, { styled = false, aura = null } = {}) {
+    if (aura === EDEN_AURA) return '';
     if (aura?.concertSong) {
         const multiplier = batch?.adoAuraMultiplier ?? 1;
         return multiplier > 1 ? `Concert+ · 1 in ${formatWithCommas(aura.chance / multiplier)}` : 'Fixed odds';
@@ -6776,6 +6904,7 @@ function resetAllLuckPresets() {
     });
     document.getElementById(ADO_TAKEOVER_TOGGLE_ID).checked = false;
     document.getElementById(ADO_TICKET_SELECT_ID).value = 'none';
+    refreshCustomSelect(ADO_TICKET_SELECT_ID);
     document.querySelectorAll('[data-multi-potion]').forEach(input => {
         setNumericInputValue(input, 0, { format: true, min: 0 });
     });
@@ -6854,6 +6983,50 @@ function setLimboPreset() {
     updateBiomeControlConstraints({ source: BIOME_PRIMARY_SELECT_ID });
 }
 
+function setExploringUnknown(active) {
+    exploringUnknown = active;
+    const music = document.getElementById('ambientMusic');
+    if (active) music?.pause();
+    else startBackgroundMusic(music);
+    syncAdoConcertMusic();
+}
+
+function unlockShelter() {
+    if (shelterUnlocked) return;
+    shelterUnlocked = true;
+    try { localStorage.setItem(SHELTER_STORAGE_KEY, 'true'); }
+    catch { showAppNotification('Storage is unavailable. The Shelter will stay open for this visit.', { duration: 12000 }); }
+    for (const aura of SHELTER_AURAS) {
+        if (aura.cutscene) rollingSettingsPreference.cutscenePlaybackFilters[aura.name] ??= appState.cinematic;
+    }
+    persistRollingSettings();
+    refreshShelterAccess();
+}
+
+function refreshShelterAccess() {
+    syncShelterChangelog();
+    document.querySelectorAll('[data-aura-filter-list], [data-cutscene-pause-filter-list], [data-cutscene-playback-filter-list]').forEach(list => {
+        list.replaceChildren();
+        delete list.dataset.populated;
+    });
+    if (!shelterUnlocked && document.getElementById(BIOME_PRIMARY_SELECT_ID).value === 'shelter') {
+        setPrimaryBiomeSelection('normal');
+    }
+    syncCutsceneFilterLauncherLabels();
+    enforceBiomeEventRestrictions();
+}
+
+function enterShelter() {
+    unlockShelter();
+    if (!enabledEvents.has('ado26')) {
+        setPrimaryBiomeSelection('shelter');
+        setOtherBiomeSelection('none');
+        setTimeBiomeSelection('day');
+        updateBiomeControlConstraints({ source: BIOME_PRIMARY_SELECT_ID });
+    }
+    setExploringUnknown(false);
+}
+
 function setRoePreset() {
     setOtherBiomeSelection('roe');
     playSoundEffect(clickSoundEffectElement, 'ui');
@@ -6879,6 +7052,7 @@ function resetBiomeChoice() {
 function initializeBiomeInterface() {
     const selectionState = collectBiomeSelectionState();
     const biome = selectionState.canonicalBiome;
+    syncEdenRollControl();
     const daveLuckContainer = document.getElementById('dave-luck-wrapper');
     const sorryLuckContainer = document.getElementById('sorry-luck-wrapper');
     const dorcelessnessLuckContainer = document.getElementById('dorcelessness-luck-wrapper');
@@ -6923,6 +7097,7 @@ function initializeBiomeInterface() {
 }
 
 const FIRST_PERSON_CUTSCENES = new Set(['illusionary-cutscene']);
+const SHELTER_EQUINOX_CUTSCENE = 'equinoxGoat-cutscene';
 const CUTSCENE_PLAY_TIMEOUT_MS = 15000;
 const CUTSCENE_STALL_TIMEOUT_MS = 30000;
 const CUTSCENE_WATCHDOG_INTERVAL_MS = 500;
@@ -6950,6 +7125,7 @@ function hasCutsceneMediaSource(videoId) {
 
 function getAuraCutsceneFadeDuration(videoId) {
     if (MINIMAL_SIMULATOR) return 0;
+    if (videoId === SHELTER_EQUINOX_CUTSCENE) return 3000;
     if (videoId === 'tomorrow-cutscene') return 2000;
     if (videoId === 'breakthrough-cutscene') return 5000;
     return 1000;
@@ -7076,6 +7252,18 @@ function playAuraVideo(videoId, options = {}) {
             return;
         }
 
+        // A fullscreen concert sits above every normal page element, including fixed videos.
+        const player = document.querySelector('.ado-fullscreen-player.aura-video-player--expanded') || getFullscreenElement();
+        let cutsceneLayer = null;
+        if (player && !player.contains(video)) {
+            cutsceneLayer = document.createElement('dialog');
+            cutsceneLayer.className = 'cutscene-layer';
+            cutsceneLayer.setAttribute('aria-label', 'Cutscene');
+            cutsceneLayer.addEventListener('cancel', event => event.preventDefault());
+            document.body.appendChild(cutsceneLayer);
+            cutsceneLayer.append(overlay, video, controls);
+        }
+
         ensureDeferredMediaSource(video);
 
         applyMediaGain(video, { category: 'cutscene' });
@@ -7118,6 +7306,7 @@ function playAuraVideo(videoId, options = {}) {
         controls.style.display = 'flex';
         skipButton.style.display = 'block';
         skipAllButton.style.display = 'block';
+        cutsceneLayer?.showModal();
         if (!appState.scrollLock && document.body) {
             const body = document.body;
             const previousOverflow = body.style.overflow;
@@ -7143,6 +7332,7 @@ function playAuraVideo(videoId, options = {}) {
         let lastPlaybackTime = 0;
         let lastProgressAt = Date.now();
         let fadeAnimation = null;
+        let fullscreenButton = null;
         const previousFocus = document.activeElement;
         const handleControlsKeydown = event => {
             if ((event.code === 'Space' || event.key === ' ') && !event.altKey && !event.ctrlKey && !event.metaKey && !event.isComposing) {
@@ -7152,7 +7342,8 @@ function playAuraVideo(videoId, options = {}) {
                 return;
             }
             if (event.key === 'Tab') {
-                const focusable = [revealButton, skipButton, skipAllButton].filter(button => button && getComputedStyle(button).display !== 'none');
+                const focusable = [revealButton, fullscreenButton, skipButton, skipAllButton]
+                    .filter(button => button?.isConnected && getComputedStyle(button).display !== 'none');
                 const first = focusable[0];
                 const last = focusable[focusable.length - 1];
                 if (!controls.contains(document.activeElement) || (event.shiftKey && document.activeElement === first) || (!event.shiftKey && document.activeElement === last)) {
@@ -7223,6 +7414,12 @@ function playAuraVideo(videoId, options = {}) {
             }
             skipButton.style.display = 'none';
             skipAllButton.style.display = 'none';
+            fullscreenButton?.remove();
+            if (cutsceneLayer) {
+                cutsceneLayer.close();
+                document.body.append(overlay, video, controls);
+                cutsceneLayer.remove();
+            }
             if (appState.scrollLock && document.body) {
                 const body = document.body;
                 body.style.overflow = appState.scrollLock.overflow;
@@ -7379,14 +7576,27 @@ function playAuraVideo(videoId, options = {}) {
                         overlay.classList.remove('cinematic-overlay--fading');
                     });
                 }
+                // Request document fullscreen while the roll gesture is still active.
+                const earlyFullscreen = wantsCutsceneFullscreen(video) && supportsDocumentFullscreen()
+                    ? enterCutsceneFullscreen(video) : null;
                 await Promise.all([prepareCutsceneVideo(video), fade]);
-                if (cleanedUp) return;
-
-
-                await enterCutsceneFullscreen(video);
                 if (cleanedUp) return;
                 safelyResetVideo();
                 video.style.display = 'block';
+                // Native WebKit fullscreen needs a loaded, visible video.
+                const fullscreen = await (earlyFullscreen ?? enterCutsceneFullscreen(video));
+                if (cleanedUp) return;
+                if (!fullscreen && wantsCutsceneFullscreen(video)
+                    && (supportsDocumentFullscreen() || supportsNativeCutsceneFullscreen(video))) {
+                    fullscreenButton = document.createElement('button');
+                    fullscreenButton.type = 'button';
+                    fullscreenButton.className = 'skip-cinematic-button skip-cinematic-button--fullscreen';
+                    fullscreenButton.textContent = 'Enter fullscreen';
+                    fullscreenButton.onclick = async () => {
+                        if (await enterCutsceneFullscreen(video)) fullscreenButton.remove();
+                    };
+                    controls.insertBefore(fullscreenButton, actions);
+                }
                 await startPreparedCutscenePlayback(video);
                 if (cleanedUp) return;
                 handlePlaying();
@@ -7462,18 +7672,29 @@ function setCutsceneFullscreen(enabled) {
     return Promise.resolve(true);
 }
 
+function supportsDocumentFullscreen() {
+    const root = document.documentElement;
+    return document.fullscreenEnabled !== false && Boolean(root.requestFullscreen || root.webkitRequestFullscreen || root.mozRequestFullScreen || root.msRequestFullscreen);
+}
+
+function supportsNativeCutsceneFullscreen(video) {
+    return video.readyState >= 1 && typeof video.webkitEnterFullscreen === 'function' && video.webkitSupportsFullscreen !== false;
+}
+
+function wantsCutsceneFullscreen(video) {
+    return !cutsceneFullscreenDismissed && (rollingSettingsPreference.fullscreenCutscenes || video.id === SHELTER_EQUINOX_CUTSCENE);
+}
+
 function enterCutsceneFullscreen(video) {
     if (getFullscreenElement()) return Promise.resolve(true);
-    if (!rollingSettingsPreference.fullscreenCutscenes || !appState.videoPlaying || cutsceneFullscreenDismissed) {
+    if (!wantsCutsceneFullscreen(video) || !appState.videoPlaying) {
         return Promise.resolve(false);
     }
     if (cutsceneFullscreenTransition) return cutsceneFullscreenTransition;
-    const root = document.documentElement;
-    const documentFullscreenSupported = document.fullscreenEnabled !== false && Boolean(root.requestFullscreen || root.webkitRequestFullscreen || root.mozRequestFullScreen || root.msRequestFullscreen);
     let operation;
-    if (documentFullscreenSupported) {
-        operation = requestFullscreen(root);
-    } else if (video?.readyState >= 1 && typeof video.webkitEnterFullscreen === 'function' && video.webkitSupportsFullscreen !== false) {
+    if (supportsDocumentFullscreen()) {
+        operation = requestFullscreen(document.documentElement);
+    } else if (supportsNativeCutsceneFullscreen(video)) {
         try {
             video.webkitEnterFullscreen();
             cutsceneNativeFullscreenVideo = video;
@@ -7484,7 +7705,7 @@ function enterCutsceneFullscreen(video) {
     }
     cutsceneFullscreenTransition = operation.then(success => {
         cutsceneFullscreenOwned = success && Boolean(getFullscreenElement() || cutsceneNativeFullscreenVideo);
-        return success;
+        return cutsceneFullscreenOwned;
     }).finally(() => {
         cutsceneFullscreenTransition = null;
         syncRollingSettingsControls();
@@ -7543,6 +7764,10 @@ async function playAuraSequence(queue, options = {}) {
                 }
             });
             if (result === 'skipped-all') break;
+            // Document fullscreen spans the queue. Native fullscreen belongs to one video.
+            if (nextVideo && (cutsceneNativeFullscreenVideo || !rollingSettingsPreference.fullscreenCutscenes)) {
+                await releaseCutsceneFullscreen({ preserveFullscreen: wasFullscreenAtStart });
+            }
         }
     } finally {
         await releaseCutsceneFullscreen({ preserveFullscreen: wasFullscreenAtStart });
@@ -7825,7 +8050,7 @@ function normalizeAuraTierName(auraName) {
 function isForcedChallengedPlusAura(auraName) {
     const normalizedAuraName = normalizeAuraTierName(auraName);
     return normalizedAuraName === RADIANT_REWARD_AURA_NAME
-        || ['Oppression', 'Monarch', 'Hellborn', 'Illusionary', 'Dreammetric', 'Astraios', 'Oblivion'].includes(normalizedAuraName);
+        || ['Oppression', 'Monarch', 'Hellborn', 'Illusionary', 'Dreammetric', 'Astraios', 'Oblivion', 'Eden'].includes(normalizedAuraName);
 }
 
 function getForcedStandardAuraTierKey(auraName) {
@@ -8065,7 +8290,6 @@ const auraOutlineOverrides = new Map([
     ['Crabtropica', 'sigil-outline-summer'],
 ]);
 
-const wikiAuraSigilNames = new Set(Object.keys(WikiTitleData.auras));
 const glitchOutlineNames = new Set(['Fault', '[CONTENT DELETED']);
 const dreamspaceOutlineNames = new Set(['★★★', '★★', '★']);
 const cyberspaceOutlineExclusions = new Set(['Pixelation', 'Illusionary']);
@@ -8085,7 +8309,6 @@ function resolveAuraStyleClass(aura, biome) {
     if (name.startsWith('赤月の破片')) classes.push('sigil-outline-赤月の破片');
     if (name.startsWith('Pixelation')) classes.push('sigil-effect-pixelation');
     if (name.startsWith('Luminosity')) classes.push('sigil-effect-luminosity');
-    if (name.startsWith('Unnamed Needs Equinox NOW')) classes.push('sigil-effect-equinox');
     if (name.startsWith('Equinox')) classes.push('sigil-effect-equinox');
     if (name.startsWith('Equinox : youareanidiot')) classes.push('sigil-effect-equinox');
     if (name.startsWith('Megaphone')) classes.push('sigil-effect-megaphone');
@@ -8509,7 +8732,7 @@ function formatAuraNameText(aura, overrideName) {
 
 function formatRollFeedAuraNameMarkup(aura, overrideName, biome = null) {
     const markup = formatAuraNameMarkup(aura, overrideName, biome);
-    return globalThis.AuraLinks?.wrap(aura?.name || overrideName, markup) || markup;
+    return globalThis.AuraLinks?.wrap(aura?.wikiName || aura?.name || overrideName, markup) || markup;
 }
 
 const layeredTextSigilClasses = ['sigil-outline-lamenthyr', 'sigil-outline-edict', 'sigil-effect-clockwork'];
@@ -8810,7 +9033,6 @@ function nativeBreakthroughs(...biomes) {
 
 const AURA_BLUEPRINT_SOURCE = Object.freeze([
     ...EventAuras,
-    // { name: "Unnamed Needs Equinox RIGHT NOW!!!!!!!!!!!!! - 2,500,000,000,000,000000", chance: 2500000000000000000, cutscene: "equinox-cutscene" },
     { name: RADIANT_REWARD_AURA_NAME, chance: 1, nativeBiomes: ['radiantForest'], requiresRadiantMoons: true, cutscene: 'tomorrow-cutscene', disableRarityClass: true, tier: 'Challenged+', wikiPending: true },
     { name: "Oblivion", chance: 2000, requiresOblivionPreset: true, ignoreLuck: true, fixedRollThreshold: 1, subtitle: "The Truth Seeker", cutscene: "oblivion-cutscene", disableRarityClass: true },
     { name: "Memory", chance: 200000, requiresOblivionPreset: true, ignoreLuck: true, fixedRollThreshold: 1, subtitle: "The Fallen", cutscene: "memory-cutscene", disableRarityClass: true },
@@ -8827,7 +9049,6 @@ const AURA_BLUEPRINT_SOURCE = Object.freeze([
     { name: "Astraios - 1,750,000,000", chance:  1750000000, nativeBiomes: ["singularity"], cutscene: "astraios-cutscene" },
     { name: LEVIATHAN_AURA_NAME, chance: 1730400000, nativeBiomes: ["rainy", "glitch"], cutscene: "leviathan-cutscene", disableNativeOverrideTier: true },
     { name: "Luminosity - 1,200,000,000", chance: 1200000000, cutscene: "luminosity-cutscene" },
-    // { name: "Godslayer - 1,100,100,100", chance: 1100100100, cutscene: "godslayer-cutscene" }, Unobtainable until further notice
     { name: "Pixelation - 1,073,741,824", chance: 1073741824, breakthroughs: nativeBreakthroughs("cyberspace"), nativeBiomes: ["cyberspace"], cutscene: "pixelation-cutscene" },
     { name: "Nyctophobia - 1,011,111,010", chance: 1011111010, nativeBiomes: ["limbo"], cutscene: "nyctophobia-cutscene" },
     { name: "Ascendant - 935,000,000", chance: 935000000, breakthroughs: nativeBreakthroughs("heaven") },
@@ -9104,6 +9325,51 @@ const AURA_BLUEPRINT_SOURCE = Object.freeze([
     { name: "Nothing - 1", chance: 1, nativeBiomes: ["limbo"] },
 ]);
 
+const SHELTER_AURAS = [
+    { name: "Unnamed Needs Equinox RIGHT NOW!!!!!!!!!!!!!", chance: 2_500_000_000_000, cutscene: "equinoxGoat-cutscene" },
+    { name: "Qbert", chance: 69_333_444 },
+
+    { name: "THE RAREST AURA", chance: 16_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000 },
+    { name: "Sol", chance: 5_300_000_000 },
+    { name: "Another Realm", chance: 3_000_000_000 },
+    { name: "Red Full Moon", chance: 2_000_000_000, cutscene: "redFullMoon-cutscene" },
+    { name: "Abomination", chance: 1_500_000_000 },
+    { name: "Mastermind", chance: 1_000_000_000 },
+    { name: "Edict", chance: 777_777_777 },
+    { name: "Cruel", chance: 666_666_666 },
+    { name: "Find the probability of this aura.", chance: 314_159_265 },
+    { name: "Kanade", chance: 250_000_000 },
+    { name: "Yuyo", chance: 100_000_000 },
+    { name: "Samgong", chance: 30_000_000 },
+    { name: "Stardust", chance: 10_000_000 },
+    { name: "Lightning", chance: 40_000 },
+
+    { name: "Layers", chance: 2_500_000_000 },
+    { name: "Godslayer", chance: 1_100_100_100, cutscene: "godslayer-cutscene" },
+    { name: "Kyawthuite : Iridescent Memory", chance: 450_000_000 },
+    { name: "Astral : Legendarium", chance: 267_200_000 },
+    { name: "Therma", chance: 150_000_000 },
+    { name: "Chromatic : Exotic", chance: 99_999_999 },
+    { name: "Twilight : Viridescent Memory", chance: 60_000_000 },
+    { name: "Hallucination", chance: 50_000_000 },
+    { name: "Lunatic", chance: 25_000_000 },
+    { name: "SIRIUS", wikiName: "Sirius (Removed)", chance: 14_000_000 },
+    { name: "Sapphire : Peace", chance: 11_000_500 },
+    { name: "Galaxy Contact", chance: 5_000_000 },
+    { name: "Stella", wikiName: "Stella (Aura)", chance: 3_000_000 },
+    { name: "Stellar", chance: 1_000_000 },
+    { name: "Deepwoken", chance: 500_000 },
+    { name: "Duke", chance: 250_000 },
+    { name: "Road Trip", chance: 12_345 },
+    { name: "Smiro", chance: 10_000 },
+    { name: "The Rock", chance: 64 },
+    { name: "ConstraintTest", chance: 1 },
+].map(aura => ({ ...aura, name: `${aura.name} - ${formatWithCommas(aura.chance)}`, nativeBiomes: ['shelter'] }));
+
+function isDiscoveredAura(aura) {
+    return shelterUnlocked || !isAuraNativeTo(aura, 'shelter');
+}
+
 function coerceNativeBiomes(nativeBiomes) {
     if (!nativeBiomes) return null;
     const queue = Array.isArray(nativeBiomes) ? nativeBiomes : [nativeBiomes];
@@ -9155,9 +9421,37 @@ function createAuraRegistry(definitions) {
     return Object.freeze(catalog);
 }
 
-const AURA_REGISTRY = createAuraRegistry(AURA_BLUEPRINT_SOURCE);
+const AURA_REGISTRY = createAuraRegistry([
+    ...AURA_BLUEPRINT_SOURCE,
+    ...SHELTER_AURAS,
+    { name: 'Eden', chance: 1, nativeBiomes: ['limbo'], ignoreLuck: true, disableRarityClass: true }
+]);
 const AURA_BY_NAME = new Map(AURA_REGISTRY.map(aura => [aura.name, aura]));
+const EDEN_AURA = AURA_BY_NAME.get('Eden');
 const AURA_BY_CANONICAL_NAME = new Map(AURA_REGISTRY.map(aura => [aura.name.split(' - ')[0].trim(), aura]));
+
+WikiTitleData.auras.SIRIUS = {
+    ...WikiTitleData.auras['Sirius (Removed)'],
+    markup: `<span style="display:inline-block;font-family:Blaka,Impact,fantasy;font-size:1.3em;font-weight:900;line-height:1.1;letter-spacing:.015em;background:linear-gradient(#fff 26%,#dbd7de 49%,#736c7a 85%);background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px #271d29) drop-shadow(0 -1px #150f19) drop-shadow(1px 0 #100d18)">SIRIUS</span>`
+};
+WikiTitleData.auras.Stella = {
+    ...WikiTitleData.auras['Stella (Aura)'],
+    markup: `<span style="display:inline-block;font-family:Tangerine,cursive;font-size:1.65em;line-height:1;font-weight:700;letter-spacing:-.03em;color:#c383dc;-webkit-text-stroke:.15em #24062f;paint-order:stroke fill;filter:drop-shadow(0 0 .045em #080212)">[ Stella ]</span>`
+};
+WikiTitleData.auras['Another Realm'].markup =
+    `<span style="display:inline-block;font-family:Sarpanch,sans-serif;font-weight:900;letter-spacing:.04em;transform:skewX(-10deg);background:linear-gradient(#eefaff 20%,#509aff 46%,#123eae 49%,#5c9bff 57%,#bcedff 78%);background-clip:text;-webkit-text-fill-color:transparent">Another Realm</span>`;
+
+const shelterEquinoxName = SHELTER_AURAS.find(aura => aura.cutscene === SHELTER_EQUINOX_CUTSCENE).name.split(' - ')[0];
+const equinoxIdiotTitle = WikiTitleData.auras['Equinox : You Are An Idiot'];
+for (const name of [shelterEquinoxName, "Unnamed's Equinox"]) {
+    const lettering = name.toUpperCase().replace(' RIGHT NOW', ' <br class="shelter-equinox-break">RIGHT NOW');
+    WikiTitleData.auras[name] = {
+        ...equinoxIdiotTitle,
+        markup: equinoxIdiotTitle.markup.replaceAll('YOU ARE AN IDIOT', lettering)
+    };
+}
+const wikiAuraSigilNames = new Set(Object.keys(WikiTitleData.auras));
+
 const ADO_CONCERT_AURAS = new Map(AURA_REGISTRY.filter(aura => aura.concertSong).map(aura => [aura.concertSong, aura]));
 const RADIANT_FOREST_CONFIG = Object.freeze({
     moonIndices: ['Jade', 'Jade : Purity', 'Kyawthuite', 'Kyawthuite : Remembrance', 'Twilight : Withering Grace', 'Twilight : Iridescent Memory', 'Twilight'].map(name => AURA_BY_CANONICAL_NAME.get(name).index),
@@ -9314,10 +9608,6 @@ function hasAnyEnabledEvent(eventIds) {
     return eventIds.some(eventId => enabledEvents.has(eventId));
 }
 
-function hasCombinedEventsEnabled() {
-    return enabledEvents.size > 1;
-}
-
 function syncAprilFoolsCopy(active) {
     if (active === aprilFoolsCopyActive || typeof document === 'undefined') {
         return;
@@ -9354,7 +9644,9 @@ function syncAprilFoolsCopy(active) {
 
 function resolveEventThemeVariant() {
     if (hasAnyEnabledEvent(ADO_EVENT_IDS)) return 'ado';
-    if (hasCombinedEventsEnabled()) return 'default';
+    const liveTheme = EVENT_LIST.find(event => event.theme !== 'default'
+        && enabledEvents.has(event.id) && EventControls.locked(event));
+    if (liveTheme) return liveTheme.theme;
     if (hasAnyEnabledEvent(VALENTINE_EVENT_IDS)) return 'valentine';
     if (hasAnyEnabledEvent(APRIL_FOOLS_EVENT_IDS)) return 'april-fools';
     if (hasAnyEnabledEvent(EASTER_EVENT_IDS)) return 'easter';
@@ -9364,12 +9656,10 @@ function resolveEventThemeVariant() {
     return 'default';
 }
 
-function resolveParticleMode() {
-    if (hasAnyEnabledEvent(ADO_EVENT_IDS)) return 'none';
-    if (hasCombinedEventsEnabled()) return 'none';
-    if (hasAnyEnabledEvent(VALENTINE_EVENT_IDS)) return 'hearts';
-    if (hasAnyEnabledEvent(WINTER_EVENT_IDS)) return 'snow';
-    if (hasAnyEnabledEvent(HALLOWEEN_EVENT_IDS)) return 'halloween-lights';
+function resolveParticleMode(variant) {
+    if (variant === 'winter' || (variant === 'ado' && enabledEvents.has('winter27'))) return 'snow';
+    if (variant === 'valentine') return 'hearts';
+    if (variant === 'halloween') return 'halloween-lights';
     return 'none';
 }
 
@@ -9379,6 +9669,7 @@ function syncEventVisualPresentation() {
     }
 
     const variant = resolveEventThemeVariant();
+    pageBody.classList.toggle('has-event-theme', variant !== 'default');
     pageBody.classList.toggle('theme-event-valentine', variant === 'valentine');
     pageBody.classList.toggle('theme-event-winter', variant === 'winter');
     pageBody.classList.toggle('theme-event-halloween', variant === 'halloween');
@@ -9387,11 +9678,13 @@ function syncEventVisualPresentation() {
     pageBody.classList.toggle('theme-event-april-fools', variant === 'april-fools');
     pageBody.classList.toggle('theme-event-ado', variant === 'ado');
 
-    snowEffectState.mode = resolveParticleMode();
+    snowEffectState.mode = resolveParticleMode(variant);
+    pageBody.classList.toggle('theme-event-winter-2027', isWinter2027SnowActive());
     syncSnowEffect();
     syncAprilFoolsCopy(variant === 'april-fools');
     const selection = collectBiomeSelectionState();
     applyBiomeTheme(selection.canonicalBiome, selection);
+    updateGlitchPresentation();
 }
 
 function biomeEventRequirementsMet(biomeId) {
@@ -9499,22 +9792,24 @@ function getAuraEventId(aura, { preferEnabled = false, enabledSet = null } = {})
 }
 
 const CUTSCENE_PRIORITY_SEQUENCE = [
+            "equinoxGoat-cutscene",
             "trolled-cutscene",
             "hollow-cutscene", "ashraem-cutscene", "death-cutscene", "graftshifter-cutscene",
             'tomorrow-cutscene', "illusionary-cutscene", "dreammetric-cutscene", "oppression-cutscene", "oblivion-cutscene",
             "memory-cutscene", "neferkhaf-cutscene", "blood-cutscene",
             'tree-house-cutscene', "monarch-cutscene", "centaurus-cutscene", "hellborn-cutscene", "idiot-cutscene", "equinox-cutscene", "catcher-cutscene",
             "dream-traveler-cutscene", "skyFestival-cutscene", "breakthrough-cutscene", "yolk-cutscene", "astraios-cutscene",
-            "leviathan-cutscene", "winter-garden-cutscene", "taverna-cutscene", "crabtropica-cutscene", "erebus-cutscene", "luminosity-cutscene", "eggis-cutscene", "godslayer-cutscene",
+            "leviathan-cutscene", "winter-garden-cutscene", "taverna-cutscene", "crabtropica-cutscene", "erebus-cutscene", "luminosity-cutscene", "eggis-cutscene", "redFullMoon-cutscene", "godslayer-cutscene",
             "pixelation-cutscene", "nyctophobia-cutscene", "solsLoadingScreen-cutscene", "pukekoGod-cutscene", "frostveil-cutscene",
             "eostre-cutscene", "lamenthyr-cutscene", "vivarium-cutscene", "usseewa-cutscene", "odo-cutscene", "show-cutscene", "monstruo-cutscene", "verdict-cutscene", "prowler-cutscene", "clockwork-cutscene", "attorney-cutscene"
 ];
 
-const CUTSCENE_AURA_LOOKUP = new Map(
-    AURA_REGISTRY
-        .filter(aura => typeof aura.cutscene === 'string' && aura.cutscene.length > 0)
-        .map(aura => [aura.cutscene, aura])
-);
+const CUTSCENE_AURA_LOOKUP = new Map();
+for (const aura of AURA_REGISTRY) {
+    if (!aura.cutscene) continue;
+    if (!CUTSCENE_AURA_LOOKUP.has(aura.cutscene)) CUTSCENE_AURA_LOOKUP.set(aura.cutscene, []);
+    CUTSCENE_AURA_LOOKUP.get(aura.cutscene).push(aura);
+}
 
 oblivionAuraData = AURA_BY_NAME.get(OBLIVION_AURA_LABEL) || null;
 memoryAuraData = AURA_BY_NAME.get(MEMORY_AURA_LABEL) || null;
@@ -9703,11 +9998,18 @@ function enforceBiomeEventRestrictions() {
 
     const currentValue = biomeSelector.value;
     const adoEnabled = enabledEvents.has('ado26');
+    biomeSelector.disabled = adoEnabled;
     let resetToDefault = false;
 
     Array.from(biomeSelector.options).forEach(option => {
         let disabled = false;
         let title = '';
+
+        if (option.value === 'shelter') {
+            disabled = !shelterUnlocked;
+            option.textContent = shelterUnlocked ? "Unnamed's Shelter" : '???';
+            document.querySelector('#biome-primary-dropdown option[value="shelter"]').textContent = option.textContent;
+        }
 
         if (DEV_BIOME_IDS.has(option.value) && !devBiomesEnabled) {
             disabled = true;
@@ -9735,7 +10037,7 @@ function enforceBiomeEventRestrictions() {
             }
         }
 
-        if (adoEnabled && !['normal', 'day', 'night'].includes(option.value)) {
+        if (adoEnabled && option.value !== 'day' && option.value !== 'night') {
             disabled = true;
             title = "Unavailable during Ado's TAKEOVER.";
         }
@@ -10242,8 +10544,9 @@ function setupChangelogTabs() {
             }
         });
 
-        if (jumpSelect) {
+        if (jumpSelect && jumpSelect.value !== targetId) {
             jumpSelect.value = targetId;
+            globalThis.InterfaceSelects.refresh(jumpSelect.id);
         }
     };
 
@@ -10393,6 +10696,7 @@ function setupChangelogTabs() {
             jumpSelect.appendChild(option);
         });
 
+        globalThis.InterfaceSelects.initialize(jumpSelect.id);
         jumpSelect.addEventListener('change', () => {
             const targetId = jumpSelect.value;
             const targetTab = tabs.find(tab => tab.dataset.changelogTab === targetId);
@@ -10411,6 +10715,16 @@ function setupChangelogTabs() {
     }
 }
 
+function syncShelterChangelog() {
+    const section = document.querySelector('.changelog-unknown');
+    if (!section) return;
+    section.classList.toggle('is-unlocked', shelterUnlocked);
+    for (const line of section.querySelectorAll('[data-shelter-note]')) {
+        const note = line.dataset.shelterNote;
+        line.textContent = shelterUnlocked ? note : note.replace(/\p{L}/gu, '?');
+    }
+}
+
 function ensureChangelogTabsReady() {
     if (versionChangelogOverlayState.tabsInitialized) {
         return;
@@ -10418,6 +10732,24 @@ function ensureChangelogTabsReady() {
 
     const template = document.getElementById('changelogPanelsTemplate');
     if (template) template.replaceWith(template.content);
+    const shelterSection = document.querySelector('.changelog-unknown');
+    const poolNote = shelterSection?.querySelector('li[data-shelter-note]:last-of-type');
+    if (poolNote) {
+        poolNote.dataset.shelterNote = 'You can roll every developer-exclusive and removed aura here, plus Nothing. Auras without a roll rate use simulator odds.';
+    }
+    shelterSection?.insertAdjacentHTML('beforebegin', `
+        <li class="changelog-release-group changelog-release-group--featured-ui changelog-eon130__section">
+            <div class="changelog-featured-ui__header">
+                <span class="changelog-featured-ui__icon" aria-hidden="true"><i class="fa-solid fa-hourglass-half"></i></span>
+                <div class="changelog-featured-ui__heading"><h3 class="largeClass">Eden in Limbo</h3></div>
+            </div>
+            <ul class="changelog-release-group__list">
+                <li>Choose Sol’s-Like and enter Limbo. Turn on <strong>Enable Eden spawns</strong> next to Dorcelessness in the Simulation Console. Luck has no effect on Eden.</li>
+                <li>In Sol’s RNG, Eden is an NPC with a 1 in 50,000 chance to spawn every two minutes. The simulator checks each roll instead. At one roll per second, the chance is 1 in 6,000,000. At two rolls per second, it’s 1 in 12,000,000.</li>
+                <li>The switch shows the current spawn chance. If you change speed while paused, the new chance applies on resume. A successful encounter shows <strong>Eden · Obtained</strong> in the feed without a rarity.</li>
+            </ul>
+        </li>`);
+    syncShelterChangelog();
     const panels = document.querySelector('[data-changelog-panels]');
     if (panels) {
         initializeChangelogAuraSigils(panels);
@@ -10482,48 +10814,6 @@ function setupNodeShiftAnimation() {
     nodeShiftImage.addEventListener('mouseenter', triggerAnimation);
     nodeShiftLink.addEventListener('focus', triggerAnimation);
     nodeShiftImage.addEventListener('focus', triggerAnimation);
-}
-
-function relocateResourcesPanelForMobile() {
-    const resourcesPanel = document.querySelector('.surface--side');
-    const footer = document.querySelector('.interface-footer');
-
-    if (!resourcesPanel || !footer) {
-        return;
-    }
-
-    const originalParent = resourcesPanel.parentElement;
-    const originalNextSibling = resourcesPanel.nextElementSibling;
-    const mobileQuery = window.matchMedia('(max-width: 900px)');
-
-    const moveToFooter = () => {
-        footer.parentElement.insertBefore(resourcesPanel, footer);
-    };
-
-    const restoreToLayout = () => {
-        if (originalParent && originalParent.contains(resourcesPanel)) {
-            return;
-        }
-
-        if (originalParent) {
-            if (originalNextSibling && originalNextSibling.parentElement === originalParent) {
-                originalParent.insertBefore(resourcesPanel, originalNextSibling);
-            } else {
-                originalParent.appendChild(resourcesPanel);
-            }
-        }
-    };
-
-    const syncLayout = () => {
-        if (mobileQuery.matches) {
-            moveToFooter();
-        } else {
-            restoreToLayout();
-        }
-    };
-
-    syncLayout();
-    mobileQuery.addEventListener('change', syncLayout);
 }
 
 function initializeHelpCenter() {
@@ -10858,6 +11148,7 @@ function initializeHelpCenter() {
         const lesson = tourLessons[currentTourLesson];
         const target = lesson.target ? document.querySelector(lesson.target) : null;
         if (!target) return;
+        window.SimulatorTabs?.showFor(target);
         clearHighlightedTourTarget();
         highlightedTourTarget = target;
         target.classList.add('help-tour-target');
@@ -11040,10 +11331,10 @@ function initializeHelpCenter() {
             if (jumpButton.dataset.helpPresetBank) setPresetConsoleBank(jumpButton.dataset.helpPresetBank);
             closeHelpCenter({ restoreFocus: false });
             if (target) {
-                window.setTimeout(() => target.scrollIntoView({
-                    behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-                    block: 'center'
-                }), prefersReducedMotion() ? 0 : 250);
+                window.setTimeout(() => {
+                    window.SimulatorTabs?.showFor(target);
+                    target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
+                }, prefersReducedMotion() ? 0 : 250);
             }
             return;
         }
@@ -11113,10 +11404,7 @@ function initializeCreditsDirectory() {
         else item.prepend(kind);
     });
 
-    for (const { title } of EventData.ado26.concertSongs) {
-        const label = credits.querySelector(`[data-changelog-aura-sigil="${CSS.escape(title)}"]`);
-        if (label) initializeChangelogAuraSigils(label);
-    }
+    initializeChangelogAuraSigils(credits);
 
     const applyCreditsFilter = () => {
         const query = searchInput.value.trim().toLocaleLowerCase();
@@ -11162,16 +11450,62 @@ document.addEventListener('DOMContentLoaded', initializeRollingSettingsPanel);
 document.addEventListener('DOMContentLoaded', setupRollFeedSearch);
 document.addEventListener('DOMContentLoaded', setupRollFeedSorting);
 window.addEventListener('storage', event => {
+    if (event.key === SHELTER_STORAGE_KEY) {
+        if (event.newValue === 'true') unlockShelter();
+        else if (shelterUnlocked) {
+            shelterUnlocked = false;
+            refreshShelterAccess();
+        }
+        return;
+    }
     if (event.key === AUDIO_SETTINGS_STORAGE_KEY) {
-        hydrateAudioSettings();
+        if (event.newValue !== null) hydrateAudioSettings();
         ['music', 'ui', 'server', 'effects', 'cutscene'].forEach(channel => {
-            setChannelVolume(channel, appState.audio[`${channel}Volume`], { persist: false });
+            const volume = event.newValue === null ? DEFAULT_AUDIO_LEVEL : appState.audio[`${channel}Volume`];
+            setChannelVolume(channel, volume, { persist: false });
         });
-        setMasterMuteState(appState.audio.masterMuted, { force: true, persist: false });
+        setMasterMuteState(event.newValue !== null && appState.audio.masterMuted, { force: true, persist: false });
+        return;
+    }
+    if (event.key === BACKGROUND_ROLLING_STORAGE_KEY) {
+        hydrateBackgroundRollingPreference();
+        setBackgroundRollingEnabled(backgroundRollingPreference.allowed, { persistPreference: false });
+        return;
+    }
+    if (event.newValue === null && event.key === ROLLING_SETTINGS_STORAGE_KEY) {
+        Object.assign(rollingSettingsPreference, defaultRollingSettings());
+        for (const aura of getCutsceneAuras()) {
+            rollingSettingsPreference.cutscenePlaybackFilters[aura.name] = ALWAYS_ON_CUTSCENES.has(aura.cutscene);
+        }
+        syncCinematicStateFromCutsceneFilters({ persist: false });
+        syncRollingSettingsControls();
+        syncCutsceneFilterButtons('pause');
+        syncCutsceneFilterButtons('playback');
+        return;
+    }
+    if (event.newValue === null && event.key === AURA_FILTERS_STORAGE_KEY) {
+        appState.auraFilters = {};
+        refreshActiveAuraFilterCounts();
+        syncAuraFilterButtons();
+        return;
+    }
+    if (event.newValue === null && event.key === AURA_TIER_FILTERS_STORAGE_KEY) {
+        for (const tier of Object.keys(appState.auraTierFilters)) appState.auraTierFilters[tier] = false;
+        refreshActiveAuraFilterCounts();
+        syncAuraTierFilterButtons();
         return;
     }
     if (event.key !== VISUAL_SETTINGS_STORAGE_KEY) return;
+    appState.qualityPreferences = {};
+    appState.glitch = true;
+    appState.reduceMotion = Boolean(reduceMotionMediaQuery?.matches);
+    reduceMotionPreferenceOverride = null;
+    appState.selectiveTrueChanceDisplay = false;
+    appState.stickyRollButton = true;
     hydrateVisualSettings();
+    setSelectiveTrueChanceDisplayEnabled(appState.selectiveTrueChanceDisplay, { persistPreference: false });
+    setStickyRollButtonEnabled(appState.stickyRollButton, { persistPreference: false });
+    applyReducedMotionState(appState.reduceMotion);
     applyQualityPreferencesState();
 });
 document.addEventListener('DOMContentLoaded', initializePotionSimulationMode);
@@ -11185,7 +11519,6 @@ document.addEventListener('DOMContentLoaded', initializeRollTriggerFloating);
 document.addEventListener('DOMContentLoaded', setupRollCancellationControl);
 document.addEventListener('DOMContentLoaded', setupNodeShiftAnimation);
 document.addEventListener('DOMContentLoaded', setupWikiResourceHubSpin);
-document.addEventListener('DOMContentLoaded', relocateResourcesPanelForMobile);
 document.addEventListener('DOMContentLoaded', observeLayeredSigilText);
 document.addEventListener('DOMContentLoaded', startGlitchSigilFlicker);
 document.addEventListener('DOMContentLoaded', initializeCreditsDirectory);
@@ -11355,7 +11688,9 @@ function setupSupportFloatToggle() {
         setCollapsed(shouldCollapse);
     });
 
-    setCollapsed(true);
+    const syncLayout = () => setCollapsed(!window.SimulatorTabs?.active);
+    syncLayout();
+    document.addEventListener('simulator-layout-change', syncLayout);
 }
 
 function setupDonationFloatToggle() {
@@ -11390,7 +11725,9 @@ function setupDonationFloatToggle() {
         setCollapsed(shouldCollapse);
     });
 
-    setCollapsed(true);
+    const syncLayout = () => setCollapsed(!window.SimulatorTabs?.active);
+    syncLayout();
+    document.addEventListener('simulator-layout-change', syncLayout);
 }
 
 function setSupportQrDrawerOpen(isOpen, { focusQrButton = false } = {}) {
@@ -11660,6 +11997,7 @@ const BIOME_ICON_OVERRIDES = {
     lostForest: 'files/images/icons/biomes/lostForestBiomeIcon.webp',
     radiantForest: 'files/images/icons/biomes/radiantForestBiomeIcon.webp',
     limbo: 'files/images/icons/biomes/limboBiomeIcon.png',
+    shelter: 'files/images/icons/biomes/unnamedsShelterPlaceIcon.png',
     none: 'files/images/icons/biomes/otherBiomeIcon.webp',
     normal: 'files/images/icons/biomes/otherBiomeIcon.webp',
     day: 'files/images/icons/biomes/otherBiomeIcon.webp',
@@ -11687,6 +12025,7 @@ const BIOME_SIGIL_CLASS_OVERRIDES = Object.freeze({
     dreamspace: 'sigil-outline-dreamspace',
     glitch: 'sigil-outline-glitch',
     limbo: 'sigil-outline-limbo',
+    shelter: 'sigil-outline-shelter',
     pumpkinMoon: 'sigil-outline-halloween',
     graveyard: 'sigil-outline-halloween',
     bloodRain: 'sigil-outline-blood',
@@ -11729,7 +12068,8 @@ function populateBiomeOptionElement(target, option, { deferImage = false } = {})
     const label = BIOME_DISPLAY_LABEL_OVERRIDES[option.value] || option.textContent.trim();
     target.innerHTML = '';
 
-    const iconSource = getBiomeIconSource(option.value);
+    const locked = option.value === 'shelter' && !shelterUnlocked;
+    const iconSource = locked ? null : getBiomeIconSource(option.value);
     if (iconSource) {
         const icon = document.createElement('img');
         icon.className = 'biome-option__icon';
@@ -11754,7 +12094,7 @@ function populateBiomeOptionElement(target, option, { deferImage = false } = {})
     const labelSpan = document.createElement('span');
     labelSpan.className = 'biome-option__label';
     const sigilClass = BIOME_SIGIL_CLASS_OVERRIDES[option.value];
-    if (sigilClass) {
+    if (sigilClass && !locked) {
         labelSpan.classList.add(sigilClass);
     }
     if (resolveRuneConfiguration(option.value)) {
@@ -11836,12 +12176,13 @@ function initializeSingleSelectControl(selectId) {
         };
 
         button.addEventListener('click', () => {
+            if (select.disabled) return;
             if (option.disabled) {
                 showConditionOverlay();
                 return;
             }
-            const valueChanged = select.value !== option.value;
-            if (valueChanged) {
+            const repeatable = selectId === BIOME_PRIMARY_SELECT_ID && option.value === 'shelter';
+            if (select.value !== option.value || repeatable) {
                 select.value = option.value;
                 select.dispatchEvent(new Event('change', { bubbles: true }));
             }
@@ -11882,6 +12223,8 @@ function initializeSingleSelectControl(selectId) {
     let summaryContentKey = '';
 
     function updateSummary() {
+        if (select.disabled) details.open = false;
+        summary.setAttribute('aria-disabled', String(select.disabled));
         const selectedOption = select.options[select.selectedIndex];
         const label = selectedOption ? selectedOption.textContent.trim() : placeholder;
         const normalizedLabel = label ? label.trim() : '';
@@ -11903,18 +12246,22 @@ function initializeSingleSelectControl(selectId) {
         summary.setAttribute('aria-expanded', details.open ? 'true' : 'false');
 
         optionButtons.forEach(({ button, option }) => {
+            if (option.value === 'shelter' && button.title !== option.textContent) {
+                setElementContent(button, option);
+            }
             const isActive = option.value === select.value;
             button.setAttribute('aria-selected', isActive ? 'true' : 'false');
             const conditionMessage = option.dataset.conditionMessage
                 || (isBiomeSelect && option.disabled ? EVENT_BIOME_CONDITION_MESSAGES[option.value] : '');
-            const hasConditionHelp = !!conditionMessage;
+            const hasConditionHelp = !select.disabled && Boolean(conditionMessage);
+            const unavailable = select.disabled || option.disabled;
 
             button.classList.toggle('interface-select__option-button--active', isActive);
-            button.classList.toggle('interface-select__option-button--disabled', option.disabled);
+            button.classList.toggle('interface-select__option-button--disabled', unavailable);
             button.classList.toggle('interface-select__option-button--condition', hasConditionHelp);
-            button.disabled = !!option.disabled && !hasConditionHelp;
+            button.disabled = unavailable && !hasConditionHelp;
 
-            if (option.disabled) {
+            if (unavailable) {
                 button.setAttribute('aria-disabled', 'true');
             } else {
                 button.removeAttribute('aria-disabled');
@@ -11922,6 +12269,9 @@ function initializeSingleSelectControl(selectId) {
         });
     }
 
+    summary.addEventListener('click', event => {
+        if (select.disabled) event.preventDefault();
+    });
     select.addEventListener('change', updateSummary);
     initializeInterfaceSelectMotion(details);
     details.addEventListener('toggle', () => {
@@ -11967,7 +12317,8 @@ function collectBiomeSelectionState() {
     const otherSelect = document.getElementById(BIOME_OTHER_SELECT_ID);
     const timeSelect = document.getElementById(BIOME_TIME_SELECT_ID);
 
-    const primaryBiome = primarySelect ? (primarySelect.value || 'normal') : 'normal';
+    const locked = primarySelect?.value === 'shelter' && !shelterUnlocked;
+    const primaryBiome = primarySelect?.disabled || locked ? 'normal' : primarySelect?.value || 'normal';
     const runeValue = otherSelect ? (otherSelect.value || 'none') : 'none';
     const timeBiome = primaryBiome === 'radiantForest' ? 'night' : timeSelect ? (timeSelect.value || 'none') : 'none';
 
@@ -12123,7 +12474,7 @@ function updateBiomeControlConstraints({ source = null, triggerSync = true } = {
     biomeMenu.inert = adoEnabled;
     if (adoEnabled) biomeMenu.open = false;
     document.getElementById('dev-biomes-toggle').disabled = adoEnabled;
-    document.querySelectorAll('#environment-shortcuts > button').forEach(button => {
+    document.querySelectorAll('#environment-shortcuts button').forEach(button => {
         button.disabled = adoEnabled;
     });
 
@@ -12225,7 +12576,7 @@ function updateBiomeControlConstraints({ source = null, triggerSync = true } = {
         }
     });
 
-    if (primarySelect.options[primarySelect.selectedIndex]?.disabled) {
+    if (!adoEnabled && primarySelect.options[primarySelect.selectedIndex]?.disabled) {
         const fallback = findFirstEnabledOption(primarySelect, option => !option.disabled);
         if (fallback) {
             primarySelect.value = fallback.value;
@@ -12239,6 +12590,11 @@ function updateBiomeControlConstraints({ source = null, triggerSync = true } = {
     }
 
     const limboSelected = primarySelect.value === 'limbo';
+    const shelterSelected = primarySelect.value === 'shelter';
+    if (shelterSelected && timeSelect.value !== 'day') {
+        timeSelect.value = 'day';
+        timeChanged = true;
+    }
     if (limboSelected) {
         if (timeSelect.value !== 'day') {
             timeSelect.value = 'day';
@@ -12282,9 +12638,9 @@ function updateBiomeControlConstraints({ source = null, triggerSync = true } = {
             title = 'Unavailable while Tutorial Potion is active.';
             option.dataset.conditionMessage = title;
             option.dataset.conditionLabel = option.textContent?.trim() || 'Rune';
-        } else if (limboSelected && runeOption) {
+        } else if ((limboSelected || shelterSelected) && runeOption) {
             disabled = true;
-            title = 'Unavailable while Limbo is selected.';
+            title = shelterSelected ? "Runes are inactive in Unnamed's Shelter." : 'Unavailable while Limbo is selected.';
             option.dataset.conditionMessage = title;
             option.dataset.conditionLabel = option.textContent?.trim() || 'Rune';
         } else {
@@ -12312,9 +12668,9 @@ function updateBiomeControlConstraints({ source = null, triggerSync = true } = {
             title = 'The Radiant Forest forces Night.';
             option.dataset.conditionMessage = title;
             option.dataset.conditionLabel = option.textContent?.trim() || 'Time';
-        } else if (limboSelected) {
+        } else if (limboSelected || shelterSelected) {
             disabled = true;
-            title = 'Time is locked to Day while Limbo is selected.';
+            title = shelterSelected ? "Time is locked to Day in Unnamed's Shelter." : 'Time is locked to Day while Limbo is selected.';
             option.dataset.conditionMessage = title;
             option.dataset.conditionLabel = option.textContent?.trim() || 'Time';
         } else if (option.value === 'day' && DAY_RESTRICTED_BIOMES.has(primarySelect.value)) {
@@ -12339,7 +12695,7 @@ function updateBiomeControlConstraints({ source = null, triggerSync = true } = {
         }
     });
 
-    if (!limboSelected && timeSelect.options[timeSelect.selectedIndex]?.disabled) {
+    if (!limboSelected && !shelterSelected && timeSelect.options[timeSelect.selectedIndex]?.disabled) {
         const fallback = findFirstEnabledOption(timeSelect, option => !option.disabled && option.value !== 'none');
         if (fallback) {
             timeSelect.value = fallback.value;
@@ -12396,8 +12752,9 @@ function setupBiomeControlDependencies() {
 }
 
 function setPrimaryBiomeSelection(value) {
+    if (value === 'shelter' && !shelterUnlocked) value = 'normal';
     const select = document.getElementById(BIOME_PRIMARY_SELECT_ID);
-    if (!select) {
+    if (!select || select.disabled) {
         return;
     }
     if (!Array.from(select.options).some(option => option.value === value)) {
@@ -12435,6 +12792,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initializeSingleSelectControl('vip-dropdown');
     initializeSingleSelectControl('dave-luck-dropdown');
     initializeSingleSelectControl('cor-lunae-blessing-dropdown');
+    initializeSingleSelectControl(ADO_TICKET_SELECT_ID);
     initializeSingleSelectControl(BIOME_PRIMARY_SELECT_ID);
     initializeSingleSelectControl(BIOME_OTHER_SELECT_ID);
     initializeSingleSelectControl(BIOME_TIME_SELECT_ID);
@@ -12696,21 +13054,15 @@ const XP_RARITY_ROWS = Object.freeze([
     ['tier-99k', 99999, 999998, 2500, '1 in 99,999 – 999,998'],
     ['tier-999k', 999999, 9999998, 5000, '1 in 999,999 – 9,999,998'],
     ['tier-9m', 9999999, 99999998, 7500, '1 in 9,999,999 – 99,999,998'],
-    ['tier-99m', 99999999, 999999998, 15000, '1 in 99,999,999 – 999,999,998'],
-    ['tier-999m', 999999999, Number.POSITIVE_INFINITY, 30000, '1 in 999,999,999+']
+    ['tier-99m', 99999999, 999999999, 15000, '1 in 99,999,999 – 999,999,999'],
+    ['tier-1b', 1000000000, Number.POSITIVE_INFINITY, 30000, '1 in 1,000,000,000+']
 ]);
 
 const XP_RARITY_TABLE = Object.freeze(XP_RARITY_ROWS.map(([key, min, max, xp, label]) => Object.freeze({ key, min, max, xp, label })));
 
 function resolveXpTierForChance(chance) {
     if (!Number.isFinite(chance)) return null;
-    if (chance >= 999999999) return XP_RARITY_TABLE[5];
-    if (chance >= 99999999) return XP_RARITY_TABLE[4];
-    if (chance >= 9999999) return XP_RARITY_TABLE[3];
-    if (chance >= 999999) return XP_RARITY_TABLE[2];
-    if (chance >= 99999) return XP_RARITY_TABLE[1];
-    if (chance >= 9999) return XP_RARITY_TABLE[0];
-    return null;
+    return XP_RARITY_TABLE.find(tier => chance >= tier.min && chance <= tier.max) || null;
 }
 
 const auraXpTierKeysByIndex = new Array(AURA_REGISTRY.length);
@@ -12886,7 +13238,7 @@ function isCyberspaceExclusiveLucklessAura(aura) {
 }
 
 function isFixedLuckResultAura(aura) {
-    return Boolean(aura?.concertSong) || isCyberspaceExclusiveLucklessAura(aura)
+    return aura === EDEN_AURA || Boolean(aura?.concertSong) || isCyberspaceExclusiveLucklessAura(aura)
         || aura?.name?.trim().split(' - ')[0] === 'Cryogenic';
 }
 
@@ -13024,6 +13376,13 @@ function isVampireHunterAura(aura, context) {
 }
 
 function determineAuraEffectiveChance(aura, context) {
+    if (aura === EDEN_AURA) return Infinity;
+    const shelterAura = isAuraNativeTo(aura, 'shelter');
+    if (context.biome === 'shelter') {
+        const sharedAura = aura.name === 'Nothing - 1' || aura.name === 'Undefined : Defined - 2,222,000';
+        return shelterUnlocked && (shelterAura || sharedAura) ? aura.chance : Infinity;
+    }
+    if (shelterAura) return Infinity;
     if (aura.concertSong) {
         return aura.concertSong === context.adoSongId && context.eventChecker(aura)
             ? aura.chance / context.adoAuraMultiplier : Infinity;
@@ -13145,6 +13504,10 @@ function buildComputedAuraEntries(registry, context, luckValue, breakthroughStat
         evaluated.push({ aura, successRatio, breakthroughStats, effectiveChance });
     }
 
+    if (context.biome === 'shelter') {
+        const fallbacks = evaluated.filter(entry => entry.effectiveChance === 1 && entry.successRatio === 1);
+        fallbacks.forEach((entry, index) => { entry.successRatio = 1 / (fallbacks.length - index); });
+    }
     evaluated.sort((a, b) => b.effectiveChance - a.effectiveChance);
     return evaluated;
 }
@@ -13179,6 +13542,7 @@ function formatRealChanceValue(chanceValue, luckValue) {
 }
 
 const TRUE_CHANCE_HIDDEN_AURA_PREFIXES = Object.freeze([
+    'Eden',
     'Oblivion',
     'Memory',
     'Neferkhaf',
@@ -13207,9 +13571,51 @@ let rollFeedVisibilityObserver = null;
 let observedRollFeedEntries = new WeakSet();
 let liveRollFeed = null;
 const LIVE_ROLL_FEED_PAGE_SIZE = 100;
+const ADO_TAKEOVER_AURA_NAMES = new Set(EventData.ado26.auras.map(aura => aura.name));
 
-function createLiveRollFeed(onNavigate) {
+function prioritizeAdoRollFeedEntries(entries, getName = entry => entry.auraName) {
+    const adoEntries = entries.filter(entry => ADO_TAKEOVER_AURA_NAMES.has(getName(entry)));
+    if (!adoEntries.length) return entries;
+    return [...adoEntries, ...entries.filter(entry => !ADO_TAKEOVER_AURA_NAMES.has(getName(entry)))];
+}
+
+function renderAdoRollFeedHighlights(root, counts, biome) {
+    const existing = root.querySelector(':scope > .live-roll-feed__ado');
+    const entries = [];
+    for (const name of ADO_TAKEOVER_AURA_NAMES) {
+        const count = counts.get(name);
+        const aura = AURA_BY_NAME.get(name);
+        if (!count || !aura || shouldHideAuraFromRollFeed(aura, biome)) continue;
+        const entry = document.createElement('span');
+        entry.className = 'roll-feed__result-entry';
+        entry.dataset.rollFeedEntry = '';
+        entry.dataset.auraTier = resolveAuraDisplayTierKey(aura, biome);
+        entry.dataset.auraName = encodeURIComponent(name);
+        entry.innerHTML = formatRollFeedAuraNameMarkup(aura, undefined, biome)
+            + `<span class="aura-count sigil-outline-ado"> | Times Rolled: ${formatWithCommas(count)}</span>`;
+        entries.push(entry);
+    }
+    existing?.querySelectorAll('[data-roll-feed-entry]').forEach(entry => rollFeedVisibilityObserver?.unobserve(entry));
+    if (!entries.length) {
+        existing?.remove();
+        return;
+    }
+
+    const highlights = existing || document.createElement('div');
+    highlights.className = 'live-roll-feed__ado';
+    highlights.setAttribute('aria-live', 'off');
+    const heading = document.createElement('h3');
+    heading.className = 'ado-event-title';
+    heading.textContent = `${EventData.ado26.label} rolls`;
+    highlights.replaceChildren(heading, ...entries);
+    if (!existing) root.prepend(highlights);
+    applyRollFeedSearchFilter(highlights);
+    observeRollFeedEntries(highlights);
+}
+
+function createLiveRollFeed(onNavigate, biome) {
     const records = [];
+    const adoCounts = new Map();
     let ordered = records;
     let matches = records;
     let query = getRollFeedSearchQuery();
@@ -13371,10 +13777,17 @@ function createLiveRollFeed(onNavigate) {
         followLatest,
         append(entries) {
             const previousLength = matches.length;
+            let adoRollAdded = false;
             for (const record of entries) {
                 records.push(record);
                 if (query && record.presentation.searchText.includes(query)) matches.push(record);
+                const { auraName } = record.presentation;
+                if (ADO_TAKEOVER_AURA_NAMES.has(auraName)) {
+                    adoCounts.set(auraName, (adoCounts.get(auraName) || 0) + 1);
+                    adoRollAdded = true;
+                }
             }
+            if (adoRollAdded) renderAdoRollFeedHighlights(feedContainer, adoCounts, biome);
             if (matches.length !== previousLength && (following || previousLength < start + LIVE_ROLL_FEED_PAGE_SIZE)) {
                 render();
                 scheduleFollowScroll();
@@ -13387,6 +13800,7 @@ function createLiveRollFeed(onNavigate) {
             if (nextQuery === query) return;
             query = nextQuery;
             matches = query ? ordered.filter(record => record.presentation.searchText.includes(query)) : ordered;
+            applyRollFeedSearchFilter(feedContainer.querySelector(':scope > .live-roll-feed__ado'));
             start = 0;
             render();
             feedContainer.scrollTop = following ? feedContainer.scrollHeight : 0;
@@ -13396,7 +13810,7 @@ function createLiveRollFeed(onNavigate) {
             sortMode = mode;
             latest.textContent = mode === ROLL_FEED_SORT_MODE.RECENT ? 'Latest' : 'Last';
             const sortable = records.map(record => ({ ...record.presentation, originalOrder: record.originalOrder, record }));
-            ordered = sortRollFeedEntries(sortable, mode).map(item => item.record);
+            ordered = sortRollFeedEntries(sortable, mode, { prioritizeAdo: false }).map(item => item.record);
             matches = query ? ordered.filter(record => record.presentation.searchText.includes(query)) : ordered;
             following = false;
             start = 0;
@@ -13425,6 +13839,7 @@ function createLiveRollFeed(onNavigate) {
             mounted.clear();
             records.length = 0;
             ordered = matches = records;
+            feedContainer.querySelector(':scope > .live-roll-feed__ado')?.remove();
             list.remove();
         }
     };
@@ -13516,6 +13931,10 @@ function applyRollFeedSearchFilter(root = feedContainer) {
         }
         entry.hidden = !searchableText.includes(query);
     });
+    const highlights = root.matches?.('.live-roll-feed__ado')
+        ? root
+        : root.querySelector('.live-roll-feed__ado');
+    if (highlights) highlights.hidden = !highlights.querySelector('[data-roll-feed-entry]:not([hidden])');
     const resultsList = root.querySelector('.roll-feed__results-list');
     syncAuraTierSeparators(resultsList, '[data-roll-feed-entry]', isRarityFeedSort(rollFeedSortMode));
 }
@@ -13660,19 +14079,24 @@ function isRarityFeedSort(mode) {
     return mode === ROLL_FEED_SORT_MODE.RARITY || mode === ROLL_FEED_SORT_MODE.RARITY_ASCENDING;
 }
 
-function sortRollFeedEntries(records, mode) {
+function sortRollFeedEntries(records, mode, { prioritizeAdo = true } = {}) {
     const tomorrow = records.filter(record => record.auraName === RADIANT_REWARD_AURA_NAME);
-    if (tomorrow.length) return [...tomorrow, ...sortRollFeedEntries(records.filter(record => record.auraName !== RADIANT_REWARD_AURA_NAME), mode)];
+    if (tomorrow.length) {
+        const remaining = records.filter(record => record.auraName !== RADIANT_REWARD_AURA_NAME);
+        return [...tomorrow, ...sortRollFeedEntries(remaining, mode, { prioritizeAdo })];
+    }
+    let ordered;
     if (isRarityFeedSort(mode)) {
-        const ordered = sortEntriesInUnnamedResultOrder(records);
-        return mode === ROLL_FEED_SORT_MODE.RARITY_ASCENDING ? ordered.reverse() : ordered;
-    }
-    if (mode === ROLL_FEED_SORT_MODE.ALPHABETICAL || mode === ROLL_FEED_SORT_MODE.ALPHABETICAL_DESCENDING) {
+        ordered = sortEntriesInUnnamedResultOrder(records);
+        if (mode === ROLL_FEED_SORT_MODE.RARITY_ASCENDING) ordered.reverse();
+    } else if (mode === ROLL_FEED_SORT_MODE.ALPHABETICAL || mode === ROLL_FEED_SORT_MODE.ALPHABETICAL_DESCENDING) {
         const direction = mode === ROLL_FEED_SORT_MODE.ALPHABETICAL_DESCENDING ? -1 : 1;
-        return [...records].sort((a, b) => direction * rollFeedAlphabeticalCollator.compare(a.alphabeticalName, b.alphabeticalName)
+        ordered = [...records].sort((a, b) => direction * rollFeedAlphabeticalCollator.compare(a.alphabeticalName, b.alphabeticalName)
             || a.originalOrder - b.originalOrder);
+    } else {
+        ordered = [...records].sort((a, b) => a.originalOrder - b.originalOrder);
     }
-    return [...records].sort((a, b) => a.originalOrder - b.originalOrder);
+    return prioritizeAdo ? prioritizeAdoRollFeedEntries(ordered) : ordered;
 }
 
 function syncRollFeedSortControl() {
@@ -13741,7 +14165,7 @@ function applyRollFeedSort(mode = rollFeedSortMode) {
         };
     });
 
-    const orderedRecords = sortRollFeedEntries(entryRecords, normalizedMode);
+    const orderedRecords = sortRollFeedEntries(entryRecords, normalizedMode, { prioritizeAdo: !liveEntries.length });
 
     const fragment = document.createDocumentFragment();
     orderedRecords.forEach(record => fragment.appendChild(record.element));
@@ -13826,6 +14250,7 @@ function buildResultEntries(
         }
         const isBreakthroughAura = aura.name.startsWith('Breakthrough');
 
+        const countLabel = aura === EDEN_AURA ? 'Times Obtained' : 'Times Rolled';
         const createShareVisualRecord = (baseName, countValue, options = {}) => ({
             aura,
             biome,
@@ -13837,7 +14262,7 @@ function buildResultEntries(
             prefix: typeof options.prefix === 'string' && options.prefix.length > 0 ? options.prefix : null,
             variant: options.variant || 'standard',
             count: countValue,
-            countLabel: isBreakthroughAura ? null : `Times Rolled: ${formatWithCommas(countValue)}`,
+            countLabel: isBreakthroughAura ? null : `${countLabel}: ${formatWithCommas(countValue)}`,
             classes: {
                 rarity: rarityClass || null,
                 special: shareSpecialTokens,
@@ -13908,8 +14333,8 @@ function buildResultEntries(
             pushVisualEntry(
                 isBreakthrough
                     ? `<span class="${classAttr}">${breakthroughLabel}</span>`
-                    : `<span class="${classAttr}">${formattedName}<span class="aura-count ${countClass}"> | Times Rolled: ${formatWithCommas(winCount)}</span></span>`,
-                `${formattedTextName} | Times Rolled: ${formatWithCommas(winCount)}`,
+                    : `<span class="${classAttr}">${formattedName}<span class="aura-count ${countClass}"> | ${countLabel}: ${formatWithCommas(winCount)}</span></span>`,
+                `${formattedTextName} | ${countLabel}: ${formatWithCommas(winCount)}`,
                 determineResultPriority(aura, aura.chance),
                 createShareVisualRecord(aura.name, winCount, { variant: 'standard' }),
                 aura.name,
@@ -14006,7 +14431,9 @@ function buildLiveRollMarkup(
         && !shouldHideSelectiveTrueChanceForAura(aura.name)
         ? formatRealChanceValue(nativeChance, luckValue)
         : null;
-    const resultDetailsMarkup = formatRollResultSuffix(trueChanceValue, potionBatch || { luckValue }, '', aura);
+    const resultDetailsMarkup = aura === EDEN_AURA
+        ? ' <span class="tinyClass">· Obtained</span>'
+        : formatRollResultSuffix(trueChanceValue, potionBatch || { luckValue }, '', aura);
 
     const tierKey = resolveAuraDisplayTierKey(aura, biome);
     const alphabeticalName = getAuraAlphabeticalSortName(aura.name);
@@ -14194,9 +14621,8 @@ function queueSimulationWork(callback) {
     setTimeout(callback, 16);
 }
 
-const SIMULATION_WORKER_PATH = typeof window.getVersionedAppAssetUrl === 'function'
-    ? window.getVersionedAppAssetUrl('scripts/simulator/simulation-worker.js')
-    : 'scripts/simulator/simulation-worker.js';
+const SIMULATION_WORKER_PATH = document.getElementById('simulationCoreScript').src
+    .replace('simulation-core.js', 'simulation-worker.js');
 const WORKER_PROGRESS_UPDATE_INTERVAL_MS = 100;
 const WORKER_RESPONSE_TIMEOUT_MS = 10000;
 
@@ -14368,14 +14794,15 @@ function prepareSimulationBatch(batch, selectionState, eventContext) {
         }
     }
 
-    const activeDuneAura = batch.dune ? duneAuraData : null;
-    const activeBloodPresets = (Array.isArray(batch.bloodPresets) && batch.bloodPresets.length > 0
+    const shelter = evaluationContext.biome === 'shelter';
+    const activeDuneAura = !shelter && batch.dune ? duneAuraData : null;
+    const activeBloodPresets = shelter ? [] : (Array.isArray(batch.bloodPresets) && batch.bloodPresets.length > 0
         ? batch.bloodPresets
         : [batch.bloodPreset])
         .map(identifier => getBloodPresetConfig(identifier))
         .filter(Boolean);
-    const activeOblivionAura = batch.oblivion ? oblivionAuraData : null;
-    const activeMemoryAura = batch.oblivion ? memoryAuraData : null;
+    const activeOblivionAura = !shelter && batch.oblivion ? oblivionAuraData : null;
+    const activeMemoryAura = !shelter && batch.oblivion ? memoryAuraData : null;
     const lucklessCandidateConfig = createSimulationCandidateConfig(lucklessAuras);
     const luckAffectedCandidateConfig = createSimulationCandidateConfig(luckAffectedAuras);
     const prerollAuraIndices = [];
@@ -14554,6 +14981,7 @@ async function runRollSimulation(options = {}) {
         if (activeSimulationFailureHandler) activeSimulationFailureHandler(error);
         else {
             console.warn('Unable to start rolling.', error);
+            window.SimulatorTabs?.showFor(feedContainer);
             renderSimulationFailure(error);
         }
     }
@@ -14563,7 +14991,10 @@ function startRollSimulation(options = {}) {
     if (simulationActive || rememberClaimInProgress || isAuraCutscenePlaybackActive()) return;
     if (isRememberRoll()) {
         syncRadiantRollLabel();
-        if (Date.now() >= radiantRememberReadyAt) void claimTomorrowReward();
+        if (Date.now() >= radiantRememberReadyAt) {
+            window.SimulatorTabs?.showFor(feedContainer);
+            void claimTomorrowReward();
+        }
         return;
     }
 
@@ -14620,6 +15051,7 @@ function startRollSimulation(options = {}) {
         .map(element => ({ id: element.dataset.biomeBuff, label: element.getAttribute('aria-label'), icon: element.querySelector('img')?.getAttribute('src') || '' }));
     const selectedBonusDescription = GearLuck.describe(equippedGear.left);
     if (isMultiplePotionRun && selectedPotionBatches.length === 0) {
+        window.SimulatorTabs?.showFor(feedContainer);
         resetLiveRollFeed();
         resetRollFeedVisibilityObserver();
         feedContainer.textContent = 'Add at least one potion quantity before starting a multiple potion simulation.';
@@ -14655,6 +15087,7 @@ function startRollSimulation(options = {}) {
     }
 
     const shouldFormatRolls = document.activeElement !== rollCountInput;
+    window.SimulatorTabs?.showFor(feedContainer);
     setNumericInputValue(rollCountInput, total, {
         format: shouldFormatRolls,
         min: isMultiplePotionRun ? 0 : 1,
@@ -14880,9 +15313,8 @@ function startRollSimulation(options = {}) {
         if (!cancelled && cutscenesEnabled && !solsLikeRun && !resultCutscenesStarted) {
             resultCutscenesStarted = true;
             const cutsceneQueue = CUTSCENE_PRIORITY_SEQUENCE.filter(videoId => {
-                const aura = CUTSCENE_AURA_LOOKUP.get(videoId);
-                return aura && !aura.requiresRadiantMoons && readAuraWinCount(aura) > 0
-                    && !shouldSkipAuraCutscene(aura, biome);
+                return CUTSCENE_AURA_LOOKUP.get(videoId)?.some(aura =>
+                    !aura.requiresRadiantMoons && readAuraWinCount(aura) > 0 && !shouldSkipAuraCutscene(aura, biome));
             });
             if (cutsceneQueue.length > 0) {
                 runStage = 'playing cutscenes';
@@ -14999,7 +15431,7 @@ function startRollSimulation(options = {}) {
         const shareRecords = resultCollections.flatMap(collection => collection.shareRecords);
         const shareVisualRecords = resultCollections.flatMap(collection => collection.shareVisualRecords);
         if (!solsLikeRun) {
-            const unnamedResultEntries = feedRecords.map((record, index) => {
+            const unnamedResultEntries = prioritizeAdoRollFeedEntries(feedRecords).map((record, index) => {
                 const encodedAuraName = encodeURIComponent(record.auraName);
                 const encodedAlphabeticalName = encodeURIComponent(record.alphabeticalName);
                 return `<span class="roll-feed__result-entry" data-roll-feed-entry data-aura-tier="${record.tierKey}" data-result-order="${index}" data-aura-name="${encodedAuraName}" data-aura-sort-name="${encodedAlphabeticalName}" data-aura-priority="${record.priority}">${record.markup}</span>`;
@@ -15131,11 +15563,8 @@ function startRollSimulation(options = {}) {
     };
 
     const startSolsLikeMainThreadSimulation = () => {
-        const getCurrentRollIntervalMs = () => (
-            1000 / normalizeSolsLikeRollsPerSecond(
-                rollingSettingsPreference.solsLikeRollsPerSecond
-            )
-        );
+        const edenEnabled = biome === 'limbo' && document.getElementById('eden-roll-toggle')?.checked;
+        const getRollSpeed = () => normalizeSolsLikeRollsPerSecond(rollingSettingsPreference.solsLikeRollsPerSecond);
         const maxFrameDuration = shouldScheduleBackgroundWork() ? 20 : 12;
         const liveCursor = SimulationCore.createRollCursor(simulationBatches, sequencePlan);
         const radiantSelect = radiantRun ? SimulationCore.createRadiantSelector(radiantRun.config, radiantRun.state, sampleEntropy, radiantRun) : null;
@@ -15158,7 +15587,7 @@ function startRollSimulation(options = {}) {
             followRollFeedButton.hidden = !simulationActive || liveRunStopped || liveRollFeed.following;
         };
 
-        liveRollFeed = createLiveRollFeed(syncLiveFeedFollowControl);
+        liveRollFeed = createLiveRollFeed(syncLiveFeedFollowControl, biome);
         cleanupLiveFeedFollowControl = () => {
             if (followRollFeedButton) {
                 followRollFeedButton.hidden = true;
@@ -15198,7 +15627,7 @@ function startRollSimulation(options = {}) {
             syncRollingSettingsControls();
         };
 
-        const performSingleLiveRoll = () => {
+        const performSingleLiveRoll = edenProbability => {
             currentBatchIndex = liveCursor.next(sampleEntropy);
             if (radiantRun && !radiantRun.deferReward && radiantRun.state.moons === 127 && !radiantRun.state.rewardClaimed) {
                 currentBatchIndex = radiantRun.rewardBatchIndex;
@@ -15208,18 +15637,20 @@ function startRollSimulation(options = {}) {
                 return null;
             }
 
+            const specialResult = edenProbability > 0 && sampleEntropy() < edenProbability
+                ? { auraIndex: EDEN_AURA.index, breakthroughIndex: -1 }
+                : radiantSelect?.(activeBatch);
             const songId = activeBatch.getSelectionForSong && globalThis.AdoConcertMusic?.playingSong?.id;
             const combinedSelectionConfig = songId ? activeBatch.getSelectionForSong(songId) : activeBatch.combinedSelection;
-            const radiantResult = radiantSelect ? radiantSelect(activeBatch) : null;
-            const selectedIndex = radiantSelect ? -1 : selectWeightedIndex(combinedSelectionConfig.selection, sampleEntropy());
-            const auraIndex = radiantResult ? radiantResult.auraIndex : selectedIndex < 0 ? -1 : combinedSelectionConfig.auraIndices[selectedIndex];
+            const selectedIndex = specialResult ? -1 : selectWeightedIndex(combinedSelectionConfig.selection, sampleEntropy());
+            const auraIndex = specialResult?.auraIndex ?? combinedSelectionConfig.auraIndices[selectedIndex];
             if (!(Number.isInteger(auraIndex) && auraIndex >= 0 && auraIndex < AURA_REGISTRY.length)) {
                 return null;
             }
 
             auraWinCounts[auraIndex] += 1;
             activeBatch.winCounts[auraIndex] += 1;
-            const breakthroughIndex = radiantResult ? radiantResult.breakthroughIndex : combinedSelectionConfig.breakthroughIndices[selectedIndex];
+            const breakthroughIndex = specialResult?.breakthroughIndex ?? combinedSelectionConfig.breakthroughIndices[selectedIndex];
             const isNativeRoll = Number.isInteger(breakthroughIndex)
                 && breakthroughIndex >= 0
                 && breakthroughIndex < activeBatch.breakthroughCounts.length;
@@ -15291,7 +15722,9 @@ function startRollSimulation(options = {}) {
 
             processing = true;
             const frameDeadline = frameStartTime + maxFrameDuration;
-            const rollIntervalMs = getCurrentRollIntervalMs();
+            const rollSpeed = getRollSpeed();
+            const rollIntervalMs = 1000 / rollSpeed;
+            const edenProbability = edenEnabled ? 1 / (EDEN_ODDS_PER_SECOND * rollSpeed) : 0;
             const rollsDue = Math.min(
                 1000,
                 Math.max(1, Math.floor((frameStartTime - nextRollDueAt) / rollIntervalMs) + 1)
@@ -15303,7 +15736,7 @@ function startRollSimulation(options = {}) {
             let pendingCutsceneEntry = null;
 
             while (currentRoll < total && processedThisFrame < rollsDue) {
-                const rollResult = performSingleLiveRoll();
+                const rollResult = performSingleLiveRoll(edenProbability);
                 currentRoll += 1;
                 processedThisFrame += 1;
 
@@ -15387,7 +15820,7 @@ function startRollSimulation(options = {}) {
                 if (runFinished) return;
                 if (pendingCutsceneEntry) appendLiveMarkup([pendingCutsceneEntry]);
                 cutsceneActive = false;
-                nextRollDueAt = performance.now() + getCurrentRollIntervalMs();
+                nextRollDueAt = performance.now() + 1000 / getRollSpeed();
                 if (
                     isAuraCutscenePauseEnabled(pendingCutsceneAura)
                     && !cancelRollRequested

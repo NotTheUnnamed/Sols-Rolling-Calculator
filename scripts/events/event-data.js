@@ -1334,6 +1334,17 @@ globalThis.EventData = Object.freeze({
         "ignoreLuck": true
       }
     ]
+  },
+  "winter27": {
+    "id": "winter27",
+    "label": "Winter Event 2027",
+    "order": 16,
+    "theme": "winter",
+    "sigilClass": "sigil-outline-winter",
+    "status": "upcoming",
+    "upcomingLabel": "Delayed until December 26, 2026",
+    "defaultEnabled": false,
+    "auras": []
   }
 });
 globalThis.EventAuras = Object.freeze([...new Map(Object.values(EventData).flatMap(event => event.auras).map(aura => [aura.name, aura])).values()]);

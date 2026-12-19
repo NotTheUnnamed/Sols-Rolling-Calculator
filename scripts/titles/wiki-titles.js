@@ -23,8 +23,8 @@
         for (const title of titles) {
             const art = title.querySelector(':scope > .wiki-title__art');
             const fallback = title.querySelector(':scope > .wiki-title__plain');
-            if (art) art.hidden = plain;
-            if (fallback) fallback.hidden = !plain;
+            if (art && art.hidden !== plain) art.hidden = plain;
+            if (fallback && fallback.hidden === plain) fallback.hidden = !plain;
         }
     }
     const itemAliases = {
@@ -128,6 +128,14 @@
     function resumeEffects() { if (timer === null && visibleLetters.size) tick(); }
     document.addEventListener('visibilitychange', resumeEffects);
     matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', resumeEffects);
-    new MutationObserver(() => { syncVisibility(); resumeEffects(); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    let simpleAuras = document.body.classList.contains('quality-simple-auras');
+    new MutationObserver(() => {
+        const simple = document.body.classList.contains('quality-simple-auras');
+        if (simple !== simpleAuras) {
+            simpleAuras = simple;
+            syncVisibility();
+        }
+        resumeEffects();
+    }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
     globalThis.WikiTitles = Object.freeze({ aura, item, resolveAuraName, initializeItems, initializeEffects, syncVisibility });
 })();

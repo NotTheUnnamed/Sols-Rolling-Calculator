@@ -34,6 +34,11 @@
     const shellOwner=!parentPlayer;
     let floating=null,frame=null,frameTarget=null,pendingReturn=null,navigationSeeded=false;
     let preferredVolume=.5,lastVolume=.5;
+    window.addEventListener('storage', event => {
+        if (event.key !== 'solsRollingCalculator:auraVideoVolume' || event.newValue !== null) return;
+        preferredVolume = lastVolume = .5;
+        players.forEach(player => player.resetVolume());
+    });
     try {const stored=localStorage.getItem('solsRollingCalculator:auraVideoVolume'),saved=Number(stored);if(stored!==null&&saved>=0&&saved<=1){preferredVolume=saved;if(saved>0)lastVolume=saved;}}catch{}
     function event(target,name,detail) {target.dispatchEvent(new target.defaultView.CustomEvent(name,{detail}));}
     function localPlayback() {
@@ -148,6 +153,12 @@
         player.returnInline=()=>{pip.setAttribute('aria-label','Open picture-in-picture');root.classList.remove('is-floating');};
         player.float=()=>{pip.setAttribute('aria-label','Return to aura');root.classList.add('is-floating');};
         player.load=load;
+        player.resetVolume=()=>{
+            if (managedPlayback) return;
+            volumeLevel = preferredVolume;
+            userMuted = false;
+            player.applyMute();
+        };
         player.applyMute=()=>{
             if(managedPlayback)managedPlayback.setGain(userMuted?0:volumeLevel);
             else {video.volume=volumeLevel*(globalThis.AuraAudio?.getVolume(volumeChannel)??1);video.muted=userMuted||Boolean(globalThis.AuraAudio?.getMasterMuted());}

@@ -5,7 +5,6 @@
     background-position: 10% 47%;
 }
 
-/* Title art from the wiki's UsseewaTitle.png, ShowTitle.png, and MonstruoTitle.png. */
 .wiki-title :is(.wiki-ref-Usseewa-Title, .wiki-ref-Show-Title, .wiki-ref-Monstruo-Title) {
     display: inline-block;
     padding-block: .25em;
@@ -32,7 +31,6 @@
 }
 
 .wiki-title .wiki-ref-Vivarium-Title {
-    /* Keep the wiki's blue lettering visible against the simulator's dark surfaces. */
     -webkit-text-stroke: .05em #b3c0ff;
     paint-order: stroke fill;
 }

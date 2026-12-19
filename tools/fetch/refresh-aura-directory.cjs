@@ -3,7 +3,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const { templates, plainText, extract } = require('./fetch-aura-wiki.cjs');
 const { article, fileKey } = require('../lib/aura-history-parser.cjs');
-const { currentMusic, soundtracks } = require('../lib/aura-soundtracks.cjs');
+const { currentMusic, soundtracks, isAudioUpload } = require('../lib/aura-soundtracks.cjs');
 const { candidates, showcases } = require('../lib/aura-showcases.cjs');
 const root = path.resolve(__dirname, '../..');
 const cache = path.join(root, '.cache/aura-refresh');
@@ -78,7 +78,7 @@ function canonical(title, aliases) {
 }
 
 function facts(a) {
-    const purchase = /^(?:Bought|Purchased)\s+from\b/i.test(a.rarity);
+    const purchase = [a.rarity, a.obtainment].some(value => /^(?:Bought|Purchased)\s+from\b/i.test(value));
     return { rarity: a.rarity, nativeRarity: purchase ? '' : a.nativeRarity, tier: a.tier,
         required: purchase ? '' : a.required, obtainment: a.obtainment,
         music: plainText(currentMusic(a.infobox.music_name || a.infobox.music || '')).split(/\s+/).slice(0, 25).join(' '),
@@ -96,7 +96,8 @@ function mediaItem(item, info) {
 
 function updateProfile(a, previous, uploads, audio, videos, override = {}) {
     const groups = a.images.map(group => ({ ...group, media: group.media.map(item => mediaItem(item, uploads[fileKey(item.file)])).filter(Boolean) }));
-    const currentGroup = groups.find(group => group.label === 'Current');
+    const currentGroup = groups.find(group => group.label === 'Current')
+        || groups.find(group => group.label === override.currentGroup);
     const allowed = override.currentFiles;
     const currentCandidates = (currentGroup?.media || []).filter(item => !allowed || allowed.some(file => fileKey(file) === fileKey(item.file)));
     const fresh = currentCandidates.filter(item => !/(?:\bTBU\b|to be updated|outdated|needs? update)/i.test(item.caption));
@@ -114,13 +115,21 @@ function updateProfile(a, previous, uploads, audio, videos, override = {}) {
     }
     for (const group of groups.filter(group => group !== currentGroup && group.media.length)) {
         const recorded = new Set(archived.flatMap(version => (version.media || []).map(item => fileKey(item.file))));
-        if (group.media.every(item => recorded.has(fileKey(item.file)))) continue; // Keep archived URLs and descriptions intact.
+        if (group.media.every(item => recorded.has(fileKey(item.file)))) continue;
         const description = a.descriptionVersions.find(version => version.label === group.label);
         const label = archived.some(version => version.label === group.label) ? `${group.label} gallery` : group.label;
         archived.push({ label, media: group.media, description: description?.description || '',
             descriptionMarkup: description?.descriptionMarkup || '', descriptionTruncated: false,
             descriptionRecorded: Boolean(description), facts: null, soundtracks: [], showcases: [],
             revisionId: a.revisionId, source: a.source, timestamp: null, sourceKind: 'documented-gallery' });
+    }
+    // Some reworks have an explicitly archived description but no separate gallery.
+    for (const description of a.descriptionVersions) {
+        if (!description.description || description.description === current.description
+            || archived.some(version => version.description === description.description)) continue;
+        archived.push({ ...description, label: `${description.label} description`, descriptionRecorded: true,
+            media: [], facts: null, soundtracks: [], showcases: [], revisionId: a.revisionId, source: a.source,
+            timestamp: null, sourceKind: 'documented-description' });
     }
     for (const music of a.musicVersions) {
         const tracks = soundtracks(music.musicMarkup, audio);
@@ -163,7 +172,7 @@ async function refreshDirectory({ reviewedOn, request = api, fromCache = false }
     if (!fromCache) fs.writeFileSync(uploadsFile, JSON.stringify(uploads, null, 2));
     for (const [name, info] of Object.entries(uploads)) {
         const item = { file: name, url: info.url, source: info.descriptionurl, mime: info.mime, timestamp: info.timestamp };
-        if (/^audio\//.test(info.mime)) audio[name] = item;
+        if (isAudioUpload(info)) audio[name] = item;
         if (/^video\//.test(info.mime)) videos[name] = item;
     }
     const previousPages = new Map(reference.pages.map(page => [canonical(page.title, snapshot.aliases), page]));
@@ -187,7 +196,6 @@ async function refreshDirectory({ reviewedOn, request = api, fromCache = false }
     const report = { reviewedOn, articlesChecked: parsed.length, added, updated: changed,
         preservedArchivedVersions: Object.values(oldHistory.profiles).reduce((sum, profile) => sum + profile.versions.length - 1, 0),
         unresolvedGalleryFiles: [...files.keys()].filter(name => !uploads[name]), missingArticleCandidates: snapshot.missing };
-    // Only commit the refreshed data after every article and media request succeeds.
     write('data/auras/wiki-reference.json', { ...reference, reviewedOn, aliases: snapshot.aliases, pages: [...pages.values()].sort((a, b) => a.title.localeCompare(b.title)) });
     write('data/auras/history.json', { ...oldHistory, reviewedOn, auditedCount: parsed.length, profiles, audit });
     write('data/auras/soundtracks.json', audio);

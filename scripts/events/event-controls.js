@@ -8,6 +8,11 @@
     let scheduleTimer;
     const scheduled = event => Array.isArray(event.defaultEnabledDates);
     const locked = event => !scheduled(event) && event.defaultEnabled && event.status !== 'ended';
+
+    function hasAdoWinterPair(enabled) {
+        return enabled.size === 2 && enabled.has('ado26') && enabled.has('winter27');
+    }
+
     function yearsForEvent(event) {
         const start = event.startsOn?.slice(0, 4) ?? event.label.match(/\d{4}$/)?.[0];
         const end = event.endsOn?.slice(0, 4);
@@ -32,25 +37,30 @@
             const day = dateKey(event);
             if (scheduleDays.get(event.id) === day) continue;
             scheduleDays.set(event.id, day);
-            // Apply each day's default once; manual choices remain usable that day.
             configuration.onChange(event.id, defaultEnabled(event));
         }
         update();
         scheduleTimer = setTimeout(refreshSchedule, 60000 - Date.now() % 60000 + 20);
     }
     function badgeText(event) {
+        if (event.status === 'upcoming') return event.upcomingLabel || 'Upcoming';
         if (scheduled(event)) return `${defaultEnabled(event) ? 'Concert day · on by default (CET)' : 'Optional · concert-day defaults (CET)'}${event.auras.length ? '' : ' · Aura details pending'}`;
-        return event.status === 'upcoming' ? 'Upcoming' : locked(event) ? 'Live · stays enabled until the event ends' : event.status === 'active' ? 'Live' : 'Historical';
+        if (event.status === 'active' && !locked(event) && !event.auras.length) return 'Preview · Aura details pending';
+        return locked(event) ? 'Live · stays enabled until the event ends' : event.status === 'active' ? 'Live' : 'Historical';
     }
     function update() {
         if (!configuration) return;
         const { events, enabled, summary, reset, status } = configuration;
         const selected = events.filter(event => enabled.has(event.id));
         const optional = selected.filter(event => !locked(event));
-        const text = selected.length === 0 ? 'No events enabled' : selected.length === 1 ? selected[0].label : `${selected.length} events enabled`;
+        const singleEvent = selected.length === 1 ? selected[0] : null;
+        const adoWinter = hasAdoWinterPair(enabled);
+        const selectionLabel = selected.length ? `${selected.length} events enabled` : 'No events enabled';
+        const text = adoWinter ? 'Ado × Winter 2027' : singleEvent?.label ?? selectionLabel;
         const summaryLabel = summary.querySelector('[data-event-summary]');
         summaryLabel.textContent = text;
-        summaryLabel.classList.toggle('ado-event-title', selected.length === 1 && selected[0].theme === 'ado');
+        summaryLabel.classList.toggle('ado-event-title', singleEvent?.theme === 'ado');
+        summaryLabel.classList.toggle('sigil-outline-winter', adoWinter || singleEvent?.id === 'winter27');
         summary.classList.toggle('form-field__input--placeholder', !selected.length);
         summary.title = selected.map(event => event.label).join(', ') || text;
         reset.hidden = !optional.length;
@@ -88,6 +98,7 @@
             for (const event of entries) {
                 const row = document.createElement('label');
                 row.className = 'interface-select__option interface-select__option--checkbox event-picker__option';
+                row.tabIndex = -1;
                 const input = document.createElement('input');
                 input.type = 'checkbox';
                 input.dataset.eventId = event.id;
@@ -119,12 +130,13 @@
         const position = () => {
             if (!details.open) return;
             const bounds = summary.getBoundingClientRect();
-            const below = innerHeight - bounds.bottom - 16;
-            const above = bounds.top - 16;
+            const viewport = window.SimulatorTabs?.scrollElement?.getBoundingClientRect();
+            const below = (viewport?.bottom ?? innerHeight) - bounds.bottom - 12;
+            const above = bounds.top - (viewport?.top ?? 0) - 12;
             const upwards = below < 240 && above > below;
             details.dataset.eventPlacement = upwards ? 'above' : 'below';
-            panel.style.maxHeight = `${Math.max(120, Math.min(460, upwards ? above : below))}px`;
-            panel.style.maxWidth = `${Math.max(180, innerWidth - bounds.left - 12)}px`;
+            panel.style.maxHeight = `${Math.max(100, Math.min(460, upwards ? above : below))}px`;
+            panel.style.maxWidth = `${Math.max(0, document.documentElement.clientWidth - bounds.left - 12)}px`;
         };
         const filter = () => {
             const terms = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
@@ -164,5 +176,5 @@
         }
         update();
     }
-    globalThis.EventControls = Object.freeze({ initialize, update, locked, defaultEnabled, dateKey, refreshSchedule });
+    globalThis.EventControls = Object.freeze({ initialize, update, locked, defaultEnabled, dateKey, refreshSchedule, hasAdoWinterPair });
 })();

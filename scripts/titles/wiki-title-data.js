@@ -1662,8 +1662,7 @@ globalThis.WikiTitleData = {
     },
     "Harvester : Necromancy": {
       "source": "https://sol-rng.fandom.com/wiki/Harvester_:_Necromancy",
-      "pending": true,
-      "markup": "<span style=\"display:inline-block;font-family:'Merriweather';text-align:center;line-height:1.15\"><small style=\"display:block;font-size:.42em;letter-spacing:.24em;color:#9fc7aa\">HARVESTER</small><span style=\"display:block;background:linear-gradient(180deg,#b9efc8 10%,#539677 45%,#054020 72%,#91bfa2);background-clip:text;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent;-webkit-text-stroke:.01em #7daf94\">Necromancy</span></span>"
+      "markup": "<span style=\"display:inline-block;font-family:'Playfair Display'\"><span style=\"position:absolute;-webkit-text-stroke:.4px #02552a;-webkit-background-clip:text !important;-webkit-text-fill-color:transparent;background:linear-gradient(180deg, #000, #000004, #2ca37d, #010e12, #000);transform:scale(1.2) translate(.4em, -.3em);filter:opacity(50%);letter-spacing:0.2em;font-weight:bold\">HARVESTER</span><span style=\"background:linear-gradient(180deg, #002a24, #000000, #d1fefb, #033a26, #002813);-webkit-background-clip:text !important;-webkit-text-fill-color:transparent;font-family:'Playfair Display';-webkit-text-stroke:.4px #127548\">- NECROMANCY -</span></span>"
     },
     "Embercrypt": {
       "source": "https://sol-rng.fandom.com/wiki/Embercrypt",
@@ -1671,8 +1670,7 @@ globalThis.WikiTitleData = {
     },
     "Cruor": {
       "source": "https://sol-rng.fandom.com/wiki/Cruor",
-      "pending": true,
-      "markup": "<span style=\"display:inline-block;font-family:'Playfair Display';font-weight:700;letter-spacing:.12em;background:linear-gradient(180deg,#e5ce91 5%,#a60a1c 42%,#3f0711 70%,#d58282);background-clip:text;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent;-webkit-text-stroke:.01em #d28b80\">CRUOR</span>"
+      "markup": "<span style=\"background:linear-gradient(to bottom, #f03821 10%, #f97253 20%, #c6361f 30%, #a70900 40%, #631511 50%, #e12412 60%, #ffbd98 79%);-webkit-background-clip:text !important;-webkit-text-fill-color:transparent;font-family:'Playfair Display';font-style:italic;-webkit-text-stroke:.4px #dc643f\">CRUOR</span>"
     },
     "Lost Soul : Styx": {
       "source": "https://sol-rng.fandom.com/wiki/Lost_Soul_:_Styx",
@@ -1680,13 +1678,11 @@ globalThis.WikiTitleData = {
     },
     "Gaze": {
       "source": "https://sol-rng.fandom.com/wiki/Gaze",
-      "pending": true,
-      "markup": "<span style=\"display:inline-block;font-family:'Grenze Gotisch';font-weight:700;font-size:120%;letter-spacing:.16em;background:linear-gradient(180deg,#f2d27a 10%,#e6c9ed 35%,#c9384f 60%,#580820 85%);background-clip:text;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent;-webkit-text-stroke:.01em #f0b7c6\">GAZE</span>"
+      "markup": "<span style=\"font-family:'Merriweather';font-style:italic;display:inline-block\"><span style=\"position:absolute;-webkit-background-clip:text !important;-webkit-text-fill-color:transparent;background:linear-gradient(135deg, #00002c 25%, #959bfd 34%, #9ba6ff 45%, #9ba6ff 55%, #00002c 63%, #00002c 72%, #dfe3ac 90%);-webkit-text-stroke:0.03em transparent\">Gaze</span><span style=\"position:relative;-webkit-background-clip:text !important;-webkit-text-fill-color:transparent;background:linear-gradient(164deg, #00002c 15%, #1c1fa0 34%, #959bfd 35%, #1c1fa0 45%, #00002c 55%, #959bfd 65%, #00002c 66%, #1c1fa0 70%, #dfe3ac 80%)\">Gaze</span></span>"
     },
     "Nightshade": {
-      "source": "",
-      "pending": true,
-      "markup": "<span class=\"wiki-ref-radiantforest-nightshade\">Nightshade</span>"
+      "source": "https://sol-rng.fandom.com/wiki/Nightshade",
+      "markup": "<span style=\"background:linear-gradient(180deg, #ffedb8 50%, #35152c 50%);-webkit-background-clip:text !important;-webkit-text-stroke:.2px #8920A8;-webkit-text-fill-color:transparent;font-family:'Playfair Display';font-style:italic\">Nightshade</span>"
     },
     "Former Gardens": {
       "source": "https://sol-rng.fandom.com/wiki/Former_Gardens",
@@ -1694,13 +1690,11 @@ globalThis.WikiTitleData = {
     },
     "Deathkeeper": {
       "source": "https://sol-rng.fandom.com/wiki/Deathkeeper",
-      "pending": true,
-      "markup": "<span style=\"display:inline-block;font-family:'Grenze Gotisch';font-weight:700;font-size:120%;letter-spacing:.08em;background:linear-gradient(180deg,#e7e7d5 10%,#a5c9ba 35%,#4f8677 58%,#1e393d 80%,#8fa5a4);background-clip:text;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent;-webkit-text-stroke:.01em #a2c4b6\">Deathkeeper</span>"
+      "markup": "<span style=\"background:linear-gradient(180deg, #e6f4ea, #f1fef6, #2e3735, #41474c);-webkit-background-clip:text !important;-webkit-text-fill-color:transparent;font-family:'Merriweather';letter-spacing:.2em;-webkit-text-stroke:0.4px grey\">DEATHKEEPER</span>"
     },
     "Cataclysmic": {
       "source": "https://sol-rng.fandom.com/wiki/Cataclysmic",
-      "pending": true,
-      "markup": "<span style=\"display:inline-block;font-family:'Cinzel';font-weight:700;letter-spacing:.12em;background:linear-gradient(180deg,#fff3cf 8%,#f0b174 30%,#cd5438 52%,#5d1223 76%,#b75466);background-clip:text;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent;-webkit-text-stroke:.01em #e0a17d\">CATACLYSMIC</span>"
+      "markup": "<span style=\"background:linear-gradient(to bottom, #f41477, #a7032c);-webkit-background-clip:text !important;-webkit-text-fill-color:transparent;font-family:'Playfair Display';font-weight:bold;-webkit-text-stroke:.2px black\">- CATACLYSMIC -</span>"
     },
     "Sinister : S": {
       "source": "https://sol-rng.fandom.com/wiki/Sinister_:_S",
@@ -1708,18 +1702,15 @@ globalThis.WikiTitleData = {
     },
     "Entropy": {
       "source": "https://sol-rng.fandom.com/wiki/Entropy",
-      "pending": true,
-      "markup": "<span style=\"display:inline-block;font-family:&#39;Merriweather&#39;;font-weight:700;letter-spacing:.06em;background:linear-gradient(180deg,#dcdfa1 20%,#65723f 75%);background-clip:text;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent;-webkit-text-stroke:.01em #dcdfa1\">Entropy</span>"
+      "markup": "<span style=\"background:white\">  ‎ ‎</span>‎ <span style=\"background:linear-gradient(125deg, white 87%, transparent 88%)\"><span style=\"font-family:'Arimo';font-style:italic;-webkit-text-fill-color:black\"><i><b> ‎ ENTROPY   ‎ ‎    ‎ ‎</b></i></span></span>"
     },
     "Exanimatus": {
       "source": "https://sol-rng.fandom.com/wiki/Exanimatus",
-      "pending": true,
-      "markup": "<span style=\"display:inline-block;font-family:&#39;Grenze Gotisch&#39;;font-weight:700;letter-spacing:.06em;background:linear-gradient(180deg,#dbd0e8 20%,#79466f 75%);background-clip:text;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent;-webkit-text-stroke:.01em #dbd0e8\">Exanimatus</span>"
+      "markup": "<span style=\"background:linear-gradient(180deg, #edffff 30%, #b3fdfa 40%, #93fcef 90%);-webkit-background-clip:text !important;-webkit-text-fill-color:transparent;font-family:'Kings';font-style:italic;-webkit-text-stroke:.2px #4b9ca7\"><big><big>E</big></big>XANIMATUS</span>"
     },
     "Devotee": {
       "source": "https://sol-rng.fandom.com/wiki/Devotee",
-      "pending": true,
-      "markup": "<span style=\"display:inline-block;font-family:&#39;Grenze Gotisch&#39;;font-weight:700;letter-spacing:.06em;background:linear-gradient(180deg,#ffe6ba 20%,#9b3e44 75%);background-clip:text;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent;-webkit-text-stroke:.01em #ffe6ba\">Devotee</span>"
+      "markup": "<span style=\"font-family:'Kanit';font-weight:600;letter-spacing:.7em;background:#000000;padding:.1em;color:#ffffff\"><span style=\"filter:drop-shadow(1px 0 0 #09089e)\">Devotee</span></span>"
     },
     "Nightlight": {
       "source": "https://sol-rng.fandom.com/wiki/Nightlight",
@@ -1727,38 +1718,31 @@ globalThis.WikiTitleData = {
     },
     "Hollow": {
       "source": "https://sol-rng.fandom.com/wiki/Hollow",
-      "pending": true,
-      "markup": "<span style=\"display:inline-block;font-family:&#39;Grenze Gotisch&#39;;font-weight:700;letter-spacing:.06em;background:linear-gradient(180deg,#e0d2ff 20%,#6f4194 75%);background-clip:text;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent;-webkit-text-stroke:.01em #e0d2ff\">Hollow</span>"
+      "markup": "<span style=\"background:linear-gradient(180deg, #dadceb 58%, #42444b 98%);letter-spacing:.5em;font-weight:600;-webkit-background-clip:text !important;-webkit-text-fill-color:transparent;font-family:'Fira Code'\">HOLLOW</span>"
     },
     "Ashraem": {
       "source": "https://sol-rng.fandom.com/wiki/Ashraem",
-      "pending": true,
-      "markup": "<span style=\"display:inline-block;font-family:&#39;Grenze Gotisch&#39;;font-weight:700;letter-spacing:.06em;background:linear-gradient(180deg,#ffd5bf 20%,#7c2b3a 75%);background-clip:text;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent;-webkit-text-stroke:.01em #ffd5bf\">Ashraem</span>"
+      "markup": "<span style=\"background:linear-gradient(180deg, #e68b8c 45%, #e20205 90%);-webkit-background-clip:text !important;-webkit-text-fill-color:transparent;font-family:'Playfair Display';letter-spacing:.2em;-webkit-text-stroke:.1px black\">ASHRAEM</span>"
     },
     "Death": {
       "source": "https://sol-rng.fandom.com/wiki/Death",
-      "pending": true,
-      "markup": "<span style=\"display:inline-block;font-family:&#39;Grenze Gotisch&#39;;font-weight:700;letter-spacing:.06em;background:linear-gradient(180deg,#f3eeee 20%,#762a40 75%);background-clip:text;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent;-webkit-text-stroke:.01em #f3eeee\">Death</span>"
+      "markup": "<span style=\"display:inline-block;font-family:'Merriweather';position:absolute;-webkit-background-clip:text !important;-webkit-text-fill-color:transparent;background:linear-gradient(to bottom, #ffffff 30%, #f3b6b5 80%, #706667 100%)\"><b><span style=\"display:inline-block;font-family:'Merriweather';position:absolute;-webkit-background-clip:text !important;-webkit-text-fill-color:transparent;background:linear-gradient(to bottom, #ffffff 30%, #f3b6b5 80%, #706667 100%);transform:rotate(15deg)\">d</span><span style=\"display:inline-block;font-family:'Merriweather';position:absolute;-webkit-background-clip:text !important;-webkit-text-fill-color:transparent;background:linear-gradient(to bottom, #ffffff 30%, #f3b6b5 80%, #706667 100%);transform:rotate(350deg) translate(0.65em, 0.1em)\">e</span><span style=\"display:inline-block;font-family:'Merriweather';position:absolute;-webkit-background-clip:text !important;-webkit-text-fill-color:transparent;background:linear-gradient(to bottom, #ffffff 30%, #f3b6b5 80%, #706667 100%);transform:rotate(30deg) translate(1.35em, -0.35em)\">a</span><span style=\"display:inline-block;font-family:'Merriweather';position:absolute;-webkit-background-clip:text !important;-webkit-text-fill-color:transparent;background:linear-gradient(to bottom, #ffffff 30%, #f3b6b5 80%, #706667 100%);transform:rotate(5deg) translate(2.08em, -0.1em)\">t</span><span style=\"display:inline-block;font-family:'Merriweather';position:absolute;-webkit-background-clip:text !important;-webkit-text-fill-color:transparent;background:linear-gradient(to bottom, #ffffff 30%, #f3b6b5 80%, #706667 100%);transform:rotate(30deg) translate(2.35em, -1.2em)\">‎h‎</span></b>‎‎‎‎</span>  ‎   ‎   ‎   ‎   ‎   ‎   ‎   ‎   ‎   ‎   ‎   ‎ ‎‎  ‎"
     },
     "Hellhound": {
       "source": "https://sol-rng.fandom.com/wiki/Hellhound",
-      "pending": true,
-      "markup": "<span style=\"display:inline-block;font-family:&#39;Grenze Gotisch&#39;;font-weight:700;letter-spacing:.06em;background:linear-gradient(180deg,#ffd1a2 20%,#b12b19 75%);background-clip:text;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent;-webkit-text-stroke:.01em #ffd1a2\">Hellhound</span>"
+      "markup": "<span style=\"background:linear-gradient(to bottom, #000000 35%, #040202 40%, #1d0000 45%, #2e0102 50%, #5d0201 55%, #6e0000 60%, #ffc2c4 65%, #fb090d 75%, #000000 85%);-webkit-background-clip:text !important;-webkit-text-fill-color:transparent;letter-spacing:.135em;font-family:'Prompt';-webkit-text-stroke:.3px #61060a\"><b><big>H</big><small>ELLHOUN</small><big>D</big></b></span>"
     },
     "Hylophobia": {
       "source": "https://sol-rng.fandom.com/wiki/Hylophobia",
-      "pending": true,
-      "markup": "<span style=\"display:inline-block;font-family:&#39;Grenze Gotisch&#39;;font-weight:700;letter-spacing:.06em;background:linear-gradient(180deg,#c4eac2 20%,#45643d 75%);background-clip:text;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent;-webkit-text-stroke:.01em #c4eac2\">Hylophobia</span>"
+      "markup": "<span style=\"font-family:'Playfair Display';font-weight:bold;letter-spacing:.25em;display:inline-block\"><span class=\"wiki-ref-TextStroke\" data-text=\"HYLOPHOBIA\" style=\"-webkit-text-stroke:.5px #6a7461\"></span><span style=\"position:relative;-webkit-background-clip:text !important;-webkit-text-fill-color:transparent;background:linear-gradient(180deg, #915555 50%, #182419 50%)\">HYLOPHOBIA</span></span>"
     },
     "Memphis": {
       "source": "https://sol-rng.fandom.com/wiki/Memphis",
-      "pending": true,
-      "markup": "<span style=\"display:inline-block;font-family:&#39;Merriweather&#39;;font-weight:700;letter-spacing:.06em;background:linear-gradient(180deg,#ffe0ae 20%,#bb592b 75%);background-clip:text;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent;-webkit-text-stroke:.01em #ffe0ae\">Memphis</span>"
+      "markup": "<span style=\"display:inline-block;font-family:'Italianno';letter-spacing:.2em;filter:drop-shadow(0px -0.4px 0px #2f3600) drop-shadow(0px -0.4px 0px #b96735)\"><span style=\"position:absolute;-webkit-background-clip:text !important;-webkit-text-fill-color:transparent;background:linear-gradient(to bottom, #563224 29%, #9a8550 31%, #9a8550 40%, #2f3600 44%, #2f3600 60%, #9b9138 61%, #9b9138 68%, #ca725a 69%);-webkit-text-stroke:0.02em transparent\">Memphis ‎</span><span style=\"position:relative;-webkit-background-clip:text !important;-webkit-text-fill-color:transparent;background:linear-gradient(to bottom, #2f3600 38%, #376206 43%, #e9c53d 50%, white 51%, white 56%, #dde182 57%, #97af4f 85%)\">Memphis ‎</span></span>"
     },
     "GraftShifter": {
       "source": "https://sol-rng.fandom.com/wiki/GraftShifter",
-      "pending": true,
-      "markup": "<span style=\"display:inline-block;font-family:&#39;Grenze Gotisch&#39;;font-weight:700;letter-spacing:.06em;background:linear-gradient(180deg,#d6ffad 20%,#426d46 75%);background-clip:text;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent;-webkit-text-stroke:.01em #d6ffad\">GraftShifter</span>"
+      "markup": "<span style=\"font-family:'Playfair Display';font-style:italic;display:inline-block\"><span class=\"wiki-ref-TextStroke\" data-text=\"GRAFT-SHIFTER\" style=\"-webkit-text-stroke:.5px #96ffe2\"></span><span style=\"position:relative;-webkit-background-clip:text !important;-webkit-text-fill-color:transparent;background:linear-gradient(195deg, #61a280, #9dfddb, #4ebf82, #002409, #091c0b, #163732)\">GRAFT-SHIFTER</span></span>"
     },
     "Hallow Treat": {
       "source": "https://sol-rng.fandom.com/wiki/Hallow_Treat",
@@ -1770,8 +1754,7 @@ globalThis.WikiTitleData = {
     },
     "Dementor": {
       "source": "https://sol-rng.fandom.com/wiki/Dementor",
-      "pending": true,
-      "markup": "<span style=\"display:inline-block;font-family:&#39;Grenze Gotisch&#39;;font-weight:700;letter-spacing:.06em;background:linear-gradient(180deg,#d7ece9 20%,#3b696d 75%);background-clip:text;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent;-webkit-text-stroke:.01em #d7ece9\">Dementor</span>"
+      "markup": "<span style=\"font-family:'Kings';letter-spacing:.4em;display:inline-block\"><span class=\"wiki-ref-TextStroke\" data-text=\"dementor\" style=\"-webkit-text-stroke:.1px white\"></span><span style=\"position:relative;-webkit-background-clip:text !important;-webkit-text-fill-color:transparent;background:linear-gradient(to bottom, #000000)\">dementor</span></span>"
     },
     "Sinister : P": {
       "source": "https://sol-rng.fandom.com/wiki/Sinister_:_P",

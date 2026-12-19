@@ -63,6 +63,11 @@
     document.addEventListener('aura-version-change',()=>players.forEach(player=>{if(player.closest('[hidden]'))player.querySelector('audio').pause();}));
     document.addEventListener('aura-audio-settings-change',reflectVolume);
     window.addEventListener('pagehide',()=>players.forEach(player=>player.querySelector('audio').pause()));
-    window.addEventListener('storage',event=>{if(event.key===key){const next=Number(event.newValue);if(Number.isFinite(next)){volume=Math.max(0,Math.min(1,next));reflectVolume();}}});
+    window.addEventListener('storage',event=>{
+        if(event.key!==key)return;
+        if(event.newValue===null)volume=lastVolume=.5;
+        else if(Number.isFinite(Number(event.newValue)))volume=Math.max(0,Math.min(1,Number(event.newValue)));
+        reflectVolume();
+    });
     reflectVolume();
 })();

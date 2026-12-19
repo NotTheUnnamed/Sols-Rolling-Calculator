@@ -76,6 +76,14 @@
             if (ticket !== request) return;
             loading.hidden = true;
             stage.setAttribute('aria-busy', 'false');
+            // Warm only the next and previous image of the active version. Videos
+            // and archived galleries can be large, so wait until they are selected.
+            if (frames.length > 1 && !navigator.connection?.saveData) {
+                for (const step of frames.length === 2 ? [1] : [1, -1]) {
+                    const neighbor = frames[(next + step + frames.length) % frames.length];
+                    if (neighbor.querySelector('img')) load(neighbor);
+                }
+            }
             settle();
             const previous = selected;
             selected = next;
@@ -107,11 +115,10 @@
             frame.querySelector('.aura-media-error').hidden = true;
             show(frames.indexOf(frame));
         }));
-        return { show: () => show(selected, false), preload: () => Promise.all(frames.map(load)), stop: () => { ++request; desired = selected; loading.hidden = true; stage.setAttribute('aria-busy','false'); settle(); viewer.querySelectorAll('video').forEach(video=>video.pause()); } };
+        return { show: () => show(selected, false), stop: () => { ++request; desired = selected; loading.hidden = true; stage.setAttribute('aria-busy','false'); settle(); viewer.querySelectorAll('video').forEach(video=>video.pause()); } };
     }
     profile.querySelectorAll('[data-aura-viewer]').forEach(viewer => viewers.set(viewer, makeViewer(viewer)));
     function activate(index, focus = false) {
-        let currentReady = Promise.resolve();
         tabs.forEach((tab, position) => {
             tab.setAttribute('aria-selected', String(position === index));
             tab.tabIndex = position === index ? 0 : -1;
@@ -119,13 +126,12 @@
         panels.forEach((panel, position) => {
             panel.hidden = position !== index;
             const viewer = viewers.get(panel.querySelector('[data-aura-viewer]'));
-            if (position === index) currentReady = viewer?.show() || currentReady;
+            if (position === index) viewer?.show();
             else viewer?.stop();
         });
         if (focus) tabs[index].focus();
         globalThis.AuraBackground?.show(panels[index].dataset.auraBackground || '', panels[index].dataset.auraMusic || '');
         panels[index].dispatchEvent(new CustomEvent('aura-version-change', { bubbles: true }));
-        return currentReady;
     }
     tabs.forEach((tab, index) => {
         tab.addEventListener('click', () => activate(index));
@@ -140,5 +146,5 @@
             activate(next, true);
         });
     });
-    activate(0).then(() => viewers.forEach(viewer => viewer.preload()));
+    activate(0);
 })();

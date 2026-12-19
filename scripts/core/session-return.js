@@ -39,6 +39,7 @@
     function capture() {
         const feed = document.getElementById('simulation-feed');
         const resultMarkup = feed?.innerHTML || '';
+        const scrollTop = window.SimulatorTabs?.scrollElement?.scrollTop ?? window.scrollY;
         return {
             version: 1, sessionId, savedAt: Date.now(),
             setup: {
@@ -67,7 +68,8 @@
                     .map(aura => [aura.name, readAuraWinCount(aura)]),
                 summary: simulationActive ? null : lastSimulationSummary, scroll: feed?.scrollTop || 0
             },
-            run: { ...runProgress, active: simulationActive }, scroll: window.scrollY
+            run: { ...runProgress, active: simulationActive },
+            scroll: feed?.closest('.simulator-page[hidden]') ? 0 : scrollTop
         };
     }
     function save() {
@@ -188,7 +190,6 @@
             syncLuckPotionButtonState('luck-preset-dune', dunePresetEnabled);
             Object.values(BLOOD_PRESET_CONFIGS).forEach(config => syncLuckPotionButtonState(config.buttonId, config.identifier === activeBloodPresetIdentifier));
             const restoredControls = { ...setup.controls };
-            // Earlier versions could save the checked-by-default TAKEOVER buff without a user choice.
             document.getElementById(ADO_TAKEOVER_TOGGLE_ID).checked =
                 (setup.adoTakeoverOptIn ?? restoredControls['ado-double-luck-toggle']) === true;
             const previousAdoBuff = restoredControls['ado-buff-select'];
@@ -233,14 +234,28 @@
                 if (aura) auraWinCounts[aura.index] = Math.floor(finite(entry[1], 0, 1e12));
             }
             const feed = document.getElementById('simulation-feed');
+            window.SimulatorTabs?.showFor(feed);
+            const biome = collectBiomeSelectionState().canonicalBiome;
             feed.replaceChildren(safeMarkup(snapshot.results?.html).content);
-            restoreAuraArtwork(feed, collectBiomeSelectionState().canonicalBiome);
+            restoreAuraArtwork(feed, biome);
             if (!feed.textContent.trim() && auraWinCounts.some(count => count > 0)) {
-                const biome = collectBiomeSelectionState().canonicalBiome;
                 const entries = buildResultEntries(AURA_REGISTRY, biome, new Map(), currentLuck,
                     { allowTrueChance: false, winCounts: auraWinCounts });
-                feed.append(safeMarkup(entries.feedRecords.map(record => record.markup).join('<br>')).content);
+                const ordered = prioritizeAdoRollFeedEntries(entries.feedRecords);
+                feed.append(safeMarkup(ordered.map(record => record.markup).join('<br>')).content);
             }
+            if (feed.querySelector('.live-roll-feed__window')) {
+                const adoCounts = new Map([...ADO_TAKEOVER_AURA_NAMES].map(name => [name, readAuraWinCount(AURA_BY_NAME.get(name))]));
+                renderAdoRollFeedHighlights(feed, adoCounts, biome);
+            } else {
+                const resultsList = feed.querySelector('.roll-feed__results-list');
+                if (resultsList) {
+                    const entries = [...resultsList.querySelectorAll(':scope > [data-roll-feed-entry]')];
+                    const ordered = prioritizeAdoRollFeedEntries(entries, entry => decodeRollFeedSortValue(entry.dataset.auraName));
+                    if (ordered !== entries) resultsList.append(...ordered);
+                }
+            }
+            applyRollFeedSearchFilter(feed);
             if (snapshot.run?.active) {
                 const status = document.createElement('p');
                 status.className = 'live-roll-feed__status';
@@ -254,7 +269,8 @@
             setRollFeedSortingAvailable(Boolean(feed.querySelector('[data-roll-feed-entry]')), { supportsRecent: false });
             runProgress = { completed: finite(snapshot.run?.completed), total: finite(snapshot.run?.total) };
             requestAnimationFrame(() => {
-                window.scrollTo({ top: finite(snapshot.scroll), behavior: 'instant' });
+                const scrollElement = window.SimulatorTabs?.scrollElement ?? window;
+                scrollElement.scrollTo({ top: finite(snapshot.scroll), behavior: 'instant' });
                 feed.scrollTop = finite(snapshot.results?.scroll);
             });
             pending = null;

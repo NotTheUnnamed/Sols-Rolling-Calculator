@@ -2429,10 +2429,10 @@
   },
   "SailorAdmiralSoundtrackInGame.mp3": {
     "file": "SailorAdmiralSoundtrackInGame.mp3",
-    "url": "https://static.wikia.nocookie.net/sol-rng/images/8/8e/SailorAdmiralSoundtrackInGame.mp3/revision/latest?cb=20260715152547",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/8/8e/SailorAdmiralSoundtrackInGame.mp3/revision/latest?cb=20261207104239",
     "source": "https://sol-rng.fandom.com/wiki/File:SailorAdmiralSoundtrackInGame.mp3",
     "mime": "audio/mpeg",
-    "timestamp": "2026-07-15T15:25:47Z"
+    "timestamp": "2026-12-07T10:42:39Z"
   },
   "WealzY - Summer.mp3": {
     "file": "WealzY - Summer.mp3",
@@ -3036,5 +3036,530 @@
     "source": "https://sol-rng.fandom.com/wiki/File:Ado_-_%E3%83%A2%E3%83%B3%E3%82%B9%E3%83%88%E3%83%AD.mp3",
     "mime": "audio/mpeg",
     "timestamp": "2026-11-28T12:02:12Z"
+  },
+  "Catching a Killer.ogg": {
+    "file": "Catching a Killer.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/8/87/Catching_a_Killer.ogg/revision/latest?cb=20240311095655",
+    "source": "https://sol-rng.fandom.com/wiki/File:Catching_a_Killer.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2024-03-11T09:56:55Z"
+  },
+  "Heaven sHellSentGift.ogg": {
+    "file": "Heaven sHellSentGift.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/8/86/Heaven_sHellSentGift.ogg/revision/latest?cb=20240515002835",
+    "source": "https://sol-rng.fandom.com/wiki/File:Heaven_sHellSentGift.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2024-05-15T00:28:35Z"
+  },
+  "Divinity - Creator Store.ogg": {
+    "file": "Divinity - Creator Store.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/6/6d/Divinity_-_Creator_Store.ogg/revision/latest?cb=20250315132250",
+    "source": "https://sol-rng.fandom.com/wiki/File:Divinity_-_Creator_Store.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2025-03-15T13:22:50Z"
+  },
+  "Spider Wolf.ogg": {
+    "file": "Spider Wolf.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/7/78/Spider_Wolf.ogg/revision/latest?cb=20251021185547",
+    "source": "https://sol-rng.fandom.com/wiki/File:Spider_Wolf.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2025-10-21T18:55:47Z"
+  },
+  "Winter.ogg": {
+    "file": "Winter.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/8/8a/Winter.ogg/revision/latest?cb=20240309085500",
+    "source": "https://sol-rng.fandom.com/wiki/File:Winter.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2024-03-09T08:55:00Z"
+  },
+  "Underworld Factory.ogg": {
+    "file": "Underworld Factory.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/6/6e/Underworld_Factory.ogg/revision/latest?cb=20251130123756",
+    "source": "https://sol-rng.fandom.com/wiki/File:Underworld_Factory.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2025-11-30T12:37:56Z"
+  },
+  "Brooding Tension.ogg": {
+    "file": "Brooding Tension.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/9/90/Brooding_Tension.ogg/revision/latest?cb=20240303194827",
+    "source": "https://sol-rng.fandom.com/wiki/File:Brooding_Tension.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2024-03-03T19:48:27Z"
+  },
+  "Cycle to the Stars.ogg": {
+    "file": "Cycle to the Stars.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/a/ae/Cycle_to_the_Stars.ogg/revision/latest?cb=20240309094322",
+    "source": "https://sol-rng.fandom.com/wiki/File:Cycle_to_the_Stars.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2024-03-09T09:43:22Z"
+  },
+  "T+pazolite - Cheatreal.ogg": {
+    "file": "T+pazolite - Cheatreal.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/2/2d/T%2Bpazolite_-_Cheatreal.ogg/revision/latest?cb=20240303193425",
+    "source": "https://sol-rng.fandom.com/wiki/File:T%2Bpazolite_-_Cheatreal.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2024-03-03T19:34:25Z"
+  },
+  "Blossomreworksoundtrack.ogg": {
+    "file": "Blossomreworksoundtrack.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/8/86/Blossomreworksoundtrack.ogg/revision/latest?cb=20241111000152",
+    "source": "https://sol-rng.fandom.com/wiki/File:Blossomreworksoundtrack.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2024-11-11T00:01:52Z"
+  },
+  "DragonlordKeldar.ogg": {
+    "file": "DragonlordKeldar.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/0/04/DragonlordKeldar.ogg/revision/latest?cb=20240511062758",
+    "source": "https://sol-rng.fandom.com/wiki/File:DragonlordKeldar.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2024-05-11T06:27:58Z"
+  },
+  "Calming Ocean Waves.ogg": {
+    "file": "Calming Ocean Waves.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/e/e4/Calming_Ocean_Waves.ogg/revision/latest?cb=20250830084032",
+    "source": "https://sol-rng.fandom.com/wiki/File:Calming_Ocean_Waves.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2025-08-30T08:40:32Z"
+  },
+  "Simon Leonard Thorpe, John Graham Donaldson - Chill Jazz.ogg": {
+    "file": "Simon Leonard Thorpe, John Graham Donaldson - Chill Jazz.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/f/f9/Simon_Leonard_Thorpe%2C_John_Graham_Donaldson_-_Chill_Jazz.ogg/revision/latest?cb=20261130092302",
+    "source": "https://sol-rng.fandom.com/wiki/File:Simon_Leonard_Thorpe,_John_Graham_Donaldson_-_Chill_Jazz.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2026-11-30T09:23:02Z"
+  },
+  "Guy Fletcher - Beach Bossa.ogg": {
+    "file": "Guy Fletcher - Beach Bossa.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/f/f0/Guy_Fletcher_-_Beach_Bossa.ogg/revision/latest?cb=20261130092655",
+    "source": "https://sol-rng.fandom.com/wiki/File:Guy_Fletcher_-_Beach_Bossa.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2026-11-30T09:26:55Z"
+  },
+  "Bruton - Galaxies.ogg": {
+    "file": "Bruton - Galaxies.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/0/0a/Bruton_-_Galaxies.ogg/revision/latest?cb=20240309090211",
+    "source": "https://sol-rng.fandom.com/wiki/File:Bruton_-_Galaxies.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2024-03-09T09:02:11Z"
+  },
+  "Insurgent.ogg": {
+    "file": "Insurgent.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/d/d5/Insurgent.ogg/revision/latest?cb=20250502163237",
+    "source": "https://sol-rng.fandom.com/wiki/File:Insurgent.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2025-05-02T16:32:37Z"
+  },
+  "ProSoundEffects - Afterworld Ambience Weird Rumbling Ambience 4.ogg": {
+    "file": "ProSoundEffects - Afterworld Ambience Weird Rumbling Ambience 4.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/3/32/ProSoundEffects_-_Afterworld_Ambience_Weird_Rumbling_Ambience_4.ogg/revision/latest?cb=20260730110247",
+    "source": "https://sol-rng.fandom.com/wiki/File:ProSoundEffects_-_Afterworld_Ambience_Weird_Rumbling_Ambience_4.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2026-07-30T11:02:47Z"
+  },
+  "Johansson‚ Kornerup & Elnegaard - Slowly Drifting (Solo Piano Version).ogg": {
+    "file": "Johansson‚ Kornerup & Elnegaard - Slowly Drifting (Solo Piano Version).ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/1/1a/Johansson%E2%80%9A_Kornerup_%26_Elnegaard_-_Slowly_Drifting_%28Solo_Piano_Version%29.ogg/revision/latest?cb=20261130091111",
+    "source": "https://sol-rng.fandom.com/wiki/File:Johansson%E2%80%9A_Kornerup_%26_Elnegaard_-_Slowly_Drifting_(Solo_Piano_Version).ogg",
+    "mime": "application/ogg",
+    "timestamp": "2026-11-30T09:11:11Z"
+  },
+  "DM DOKURO - Feral Amalgamation.mp3": {
+    "file": "DM DOKURO - Feral Amalgamation.mp3",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/7/73/DM_DOKURO_-_Feral_Amalgamation.mp3/revision/latest?cb=20261130093003",
+    "source": "https://sol-rng.fandom.com/wiki/File:DM_DOKURO_-_Feral_Amalgamation.mp3",
+    "mime": "audio/mpeg",
+    "timestamp": "2026-11-30T09:30:03Z"
+  },
+  "Panic Track.ogg": {
+    "file": "Panic Track.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/5/55/Panic_Track.ogg/revision/latest?cb=20240303194629",
+    "source": "https://sol-rng.fandom.com/wiki/File:Panic_Track.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2024-03-03T19:46:29Z"
+  },
+  "Singularity.ogg": {
+    "file": "Singularity.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/5/5b/Singularity.ogg/revision/latest?cb=20240413030220",
+    "source": "https://sol-rng.fandom.com/wiki/File:Singularity.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2024-04-13T03:02:20Z"
+  },
+  "EQUINOCTIAL POINT In-Game.mp3": {
+    "file": "EQUINOCTIAL POINT In-Game.mp3",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/2/23/EQUINOCTIAL_POINT_In-Game.mp3/revision/latest?cb=20261129152556",
+    "source": "https://sol-rng.fandom.com/wiki/File:EQUINOCTIAL_POINT_In-Game.mp3",
+    "mime": "audio/mpeg",
+    "timestamp": "2026-11-29T15:25:56Z"
+  },
+  "Brian Bennett - Butterfly Sanctuary.ogg": {
+    "file": "Brian Bennett - Butterfly Sanctuary.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/3/37/Brian_Bennett_-_Butterfly_Sanctuary.ogg/revision/latest?cb=20260116133234",
+    "source": "https://sol-rng.fandom.com/wiki/File:Brian_Bennett_-_Butterfly_Sanctuary.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2026-01-16T13:32:34Z"
+  },
+  "When it all falls down.ogg": {
+    "file": "When it all falls down.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/e/e5/When_it_all_falls_down.ogg/revision/latest?cb=20260411112353",
+    "source": "https://sol-rng.fandom.com/wiki/File:When_it_all_falls_down.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2026-04-11T11:23:53Z"
+  },
+  "Lowifer - Shrapnel.ogg": {
+    "file": "Lowifer - Shrapnel.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/1/18/Lowifer_-_Shrapnel.ogg/revision/latest?cb=20261114125823",
+    "source": "https://sol-rng.fandom.com/wiki/File:Lowifer_-_Shrapnel.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2026-11-14T12:58:23Z"
+  },
+  "Andromeda Galaxy.ogg": {
+    "file": "Andromeda Galaxy.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/9/99/Andromeda_Galaxy.ogg/revision/latest?cb=20240303235944",
+    "source": "https://sol-rng.fandom.com/wiki/File:Andromeda_Galaxy.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2024-03-03T23:59:44Z"
+  },
+  "Hordes of Hades.ogg": {
+    "file": "Hordes of Hades.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/8/8d/Hordes_of_Hades.ogg/revision/latest?cb=20240304060953",
+    "source": "https://sol-rng.fandom.com/wiki/File:Hordes_of_Hades.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2024-03-04T06:09:53Z"
+  },
+  "1842054658.ogg": {
+    "file": "1842054658.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/d/d0/1842054658.ogg/revision/latest?cb=20240311015651",
+    "source": "https://sol-rng.fandom.com/wiki/File:1842054658.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2024-03-11T01:56:51Z"
+  },
+  "Hacker.ogg": {
+    "file": "Hacker.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/2/2e/Hacker.ogg/revision/latest?cb=20250502154432",
+    "source": "https://sol-rng.fandom.com/wiki/File:Hacker.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2025-05-02T15:44:32Z"
+  },
+  "Dutonic - Blood Reaper Kane.ogg": {
+    "file": "Dutonic - Blood Reaper Kane.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/4/4a/Dutonic_-_Blood_Reaper_Kane.ogg/revision/latest?cb=20260116132714",
+    "source": "https://sol-rng.fandom.com/wiki/File:Dutonic_-_Blood_Reaper_Kane.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2026-01-16T13:27:14Z"
+  },
+  "GØDA - Liminal space aesthetic.ogg": {
+    "file": "GØDA - Liminal space aesthetic.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/6/66/G%C3%98DA_-_Liminal_space_aesthetic.ogg/revision/latest?cb=20261031105542",
+    "source": "https://sol-rng.fandom.com/wiki/File:G%C3%98DA_-_Liminal_space_aesthetic.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2026-10-31T10:55:42Z"
+  },
+  "Audio Intelligence, Adrian Lund - Ominous Presence.ogg": {
+    "file": "Audio Intelligence, Adrian Lund - Ominous Presence.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/4/44/Audio_Intelligence%2C_Adrian_Lund_-_Ominous_Presence.ogg/revision/latest?cb=20261129144119",
+    "source": "https://sol-rng.fandom.com/wiki/File:Audio_Intelligence,_Adrian_Lund_-_Ominous_Presence.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2026-11-29T14:41:19Z"
+  },
+  "Two Steps From Hell - Titan Dune (Archangel).ogg": {
+    "file": "Two Steps From Hell - Titan Dune (Archangel).ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/f/f2/Two_Steps_From_Hell_-_Titan_Dune_%28Archangel%29.ogg/revision/latest?cb=20240304060444",
+    "source": "https://sol-rng.fandom.com/wiki/File:Two_Steps_From_Hell_-_Titan_Dune_(Archangel).ogg",
+    "mime": "application/ogg",
+    "timestamp": "2024-03-04T06:04:44Z"
+  },
+  "Magical Bit Boy - DREAMCORE (Fever Dream).ogg": {
+    "file": "Magical Bit Boy - DREAMCORE (Fever Dream).ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/7/79/Magical_Bit_Boy_-_DREAMCORE_%28Fever_Dream%29.ogg/revision/latest?cb=20261101155327",
+    "source": "https://sol-rng.fandom.com/wiki/File:Magical_Bit_Boy_-_DREAMCORE_(Fever_Dream).ogg",
+    "mime": "application/ogg",
+    "timestamp": "2026-11-01T15:53:27Z"
+  },
+  "Terraria Calamity Mod Scrap - Threats of The Ocean Floor .ogg": {
+    "file": "Terraria Calamity Mod Scrap - Threats of The Ocean Floor .ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/7/76/Terraria_Calamity_Mod_Scrap_-_Threats_of_The_Ocean_Floor_.ogg/revision/latest?cb=20240304062054",
+    "source": "https://sol-rng.fandom.com/wiki/File:Terraria_Calamity_Mod_Scrap_-_Threats_of_The_Ocean_Floor_.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2024-03-04T06:20:54Z"
+  },
+  "Outcast of the Sulphurous Seas.ogg": {
+    "file": "Outcast of the Sulphurous Seas.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/3/36/Outcast_of_the_Sulphurous_Seas.ogg/revision/latest?cb=20241219172257",
+    "source": "https://sol-rng.fandom.com/wiki/File:Outcast_of_the_Sulphurous_Seas.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2024-12-19T17:22:57Z"
+  },
+  "Trio For Piano Violin And Cello No.3 In C Minor.ogg": {
+    "file": "Trio For Piano Violin And Cello No.3 In C Minor.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/b/b8/Trio_For_Piano_Violin_And_Cello_No.3_In_C_Minor.ogg/revision/latest?cb=20250420131139",
+    "source": "https://sol-rng.fandom.com/wiki/File:Trio_For_Piano_Violin_And_Cello_No.3_In_C_Minor.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2025-04-20T13:11:39Z"
+  },
+  "Ride The Dark.ogg": {
+    "file": "Ride The Dark.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/9/9e/Ride_The_Dark.ogg/revision/latest?cb=20250706072317",
+    "source": "https://sol-rng.fandom.com/wiki/File:Ride_The_Dark.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2025-07-06T07:23:17Z"
+  },
+  "The Weirdos.ogg": {
+    "file": "The Weirdos.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/1/1d/The_Weirdos.ogg/revision/latest?cb=20251116071453",
+    "source": "https://sol-rng.fandom.com/wiki/File:The_Weirdos.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2025-11-16T07:14:53Z"
+  },
+  "FloorofReligionPhase1.ogg": {
+    "file": "FloorofReligionPhase1.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/6/61/FloorofReligionPhase1.ogg/revision/latest?cb=20240511064617",
+    "source": "https://sol-rng.fandom.com/wiki/File:FloorofReligionPhase1.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2024-05-11T06:46:17Z"
+  },
+  "MrBrown.ogg": {
+    "file": "MrBrown.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/8/80/MrBrown.ogg/revision/latest?cb=20260908115734",
+    "source": "https://sol-rng.fandom.com/wiki/File:MrBrown.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2026-09-08T11:57:34Z"
+  },
+  "HardWaves.ogg": {
+    "file": "HardWaves.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/8/81/HardWaves.ogg/revision/latest?cb=20260908120102",
+    "source": "https://sol-rng.fandom.com/wiki/File:HardWaves.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2026-09-08T12:01:02Z"
+  },
+  "Nkwain Sam - The Last Candle.ogg": {
+    "file": "Nkwain Sam - The Last Candle.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/8/8f/Nkwain_Sam_-_The_Last_Candle.ogg/revision/latest?cb=20261118135433",
+    "source": "https://sol-rng.fandom.com/wiki/File:Nkwain_Sam_-_The_Last_Candle.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2026-11-18T13:54:33Z"
+  },
+  "HokmaBattle.ogg": {
+    "file": "HokmaBattle.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/5/50/HokmaBattle.ogg/revision/latest?cb=20240511074223",
+    "source": "https://sol-rng.fandom.com/wiki/File:HokmaBattle.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2024-05-11T07:42:23Z"
+  },
+  "Overdrive music.ogg": {
+    "file": "Overdrive music.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/3/33/Overdrive_music.ogg/revision/latest?cb=20240913221716",
+    "source": "https://sol-rng.fandom.com/wiki/File:Overdrive_music.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2024-09-13T22:17:16Z"
+  },
+  "Gaining Ground.ogg": {
+    "file": "Gaining Ground.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/7/72/Gaining_Ground.ogg/revision/latest?cb=20250502151329",
+    "source": "https://sol-rng.fandom.com/wiki/File:Gaining_Ground.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2025-05-02T15:13:29Z"
+  },
+  "Deep Water.ogg": {
+    "file": "Deep Water.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/2/2e/Deep_Water.ogg/revision/latest?cb=20250816160749",
+    "source": "https://sol-rng.fandom.com/wiki/File:Deep_Water.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2025-08-16T16:07:49Z"
+  },
+  "Sad Feeling.ogg": {
+    "file": "Sad Feeling.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/1/1e/Sad_Feeling.ogg/revision/latest?cb=20260411110001",
+    "source": "https://sol-rng.fandom.com/wiki/File:Sad_Feeling.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2026-04-11T11:00:01Z"
+  },
+  "The Van Patterson Group - Gamma (b).mp3": {
+    "file": "The Van Patterson Group - Gamma (b).mp3",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/8/8a/The_Van_Patterson_Group_-_Gamma_%28b%29.mp3/revision/latest?cb=20261129031042",
+    "source": "https://sol-rng.fandom.com/wiki/File:The_Van_Patterson_Group_-_Gamma_(b).mp3",
+    "mime": "audio/mpeg",
+    "timestamp": "2026-11-29T03:10:42Z"
+  },
+  "Sea Bloom.ogg": {
+    "file": "Sea Bloom.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/2/2d/Sea_Bloom.ogg/revision/latest?cb=20240402084002",
+    "source": "https://sol-rng.fandom.com/wiki/File:Sea_Bloom.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2024-04-02T08:40:02Z"
+  },
+  "Derpcat - Throwback (TubeRipper.cc).ogg": {
+    "file": "Derpcat - Throwback (TubeRipper.cc).ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/8/86/Derpcat_-_Throwback_%28TubeRipper.cc%29.ogg/revision/latest?cb=20240519065721",
+    "source": "https://sol-rng.fandom.com/wiki/File:Derpcat_-_Throwback_(TubeRipper.cc).ogg",
+    "mime": "application/ogg",
+    "timestamp": "2024-05-19T06:57:21Z"
+  },
+  "ArtificialSnow.ogg": {
+    "file": "ArtificialSnow.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/f/f0/ArtificialSnow.ogg/revision/latest?cb=20240303234710",
+    "source": "https://sol-rng.fandom.com/wiki/File:ArtificialSnow.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2024-03-03T23:47:10Z"
+  },
+  "SailorSoundtrack.ogg": {
+    "file": "SailorSoundtrack.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/2/24/SailorSoundtrack.ogg/revision/latest?cb=20240328154403",
+    "source": "https://sol-rng.fandom.com/wiki/File:SailorSoundtrack.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2024-03-28T15:44:03Z"
+  },
+  "Ian Livingstone, Stephen Root - Ambient Skies.ogg": {
+    "file": "Ian Livingstone, Stephen Root - Ambient Skies.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/3/36/Ian_Livingstone%2C_Stephen_Root_-_Ambient_Skies.ogg/revision/latest?cb=20261114153613",
+    "source": "https://sol-rng.fandom.com/wiki/File:Ian_Livingstone,_Stephen_Root_-_Ambient_Skies.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2026-11-14T15:36:13Z"
+  },
+  "WhiteKnight.ogg": {
+    "file": "WhiteKnight.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/9/91/WhiteKnight.ogg/revision/latest?cb=20240511080952",
+    "source": "https://sol-rng.fandom.com/wiki/File:WhiteKnight.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2024-05-11T08:09:52Z"
+  },
+  "Savior OST.ogg": {
+    "file": "Savior OST.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/2/2b/Savior_OST.ogg/revision/latest?cb=20240914221049",
+    "source": "https://sol-rng.fandom.com/wiki/File:Savior_OST.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2024-09-14T22:10:49Z"
+  },
+  "Sadpianomusic.ogg": {
+    "file": "Sadpianomusic.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/a/a3/Sadpianomusic.ogg/revision/latest?cb=20250402170951",
+    "source": "https://sol-rng.fandom.com/wiki/File:Sadpianomusic.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2025-04-02T17:09:51Z"
+  },
+  "Sand Blizzard (a).ogg": {
+    "file": "Sand Blizzard (a).ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/6/67/Sand_Blizzard_%28a%29.ogg/revision/latest?cb=20250502150547",
+    "source": "https://sol-rng.fandom.com/wiki/File:Sand_Blizzard_(a).ogg",
+    "mime": "application/ogg",
+    "timestamp": "2025-05-02T15:05:47Z"
+  },
+  "Sad End (Solo Piano).ogg": {
+    "file": "Sad End (Solo Piano).ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/b/b3/Sad_End_%28Solo_Piano%29.ogg/revision/latest?cb=20250509181258",
+    "source": "https://sol-rng.fandom.com/wiki/File:Sad_End_(Solo_Piano).ogg",
+    "mime": "application/ogg",
+    "timestamp": "2025-05-09T18:12:58Z"
+  },
+  "Ambient Light.ogg": {
+    "file": "Ambient Light.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/5/5e/Ambient_Light.ogg/revision/latest?cb=20251019132305",
+    "source": "https://sol-rng.fandom.com/wiki/File:Ambient_Light.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2025-10-19T13:23:05Z"
+  },
+  "Leonard Miller - Cinematic Hopeful Gravitas.ogg": {
+    "file": "Leonard Miller - Cinematic Hopeful Gravitas.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/c/c2/Leonard_Miller_-_Cinematic_Hopeful_Gravitas.ogg/revision/latest?cb=20261130093244",
+    "source": "https://sol-rng.fandom.com/wiki/File:Leonard_Miller_-_Cinematic_Hopeful_Gravitas.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2026-11-30T09:32:44Z"
+  },
+  "Synthwave Zone - Neon Phantom Highway.ogg": {
+    "file": "Synthwave Zone - Neon Phantom Highway.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/2/2a/Synthwave_Zone_-_Neon_Phantom_Highway.ogg/revision/latest?cb=20261114150306",
+    "source": "https://sol-rng.fandom.com/wiki/File:Synthwave_Zone_-_Neon_Phantom_Highway.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2026-11-14T15:03:06Z"
+  },
+  "Neon Cyber District - Pumpkin Pulse.ogg": {
+    "file": "Neon Cyber District - Pumpkin Pulse.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/b/b6/Neon_Cyber_District_-_Pumpkin_Pulse.ogg/revision/latest?cb=20261118141952",
+    "source": "https://sol-rng.fandom.com/wiki/File:Neon_Cyber_District_-_Pumpkin_Pulse.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2026-11-18T14:19:52Z"
+  },
+  "TwilightMusic.ogg": {
+    "file": "TwilightMusic.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/8/83/TwilightMusic.ogg/revision/latest?cb=20240304162626",
+    "source": "https://sol-rng.fandom.com/wiki/File:TwilightMusic.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2024-03-04T16:26:26Z"
+  },
+  "CrystalDrift.ogg": {
+    "file": "CrystalDrift.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/5/5c/CrystalDrift.ogg/revision/latest?cb=20240511072737",
+    "source": "https://sol-rng.fandom.com/wiki/File:CrystalDrift.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2024-05-11T07:27:37Z"
+  },
+  "High Velocity - APMOfficial.ogg": {
+    "file": "High Velocity - APMOfficial.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/f/fd/High_Velocity_-_APMOfficial.ogg/revision/latest?cb=20250404042220",
+    "source": "https://sol-rng.fandom.com/wiki/File:High_Velocity_-_APMOfficial.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2025-04-04T04:22:20Z"
+  },
+  "Stargazing - APM Music.ogg": {
+    "file": "Stargazing - APM Music.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/7/7e/Stargazing_-_APM_Music.ogg/revision/latest?cb=20250511172710",
+    "source": "https://sol-rng.fandom.com/wiki/File:Stargazing_-_APM_Music.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2025-05-11T17:27:10Z"
+  },
+  "Virtual Utopia (1).ogg": {
+    "file": "Virtual Utopia (1).ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/4/48/Virtual_Utopia_%281%29.ogg/revision/latest?cb=20240304061457",
+    "source": "https://sol-rng.fandom.com/wiki/File:Virtual_Utopia_(1).ogg",
+    "mime": "application/ogg",
+    "timestamp": "2024-03-04T06:14:57Z"
+  },
+  "Ado - うっせぇわ.mp3": {
+    "file": "Ado - うっせぇわ.mp3",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/7/71/Ado_-_%E3%81%86%E3%81%A3%E3%81%9B%E3%81%87%E3%82%8F.mp3/revision/latest?cb=20261128133231",
+    "source": "https://sol-rng.fandom.com/wiki/File:Ado_-_%E3%81%86%E3%81%A3%E3%81%9B%E3%81%87%E3%82%8F.mp3",
+    "mime": "audio/mpeg",
+    "timestamp": "2026-11-28T13:32:31Z"
+  },
+  "Philip Sheppard, Evelyn Glennie - Celestial Aurora.ogg": {
+    "file": "Philip Sheppard, Evelyn Glennie - Celestial Aurora.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/c/ce/Philip_Sheppard%2C_Evelyn_Glennie_-_Celestial_Aurora.ogg/revision/latest?cb=20261130091939",
+    "source": "https://sol-rng.fandom.com/wiki/File:Philip_Sheppard,_Evelyn_Glennie_-_Celestial_Aurora.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2026-11-30T09:19:39Z"
+  },
+  "Carolin Petit - Live Piano Stories 11 (Tender & Nostalgic).ogg": {
+    "file": "Carolin Petit - Live Piano Stories 11 (Tender & Nostalgic).ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/2/22/Carolin_Petit_-_Live_Piano_Stories_11_%28Tender_%26_Nostalgic%29.ogg/revision/latest?cb=20261017101408",
+    "source": "https://sol-rng.fandom.com/wiki/File:Carolin_Petit_-_Live_Piano_Stories_11_(Tender_%26_Nostalgic).ogg",
+    "mime": "application/ogg",
+    "timestamp": "2026-10-17T10:14:08Z"
+  },
+  "Silently Deep Relaxing - Rain on the Skylight Deep Sleep Dream Ambient.ogg": {
+    "file": "Silently Deep Relaxing - Rain on the Skylight Deep Sleep Dream Ambient.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/c/c0/Silently_Deep_Relaxing_-_Rain_on_the_Skylight_Deep_Sleep_Dream_Ambient.ogg/revision/latest?cb=20261017235717",
+    "source": "https://sol-rng.fandom.com/wiki/File:Silently_Deep_Relaxing_-_Rain_on_the_Skylight_Deep_Sleep_Dream_Ambient.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2026-10-17T23:57:17Z"
+  },
+  "Ado - 踊.mp3": {
+    "file": "Ado - 踊.mp3",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/5/5a/Ado_-_%E8%B8%8A.mp3/revision/latest?cb=20261128124608",
+    "source": "https://sol-rng.fandom.com/wiki/File:Ado_-_%E8%B8%8A.mp3",
+    "mime": "audio/mpeg",
+    "timestamp": "2026-11-28T12:46:08Z"
+  },
+  "Ado - ビバリウム.mp3": {
+    "file": "Ado - ビバリウム.mp3",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/2/2c/Ado_-_%E3%83%93%E3%83%90%E3%83%AA%E3%82%A6%E3%83%A0.mp3/revision/latest?cb=20261128133938",
+    "source": "https://sol-rng.fandom.com/wiki/File:Ado_-_%E3%83%93%E3%83%90%E3%83%AA%E3%82%A6%E3%83%A0.mp3",
+    "mime": "audio/mpeg",
+    "timestamp": "2026-11-28T13:39:38Z"
+  },
+  "Gooding - Hyacinth.ogg": {
+    "file": "Gooding - Hyacinth.ogg",
+    "url": "https://static.wikia.nocookie.net/sol-rng/images/6/6d/Gooding_-_Hyacinth.ogg/revision/latest?cb=20261130091659",
+    "source": "https://sol-rng.fandom.com/wiki/File:Gooding_-_Hyacinth.ogg",
+    "mime": "application/ogg",
+    "timestamp": "2026-11-30T09:16:59Z"
   }
 }

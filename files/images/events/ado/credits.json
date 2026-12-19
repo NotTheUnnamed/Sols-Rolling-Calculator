@@ -12,8 +12,8 @@
       "sourcePage": "https://sp.universal-music.co.jp/ado/hibana/",
       "sourceImage": "https://sp.universal-music.co.jp/ado/hibana/assets/images/main.webp"
     },
-    "takeover-key-art.png": {
-      "description": "Official Sol's RNG x Ado collaboration key art; original file retained.",
+    "takeover-key-art.webp": {
+      "description": "Official Sol's RNG x Ado collaboration key art converted to WebP.",
       "sourcePage": "https://www.universal-music.co.jp/ado/sols-rng/#sols-rng-eng",
       "sourceImage": "https://www.universal-music.co.jp/ado/wp-content/uploads/sites/3692/2026/11/AdoKeyArt_Horizontal_20001125.png"
     }

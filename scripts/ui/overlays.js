@@ -22,14 +22,16 @@
         let initialized = false;
         let transition;
         let previousWidth;
+        let resizeFrame;
 
         function setScrollOffset(bounds) {
-            root.style.setProperty('--masthead-scroll-offset', `${Math.ceil(bounds.bottom + 12)}px`);
+            const offset = bounds.bottom + 12;
+            const scrollOffset = root.classList.contains('simulator-tabbed') ? offset : Math.ceil(offset);
+            root.style.setProperty('--masthead-scroll-offset', `${scrollOffset}px`);
         }
 
         function animateMasthead(from, to, floating) {
             const scale = to.width / header.offsetWidth || 1;
-            // Start at the visible edge of the original header, which may be partly above the viewport.
             const top = floating ? Math.max(0, Math.min(from.top, to.top)) : from.bottom - to.height;
             const start = { transform: `translateY(${(top - to.top) / scale}px)` };
             const end = { transform: 'none' };
@@ -40,9 +42,7 @@
             return header.animate([start, end], { duration: 240, easing: 'cubic-bezier(0.2, 0.75, 0.25, 1)' });
         }
 
-        const visibility = new IntersectionObserver(([entry]) => {
-            if (!entry.rootBounds) return;
-            const floating = !entry.isIntersecting && entry.boundingClientRect.bottom <= entry.rootBounds.top;
+        function setFloating(floating) {
             const animate = initialized && typeof header.animate === 'function' && !reduceMotion.matches
                 && !document.body.matches('.reduce-motion, .quality-no-ui-animations');
             initialized = true;
@@ -56,6 +56,11 @@
             if (floating) setScrollOffset(bounds);
             else root.style.removeProperty('--masthead-scroll-offset');
             if (previousBounds) transition = animateMasthead(previousBounds, bounds, floating);
+        }
+
+        const visibility = new IntersectionObserver(([entry]) => {
+            if (!entry.rootBounds || root.classList.contains('simulator-tabbed')) return;
+            setFloating(!entry.isIntersecting && entry.boundingClientRect.bottom <= entry.rootBounds.top);
         }, { rootMargin: '-96px 0px 0px' });
 
         function setSpacerHeight(height) {
@@ -67,22 +72,45 @@
             if (!previous) visibility.observe(spacer);
         }
 
-        // The spacer keeps the expanded header's footprint while the same controls float above it.
-        new ResizeObserver(([entry]) => {
-            const box = entry.borderBoxSize?.[0];
-            const width = box?.inlineSize ?? header.offsetWidth;
-            if (!slot.classList.contains(floatingClass)) {
-                setSpacerHeight(box?.blockSize ?? header.offsetHeight);
-            } else {
-                if (width !== previousWidth) {
-                    transition?.cancel();
-                    slot.classList.remove(floatingClass);
-                    setSpacerHeight(header.offsetHeight);
-                    slot.classList.add(floatingClass);
+        if (document.getElementById('simulatorScroll')) {
+            document.addEventListener('simulator-layout-change', () => {
+                transition?.cancel();
+                slot.classList.remove(floatingClass);
+                root.classList.remove('masthead-is-floating');
+                if (root.classList.contains('simulator-tabbed')) {
+                    visibility.unobserve(spacer);
+                    setScrollOffset(header.getBoundingClientRect());
+                    return;
                 }
-                if (transition?.playState !== 'running') setScrollOffset(header.getBoundingClientRect());
-            }
-            previousWidth = width;
+                root.style.removeProperty('--masthead-scroll-offset');
+                setSpacerHeight(header.offsetHeight);
+                visibility.observe(spacer);
+            });
+        }
+
+        new ResizeObserver(() => {
+            if (resizeFrame) return;
+            resizeFrame = requestAnimationFrame(() => {
+                resizeFrame = 0;
+                if (root.classList.contains('simulator-tabbed')) {
+                    setScrollOffset(header.getBoundingClientRect());
+                    return;
+                }
+                const width = header.offsetWidth;
+                if (!slot.classList.contains(floatingClass)) {
+                    setSpacerHeight(header.offsetHeight);
+                    root.style.removeProperty('--masthead-scroll-offset');
+                } else {
+                    if (width !== previousWidth) {
+                        transition?.cancel();
+                        slot.classList.remove(floatingClass);
+                        setSpacerHeight(header.offsetHeight);
+                        slot.classList.add(floatingClass);
+                    }
+                    if (transition?.playState !== 'running') setScrollOffset(header.getBoundingClientRect());
+                }
+                previousWidth = width;
+            });
         }).observe(header, { box: 'border-box' });
     }
 
