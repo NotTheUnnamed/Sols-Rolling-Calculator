@@ -4497,7 +4497,7 @@ const biomeAssets = {
     rainy: { image: 'files/images/backgrounds/rainyBiomeImage.png', music: 'files/music/biomes/rainyBiomeMusic.mp3' },
     windy: { image: 'files/images/backgrounds/windyBiomeImage.png', music: 'files/music/biomes/windyBiomeMusic.mp3' },
     snowy: { image: EventData.winter27.status === 'active' ? 'files/images/backgrounds/snowyXmasBiomeImage.png' : 'files/images/backgrounds/snowyBiomeImage.png', music: 'files/music/biomes/winterBiomeMusic.mp3' },
-    aurora: { image: 'files/images/backgrounds/auroraBiomeImage.png', music: 'files/music/biomes/winterBiomeMusic.mp3' },
+    aurora: { image: 'files/images/backgrounds/auroraBiomeImage.png', music: 'files/music/biomes/auroraBiomeMusic.m4a' },
     sandstorm: { image: 'files/images/backgrounds/sandstormBiomeImage.png', music: 'files/music/biomes/sandstormBiomeMusic.mp3' },
     hell: { image: 'files/images/backgrounds/hellBiomeImage.png', music: 'files/music/biomes/hellBiomeMusic.mp3' },
     starfall: { image: 'files/images/backgrounds/starfallBiomeImage.png', music: 'files/music/biomes/starfallBiomeMusic.mp3' },
