@@ -54,27 +54,6 @@
     const status = document.getElementById('ado-collab-status');
     if (!decoration || !link || !audio) return;
 
-    const portraitDock = document.querySelector('.ado-theme-banner__portrait-dock');
-    if (portraitDock) {
-        const smallScreen = matchMedia('(max-width: 760px)');
-        const originalParent = decoration.parentNode;
-        const originalNextSibling = decoration.nextSibling;
-        const dockPortrait = () => {
-            const tabbed = window.SimulatorTabs?.active;
-            const concert = (smallScreen.matches || tabbed)
-                && document.body.classList.contains('theme-event-ado');
-            const resources = tabbed ? document.getElementById('simulator-page-resources') : null;
-            const parent = concert ? portraitDock : (resources || originalParent);
-            if (decoration.parentNode !== parent) {
-                parent.insertBefore(decoration, parent === originalParent ? originalNextSibling : null);
-            }
-        };
-        smallScreen.addEventListener('change', dockPortrait);
-        document.addEventListener('simulator-layout-change', dockPortrait);
-        new MutationObserver(dockPortrait).observe(document.body, { attributes: true, attributeFilter: ['class'] });
-        dockPortrait();
-    }
-
     let opening = false;
     let visit = 0;
     let directOpen = false;

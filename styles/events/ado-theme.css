@@ -86,7 +86,6 @@ body.theme-event-ado .interface-backdrop__veil {
     flex: 1; align-self: stretch; display: flex; align-items: center;
     min-width: 0; min-height: 150px; padding: 12px 0;
 }
-.ado-theme-banner__portrait-dock { display: none; }
 .ado-theme-banner__copy { max-width: 420px; min-width: 0; }
 .ado-theme-banner__copy > span { color: #a1bcf4; font-size: .61rem; letter-spacing: .2em; text-transform: uppercase; }
 .ado-theme-banner__copy h2 { margin: 7px 0 5px; font-size: clamp(1.3rem, 3vw, 2.55rem); }
@@ -250,13 +249,6 @@ body > .ado-fullscreen-player { position: fixed; inset: 0; z-index: 11000; width
     }
     .ado-theme-banner__intro { flex-basis: 100%; min-height: 105px; padding: 6px 0; gap: 12px; }
     .ado-theme-banner__copy { flex: 1; }
-    .ado-theme-banner__portrait-dock:not(:empty) { display: block; flex: 0 0 64px; }
-    .ado-theme-banner__portrait-dock .ado-decoration { position: static; width: 100%; }
-    .ado-theme-banner__portrait-dock .ado-decoration__link { gap: 5px; }
-    .ado-theme-banner__portrait-dock .ado-decoration__portrait { width: 47px; height: 58px; }
-    .ado-theme-banner__portrait-dock .ado-decoration__caption { padding-inline: 4px; }
-    .ado-theme-banner__portrait-dock .ado-decoration__caption strong { display: none; }
-    .ado-theme-banner__portrait-dock .ado-decoration__caption small { font-size: .6rem; white-space: nowrap; }
     .ado-radio { flex: 1 1 100%; min-width: 0; }
     .ado-radio__controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding-top: 12px; }
     .ado-radio__controls :is(button, summary) { justify-content: center; min-height: 44px; padding-inline: 4px; font-size: clamp(.65rem, 2.8vw, .76rem); }

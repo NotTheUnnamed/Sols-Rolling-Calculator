@@ -7,10 +7,11 @@ Set `status` to `ended` when the event finishes so players can turn it off;
 set `defaultEnabled` to `false` if it should also stop being selected on startup.
 Use `upcoming` for events that cannot be selected yet. The same file contains
 the event's aura definitions, theme, biome access, and optional aura biome limits.
-For concert-day defaults, set `defaultEnabledDates` to full `YYYY-MM-DD` dates
-and `defaultTimeZone` to an IANA time zone. Ado uses Europe/Oslo (CET on all four
-dates), including 9 January 2027. Defaults refresh at midnight without yearly
-recurrence; manual event choices can be used until the next date change.
+For concert defaults, set `defaultEnabledDates` to full `YYYY-MM-DD` dates
+and `defaultTimeZone` to an IANA time zone. An optional `defaultEnabledWindow`
+limits each date to local `HH:MM` start and end times. Ado starts automatically
+on 9 January 2027 at 09:10 CET (Europe/Oslo) and switches off at 10:20 CET.
+Manual choices last until the next schedule boundary or local midnight.
 Run `node tools/build/build-event-data.cjs` after editing event data, followed by
 `node tools/build/build-aura-pages.cjs` when aura information changes.
 Use `preserveRollDetails: true` to keep an ended event's confirmed simulator
@@ -56,6 +57,22 @@ Simulator auras missing from the wiki snapshot receive profiles with their
 confirmed rarity, biome restrictions, and event details. Descriptions and media
 remain pending until references are available. Rebuilding after a snapshot refresh
 automatically replaces those temporary profiles with the wiki records.
+
+Winter 2027 Part 1 (v2.24) uses the existing `winter27` event ID and
+`winter2027.json`. The older `winter26` entry covers Christmas 2025. The
+wiki documents nine auras. Six have published title styles in Template:Aura.
+Carillon, Guiding Star and Snow Spirit use fallback text. The old Carillion
+and Northern Dreams links lead to the Carillon and Northern Dream profiles.
+Use `node tools/fetch/fetch-event-auras.cjs winter27` for a focused refresh.
+
+The four Snowy rolls have a 2× multiplier in Aurora and Glitched. The other
+four require the selected `requiredTime` in both biomes. Eirlys rolls by day.
+Guiding Star, Northern Dream and Wishing Star roll at night.
+Roulette entries are in clockwise order from the pointer, with weights in
+thousandths. Carillon is roulette-exclusive. Spins cost 1,000 Snowflakes and do
+not enter the simulator feed. The balance is stored under
+`solsRollingCalculator:winter2026Snowflakes`.
+
 Halloween 2026 Part 2 profiles and title templates were refreshed on November 14,
 2026 for simulator v2.220. The eleven new event rolls use their native biome and
 Glitched, including Hollow at 1 in 2,666,666,666. Phasmophobia is published as

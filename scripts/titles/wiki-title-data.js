@@ -1779,6 +1779,45 @@ globalThis.WikiTitleData = {
     "Monstruo": {
       "source": "https://sol-rng.fandom.com/wiki/Monstruo",
       "markup": "<span class=\"wiki-ref-Monstruo-Title\"><span>Monstruo</span></span>"
+    },
+    "Gifted": {
+      "source": "https://sol-rng.fandom.com/wiki/Gifted",
+      "markup": "<span style=\"font-family: Playfair Display; letter-spacing: .2em; display: inline-block;\"><span class=\"wiki-ref-TextStroke\" data-text=\"+ Gifted +\" style=\"-webkit-text-stroke: .1px #6a89bd;\"></span><span style=\"position: relative; -webkit-background-clip: text !important; -webkit-text-fill-color: transparent; background: linear-gradient(177deg, #fefeff, #a4abe5, #ffffff, #fefeff, #e5a6a9, #ff839f, #ff7c98);\">+ Gifted +</span></span>"
+    },
+    "Mellow": {
+      "source": "https://sol-rng.fandom.com/wiki/Mellow",
+      "markup": "<span style=\"font-family: Fuzzy Bubbles; font-weight: 600; display: inline-block;\"><span style=\"position: relative; -webkit-background-clip: text !important; -webkit-text-fill-color: transparent; background: #ffecbd;\">Mellow</span></span>"
+    },
+    "Krampus": {
+      "source": "https://sol-rng.fandom.com/wiki/Krampus",
+      "markup": "<span style=\"font-family: Are You Serious; font-size: 120%; letter-spacing: .2em; display: inline-block;\"><span style=\"position: relative; -webkit-background-clip: text !important; -webkit-text-fill-color: transparent; background: linear-gradient(183deg, #88a4e5 50%, #88a4db, #6173bb 60%);\">Kram<big><big><big>p</big></big></big>us</span></span>"
+    },
+    "Guiding Star": {
+      "source": "https://sol-rng.fandom.com/wiki/Guiding_Star",
+      "pending": true,
+      "markup": "<span class=\"wiki-ref-winter27-guiding-star\">Guiding Star</span>"
+    },
+    "Wishing Star": {
+      "source": "https://sol-rng.fandom.com/wiki/Wishing_Star",
+      "markup": "<span style=\"font-family: Dancing Script; display: inline-block;\"><span style=\"position: relative; -webkit-background-clip: text !important; -webkit-text-fill-color: transparent; background: linear-gradient(175deg, #f4dcb6 58%, #9092ff 20%, #9092ff 20%);\">Wishing Star</span></span>"
+    },
+    "Eirlys": {
+      "source": "https://sol-rng.fandom.com/wiki/Eirlys",
+      "markup": "<span style=\"font-family: My Soul, cursive; display: inline-block;\"><span style=\"position: relative; -webkit-background-clip: text !important; -webkit-text-fill-color: transparent; background: linear-gradient(to bottom, #ddc8f6, #ffffff, #ddc8f6);\"><big>E</big>irlys</span></span>"
+    },
+    "Snow Spirit": {
+      "source": "https://sol-rng.fandom.com/wiki/Snow_Spirit",
+      "pending": true,
+      "markup": "<span class=\"wiki-ref-winter27-snow-spirit\">Snow Spirit</span>"
+    },
+    "Northern Dream": {
+      "source": "https://sol-rng.fandom.com/wiki/Northern_Dream",
+      "markup": "<span style=\"font-family: Parisienne; font-size: 130%; display: inline-block;\"><span class=\"wiki-ref-TextStroke\" data-text=\"Northern Dream\" style=\"-webkit-text-stroke: .1px #b885ff;\"></span><span style=\"position: relative; -webkit-background-clip: text !important; -webkit-text-fill-color: transparent; background: linear-gradient(170deg, #ffffff, #c6f5ff, #f0dcff, #ce87ff, #4d1fb9);\">Northern Dream</span></span>"
+    },
+    "Carillon": {
+      "source": "https://sol-rng.fandom.com/wiki/Carillon",
+      "pending": true,
+      "markup": "<span class=\"wiki-ref-winter27-carillon\">Carillon</span>"
     }
   },
   "items": {

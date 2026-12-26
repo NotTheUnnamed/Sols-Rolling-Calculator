@@ -14,6 +14,7 @@ const write = (name, text) => {
 };
 const reference = JSON.parse(read('data/auras/wiki-reference.json'));
 const history = JSON.parse(read('data/auras/history.json'));
+require('./build-anniversary-credits.cjs');
 const { renderHistory, setRichText } = require('../lib/aura-history-pages.cjs');
 const tierContext = {};
 vm.runInNewContext(read('scripts/auras/aura-tiers.js'), tierContext);
@@ -52,7 +53,8 @@ const styles = new Map();
 const simulator = new Map();
 const routes = {};
 for (const [name, art] of Object.entries(context.WikiTitleData.auras)) {
-    const page = art.source ? pageByTitle.get(canonicalTitle(sourceTitle(art.source))) : pageByName.get(normalize(name));
+    const page = art.source ? pageByTitle.get(canonicalTitle(sourceTitle(art.source)))
+        : pageByName.get(normalize(name)) || pageByTitle.get(canonicalTitle(name));
     if (page) { if (!styles.has(page.title)) styles.set(page.title, name); pageByName.set(normalize(name), page); }
 }
 for (const aura of context.registry) {
@@ -103,6 +105,9 @@ const denominator = text => {
     return match ? Number(match[1].replace(/,/g, '')) : null;
 };
 const odds = value => '1 in ' + Number(value).toLocaleString('en-US');
+const winter = context.EventData.winter27;
+const winterBackground = winter.status === 'active' ? context.biomeAssets.snowy.image : '';
+const wheelRewards = new Map(winter.roulette.filter(slot => slot.aura).map(slot => [slot.aura, slot.weight / 10 + '%']));
 const isPurchase = value => /^(?:Bought|Purchased)\s+from\b/i.test(value);
 const isShopOnly = (page, simulatorName) => !simulatorName && (isPurchase(page.rarity) || isPurchase(page.obtainment));
 const referenceOdds = text => {
@@ -137,6 +142,15 @@ const entries = pages.map(page => {
         page = { ...page, tier: concert ? 'Event' : page.tier || 'Event', rarity: odds(aura.chance), nativeRarity: '', required, exclusive: Boolean(required),
             events: [...new Set([...page.events, event.label])], obtainment: concert ? '' : page.obtainment || `Enable ${event.label} in the simulator` };
     }
+    const wheelOdds = wheelRewards.get(page.title);
+    if (event === winter || wheelOdds) {
+        const time = aura?.requiredTime;
+        const obtainment = !aura ? `Winter Roulette only (${wheelOdds}).`
+            : time ? `Aurora or Glitched during ${biomeLabel(time).toLowerCase()} only.`
+            : `Snowy (${odds(aura.chance)}). Aurora or Glitched (${odds(Math.round(aura.chance / aura.breakthroughs.aurora))}).`
+                + (wheelOdds ? ` Winter Roulette also offers this aura (${wheelOdds}).` : '');
+        page = { ...page, obtainment, events: [winter.label], ...(time ? { requiredTime: time } : {}) };
+    }
     if (isShopOnly(page, aura?.name)) {
         page = { ...page, required: '', nativeRarity: '', exclusive: false };
     }
@@ -154,12 +168,14 @@ const entries = pages.map(page => {
         : denominator(page.nativeRarity) ? referenceOdds(page.nativeRarity)
         : aura && /unobtainable/i.test(page.rarity) && hasEvent ? odds(aura.chance) : page.rarity;
     const nativeBiomes = [...new Set([...(aura?.nativeBiomes || []), ...Object.keys(aura?.breakthroughs || {}), ...(nighttimeNative ? ['radiantForest'] : [])])].map(biomeLabel);
+    if (aura?.requiredTime) nativeBiomes.push(biomeLabel(aura.requiredTime));
     const biomes = [...new Set([...nativeBiomes, concert?.filterValue ?? page.required].filter(biome => biome && !/effect|N\/A/i.test(biome)).flatMap(biome => biome.split(/\s+or\s+|\s*\/\s*/i)).map(biome => biome.replace(/\s*\(collection\)/i, '').replace(/^Glitched$/i, 'Glitch').replace(/^The Limbo$/i, 'Limbo').trim()))];
     const tierKey = tierContext.AuraTiers.resolve(page.tier, rarity);
     const effectSource = /\bfrom (.+)/i.exec(page.rarity)?.[1];
     const purchase = isPurchase(page.rarity) ? page.rarity : '';
     const obtainment = page.obtainment || purchase || effectSource || (aura?.requiresDunePreset ? 'Potion of the Dune' : aura?.requiresBloodPreset ? 'Red Moon Potion' : '') || (/craft/i.test(page.rarity) ? "Crafted at Jake’s Workshop" : '');
-    const location = [obtainment, page.required].filter(Boolean).join(' · ') || (nativeBiomes.length ? nativeBiomes.join(' / ') : /unobtainable|unreleased|removed/i.test(page.rarity + ' ' + page.status) ? 'Not currently rollable' : 'Any biome');
+    const location = event === winter || wheelOdds ? obtainment
+        : [obtainment, page.required].filter(Boolean).join(' · ') || (nativeBiomes.length ? nativeBiomes.join(' / ') : /unobtainable|unreleased|removed/i.test(page.rarity + ' ' + page.status) ? 'Not currently rollable' : 'Any biome');
     const kind = /craft/i.test(page.rarity) ? 'Crafted' : /NPC/i.test(page.rarity) ? 'NPC exclusive'
         : /developer|dev exclusive/i.test(page.rarity) || page.categories.includes('Developer') ? 'Developer exclusive'
         : /unreleased/i.test(page.status) ? 'Unreleased' : /removed/i.test(page.status) ? 'Removed'
@@ -167,6 +183,7 @@ const entries = pages.map(page => {
         : obtainment ? 'Special obtainment' : /unobtainable/i.test(page.rarity) ? 'Unobtainable' : 'Standard';
     for (const alias of [page.title, name, aura?.name].filter(Boolean)) routes[normalize(alias)] = slug;
     const background = concert ? 'files/images/events/ado/takeover-key-art.webp'
+        : wheelOdds && !aura ? winterBackground
         : (page.wikiPending || event?.status === 'active' || event?.preserveRollDetails ? backgroundFor(page.required) : '') || biomes.map(backgroundFor).find(Boolean) || '';
     return { ...page, ...(history.profiles[page.title] ? {} : {mediaPending: true}), ...(concert ? { concert } : {}), obtainment, name, slug, rarityValue: rarity, rarityText, tierKey, kind, location, events: hasEvent ? events : [], nativeBiomes, biomes, background, simulatorName: aura?.name || null, simulatorChance: aura?.chance ?? null, ignoreLuck: Boolean(aura?.ignoreLuck) };
 });
@@ -213,7 +230,7 @@ function head(title, description, prefix, canonical, concert = false) {
     <link rel="preconnect" href="https://static.wikia.nocookie.net">
     <style>html { color-scheme: dark; background: #050a14; color: #d8e7f1; } body { margin: 0; min-height: 100vh; background-color: #050a14; } html[data-aura-layout="loading"] [data-aura-shell] { visibility: hidden; }</style>
     <noscript><style>[data-aura-shell] { visibility: visible !important; }</style><link rel="stylesheet" href="${prefix}styles/core/base.css"><link rel="stylesheet" href="${prefix}styles/auras/auras.css"></noscript>
-    <script src="${prefix}scripts/auras/aura-layout-fragments.js?v=${appVersion}.directory${!canonical || concert ? 2 : 1}" defer></script>
+    <script src="${prefix}scripts/auras/aura-layout-fragments.js?v=${appVersion}.directory${!canonical || concert ? 2 : 1}.winter1" defer></script>
     <script src="${prefix}scripts/auras/aura-page-layout.js?v=${appVersion}" defer></script>
 </head>`;
 }
@@ -223,7 +240,10 @@ const concertBiomeMarkup = biome => `<span class="ado-concert-biome" lang="ja" s
 // Keep the full search index lightweight. Only the active page and its neighbors need card elements.
 function directoryEntry(entry) {
     const { name, slug, kind, tierKey: tier, rarityValue: rarity, rarityText, biomes, events, concert } = entry;
-    const search = [name, entry.title, kind, tier, entry.location, ...events, concert?.filterValue].join(' ').toLowerCase();
+    const aliases = entry.events.includes(winter.label)
+        ? Object.keys(reference.aliases).filter(alias => canonicalTitle(alias) === wikiKey(entry.title))
+        : [];
+    const search = [name, entry.title, ...aliases, kind, tier, entry.location, ...events, concert?.filterValue].join(' ').toLowerCase();
     const tierLabel = tierContext.AuraTiers.label(tier);
     const category = events.length ? events.map(eventLabelMarkup).join(' / ') : escape(tierLabel);
     const prefix = !events.length && kind === tierLabel ? '' : escape(kind) + ' · ';
@@ -291,7 +311,7 @@ for (const value of [...availableEvents].sort(collator.compare)) {
 const tierFilters = tierContext.AuraTiers.keys.filter(key => entries.some(entry => entry.tierKey === key)).map(key => [key, tierContext.AuraTiers.label(key), { sigil: `rarity-tier-${key}` }]);
 const pagination = () => `<nav class="directory-pagination" data-aura-pagination aria-label="Aura pages"><button class="interface-button interface-button--ghost" type="button" data-page-step="-1" aria-label="Previous aura page" disabled>← Previous</button><div class="directory-page-buttons" data-page-buttons></div><span class="directory-page-status" data-page-status>Page 1</span><button class="interface-button interface-button--ghost" type="button" data-page-step="1" aria-label="Next aura page">Next →</button></nav>`;
 write('auras/index.html', `${head('Aura directory', 'Browse every Sol’s RNG aura, sorted by rarity or alphabetically. Discover descriptions, odds, biomes, and event obtainment.', '../', '')}
-<body data-aura-page="directory">
+<body data-aura-page="directory" data-aura-background="${winterBackground ? '../' + escape(winterBackground) : ''}">
 <div data-aura-shell>
 <header data-aura-fragment="header"><a href="../">Home</a></header>
 <main id="main-content">
@@ -350,18 +370,24 @@ for (const entry of entries) {
         if (shop) whereMarkup += rich.text(` In the game, ${shop.seller} also offers this aura for ${Number(shop.points.replace(/,/g, '')).toLocaleString('en-US')} Ado's Fan Points.`);
     }
     const purchaseOnly = isShopOnly(entry, entry.simulatorName);
-    const rarityLabel = purchaseOnly ? 'Shop purchase' : entry.concert ? 'Concert rarity' : entry.exclusive && denominator(entry.nativeRarity) ? 'Exclusive biome rarity' : entry.events.length && /unobtainable/i.test(entry.rarity) && entry.simulatorChance ? 'Event rarity' : 'Rarity';
+    const rarityLabel = entry.events.includes(winter.label)
+        ? (!entry.simulatorName ? 'Roulette odds' : entry.requiredTime ? 'Aurora and Glitched odds' : 'Snowy odds')
+        : purchaseOnly ? 'Shop purchase' : entry.concert ? 'Concert rarity' : entry.exclusive && denominator(entry.nativeRarity) ? 'Exclusive biome rarity' : entry.events.length && /unobtainable/i.test(entry.rarity) && entry.simulatorChance ? 'Event rarity' : 'Rarity';
+    const forcedTime = entry.requiredTime || (entry.biomes.includes('The Radiant Forest') ? 'night' : '');
     const status = purchaseOnly ? '<p class="aura-availability">Shop aura. Cannot be obtained by rolling.</p>'
         : /unobtainable|unreleased|removed/i.test(entry.rarity + ' ' + entry.status) && !entry.exclusive ? `<p class="aura-availability">${escape(entry.rarity)}${entry.events.length && entry.simulatorName ? '. Available through its event settings in the simulator.' : ''}</p>` : '';
     const fixedOdds = entry.ignoreLuck ? `<p class="aura-fact__secondary">${entry.concert
         ? 'The concert aura uses fixed odds at every luck level.'
         : 'Fixed odds in the simulator; luck does not increase its chance.'}</p>` : '';
+    const credits = entry.creators?.length
+        ? `<p>Created by ${escape(entry.creators.join(', '))}.${entry.conceptBy ? ` Concept by ${escape(entry.conceptBy)}.` : ''}</p>`
+        : '';
     const currentContent = `<div class="aura-detail__body">
-            <section class="changelog-release-group aura-description" aria-labelledby="description-title"><h2 id="description-title">${descriptionTruncated ? 'Description excerpt' : 'Description'}</h2>${descriptionText ? `<blockquote id="aura-description-text" data-aura-description>${rich.description(currentVersion || {description:descriptionText})}${descriptionTruncated ? '…' : ''}</blockquote><button class="interface-button interface-button--ghost aura-description__toggle" type="button" data-description-toggle aria-controls="aura-description-text" aria-expanded="false" hidden>Show More</button>` : `<p>${entry.wikiPending ? 'Aura description not available yet.' : 'The wiki does not currently record an aura description.'}</p>`}${entry.wikiPending ? `<p>Wiki details are still in progress. Roll and collection details reflect ${eventLabelMarkup(entry.detailsContext || 'Eon 1-30')}.</p>` : `<a class="aura-source-link" href="${escape(entry.source)}${currentVersion?'?oldid='+currentVersion.revisionId:''}" target="_blank" rel="noopener">${descriptionTruncated ? 'Read the full description' : 'View the source'} on Sol's RNG Wiki ↗</a>`}</section>
+            <section class="changelog-release-group aura-description" aria-labelledby="description-title"><h2 id="description-title">${descriptionTruncated ? 'Description excerpt' : 'Description'}</h2>${descriptionText ? `<blockquote id="aura-description-text" data-aura-description>${rich.description(currentVersion || {description:descriptionText})}${descriptionTruncated ? '…' : ''}</blockquote><button class="interface-button interface-button--ghost aura-description__toggle" type="button" data-description-toggle aria-controls="aura-description-text" aria-expanded="false" hidden>Show More</button>` : `<p>${entry.wikiPending ? 'Aura description not available yet.' : 'The wiki does not currently record an aura description.'}</p>`}${credits}${entry.wikiPending ? `<p>Wiki details are still in progress. Roll and collection details reflect ${eventLabelMarkup(entry.detailsContext || 'Eon 1-30')}.</p>` : `<a class="aura-source-link" href="${escape(entry.source)}${currentVersion?'?oldid='+currentVersion.revisionId:''}" target="_blank" rel="noopener">${descriptionTruncated ? 'Read the full description' : 'View the source'} on Sol's RNG Wiki ↗</a>`}</section>
             <div class="aura-facts"><section class="changelog-release-group aura-fact"><h2>${rarityLabel}</h2><p class="aura-fact__odds">${escape(entry.rarityText)}</p>${entry.nativeRarity && !entry.exclusive ? `<p class="aura-fact__secondary">Native: ${rich.text(entry.nativeRarity)}</p>` : ''}${status}</section><section class="changelog-release-group aura-fact"><h2>${entry.obtainment ? 'How to obtain' : 'Where to roll'}</h2><p>${whereMarkup}</p>${entry.events.length ? `<div class="aura-event"><h3>Event${entry.events.length > 1 ? 's' : ''}</h3><p>${entry.events.map(eventLabelMarkup).join(' / ')}</p></div>` : ''}${fixedOdds}</section></div>
         </div>`;
-    write(`auras/${entry.slug}/index.html`, `${head(entry.name, `${entry.name}: ${entry.rarityText}. ${entry.location}. Aura information and wiki description.`, '../../', entry.slug + '/', entry.concert)}
-<body data-aura-page="profile"${entry.biomes.includes('The Radiant Forest') ? ' data-aura-forced-time="night"' : ''} data-aura-background="${entry.background ? '../../' + escape(entry.background) : ''}" data-aura-music="${music ? '../../' + escape(music) : ''}">
+    const profile = `${head(entry.name, `${entry.name}: ${entry.rarityText}. ${entry.location}. Aura information and wiki description.`, '../../', entry.slug + '/', entry.concert)}
+<body data-aura-page="profile"${forcedTime ? ` data-aura-forced-time="${forcedTime}"` : ''} data-aura-background="${entry.background ? '../../' + escape(entry.background) : ''}" data-aura-music="${music ? '../../' + escape(music) : ''}">
 ${profileTitle(entry)}
 <div data-aura-shell>
 <header data-aura-fragment="header"><a href="../../">Home</a></header>
@@ -380,7 +406,10 @@ ${profileTitle(entry)}
 <div data-aura-fragment="quality"></div>
 </body>
 </html>
-`);
+`;
+    write(`auras/${entry.slug}/index.html`, profile);
+    const legacySlug = { Carillon: 'carillion', 'Northern Dream': 'northern-dreams' }[entry.title];
+    if (legacySlug) write(`auras/${legacySlug}/index.html`, profile);
 }
 write('scripts/auras/aura-routes.js', 'globalThis.AuraRoutes = Object.freeze(' + JSON.stringify(routes, null, 2) + ');\n');
 write('data/auras/catalogue.json', JSON.stringify(entries, null, 2) + '\n');

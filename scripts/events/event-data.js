@@ -1213,11 +1213,12 @@ globalThis.EventData = Object.freeze({
     "defaultEnabled": false,
     "defaultTimeZone": "Europe/Oslo",
     "defaultEnabledDates": [
-      "2026-11-28",
-      "2026-12-12",
-      "2026-12-26",
       "2027-01-09"
     ],
+    "defaultEnabledWindow": {
+      "start": "09:10",
+      "end": "10:20"
+    },
     "startsOn": "2026-11-28",
     "endsOn": "2027-01-23",
     "sourceUrl": "https://www.universal-music.co.jp/ado/sols-rng/#sols-rng-eng",
@@ -1337,13 +1338,161 @@ globalThis.EventData = Object.freeze({
   },
   "winter27": {
     "id": "winter27",
-    "label": "Winter Event 2027",
+    "label": "Winter 2027",
+    "startsOn": "2026-12-26",
     "order": 16,
     "theme": "winter",
     "sigilClass": "sigil-outline-winter",
     "status": "active",
     "defaultEnabled": true,
-    "auras": []
+    "preserveRollDetails": true,
+    "biomes": [
+      "aurora"
+    ],
+    "auraBiomes": [
+      "snowy",
+      "aurora",
+      "glitch"
+    ],
+    "additionalAuraNames": [
+      "Carillon"
+    ],
+    "auras": [
+      {
+        "name": "Gifted - 19,000",
+        "chance": 19000,
+        "nativeBiomes": [
+          "snowy",
+          "aurora",
+          "glitch"
+        ],
+        "breakthroughs": {
+          "aurora": 2,
+          "glitch": 2
+        }
+      },
+      {
+        "name": "Mellow - 880,000",
+        "chance": 880000,
+        "nativeBiomes": [
+          "snowy",
+          "aurora",
+          "glitch"
+        ],
+        "breakthroughs": {
+          "aurora": 2,
+          "glitch": 2
+        }
+      },
+      {
+        "name": "Krampus - 70,000,000",
+        "chance": 70000000,
+        "nativeBiomes": [
+          "snowy",
+          "aurora",
+          "glitch"
+        ],
+        "breakthroughs": {
+          "aurora": 2,
+          "glitch": 2
+        }
+      },
+      {
+        "name": "Snow Spirit - 1,427,001,703",
+        "chance": 1427001703,
+        "nativeBiomes": [
+          "snowy",
+          "aurora",
+          "glitch"
+        ],
+        "breakthroughs": {
+          "aurora": 2,
+          "glitch": 2
+        }
+      },
+      {
+        "name": "Eirlys - 279,000,000",
+        "chance": 279000000,
+        "nativeBiomes": [
+          "aurora",
+          "glitch"
+        ],
+        "requiredTime": "day"
+      },
+      {
+        "name": "Guiding Star - 1,730,000",
+        "chance": 1730000,
+        "nativeBiomes": [
+          "aurora",
+          "glitch"
+        ],
+        "requiredTime": "night"
+      },
+      {
+        "name": "Northern Dream - 47,000,000",
+        "chance": 47000000,
+        "nativeBiomes": [
+          "aurora",
+          "glitch"
+        ],
+        "requiredTime": "night"
+      },
+      {
+        "name": "Wishing Star - 650,000,056",
+        "chance": 650000056,
+        "nativeBiomes": [
+          "aurora",
+          "glitch"
+        ],
+        "requiredTime": "night"
+      }
+    ],
+    "spinCost": 1000,
+    "roulette": [
+      {
+        "weight": 250
+      },
+      {
+        "weight": 200,
+        "quantity": 3
+      },
+      {
+        "weight": 200
+      },
+      {
+        "weight": 150
+      },
+      {
+        "weight": 100
+      },
+      {
+        "weight": 50
+      },
+      {
+        "weight": 5
+      },
+      {
+        "weight": 1,
+        "aura": "Carillon",
+        "tier": "glorious"
+      },
+      {
+        "weight": 4,
+        "aura": "Krampus",
+        "tier": "exalted"
+      },
+      {
+        "weight": 10,
+        "aura": "Mellow",
+        "tier": "mythic"
+      },
+      {
+        "weight": 20
+      },
+      {
+        "weight": 10
+      }
+    ]
   }
 });
 globalThis.EventAuras = Object.freeze([...new Map(Object.values(EventData).flatMap(event => event.auras).map(aura => [aura.name, aura])).values()]);

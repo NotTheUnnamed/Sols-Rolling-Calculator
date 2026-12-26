@@ -130,7 +130,9 @@
             else viewer?.stop();
         });
         if (focus) tabs[index].focus();
-        globalThis.AuraBackground?.show(panels[index].dataset.auraBackground || '', panels[index].dataset.auraMusic || '');
+        // A new profile without an archived gallery already uses the page's biome.
+        const { auraBackground, auraMusic } = panels[index].dataset;
+        if (auraBackground !== undefined) globalThis.AuraBackground?.show(auraBackground, auraMusic);
         panels[index].dispatchEvent(new CustomEvent('aura-version-change', { bubbles: true }));
     }
     tabs.forEach((tab, index) => {

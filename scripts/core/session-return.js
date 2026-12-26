@@ -49,8 +49,8 @@
                 })),
                 adoTakeoverOptIn: document.getElementById(ADO_TAKEOVER_TOGGLE_ID).checked,
                 events: [...enabledEvents], gear: { ...equippedGear },
-                eventDefaultDates: Object.fromEntries(EVENT_LIST.filter(event => event.defaultEnabledDates)
-                    .map(event => [event.id, EventControls.dateKey(event)])),
+                eventScheduleKeys: Object.fromEntries(EVENT_LIST.filter(event => event.defaultEnabledDates)
+                    .map(event => [event.id, EventControls.appliedScheduleKey(event)])),
                 baseLuck, singleSpecialLuck, additionalBasicBuffs, currentLuckSelectionSource,
                 potionMode: potionSimulationMode, method: simulationMethod,
                 rolls: getNumericInputValue(document.getElementById('roll-total'), { min: 0 }),
@@ -166,8 +166,9 @@
             const dev = document.getElementById('dev-biomes-toggle');
             dev.checked = setup.controls['dev-biomes-toggle'] === true;
             dev.dispatchEvent(new Event('change', { bubbles: true }));
+            EventControls.refreshSchedule();
             for (const event of EVENT_LIST) {
-                if (event.defaultEnabledDates && setup.eventDefaultDates?.[event.id] !== EventControls.dateKey(event)) continue;
+                if (event.defaultEnabledDates && setup.eventScheduleKeys?.[event.id] !== EventControls.appliedScheduleKey(event)) continue;
                 setEventToggleState(event.id, Array.isArray(setup.events) && setup.events.includes(event.id));
             }
             for (const [slot, items] of Object.entries(GearLuck.catalog)) {

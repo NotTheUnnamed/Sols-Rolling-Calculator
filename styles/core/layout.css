@@ -3139,15 +3139,20 @@ body.quality-no-ui-animations .resource-link__click-value {
     --float-card-accent-soft-rgb: 255 231 151;
     --float-card-surface-rgb: 7 24 31;
     --float-card-surface-deep-rgb: 2 10 15;
-    bottom: max(clamp(16px, 3vw, 28px), env(safe-area-inset-bottom));
+    top: max(18px, env(safe-area-inset-top));
+    bottom: auto;
     transition:
         width 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-        height 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-        bottom 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+        height 0.34s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .support-float {
     width: min(372px, calc(100vw - 32px));
+}
+
+body > .support-float:not(.support-float--collapsed),
+body > .donation-float:not(.donation-float--collapsed) {
+    z-index: 200;
 }
 
 .donation-float {

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <defs>
+    <radialGradient id="blue">
+      <stop stop-color="#425f8e"/>
+      <stop offset=".87" stop-color="#283e67"/>
+      <stop offset=".97" stop-color="#22385e"/>
+      <stop offset="1" stop-color="#1c3052"/>
+    </radialGradient>
+    <radialGradient id="slate">
+      <stop stop-color="#5d779d"/>
+      <stop offset=".85" stop-color="#40577b"/>
+      <stop offset=".98" stop-color="#384e72"/>
+      <stop offset="1" stop-color="#2d4264"/>
+    </radialGradient>
+    <linearGradient id="steel" x2=".2" y2="1">
+      <stop stop-color="#98a8bf"/>
+      <stop offset=".3" stop-color="#556d90"/>
+      <stop offset=".72" stop-color="#374c73"/>
+      <stop offset="1" stop-color="#8297b3"/>
+    </linearGradient>
+    <radialGradient id="cap" cx=".25" cy=".75" r=".9">
+      <stop stop-color="#293855"/>
+      <stop offset="1" stop-color="#131e38"/>
+    </radialGradient>
+    <path id="edge" d="M371.1 19 500 2 628.9 19 616.5 65.3 500 50 383.5 65.3Z"/>
+    <g id="facet">
+      <use href="#edge" fill="#233759" stroke="#1a2947" stroke-width="1.5"/>
+      <path d="M371.1 19 500 2 628.9 19" fill="none" stroke="#eef5ff" stroke-width="2.6"/>
+      <path d="M376.5 39.3 500 23 623.5 39.3 618.6 57.6 500 42 381.4 57.6Z" fill="url(#steel)"/>
+      <path d="M381.4 57.6 500 42 618.6 57.6 615 71 500 56 385 71Z" fill="#182947"/>
+      <path d="M385 71 500 56 615 71" stroke="#7489aa" stroke-opacity=".55" fill="none" stroke-width="2"/>
+      <path d="M377 38 450 28.5 450 32 382 41Z" fill="#adbed1" opacity=".42"/>
+      <path d="M485 5.5 514 5.5 514 23.5 508 28 491 28 485 23Z" fill="#152644" opacity=".8"/>
+      <path d="M483 7 516 7 510 11 489 11Z" fill="#42587a"/>
+      <path d="M486 21 514 21 509 28 491 28Z" fill="#3d5579"/>
+      <path d="M423 20 456 16 457 25 424 29Z M544 16 577 20 576 29 543 25Z" fill="#132442" opacity=".66"/>
+      <path d="M427 25 452 22 M548 22 573 25" stroke="#7187a4" stroke-width="3.5" opacity=".6"/>
+    </g>
+    <g id="pair">
+      <path d="M383.5 65.3 500 500 616.5 65.3" stroke="#f6f9ff" stroke-width="2.7" fill="none"/>
+      <use href="#facet"/>
+      <use href="#facet" transform="rotate(30 500 500)"/>
+    </g>
+    <clipPath id="wedges">
+      <path id="wedge" d="M500 500 382 60 500 45 618 60Z"/>
+      <use href="#wedge" transform="rotate(60 500 500)"/>
+      <use href="#wedge" transform="rotate(120 500 500)"/>
+      <use href="#wedge" transform="rotate(180 500 500)"/>
+      <use href="#wedge" transform="rotate(240 500 500)"/>
+      <use href="#wedge" transform="rotate(300 500 500)"/>
+    </clipPath>
+  </defs>
+  <circle cx="500" cy="500" r="456" fill="url(#slate)"/>
+  <circle cx="500" cy="500" r="456" fill="url(#blue)" clip-path="url(#wedges)"/>
+  <use href="#pair"/>
+  <use href="#pair" transform="rotate(60 500 500)"/>
+  <use href="#pair" transform="rotate(120 500 500)"/>
+  <use href="#pair" transform="rotate(180 500 500)"/>
+  <use href="#pair" transform="rotate(240 500 500)"/>
+  <use href="#pair" transform="rotate(300 500 500)"/>
+  <circle cx="500" cy="500" r="51" fill="url(#cap)" stroke="white" stroke-width="8"/>
+  <path d="M502 467H528L533 473V498H502Z" fill="#101a30" opacity=".75"/>
+  <path d="M502 496H528L533 501H507Z" fill="#354763"/>
+  <path d="M501 532H532L525 538H500Z" fill="#101a30" opacity=".5"/>
+</svg>

@@ -22,7 +22,9 @@
     "fruitpunch": "fruitpunch",
     "phasmophobia": "wraith : phasmophobia",
     "sinister p.": "sinister : p",
-    "sinister p": "sinister : p"
+    "sinister p": "sinister : p",
+    "northern dreams": "northern dream",
+    "carillion": "carillon"
   },
   "pages": [
     {
@@ -1926,6 +1928,31 @@
       "reviewedOn": "2026-12-12"
     },
     {
+      "title": "Carillon",
+      "source": "https://sol-rng.fandom.com/wiki/Carillon",
+      "revisionId": 158502,
+      "description": "A mechanical chime awakens to the familiar sound of silver bells and brass.",
+      "descriptionTruncated": false,
+      "rarity": "1 in 1000 from Roulette",
+      "nativeRarity": "",
+      "tier": "Event",
+      "required": "",
+      "obtainment": "Glorious Event Aura Reward",
+      "categories": [
+        "Auras",
+        "Event",
+        "Event (Tier)"
+      ],
+      "notice": "",
+      "status": "",
+      "exclusive": false,
+      "events": [
+        "Christmas 2026",
+        "Winter 2027"
+      ],
+      "reviewedOn": "2026-12-26"
+    },
+    {
       "title": "Carousel",
       "source": "https://sol-rng.fandom.com/wiki/Carousel",
       "revisionId": 157581,
@@ -3741,6 +3768,40 @@
       "reviewedOn": "2026-12-12"
     },
     {
+      "title": "Eirlys",
+      "source": "https://sol-rng.fandom.com/wiki/Eirlys",
+      "revisionId": 158445,
+      "description": "",
+      "descriptionTruncated": false,
+      "rarity": "N/A (Unobtainable outside Aurora or Glitched)",
+      "nativeRarity": "1 in 279,000,000",
+      "tier": "Event",
+      "required": "Daytime or Aurora or Glitched",
+      "obtainment": "",
+      "categories": [
+        "Auras",
+        "Event",
+        "Event (Tier)",
+        "Biome-Exclusive"
+      ],
+      "notice": "",
+      "status": "",
+      "exclusive": true,
+      "events": [
+        "Christmas 2026",
+        "Winter 2027"
+      ],
+      "reviewedOn": "2026-12-26",
+      "creators": [
+        "@sevandela60",
+        "@brickxrr",
+        "@MilitaryDucky",
+        "@BigGPugMan",
+        "@MSBDev"
+      ],
+      "conceptBy": "@AlphatheFloweyKram"
+    },
+    {
       "title": "Eisveil",
       "source": "https://sol-rng.fandom.com/wiki/Eisveil",
       "revisionId": 158009,
@@ -4904,6 +4965,35 @@
       "reviewedOn": "2026-12-12"
     },
     {
+      "title": "Gifted",
+      "source": "https://sol-rng.fandom.com/wiki/Gifted",
+      "revisionId": 158412,
+      "description": "Merry Christmas! Yes",
+      "descriptionTruncated": false,
+      "rarity": "N/A (Unobtainable outside Snowy, Aurora or Glitched)",
+      "nativeRarity": "1 in 19,000 from Snowy 1 in 9,500 from Aurora",
+      "tier": "Event",
+      "required": "Snowy or Aurora or Glitched",
+      "obtainment": "",
+      "categories": [
+        "Auras",
+        "Event",
+        "Event (Tier)",
+        "Biome-Exclusive"
+      ],
+      "notice": "",
+      "status": "",
+      "exclusive": true,
+      "events": [
+        "Christmas 2026",
+        "Winter 2027"
+      ],
+      "reviewedOn": "2026-12-26",
+      "creators": [
+        "@onlyyxyyz"
+      ]
+    },
+    {
       "title": "Gilded",
       "source": "https://sol-rng.fandom.com/wiki/Gilded",
       "revisionId": 157905,
@@ -5326,6 +5416,35 @@
       "exclusive": false,
       "events": [],
       "reviewedOn": "2026-12-12"
+    },
+    {
+      "title": "Guiding Star",
+      "source": "https://sol-rng.fandom.com/wiki/Guiding_Star",
+      "revisionId": 158461,
+      "description": "",
+      "descriptionTruncated": false,
+      "rarity": "N/A (Unobtainable outside Aurora or Glitched)",
+      "nativeRarity": "1 in 1,730,000",
+      "tier": "Event",
+      "required": "Aurora or Glitched",
+      "obtainment": "",
+      "categories": [
+        "Auras",
+        "Event",
+        "Event (Tier)",
+        "Biome-Exclusive"
+      ],
+      "notice": "",
+      "status": "",
+      "exclusive": true,
+      "events": [
+        "Christmas 2026",
+        "Winter 2027"
+      ],
+      "reviewedOn": "2026-12-26",
+      "creators": [
+        "@H2OArea"
+      ]
     },
     {
       "title": "Hades",
@@ -6427,6 +6546,39 @@
       "reviewedOn": "2026-12-12"
     },
     {
+      "title": "Krampus",
+      "source": "https://sol-rng.fandom.com/wiki/Krampus",
+      "revisionId": 158486,
+      "description": "",
+      "descriptionTruncated": false,
+      "rarity": "N/A (Unobtainable outside Snowy or Aurora or Glitched)",
+      "nativeRarity": "1 in 70,000,000 from Snowy 1 in 35,000,000 from Aurora",
+      "tier": "Event",
+      "required": "Snowy or Aurora or Glitched",
+      "obtainment": "Exalted Event Aura Reward",
+      "categories": [
+        "Auras",
+        "Event",
+        "Event (Tier)",
+        "Biome-Exclusive"
+      ],
+      "notice": "",
+      "status": "",
+      "exclusive": true,
+      "events": [
+        "Christmas 2026",
+        "Winter 2027"
+      ],
+      "reviewedOn": "2026-12-26",
+      "creators": [
+        "@Spookitys",
+        "@I1IExe",
+        "@Goldninja1510",
+        "@Modeler",
+        "@pythonfunction"
+      ]
+    },
+    {
       "title": "Kyawthuite",
       "source": "https://sol-rng.fandom.com/wiki/Kyawthuite",
       "revisionId": 157284,
@@ -7310,6 +7462,36 @@
       "reviewedOn": "2026-12-12"
     },
     {
+      "title": "Mellow",
+      "source": "https://sol-rng.fandom.com/wiki/Mellow",
+      "revisionId": 158495,
+      "description": "A cloud carries the player through a shower of marshmallows, chocolate pieces and snow. Steam rises from the pool of hot chocolate below.",
+      "descriptionTruncated": false,
+      "rarity": "N/A (Unobtainable outside Snowy, Aurora or Glitched)",
+      "nativeRarity": "1 in 880,000 from Snowy 1 in 440,000 from Aurora",
+      "tier": "Event",
+      "required": "Snowy or Aurora or Glitched",
+      "obtainment": "Mythic Event Aura Reward",
+      "categories": [
+        "Auras",
+        "Event",
+        "Event (Tier)",
+        "Biome-Exclusive"
+      ],
+      "notice": "",
+      "status": "",
+      "exclusive": true,
+      "events": [
+        "Christmas 2026",
+        "Winter 2027"
+      ],
+      "reviewedOn": "2026-12-26",
+      "creators": [
+        "@GloryGod4Life",
+        "@Goldninja1510"
+      ]
+    },
+    {
       "title": "Melodic",
       "source": "https://sol-rng.fandom.com/wiki/Melodic",
       "revisionId": 157530,
@@ -7808,6 +7990,37 @@
         "Christmas 2025"
       ],
       "reviewedOn": "2026-12-12"
+    },
+    {
+      "title": "Northern Dream",
+      "source": "https://sol-rng.fandom.com/wiki/Northern_Dream",
+      "revisionId": 158499,
+      "description": "",
+      "descriptionTruncated": false,
+      "rarity": "N/A (Unobtainable outside Aurora or Glitched)",
+      "nativeRarity": "1 in 47,000,000",
+      "tier": "Event",
+      "required": "Aurora or Glitched",
+      "obtainment": "",
+      "categories": [
+        "Auras",
+        "Event",
+        "Event (Tier)",
+        "Biome-Exclusive"
+      ],
+      "notice": "",
+      "status": "",
+      "exclusive": true,
+      "events": [
+        "Christmas 2026",
+        "Winter 2027"
+      ],
+      "reviewedOn": "2026-12-26",
+      "creators": [
+        "@reeseyhi",
+        "@Vk5278",
+        "@pokedex5643"
+      ]
     },
     {
       "title": "Nostalgia",
@@ -10317,6 +10530,38 @@
       "reviewedOn": "2026-12-12"
     },
     {
+      "title": "Snow Spirit",
+      "source": "https://sol-rng.fandom.com/wiki/Snow_Spirit",
+      "revisionId": 158493,
+      "description": "A spirit who guards the last snowfall has spent centuries guiding lost souls. At the winter solstice, she finds a wandering soul to shelter from the cold.",
+      "descriptionTruncated": false,
+      "rarity": "N/A (Unobtainable outside Snowy, Aurora or Glitched)",
+      "nativeRarity": "1 in 1,427,001,703 from Snowy 1 in 713,500,852 from Aurora",
+      "tier": "Event",
+      "required": "Snowy or Aurora or Glitched",
+      "obtainment": "",
+      "categories": [
+        "Auras",
+        "Event",
+        "Event (Tier)",
+        "Biome-Exclusive"
+      ],
+      "notice": "",
+      "status": "",
+      "exclusive": true,
+      "events": [
+        "Christmas 2026",
+        "Winter 2027"
+      ],
+      "reviewedOn": "2026-12-26",
+      "creators": [
+        "@6spies",
+        "@7rvlx",
+        "@SPLOOCHH",
+        "@Yuiop366668"
+      ]
+    },
+    {
       "title": "Snowball",
       "source": "https://sol-rng.fandom.com/wiki/Snowball",
       "revisionId": 157775,
@@ -12368,6 +12613,39 @@
       "reviewedOn": "2026-12-12"
     },
     {
+      "title": "Wishing Star",
+      "source": "https://sol-rng.fandom.com/wiki/Wishing_Star",
+      "revisionId": 158453,
+      "description": "Every year, a celestial guardian searches for someone worthy of a wish. After watching the player share their achievements with others, it finally chooses them.",
+      "descriptionTruncated": false,
+      "rarity": "N/A (Unobtainable outside Aurora or Glitched)",
+      "nativeRarity": "1 in 650,000,056",
+      "tier": "Event",
+      "required": "Nighttime or Aurora or Glitched",
+      "obtainment": "",
+      "categories": [
+        "Auras",
+        "Event",
+        "Event (Tier)",
+        "Biome-Exclusive"
+      ],
+      "notice": "",
+      "status": "",
+      "exclusive": true,
+      "events": [
+        "Christmas 2026",
+        "Winter 2027"
+      ],
+      "reviewedOn": "2026-12-26",
+      "creators": [
+        "@NikoykinOneth",
+        "@bobbythe2n2",
+        "@guardiym",
+        "@oklolloserkid",
+        "@Spookitys"
+      ]
+    },
+    {
       "title": "Withered",
       "source": "https://sol-rng.fandom.com/wiki/Withered",
       "revisionId": 157179,
@@ -12689,6 +12967,25 @@
       "pendingKnownArticles": [
         "Sinister : P"
       ]
+    },
+    "winter27": {
+      "reviewedOn": "2026-12-26",
+      "source": "https://sol-rng.fandom.com/wiki/Category:Auras",
+      "publishedArticles": [
+        "Gifted",
+        "Mellow",
+        "Krampus",
+        "Snow Spirit",
+        "Eirlys",
+        "Guiding Star",
+        "Northern Dream",
+        "Wishing Star",
+        "Carillon"
+      ],
+      "catalogueOnly": [
+        "Carillon"
+      ],
+      "pendingKnownArticles": []
     }
   }
 }
