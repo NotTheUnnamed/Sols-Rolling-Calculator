@@ -1,0 +1,432 @@
+/* The right-hand event controls share a centerline. Phones use the roll dock. */
+html:not(.simulator-tabbed) body:has(> .event-launchers) { padding-inline: 114px; }
+.event-launchers {
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    right: max(18px, env(safe-area-inset-right));
+    bottom: max(22px, env(safe-area-inset-bottom));
+    z-index: 25;
+}
+body:has(#event-selector[open]) > .event-launchers { visibility: hidden; }
+.event-launchers .ado-decoration__portrait { width: 72px; height: 88px; }
+.event-launchers .ado-decoration__link { gap: 5px; }
+.event-launchers .ado-decoration__caption strong { font-size: .51rem; letter-spacing: 0; }
+
+.winter-launcher {
+    width: 88px;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: #e4f7ff;
+    font: 700 .68rem/1.3 var(--font-base);
+    text-align: center;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+.winter-launcher__preview { display: block; width: 92%; margin: 0 auto 4px; filter: drop-shadow(0 4px 9px #00112eb0); }
+.winter-launcher__caption, .winter-launcher__balance {
+    display: block;
+    padding: 4px 3px 1px;
+    background: #0b1529ee;
+    border: solid #6b98df77;
+    border-width: 1px 1px 0;
+    letter-spacing: .055em;
+}
+.winter-launcher__balance { padding: 1px 2px 4px; border-width: 0 1px 1px; color: #a3e4ff; font-variant-numeric: tabular-nums; }
+.winter-launcher:hover .winter-wheel__disc { transform: rotate(-30deg); }
+.winter-launcher:hover .winter-launcher__preview { filter: drop-shadow(0 0 8px #81dfff85); }
+.winter-launcher .winter-wheel__disc { transition: transform .48s cubic-bezier(.2,.8,.3,1); }
+.winter-launcher .winter-wheel__slot span { display: none; }
+.winter-launcher .winter-wheel__slot img { width: 12%; }
+.winter-launcher .winter-wheel__slot .winter-star { width: 15%; }
+.winter-launcher:focus-visible, .winter-roulette button:focus-visible { outline: 2px solid white; outline-offset: 5px; }
+@media (min-width: 1200px) and (max-width: 1360px) {
+    html:not(.simulator-tabbed) body:has(> .event-launchers) { --ui-scale-desktop: .8; }
+}
+@media (max-height: 540px) {
+    .event-launchers { gap: 10px; }
+    .event-launchers .ado-decoration__portrait { height: 58px; width: 48px; }
+    .event-launchers .winter-launcher__preview { width: 60px; }
+    .event-launchers .ado-decoration__caption strong { display: none; }
+    .event-launchers .winter-launcher__caption { display: none; }
+}
+.simulator-dock .event-launchers { position: static; flex-direction: row; gap: 6px; }
+.simulator-dock .ado-decoration { width: 46px; }
+.simulator-dock .ado-decoration__link { height: 46px; justify-content: center; overflow: clip; }
+.simulator-dock .ado-decoration__portrait { width: 46px; height: 46px; border-radius: 0; }
+.simulator-dock .ado-decoration__caption { display: none; }
+.simulator-dock .ado-decoration__link:focus-visible { outline-offset: -2px; }
+.simulator-dock .winter-launcher {
+    flex: 0 0 48px;
+    width: 48px;
+    height: 46px;
+    border: 1px solid rgb(var(--accent-rgb) / .39);
+    background: rgb(var(--accent-rgb) / .1);
+}
+.simulator-dock .winter-launcher__preview { width: 29px; margin: 0 auto; }
+.simulator-dock .winter-launcher__caption { display: none; }
+.simulator-dock .winter-launcher__balance { font: 600 .62rem/1.2 system-ui, sans-serif; letter-spacing: 0; border: 0; background: none; padding: 0; white-space: nowrap; }
+
+.winter-roulette {
+    --wheel-size: clamp(224px, min(90vw, 94dvh - 308px), 680px);
+    --frost: #a7e5ff;
+    position: fixed;
+    inset: 0;
+    max-width: none;
+    max-height: none;
+    width: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: max(18px, env(safe-area-inset-top)) 12px max(18px, env(safe-area-inset-bottom));
+    border: 0;
+    background: transparent;
+    color: white;
+    font-family: var(--font-base);
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    text-align: center;
+    isolation: isolate;
+}
+.winter-roulette[open] {
+    display: grid;
+    grid-template-rows: auto auto auto;
+    justify-items: center;
+    align-content: safe center;
+    gap: clamp(12px, 2vh, 24px);
+}
+.winter-roulette::backdrop {
+    background: radial-gradient(ellipse at 50% 38%, #101f392e 20%, #071224a6 78%),
+        linear-gradient(#08162dc9, #1b3b531a 35%, #00111e29 58%, #041023f2 98%),
+        var(--biome-background, url("../../files/images/backgrounds/snowyXmasBiomeImage.png")) center / cover no-repeat,
+        #172b48;
+}
+body:has(.winter-roulette[open]) { overflow: hidden; }
+.winter-roulette button { font-family: inherit; cursor: pointer; touch-action: manipulation; }
+.winter-roulette__close {
+    position: absolute;
+    z-index: 1;
+    right: max(14px, env(safe-area-inset-right));
+    top: max(14px, env(safe-area-inset-top));
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    padding: 0 0 4px;
+    border: 1px solid #d7f5ff70;
+    color: white;
+    background: #0c2341bd;
+    font: 400 32px/1 system-ui, sans-serif;
+}
+.winter-roulette__close:hover { background: #294c72; }
+.winter-roulette__header { text-shadow: 0 2px 5px #061634, 0 0 15px #061634; }
+.winter-roulette__header h2 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: .5em;
+    margin: 0;
+    font: 800 clamp(1.45rem, 4.7vh, 2.75rem)/1.15 var(--font-base);
+    letter-spacing: .045em;
+}
+.winter-roulette__header h2::before, .winter-roulette__header h2::after {
+    content: "";
+    width: clamp(20px, 6vw, 86px);
+    height: 10px;
+    background: linear-gradient(90deg, transparent, #cbf5ff);
+    clip-path: polygon(0 45%, 75% 40%, 87% 0, 100% 50%, 87% 100%, 75% 60%, 0 55%);
+}
+.winter-roulette__header h2::after { transform: scaleX(-1); }
+.winter-roulette__balance { font-size: .88rem; font-weight: 600; color: #dbf6ff; }
+.winter-roulette__balance > :first-child { color: var(--frost); font-size: 1.3em; vertical-align: middle; }
+.winter-roulette__balance strong { font-variant-numeric: tabular-nums; }
+.winter-roulette__rate { margin-left: 8px; padding-left: 10px; border-left: 1px solid #c5eeff75; color: var(--frost); }
+.winter-roulette__stage { width: var(--wheel-size); position: relative; }
+.winter-wheel { position: relative; width: 100%; aspect-ratio: 1 / 1.045; container-type: inline-size; }
+.winter-wheel__disc {
+    position: absolute;
+    overflow: clip;
+    inset: auto 0 0;
+    aspect-ratio: 1;
+    background: url("../../files/images/events/winter/roulette.svg") center / contain no-repeat;
+    border-radius: 50%;
+}
+.winter-roulette__stage .winter-wheel { filter: drop-shadow(0 10px 18px #05112180); }
+.winter-wheel__slot {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    padding-top: 15%;
+    font: 800 2.65cqw/1 var(--font-base);
+    color: white;
+    -webkit-text-stroke: .45cqw #040819;
+    paint-order: stroke fill;
+    letter-spacing: -.05em;
+}
+.winter-wheel__slot img {
+    display: block;
+    width: 9.8%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+    filter: drop-shadow(0 .5cqw .6cqw #08152ba6);
+}
+.winter-wheel__slot .winter-star { width: 12%; margin-block: -1.1%; }
+.winter-wheel__slot .winter-star--mythic { filter: drop-shadow(0 0 .42cqw #320023) drop-shadow(0 0 1.8cqw #ffc1ec); }
+.winter-wheel__slot .winter-star--exalted { filter: drop-shadow(0 0 .54cqw #00041c) drop-shadow(0 0 1.2cqw #1b43f3); }
+.winter-wheel__slot .winter-star--glorious { filter: drop-shadow(0 0 .5cqw #0c0205) drop-shadow(0 0 1.2cqw #580012); }
+.winter-wheel__slot span { margin-top: .12em; }
+.winter-wheel__pointer {
+    position: absolute;
+    top: 0;
+    left: 43.5%;
+    width: 13%;
+    height: 17.8%;
+    transform-origin: 50% 43%;
+    filter: drop-shadow(0 0 1.4cqw #ffffffa8) drop-shadow(0 1cqw .5cqw #060a2199);
+}
+.winter-wheel__pointer::before, .winter-wheel__pointer::after {
+    content: "";
+    position: absolute;
+    inset: 13% 0 16%;
+    background: linear-gradient(100deg, #42516a, #111d34 48%, #465672);
+    clip-path: polygon(50% 0, 100% 39%, 50% 100%, 0 39%);
+}
+.winter-wheel__pointer::after {
+    inset: 0 26%;
+    background: white;
+    clip-path: polygon(50% 0, 100% 43%, 50% 100%, 0 43%);
+}
+.winter-wheel__pointer::before { filter: brightness(.9); }
+
+.winter-roulette__footer { width: min(100%, 440px); }
+.winter-roulette__card {
+    position: relative;
+    padding: 0 16px 14px;
+    border: 1px solid #9bcdefa3;
+    background: linear-gradient(150deg, #122940f5, #06111df5);
+    box-shadow: inset 0 0 0 3px #8dc9ff10, 0 8px 28px #02081866;
+    color: #f5fbff;
+    text-align: center;
+    font: 500 .83rem/1.4 var(--font-base);
+    text-shadow: 0 1px 4px #010718;
+}
+.winter-roulette__card h3 {
+    margin: 0 -16px 9px;
+    padding: 6px 36px;
+    border-bottom: 1px solid #80b6dc77;
+    background: #06122094;
+    color: #f6fcff;
+    font: 800 1rem/1.4 var(--font-base);
+}
+.winter-roulette__card p { margin: 0; }
+.winter-roulette__cost strong { color: var(--frost); }
+.winter-roulette__controls {
+    display: grid;
+    grid-template-columns: 68px minmax(0, 1fr) 68px;
+    align-items: end;
+    gap: clamp(6px, 3vw, 20px);
+    margin-top: 6px;
+}
+.winter-roulette__controls label, .winter-roulette__chances {
+    display: grid;
+    justify-items: center;
+    gap: 3px;
+    cursor: pointer;
+    color: #d8edff;
+    font: 600 .72rem/1.2 var(--font-base);
+    border: none;
+    background: none;
+    padding: 0;
+}
+.winter-roulette__auto, .winter-roulette__chances span, .winter-roulette__spin {
+    display: grid;
+    place-items: center;
+    height: 44px;
+    padding: 0;
+    border: 1px solid #9bcae5;
+    background: #071422;
+    color: white;
+    box-shadow: inset 0 0 0 2px #99e0ff1c;
+}
+.winter-roulette__auto, .winter-roulette__chances span {
+    width: 44px;
+    margin: 0;
+    font: 700 1.3rem/1 system-ui, sans-serif;
+}
+.winter-roulette__auto { appearance: none; cursor: pointer; }
+.winter-roulette__auto:checked { background: #a7e5ff; color: #0b2849; }
+.winter-roulette__auto:checked::after { content: "✓"; }
+.winter-roulette__auto:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+.winter-roulette__spin {
+    background: linear-gradient(176deg, #f1fcff, #95daff);
+    color: #082046;
+    font: 800 1.08rem/1.2 var(--font-base);
+    letter-spacing: .045em;
+}
+.winter-roulette__spin:hover:not(:disabled), .winter-roulette__chances:hover span { filter: brightness(1.15); }
+.winter-roulette__spin:disabled { background: #142d49; color: #b6d3eb; cursor: not-allowed; }
+.winter-roulette__card .winter-roulette__shortfall { margin-top: 8px; color: #c4e6ff; font-size: .75rem; }
+.winter-roulette__shortfall:empty { display: none; }
+.winter-roulette__rewards {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(390px, 94vw);
+    max-height: 92dvh;
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+.winter-roulette__rewards::backdrop { background: #020b19a6; }
+.winter-roulette__dismiss {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 40px;
+    height: 36px;
+    background: none;
+    border: 0;
+    color: white;
+    font: 400 24px/1 system-ui, sans-serif;
+}
+.winter-roulette__odds {
+    display: grid;
+    list-style: none;
+    margin: 0 0 12px;
+    padding: 0;
+    font-size: clamp(.75rem, 3.6vw, .93rem);
+    font-weight: 700;
+}
+.winter-roulette__odds li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 0;
+    text-align: left;
+    border-bottom: 1px solid #a1dfff25;
+}
+.winter-roulette__odds strong { font-variant-numeric: tabular-nums; color: #b5e7ff; }
+.winter-roulette__odds [data-prize="Rare"] { color: #71ef95; }
+.winter-roulette__odds [data-prize="Random"] { color: #ff94ea; }
+.winter-roulette__odds [data-prize="Mega"] { color: #ffe465; }
+.winter-roulette__odds [data-prize="Pole"] { color: #ceb5ff; }
+.winter-roulette__rewards p { font-size: .76rem; color: #c4d9ef; }
+
+.winter-reward {
+    --reward: #a0ffb4;
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    background: radial-gradient(closest-side, #041026de, transparent);
+    opacity: 0;
+}
+[data-reward="mythic"] .winter-reward { --reward: #ff8edf; }
+[data-reward="exalted"] .winter-reward { --reward: #77d1ff; }
+[data-reward="glorious"] .winter-reward { --reward: #ff6161; }
+.winter-reward__diamond, .winter-reward__icon, .winter-reward__title { grid-area: 1 / 1; }
+.winter-reward__diamond {
+    width: 43%;
+    aspect-ratio: 1;
+    border: 2px solid var(--reward);
+    box-shadow: 0 0 22px color-mix(in srgb, var(--reward) 50%, transparent), inset 0 0 20px #def5ff26;
+    transform: rotate(45deg);
+}
+.winter-reward__icon { width: 20%; transform: translateY(-12%); filter: drop-shadow(0 0 10px var(--reward)); }
+.winter-reward__title {
+    color: var(--reward);
+    font: 800 clamp(1.5rem, calc(var(--wheel-size) * .07), 3rem)/1.2 var(--font-base);
+    margin-top: 26%;
+    text-shadow: 0 2px 6px #080c17;
+    -webkit-text-stroke: .105em #060c1c;
+    paint-order: stroke fill;
+}
+.winter-reward__title [class^="wiki-ref-winter27-"] {
+    font: 800 1em/1.2 var(--font-base);
+    color: var(--reward);
+    -webkit-text-stroke: .1em #060c1c;
+    paint-order: stroke fill;
+}
+.winter-roulette[data-state="spinning"] .winter-wheel { animation: roulette-camera 5.1s linear both; }
+.winter-roulette[data-state="spinning"] .winter-wheel__disc { will-change: transform; }
+@media (prefers-reduced-motion: no-preference) {
+    body:not(.reduce-motion, .quality-no-ui-animations, .quality-no-particles, .quality-no-roll-sigil-animations)
+    .winter-roulette[data-state="spinning"] .winter-wheel::after {
+        content: "";
+        position: absolute;
+        left: 13%;
+        top: 80%;
+        width: 9%;
+        aspect-ratio: 1;
+        background: white;
+        clip-path: polygon(50% 0, 55% 44%, 100% 50%, 55% 56%, 50% 100%, 45% 56%, 0 50%, 45% 44%);
+        animation: roulette-glint .56s 2.65s both;
+    }
+}
+.winter-roulette[data-state="result"] .winter-wheel { opacity: .16; transform: scale(.82); }
+.winter-roulette[data-state="result"] .winter-reward { opacity: 1; animation: roulette-win .32s ease-out; }
+.winter-roulette[data-state="result"] .winter-reward__diamond { animation: roulette-diamond .48s ease-out; }
+@keyframes roulette-camera {
+    0% { transform: scale(1); }
+    10% { transform: scale(.8) translateY(2%); }
+    20% { transform: scale(.89); }
+    30%, 83% { transform: scale(1); opacity: 1; }
+    96%, 100% { transform: scale(.82); opacity: .16; }
+}
+@keyframes roulette-win {
+    from { opacity: 0; transform: scale(.6); }
+    78% { opacity: 1; transform: scale(1.04); }
+}
+@keyframes roulette-glint {
+    0%, 100% { opacity: 0; transform: scale(.2); }
+    48% { opacity: 1; transform: scale(1); }
+}
+@keyframes roulette-diamond {
+    from { border-width: 12px; transform: rotate(45deg) scale(.65); }
+    to { border-width: 2px; transform: rotate(45deg) scale(1); }
+}
+@media (max-width: 660px) {
+    .winter-roulette { --wheel-size: clamp(210px, min(93vw, 94dvh - 308px), 520px); }
+    .winter-roulette__header h2 { font-size: clamp(1.1rem, 5.7vw, 1.85rem); }
+    .winter-roulette__header h2::before, .winter-roulette__header h2::after { display: none; }
+    .winter-roulette__balance { font-size: clamp(.67rem, 3.1vw, .8rem); }
+}
+@media (max-width: 380px) {
+    .winter-roulette__controls { grid-template-columns: 56px minmax(0, 1fr) 56px; }
+    .winter-roulette__card { font-size: .75rem; }
+    .winter-roulette__close { width: 36px; height: 36px; font-size: 24px; right: 10px; top: 10px; }
+}
+@media (max-height: 520px) and (min-aspect-ratio: 3/2) {
+    .winter-roulette[open] {
+        --wheel-size: min(47vw, 85dvh);
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto auto;
+        align-items: center;
+    }
+    .winter-roulette__stage { grid-area: 1 / 1 / 3 / 2; }
+    .winter-roulette__header { align-self: end; }
+    .winter-roulette__header h2 { font-size: 1.15rem; }
+    .winter-roulette__header h2::before, .winter-roulette__header h2::after { display: none; }
+    .winter-roulette__balance { font-size: .68rem; }
+    .winter-roulette__footer { align-self: start; }
+    .winter-roulette__card { font-size: .75rem; }
+    .winter-roulette__header { padding-right: 38px; }
+}
+:is(.reduce-motion, .quality-no-ui-animations, .quality-no-roll-sigil-animations) :is(.winter-wheel, .winter-reward, .winter-reward__diamond, .winter-wheel__disc) {
+    animation: none;
+    transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+    .winter-wheel, .winter-reward, .winter-reward__diamond, .winter-wheel__disc { animation: none !important; transition: none !important; }
+}
+
+.winter-update-odds { display: grid; margin: 12px 0 0; padding: 0; font-variant-numeric: tabular-nums; }
+.winter-update-odds li { display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid #a1dfff25; padding: .4em 0; }
+.winter-update-odds li > :last-child { white-space: nowrap; color: #b6e2ff; }

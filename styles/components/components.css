@@ -5187,7 +5187,7 @@ body.quality-no-ui-animations .preset-console__bank {
 .biome-buffs {
     position: fixed;
     left: 50%;
-    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(55px + env(safe-area-inset-bottom, 0px));
     transform: translateX(-50%);
     display: flex;
     justify-content: center;

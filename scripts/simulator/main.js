@@ -2638,7 +2638,7 @@ function initializeRollTriggerFloating() {
         if (!shortcutPressed || event.defaultPrevented || event.repeat) return;
 
         const blockingLayerOpen = Boolean(document.querySelector(
-            '.modal-overlay:not([hidden]), .cutscene-warning-overlay:not([hidden]), #introOverlay:not([hidden]), #photosensitivityWarning[open], #snowflake-editor[open], #unknown[open]'
+            '.modal-overlay:not([hidden]), .cutscene-warning-overlay:not([hidden]), #introOverlay:not([hidden]), dialog[open]'
         ));
         if (blockingLayerOpen || isAuraCutscenePlaybackActive() || simulationActive || rollTriggerButton.disabled) return;
 
@@ -3378,18 +3378,49 @@ function isSoundChannelActive(category) {
     return appState.audio.roll;
 }
 
-function playSoundEffect(audioElement, category = audioElement?.dataset.audioChannel || 'effects') {
+function preloadSoundEffect(audioElement) {
+    const sourceKey = normalizeMediaSource(audioElement);
+    if (!sourceKey || !canFetchAudioBufferSource(sourceKey) || appState.audio.bufferCache.has(sourceKey)) return;
+    const context = resumeAudioEngine();
+    if (context) loadSoundEffectBuffer(context, sourceKey);
+}
+
+function loadSoundEffectBuffer(context, sourceKey) {
+    if (appState.audio.bufferCache.has(sourceKey)) {
+        return Promise.resolve(appState.audio.bufferCache.get(sourceKey));
+    }
+    if (appState.audio.bufferPromises.has(sourceKey)) {
+        return appState.audio.bufferPromises.get(sourceKey);
+    }
+    const task = fetch(sourceKey)
+        .then(response => response.arrayBuffer())
+        .then(buffer => context.decodeAudioData(buffer))
+        .then(decoded => {
+            appState.audio.bufferCache.set(sourceKey, decoded);
+            appState.audio.bufferPromises.delete(sourceKey);
+            return decoded;
+        })
+        .catch(error => {
+            appState.audio.bufferPromises.delete(sourceKey);
+            console.warn('Failed to buffer audio', error);
+            return null;
+        });
+    appState.audio.bufferPromises.set(sourceKey, task);
+    return task;
+}
+
+function playSoundEffect(audioElement, category = audioElement?.dataset.audioChannel || 'effects', when = 0) {
     if (!audioElement) return;
 
 
     try {
-        startSoundEffectPlayback(audioElement, category);
+        startSoundEffectPlayback(audioElement, category, when);
     } catch (error) {
         console.warn('Unable to play sound effect.', error);
     }
 }
 
-function startSoundEffectPlayback(audioElement, category) {
+function startSoundEffectPlayback(audioElement, category, when) {
     const resolvePlaybackGain = () => {
         if (!isSoundChannelActive(category)) return 0;
         const baseGain = resolveBaseGain(audioElement, category === 'ui' ? 0.3 : 1);
@@ -3420,6 +3451,7 @@ function startSoundEffectPlayback(audioElement, category) {
         const fallbackPlayer = audioElement.cloneNode(true);
         fallbackPlayer.removeAttribute('id');
         fallbackPlayer.dataset.audioChannel = category;
+        fallbackPlayer.dataset.volume = String(resolveBaseGain(audioElement, category === 'ui' ? 0.3 : 1));
         fallbackPlayer.src = sourceUrl;
         fallbackPlayer.currentTime = 0;
         fallbackPlayer.muted = false;
@@ -3470,31 +3502,7 @@ function startSoundEffectPlayback(audioElement, category) {
         return;
     }
 
-    const fetchAudioBuffer = async () => {
-        if (appState.audio.bufferCache.has(sourceKey)) {
-            return appState.audio.bufferCache.get(sourceKey);
-        }
-        if (appState.audio.bufferPromises.has(sourceKey)) {
-            return appState.audio.bufferPromises.get(sourceKey);
-        }
-        const task = fetch(sourceKey)
-            .then(response => response.arrayBuffer())
-            .then(buffer => context.decodeAudioData(buffer))
-            .then(decoded => {
-                appState.audio.bufferCache.set(sourceKey, decoded);
-                appState.audio.bufferPromises.delete(sourceKey);
-                return decoded;
-            })
-            .catch(error => {
-                appState.audio.bufferPromises.delete(sourceKey);
-                console.warn('Failed to buffer audio', error);
-                return null;
-            });
-        appState.audio.bufferPromises.set(sourceKey, task);
-        return task;
-    };
-
-    fetchAudioBuffer().then(buffer => {
+    loadSoundEffectBuffer(context, sourceKey).then(buffer => {
         const currentGain = resolvePlaybackGain();
         if (currentGain <= 0) {
             return;
@@ -3517,7 +3525,7 @@ function startSoundEffectPlayback(audioElement, category) {
             source.disconnect();
             gainNode.disconnect();
         };
-        source.start(0);
+        source.start(when);
     }).catch(error => console.warn('Unable to play sound effect.', error));
 }
 
@@ -3532,10 +3540,16 @@ function computeBackgroundMusicBase(bgMusic) {
     return 0.18;
 }
 
+function anniversaryPlaying() {
+    const tribute = document.querySelector('#anniversary[open] audio');
+    return tribute && !tribute.paused && !tribute.ended && isSoundChannelActive('effects');
+}
+
 function computeEffectiveBackgroundVolume(bgMusic) {
     const base = computeBackgroundMusicBase(bgMusic);
     const trackScale = Number(bgMusic?.dataset?.volumeScale ?? 1);
-    return clamp01(base * trackScale * getChannelVolumeMultiplier('music'));
+    const mix = anniversaryPlaying() ? 0.12 : 1;
+    return clamp01(base * trackScale * getChannelVolumeMultiplier('music') * mix);
 }
 
 function synchronizeBackgroundRouting(bgMusic) {
@@ -3551,6 +3565,7 @@ function synchronizeBackgroundRouting(bgMusic) {
 let adoConcertBaseVolume = 0;
 
 function routeAdoConcertVolume(video, volume) {
+    if (anniversaryPlaying()) volume *= 0.12;
     adoConcertBaseVolume = volume;
     const chain = glitchAudioChains.get(video);
     if (!chain) return volume;
@@ -4225,6 +4240,7 @@ const snowEffectState = {
     mode: 'none'
 };
 let snowTrailDrag = null;
+let snowTrailMoved = false;
 
 const HALLOWEEN_LIGHT_COLORS = Object.freeze([
     '255 151 57',
@@ -4335,7 +4351,12 @@ function snowInteractionEffectsEnabled() {
 
 function spawnSnowClickBurst(event) {
     if (event.button !== 0 || event.detail === 0 || !event.isTrusted || !snowInteractionEffectsEnabled()) return;
+    if (snowTrailMoved) return;
     const surface = event.target.closest?.('dialog[open]') || document.body;
+    if (surface.id === 'anniversary') return;
+    if (surface === document.body && enabledEvents.has('winter27')
+        && !event.target.closest('button, a, input, select, textarea, label, summary, [role="button"], .modal-overlay, .cutscene-warning-overlay')
+        && SnowParticles.collectAt(event.clientX, event.clientY)) return;
     SnowParticles.burst(surface, event.clientX, event.clientY);
 }
 
@@ -4348,13 +4369,13 @@ function extendSnowTrail(point, target) {
     const spacing = 15;
     const steps = Math.floor(distance / spacing);
     if (steps === 0) return;
+    snowTrailMoved = true;
 
     const surface = target.closest?.('dialog[open]') || document.body;
     const stepX = dx / distance * spacing;
     const stepY = dy / distance * spacing;
-    const count = Math.min(steps, 8);
-    const firstStep = steps - count + 1;
-    SnowParticles.trail(surface, x + stepX * firstStep, y + stepY * firstStep, stepX, stepY, count);
+    if (surface.id === 'anniversary') return;
+    SnowParticles.trail(surface, x + stepX, y + stepY, stepX, stepY, steps);
     snowTrailDrag.x = x + stepX * steps;
     snowTrailDrag.y = y + stepY * steps;
 }
@@ -4363,6 +4384,7 @@ function observeSnowDrags(options) {
     document.addEventListener('pointerdown', event => {
         if (!event.isTrusted || !event.isPrimary || event.pointerType === 'touch' || event.button !== 0
             || !snowInteractionEffectsEnabled()) return;
+        snowTrailMoved = false;
         snowTrailDrag = { source: 'pointer', id: event.pointerId, x: event.clientX, y: event.clientY };
     }, options);
     document.addEventListener('pointermove', event => {
@@ -4386,6 +4408,7 @@ function observeSnowDrags(options) {
             return;
         }
         const touch = event.touches[0];
+        snowTrailMoved = false;
         snowTrailDrag = { source: 'touch', id: touch.identifier, x: touch.clientX, y: touch.clientY };
     }, options);
     document.addEventListener('touchmove', event => {
@@ -4473,8 +4496,8 @@ const biomeAssets = {
     night: { image: 'files/images/backgrounds/normalBiomeImageN.webp', music: 'files/music/biomes/nightBiomeMusic.mp3' },
     rainy: { image: 'files/images/backgrounds/rainyBiomeImage.png', music: 'files/music/biomes/rainyBiomeMusic.mp3' },
     windy: { image: 'files/images/backgrounds/windyBiomeImage.png', music: 'files/music/biomes/windyBiomeMusic.mp3' },
-    snowy: { image: 'files/images/backgrounds/snowyBiomeImage.png', music: 'files/music/biomes/winterBiomeMusic.mp3' },
-    aurora: { image: 'files/images/backgrounds/auroraBiomeImage.jpg', music: 'files/music/biomes/winterBiomeMusic.mp3' },
+    snowy: { image: EventData.winter27.status === 'active' ? 'files/images/backgrounds/snowyXmasBiomeImage.png' : 'files/images/backgrounds/snowyBiomeImage.png', music: 'files/music/biomes/winterBiomeMusic.mp3' },
+    aurora: { image: 'files/images/backgrounds/auroraBiomeImage.png', music: 'files/music/biomes/winterBiomeMusic.mp3' },
     sandstorm: { image: 'files/images/backgrounds/sandstormBiomeImage.png', music: 'files/music/biomes/sandstormBiomeMusic.mp3' },
     hell: { image: 'files/images/backgrounds/hellBiomeImage.png', music: 'files/music/biomes/hellBiomeMusic.mp3' },
     starfall: { image: 'files/images/backgrounds/starfallBiomeImage.png', music: 'files/music/biomes/starfallBiomeMusic.mp3' },
@@ -5218,7 +5241,9 @@ function applyBiomeTheme(biome, selectionState = null) {
     syncAdoConcertMusic();
     const assetKey = resolveBiomeAssetKey(biome, selection);
     const assets = biomeAssets[assetKey] || biomeAssets.normal;
-    const night = selection.timeBiome === 'night' || selection.activeBiomes?.includes('night') || assetKey === 'night';
+    // A rune can activate both time bonuses without changing the actual time.
+    const night = selection.timeBiome === 'night' || assetKey === 'night'
+        || (!['aurora', 'snowy'].includes(assetKey) && selection.activeBiomes?.includes('night'));
     const request = ++biomeBackgroundRequestId;
     BiomeBackground.setTime(night ? 'night' : 'day');
     const useStillBackground = MINIMAL_SIMULATOR || pageBody.classList.contains('has-event-theme');
@@ -7010,7 +7035,7 @@ function refreshShelterAccess() {
         delete list.dataset.populated;
     });
     if (!shelterUnlocked && document.getElementById(BIOME_PRIMARY_SELECT_ID).value === 'shelter') {
-        setPrimaryBiomeSelection('normal');
+        setPrimaryBiomeSelection(DEFAULT_PRIMARY_BIOME);
     }
     syncCutsceneFilterLauncherLabels();
     enforceBiomeEventRestrictions();
@@ -7042,7 +7067,7 @@ function setCyberspacePreset() {
 }
 
 function resetBiomeChoice() {
-    setPrimaryBiomeSelection('normal');
+    setPrimaryBiomeSelection(DEFAULT_PRIMARY_BIOME);
     setOtherBiomeSelection('none');
     setTimeBiomeSelection('none');
     playSoundEffect(clickSoundEffectElement, 'ui');
@@ -9597,10 +9622,11 @@ const EVENT_BIOME_CONDITION_MESSAGES = Object.freeze({
     bloodRain: 'Requires Halloween 2025 or Halloween 2026 enabled.',
     blazing: 'Requires Summer 2025 or Summer 2026 enabled.',
     incinerator: 'Requires Summer 2026 enabled.',
-    aurora: 'Requires Winter 2026 enabled.',
+    aurora: 'Requires a Winter event with Aurora enabled.',
     fullMoon: 'Requires Developer Biomes to be enabled under run parameters.',
 });
 
+const DEFAULT_PRIMARY_BIOME = EventData.winter27.status === 'active' ? 'snowy' : 'normal';
 const enabledEvents = new Set(EVENT_LIST.filter(event => EventControls.defaultEnabled(event)).map(event => event.id));
 const auraEventIndex = new Map();
 
@@ -10005,6 +10031,10 @@ function enforceBiomeEventRestrictions() {
         let disabled = false;
         let title = '';
 
+        if (option.value === 'normal' && DEFAULT_PRIMARY_BIOME === 'snowy') {
+            disabled = true;
+            title = 'Snowy replaces Normal during the Winter event.';
+        }
         if (option.value === 'shelter') {
             disabled = !shelterUnlocked;
             option.textContent = shelterUnlocked ? "Unnamed's Shelter" : '???';
@@ -10054,7 +10084,7 @@ function enforceBiomeEventRestrictions() {
     });
 
     if (resetToDefault && !adoEnabled) {
-        biomeSelector.value = 'normal';
+        biomeSelector.value = DEFAULT_PRIMARY_BIOME;
         if (typeof initializeBiomeInterface === 'function') {
             initializeBiomeInterface();
         } else if (typeof handleBiomeInterface === 'function') {
@@ -10143,6 +10173,7 @@ function setEventToggleState(eventId, enabled) {
 }
 
 function initializeEventSelector() {
+    document.getElementById(BIOME_PRIMARY_SELECT_ID).value = DEFAULT_PRIMARY_BIOME;
     EventControls.initialize({ events: EVENT_LIST, enabled: enabledEvents, onChange: setEventToggleState });
     const details = document.getElementById('event-selector');
     if (details) initializeInterfaceSelectMotion(details);
@@ -12295,6 +12326,8 @@ function refreshCustomSelect(selectId) {
 
 function findFirstEnabledOption(select, predicate = () => true) {
     if (!select) return null;
+    const preferred = select.querySelector(`option[value="${DEFAULT_PRIMARY_BIOME}"]`);
+    if (preferred && !preferred.disabled && predicate(preferred)) return preferred;
     return Array.from(select.options).find(option => !option.disabled && predicate(option));
 }
 
@@ -12318,7 +12351,7 @@ function collectBiomeSelectionState() {
     const timeSelect = document.getElementById(BIOME_TIME_SELECT_ID);
 
     const locked = primarySelect?.value === 'shelter' && !shelterUnlocked;
-    const primaryBiome = primarySelect?.disabled || locked ? 'normal' : primarySelect?.value || 'normal';
+    const primaryBiome = primarySelect?.disabled ? 'none' : locked ? DEFAULT_PRIMARY_BIOME : primarySelect?.value || DEFAULT_PRIMARY_BIOME;
     const runeValue = otherSelect ? (otherSelect.value || 'none') : 'none';
     const timeBiome = primaryBiome === 'radiantForest' ? 'night' : timeSelect ? (timeSelect.value || 'none') : 'none';
 
@@ -12460,8 +12493,8 @@ function updateBiomeControlConstraints({ source = null, triggerSync = true } = {
     let otherChanged = false;
     let timeChanged = false;
     const adoEnabled = enabledEvents.has('ado26');
-    if (adoEnabled && primarySelect.value !== 'normal') {
-        primarySelect.value = 'normal';
+    if (adoEnabled && primarySelect.value !== DEFAULT_PRIMARY_BIOME) {
+        primarySelect.value = DEFAULT_PRIMARY_BIOME;
         primaryChanged = true;
     }
     if (!timeSelect.value) {
@@ -12752,7 +12785,7 @@ function setupBiomeControlDependencies() {
 }
 
 function setPrimaryBiomeSelection(value) {
-    if (value === 'shelter' && !shelterUnlocked) value = 'normal';
+    if (value === 'normal' || (value === 'shelter' && !shelterUnlocked)) value = DEFAULT_PRIMARY_BIOME;
     const select = document.getElementById(BIOME_PRIMARY_SELECT_ID);
     if (!select || select.disabled) {
         return;
@@ -13098,7 +13131,7 @@ function getAuraGlitchBreakthroughMinChance(aura) {
             continue;
         }
         hasEligibleBreakthrough = true;
-        const scaled = Math.floor(aura.chance / multiplier);
+        const scaled = biomeId === 'glitch' ? Math.round(aura.chance / multiplier) : Math.floor(aura.chance / multiplier);
         if (scaled < minChance) {
             minChance = scaled;
         }
@@ -13264,6 +13297,7 @@ function computeStandardEffectiveChance(aura, context) {
     const eventEnabled = context.eventChecker(aura);
     if (!eventEnabled) return Infinity;
     if (!eventAuraBiomeRequirementsMet(eventIds, context)) return Infinity;
+    if (aura.requiredTime && aura.requiredTime !== context.timeBiome) return Infinity;
 
     if (isRoe && ROE_EXCLUSION_SET.has(aura.name)) {
         const matchesActive = Array.isArray(activeBiomes) && activeBiomes.length > 0
@@ -13356,7 +13390,8 @@ function computeStandardEffectiveChance(aura, context) {
                 multiplier = readBreakthroughMultiplier(aura, biome);
             }
             if (multiplier) {
-                effectiveChance = Math.floor(aura.chance / multiplier);
+                // Winter's boosted odds use the published whole-number denominators.
+                effectiveChance = biome === 'aurora' ? Math.round(aura.chance / multiplier) : Math.floor(aura.chance / multiplier);
             }
         }
     }

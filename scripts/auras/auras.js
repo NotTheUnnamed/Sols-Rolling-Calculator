@@ -136,7 +136,7 @@
             : !biomeOptions.length && timeOptions.length === 1 ? timeOptions[0] : null;
         const time = backgroundOption?.value === 'The Radiant Forest' ? 'night'
             : timeOptions.length === 1 ? (/^Nighttime$/i.test(timeOptions[0].value) ? 'night' : 'day') : '';
-        globalThis.AuraBackground?.show(backgroundOption?.dataset.background || '', backgroundOption?.dataset.music || '', time);
+        globalThis.AuraBackground?.show(backgroundOption?.dataset.background || document.body.dataset.auraBackground || '', backgroundOption?.dataset.music || '', time);
     }
     function filterRows() {
         const order = sort.value;

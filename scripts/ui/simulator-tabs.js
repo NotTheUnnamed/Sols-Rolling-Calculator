@@ -5,13 +5,15 @@
     if (!dock) return;
 
     const root = document.documentElement;
-    const layout = matchMedia('(max-width: 900px), (orientation: portrait), (max-height: 520px) and (pointer: coarse)');
+    const layout = matchMedia('(max-width: 900px), (orientation: portrait), (max-width: 1024px) and (pointer: coarse), (max-height: 520px) and (pointer: coarse)');
     const shell = dock.closest('.interface-shell');
     const tablist = dock.querySelector('[role="tablist"]');
     const rollSlot = document.getElementById('simulatorDockRoll');
     const rollAnchor = document.getElementById('rollTriggerDockAnchor');
     const rollControls = rollAnchor.nextElementSibling;
     const snowflake = document.getElementById('snowflake-launcher');
+    const eventLaunchers = document.querySelector('.event-launchers');
+    const anniversary = document.getElementById('anniversary-launcher');
     const actions = document.getElementById('simulatorDockActions');
     const deck = document.getElementById('simulatorScroll');
 
@@ -32,6 +34,8 @@
     }
 
     const snowflakePlacement = snowflake ? placement(snowflake) : null;
+    const eventPlacement = eventLaunchers ? placement(eventLaunchers) : null;
+    const anniversaryPlacement = anniversary ? placement(anniversary) : null;
     const pages = [...tablist.querySelectorAll('[data-simulator-tab]')].map(tab => {
         const name = tab.dataset.simulatorTab;
         const content = document.querySelector(`[data-simulator-view="${name}"]`);
@@ -90,6 +94,8 @@
                 for (const { element } of placements) move(element, panel);
             }
             if (snowflake) move(snowflake, actions, rollSlot);
+            if (eventLaunchers) move(eventLaunchers, actions);
+            if (anniversary) move(anniversary, dock);
             move(rollControls, rollSlot);
             deck.hidden = false;
             dock.hidden = false;
@@ -98,6 +104,8 @@
         } else {
             move(rollControls, rollAnchor.parentElement, rollAnchor.nextSibling);
             snowflakePlacement?.restore();
+            eventPlacement?.restore();
+            anniversaryPlacement?.restore();
             for (const page of pages) page.placements.forEach(({ restore }) => restore());
             deck.hidden = true;
             dock.hidden = true;
@@ -122,6 +130,24 @@
             return true;
         }
     };
+
+    const metadata = document.querySelector('.masthead-console__metadata');
+    for (const [name, label] of [['resources', 'Support'], ['credits', 'Donors']]) {
+        const page = pages.find(({ tab }) => tab.dataset.simulatorTab === name);
+        if (!metadata || !page) continue;
+        const shortcut = document.createElement('button');
+        shortcut.type = 'button';
+        shortcut.className = 'simulator-support-shortcut';
+        shortcut.dataset.supportPage = name;
+        shortcut.textContent = label;
+        shortcut.setAttribute('aria-controls', page.panel.id);
+        shortcut.addEventListener('click', () => {
+            selectPage(page);
+            deck.scrollTo({ top: 0, behavior: 'instant' });
+            page.panel.focus({ preventScroll: true });
+        });
+        metadata.append(shortcut);
+    }
 
     pages.forEach((page, index) => {
         page.tab.addEventListener('click', () => selectPage(page));

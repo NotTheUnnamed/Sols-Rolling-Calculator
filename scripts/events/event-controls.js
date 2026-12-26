@@ -3,49 +3,73 @@
     let configuration;
     const rows = [];
     let groups = [];
-    const scheduleDays = new Map();
+    const scheduleKeys = new Map();
     const dateFormatters = new Map();
     let scheduleTimer;
     const scheduled = event => Array.isArray(event.defaultEnabledDates);
     const locked = event => !scheduled(event) && event.defaultEnabled && event.status !== 'ended';
+    // A background tab can save before its timer has applied a concert boundary.
+    const appliedScheduleKey = event => scheduleKeys.get(event.id);
 
     function hasAdoWinterPair(enabled) {
         return enabled.size === 2 && enabled.has('ado26') && enabled.has('winter27');
     }
 
     function yearsForEvent(event) {
-        const start = event.startsOn?.slice(0, 4) ?? event.label.match(/\d{4}$/)?.[0];
+        const start = event.id === 'winter27' ? event.label.slice(-4) : event.startsOn?.slice(0, 4) ?? event.label.match(/\d{4}$/)?.[0];
         const end = event.endsOn?.slice(0, 4);
         return [...new Set([start, end].filter(year => /^\d{4}$/.test(year)))];
     }
 
-    function dateKey(event, now = Date.now()) {
+    function scheduleState(event, now = Date.now()) {
         const timeZone = event.defaultTimeZone || 'UTC';
         if (!dateFormatters.has(timeZone)) dateFormatters.set(timeZone,
-            new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }));
+            new Intl.DateTimeFormat('en-CA', {
+                timeZone, year: 'numeric', month: '2-digit', day: '2-digit',
+                hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+            }));
         const parts = Object.fromEntries(dateFormatters.get(timeZone).formatToParts(now).map(part => [part.type, part.value]));
-        return `${parts.year}-${parts.month}-${parts.day}`;
+        const date = `${parts.year}-${parts.month}-${parts.day}`;
+        if (event.status !== 'active' || !event.defaultEnabledDates.includes(date)) {
+            return { key: date, enabled: false };
+        }
+        const time = `${parts.hour}:${parts.minute}`;
+        const times = event.defaultEnabledWindow;
+        if (times && time < times.start) return { key: `${date}:before`, enabled: false };
+        if (times && time >= times.end) return { key: `${date}:after`, enabled: false };
+        return { key: `${date}:live`, enabled: true };
     }
     function defaultEnabled(event, now = Date.now()) {
         if (event.status === 'upcoming') return false;
-        return scheduled(event) ? event.status !== 'ended' && event.defaultEnabledDates.includes(dateKey(event, now)) : event.defaultEnabled;
+        return scheduled(event) ? scheduleState(event, now).enabled : event.defaultEnabled;
     }
     function refreshSchedule() {
         clearTimeout(scheduleTimer);
         if (!configuration) return;
         for (const event of configuration.events.filter(scheduled)) {
-            const day = dateKey(event);
-            if (scheduleDays.get(event.id) === day) continue;
-            scheduleDays.set(event.id, day);
-            configuration.onChange(event.id, defaultEnabled(event));
+            const { key, enabled } = scheduleState(event);
+            if (scheduleKeys.get(event.id) === key) continue;
+            scheduleKeys.set(event.id, key);
+            configuration.onChange(event.id, enabled);
         }
         update();
-        scheduleTimer = setTimeout(refreshSchedule, 60000 - Date.now() % 60000 + 20);
+        scheduleTimer = setTimeout(refreshSchedule, 60000 - Date.now() % 60000);
     }
     function badgeText(event) {
         if (event.status === 'upcoming') return event.upcomingLabel || 'Upcoming';
-        if (scheduled(event)) return `${defaultEnabled(event) ? 'Concert day · on by default (CET)' : 'Optional · concert-day defaults (CET)'}${event.auras.length ? '' : ' · Aura details pending'}`;
-        if (event.status === 'active' && !locked(event) && !event.auras.length) return 'Preview · Aura details pending';
+        if (scheduled(event)) {
+            const times = event.defaultEnabledWindow;
+            const dates = event.defaultEnabledDates;
+            const date = dates.length === 1
+                ? new Date(dates[0]).toLocaleDateString('en-GB', { timeZone: 'UTC', dateStyle: 'medium' })
+                : 'Concert dates';
+            const hours = times ? ` · ${times.start}–${times.end} CET` : '';
+            const label = defaultEnabled(event) ? 'Concert live · on by default' : `Optional · ${date}`;
+            return `${label}${hours}${event.auras.length ? '' : ' · Aura details pending'}`;
+        }
+        if (event.status === 'active' && !event.auras.length) {
+            return locked(event) ? 'Live · Aura details pending' : 'Preview · Aura details pending';
+        }
         return locked(event) ? 'Live · stays enabled until the event ends' : event.status === 'active' ? 'Live' : 'Historical';
     }
     function update() {
@@ -56,7 +80,7 @@
         const singleEvent = selected.length === 1 ? selected[0] : null;
         const adoWinter = hasAdoWinterPair(enabled);
         const selectionLabel = selected.length ? `${selected.length} events enabled` : 'No events enabled';
-        const text = adoWinter ? 'Ado × Winter 2027' : singleEvent?.label ?? selectionLabel;
+        const text = adoWinter ? `Ado × ${EventData.winter27.label}` : singleEvent?.label ?? selectionLabel;
         const summaryLabel = summary.querySelector('[data-event-summary]');
         summaryLabel.textContent = text;
         summaryLabel.classList.toggle('ado-event-title', singleEvent?.theme === 'ado');
@@ -176,5 +200,5 @@
         }
         update();
     }
-    globalThis.EventControls = Object.freeze({ initialize, update, locked, defaultEnabled, dateKey, refreshSchedule, hasAdoWinterPair });
+    globalThis.EventControls = Object.freeze({ initialize, update, locked, defaultEnabled, appliedScheduleKey, refreshSchedule, hasAdoWinterPair });
 })();

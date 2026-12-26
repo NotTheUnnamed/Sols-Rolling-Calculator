@@ -4,7 +4,11 @@
     const fullTurn = 2 * Math.PI;
     const radians = Math.PI / 180;
     const maxCanvasPixels = 1250000;
-    const maxInteractionFlakes = 64;
+    const maxTrailFlakes = 100;
+    const snowflakesPerTrailFlake = 50;
+    const collectSound = new Audio('files/sounds/other/snowCollect.mp3');
+    collectSound.dataset.volume = '0.3';
+    let trailLength = 0;
     const random = randomDecimalBetween;
     const field = createLayer('snow-field__canvas');
     const foreground = createLayer('snow-interaction-canvas');
@@ -65,20 +69,61 @@
         }
         if (field.canvas.parentElement !== container) container.replaceChildren(field.canvas);
         animateField = animate;
-        if (animate) requestDraw();
-        else refreshStillField();
+        if (animate) {
+            if (globalThis.WinterSnowflakes) preloadSoundEffect(collectSound);
+            requestDraw();
+        } else {
+            refreshStillField();
+        }
     }
 
     function drawField(now, sprite) {
         clearLayer(field);
         for (const flake of fieldFlakes) {
-            const progress = (now / flake.duration + flake.offset) % 1;
+            const elapsed = now / flake.duration + flake.offset;
+            const cycle = Math.floor(elapsed);
+            const progress = elapsed - cycle;
+            flake.visible = false;
+            if (flake.collectedCycle === cycle) continue;
             const x = flake.x + flake.drift * progress + flake.sway * Math.sin(now * flake.swayRate + flake.angle);
             const y = (field.height + 2 * flake.size) * progress - flake.size;
             const opacity = flake.opacity * Math.min(1, progress * 9, (1 - progress) * 6);
+            flake.visible = opacity > 0.1;
+            flake.screenX = x;
+            flake.screenY = y;
+            flake.cycle = cycle;
             paintFlake(field, sprite, x, y, flake.size, flake.angle + fullTurn * progress, opacity);
         }
         field.lastDraw = now;
+    }
+
+    function collectAt(x, y) {
+        if (!field.canvas.isConnected || !animateField || !globalThis.WinterSnowflakes) return false;
+        let nearest;
+        let best = Infinity;
+        for (const flake of fieldFlakes) {
+            if (!flake.visible) continue;
+            const distance = Math.hypot(x - flake.screenX, y - flake.screenY);
+            if (distance <= Math.max(12, flake.size / 2 + 5) && distance < best) {
+                nearest = flake;
+                best = distance;
+            }
+        }
+        if (!nearest) return false;
+        // Hide this flake immediately, even while the cross-tab balance lock is pending.
+        nearest.visible = false;
+        nearest.collectedCycle = nearest.cycle;
+        WinterSnowflakes.collect();
+        playSoundEffect(collectSound, 'effects');
+        const popup = document.createElement('span');
+        popup.className = 'snow-pickup';
+        popup.setAttribute('aria-hidden', 'true');
+        popup.textContent = `+${WinterSnowflakes.pickupValue}`;
+        popup.style.left = `${nearest.screenX}px`;
+        popup.style.top = `${nearest.screenY}px`;
+        document.body.append(popup);
+        popup.addEventListener('animationend', () => popup.remove(), { once: true });
+        return true;
     }
 
     function refreshStillField() {
@@ -105,11 +150,18 @@
         return true;
     }
 
-    function limitEffects() {
-        if (interactionFlakes.length > maxInteractionFlakes) {
-            interactionFlakes.splice(0, interactionFlakes.length - maxInteractionFlakes);
+    function trimEffects(burst, remaining) {
+        for (let i = interactionFlakes.length - 1; i >= 0; i--) {
+            if (Boolean(interactionFlakes[i].drag) !== burst) continue;
+            if (remaining > 0) remaining--;
+            else interactionFlakes.splice(i, 1);
         }
-        requestDraw();
+    }
+
+    function setTrailLength(balance) {
+        trailLength = Math.min(maxTrailFlakes, Math.floor(balance / snowflakesPerTrailFlake));
+        trimEffects(false, trailLength);
+        if (!interactionFlakes.length) clearEffects();
     }
 
     function burst(surface, x, y) {
@@ -127,20 +179,23 @@
                 breeze: random(-12, 12), sway: random(2, 7), swaySpeed: random(3.5, 6), phase, initialSway: Math.sin(phase)
             });
         }
-        limitEffects();
+        trimEffects(true, 64);
+        requestDraw();
     }
 
     function trail(surface, x, y, stepX, stepY, count) {
-        if (!prepareEffects(surface)) return;
+        if (!trailLength || !prepareEffects(surface)) return;
         const start = performance.now();
-        for (let index = 0; index < count; index++) {
+        const first = Math.max(0, count - trailLength);
+        for (let index = first; index < count; index++) {
             interactionFlakes.push({
-                x: x + stepX * index, y: y + stepY * index, start, duration: random(0.91, 1.34),
+                x: x + stepX * index, y: y + stepY * index, start, duration: random(1.7, 2.1),
                 size: random(9, 16), angle: random(0, fullTurn), spin: random(-48, 48) * radians,
                 drift: random(-14, 14), fallDistance: random(22, 43)
             });
         }
-        limitEffects();
+        trimEffects(false, trailLength);
+        requestDraw();
     }
 
     function drawEffects(now, sprite) {
@@ -206,5 +261,5 @@
         }
     });
 
-    globalThis.SnowParticles = Object.freeze({ setField, refreshStillField, burst, trail, clearEffects });
+    globalThis.SnowParticles = Object.freeze({ setField, refreshStillField, collectAt, setTrailLength, burst, trail, clearEffects });
 })();

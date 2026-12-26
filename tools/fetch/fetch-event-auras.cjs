@@ -34,7 +34,12 @@ async function discoverEventPages(event, reference, request = api) {
     const canonical = name => {
         let key = normalize(name);
         const visited = new Set();
-        while (aliases[key] && !visited.has(key)) { visited.add(key); key = aliases[key]; }
+        while (!visited.has(key)) {
+            visited.add(key);
+            const target = aliases[key] || reference.aliases?.[key];
+            if (!target) break;
+            key = target;
+        }
         return key;
     };
     const candidates = [...titles];
@@ -49,14 +54,14 @@ async function discoverEventPages(event, reference, request = api) {
             const eventCurrency = (event.auraDiscoveryTerms || []).some(term => obtainment.includes(normalize(term)));
             if (![...known].some(name => canonical(name) === normalize(entry.title)) && !entry.events.some(label => normalize(label) === normalize(event.label)) && !eventCurrency) continue;
             entry.events = [...new Set([...entry.events, event.label])];
-            if (/^(?:TBA|TBD|N\/A|Unknown|Coming soon|\?+)[.!]?$/i.test(entry.description)) {
+            if (/^(?:TBA|TBD|N\/A|Empty|Unknown|Coming soon|\?+)[.!]?$/i.test(entry.description)) {
                 entry.description = '';
                 entry.descriptionTruncated = false;
             }
             found.set(normalize(entry.title), entry);
         }
     }
-    return { pages: [...found.values()], aliases, pending: knownTitles.filter(name => !found.has(canonical(name))) };
+    return { pages: [...found.values()], aliases, canonical, pending: knownTitles.filter(name => !found.has(canonical(name))) };
 }
 function prepareTitles(event, pages) {
     const titlePath = path.join(root, 'scripts/titles/wiki-title-data.js');
@@ -90,13 +95,16 @@ async function refreshEvent(eventId) {
     for (const page of result.pages) merged.set(normalize(page.title), { ...page, reviewedOn });
     reference.pages = [...merged.values()].sort((a, b) => a.title.localeCompare(b.title));
     Object.assign(reference.aliases, result.aliases);
-    const rollable = new Set(event.auras.map(aura => normalize(aura.name)));
+    const rollable = new Set(event.auras.map(aura => result.canonical(aura.name)));
     const catalogueOnly = result.pages.filter(page => !rollable.has(normalize(page.title))).map(page => page.title);
     reference.eventReviews = { ...reference.eventReviews, [event.id]: {
         reviewedOn, source: 'https://sol-rng.fandom.com/wiki/Category:Auras',
         publishedArticles: result.pages.map(page => page.title), catalogueOnly, pendingKnownArticles: result.pending
     } };
-    prepareTitles(event, result.pages);
+    prepareTitles(event, result.pages.map(page => {
+        const roll = event.auras.find(aura => result.canonical(aura.name) === normalize(page.title));
+        return roll ? { ...page, title: baseName(roll.name) } : page;
+    }));
     fs.writeFileSync(target, JSON.stringify(reference, null, 2) + '\n');
     console.log(JSON.stringify({ event: event.label, publishedArticles: result.pages.length, catalogueOnly, pendingKnownArticles: result.pending }, null, 2));
 }

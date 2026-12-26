@@ -21,6 +21,13 @@ const events = fs.readdirSync(directory).filter(file => file.endsWith('.json')).
             || typeof event.defaultTimeZone !== 'string') throw new Error(`Invalid concert dates: ${file}`);
         new Intl.DateTimeFormat('en', { timeZone: event.defaultTimeZone }).format();
     }
+    if (event.defaultEnabledWindow !== undefined) {
+        const { start, end } = event.defaultEnabledWindow ?? {};
+        const validTime = value => typeof value === 'string' && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value);
+        if (!event.defaultEnabledDates || !validTime(start) || !validTime(end) || start >= end) {
+            throw new Error(`Invalid concert window: ${file}`);
+        }
+    }
     if (event.concertSongs !== undefined && (!Array.isArray(event.concertSongs)
         || !event.concertSongs.length || event.concertSongs.some(song => typeof song?.title !== 'string'
             || !song.title.trim() || !/^[a-z][a-z-]*$/.test(song.id) || !hasBuffIcon(song.icon)
@@ -47,8 +54,18 @@ const events = fs.readdirSync(directory).filter(file => file.endsWith('.json')).
     const names = new Set();
     for (const aura of event.auras) {
         if (typeof aura.name !== 'string' || !aura.name.trim() || names.has(aura.name)
+            || (aura.requiredTime !== undefined && !['day', 'night'].includes(aura.requiredTime))
             || !Number.isFinite(aura.chance) || aura.chance < 1) throw new Error(`Invalid or duplicate aura: ${file}`);
         names.add(aura.name);
+    }
+    if (event.roulette) {
+        const titles = new Set([...event.auras.map(aura => aura.name.split(' - ')[0]), ...(event.additionalAuraNames || [])]);
+        if (!Number.isInteger(event.spinCost) || event.spinCost < 1 || event.roulette.length !== 12
+            || event.roulette.some(slot => !Number.isInteger(slot.weight) || slot.weight < 1
+            || (slot.aura && (!titles.has(slot.aura) || !['mythic', 'exalted', 'glorious'].includes(slot.tier))))
+            || event.roulette.reduce((sum, slot) => sum + slot.weight, 0) !== 1000) {
+            throw new Error(`Expected twelve roulette slots with weights in thousandths: ${file}`);
+        }
     }
     return event;
 }).sort((a, b) => a.order - b.order);

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="flare" x2="1" y2=".5"><stop stop-color="#adffff"/><stop offset=".56" stop-color="#64beff"/><stop offset="1" stop-color="#1840ff"/></linearGradient>
+  </defs>
+  <path d="M60 0Q66 54 120 60Q66 66 60 120Q54 66 0 60Q54 54 60 0" fill="#030f3e"/>
+  <path d="M60 10Q66 52 110 60Q66 68 60 110Q54 68 10 60Q54 52 60 10" fill="url(#flare)" stroke="#1649fa" stroke-width="3"/>
+  <path d="M60 36Q66 52 84 60Q66 68 60 84Q54 68 36 60Q54 52 60 36" fill="#062a9b"/>
+  <path d="M60 48 64 56 72 60 64 64 60 72 56 64 48 60 56 56Z" fill="#2754d0"/>
+</svg>

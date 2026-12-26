@@ -1050,7 +1050,7 @@
     "biomes": [
       "Snowy"
     ],
-    "background": "files/images/backgrounds/snowyBiomeImage.png",
+    "background": "files/images/backgrounds/snowyXmasBiomeImage.png",
     "simulatorName": "Glacier - 2,304",
     "simulatorChance": 2304,
     "ignoreLuck": false
@@ -2440,7 +2440,7 @@
     "biomes": [
       "Snowy"
     ],
-    "background": "files/images/backgrounds/snowyBiomeImage.png",
+    "background": "files/images/backgrounds/snowyXmasBiomeImage.png",
     "simulatorName": "Permafrost - 73,500",
     "simulatorChance": 73500,
     "ignoreLuck": false
@@ -6485,7 +6485,7 @@
     "biomes": [
       "Snowy"
     ],
-    "background": "files/images/backgrounds/snowyBiomeImage.png",
+    "background": "files/images/backgrounds/snowyXmasBiomeImage.png",
     "simulatorName": "Blizzard - 27,315,000",
     "simulatorChance": 27315000,
     "ignoreLuck": false
@@ -8637,7 +8637,7 @@
     "biomes": [
       "Snowy"
     ],
-    "background": "files/images/backgrounds/snowyBiomeImage.png",
+    "background": "files/images/backgrounds/snowyXmasBiomeImage.png",
     "simulatorName": "CHILLSEAR - 375,000,000",
     "simulatorChance": 375000000,
     "ignoreLuck": false
@@ -9481,7 +9481,7 @@
     "biomes": [
       "Snowy"
     ],
-    "background": "files/images/backgrounds/snowyBiomeImage.png",
+    "background": "files/images/backgrounds/snowyXmasBiomeImage.png",
     "simulatorName": "Eisveil - 830,000,000",
     "simulatorChance": 830000000,
     "ignoreLuck": false
@@ -11015,6 +11015,44 @@
     "ignoreLuck": false
   },
   {
+    "title": "Carillon",
+    "source": "https://sol-rng.fandom.com/wiki/Carillon",
+    "revisionId": 158502,
+    "description": "A mechanical chime awakens to the familiar sound of silver bells and brass.",
+    "descriptionTruncated": false,
+    "rarity": "1 in 1000 from Roulette",
+    "nativeRarity": "",
+    "tier": "Event",
+    "required": "",
+    "obtainment": "Winter Roulette only (0.1%).",
+    "categories": [
+      "Auras",
+      "Event",
+      "Event (Tier)"
+    ],
+    "notice": "",
+    "status": "",
+    "exclusive": false,
+    "events": [
+      "Winter 2027"
+    ],
+    "reviewedOn": "2026-12-26",
+    "mediaPending": true,
+    "name": "Carillon",
+    "slug": "carillon",
+    "rarityValue": 1000,
+    "rarityText": "1 in 1,000",
+    "tierKey": "event",
+    "kind": "Event",
+    "location": "Winter Roulette only (0.1%).",
+    "nativeBiomes": [],
+    "biomes": [],
+    "background": "files/images/backgrounds/snowyXmasBiomeImage.png",
+    "simulatorName": null,
+    "simulatorChance": null,
+    "ignoreLuck": false
+  },
+  {
     "title": "Pukeko",
     "source": "https://sol-rng.fandom.com/wiki/Pukeko",
     "revisionId": 154232,
@@ -11209,9 +11247,59 @@
     "biomes": [
       "Aurora"
     ],
-    "background": "files/images/backgrounds/auroraBiomeImage.jpg",
+    "background": "files/images/backgrounds/auroraBiomeImage.png",
     "simulatorName": "Snowball - 10,000",
     "simulatorChance": 10000,
+    "ignoreLuck": false
+  },
+  {
+    "title": "Gifted",
+    "source": "https://sol-rng.fandom.com/wiki/Gifted",
+    "revisionId": 158412,
+    "description": "Merry Christmas! Yes",
+    "descriptionTruncated": false,
+    "rarity": "1 in 19,000",
+    "nativeRarity": "",
+    "tier": "Event",
+    "required": "Snowy / Aurora / Glitched",
+    "obtainment": "Snowy (1 in 19,000). Aurora or Glitched (1 in 9,500).",
+    "categories": [
+      "Auras",
+      "Event",
+      "Event (Tier)",
+      "Biome-Exclusive"
+    ],
+    "notice": "",
+    "status": "",
+    "exclusive": true,
+    "events": [
+      "Winter 2027"
+    ],
+    "reviewedOn": "2026-12-26",
+    "creators": [
+      "@onlyyxyyz"
+    ],
+    "mediaPending": true,
+    "name": "Gifted",
+    "slug": "gifted",
+    "rarityValue": 19000,
+    "rarityText": "1 in 19,000",
+    "tierKey": "event",
+    "kind": "Event",
+    "location": "Snowy (1 in 19,000). Aurora or Glitched (1 in 9,500).",
+    "nativeBiomes": [
+      "Snowy",
+      "Aurora",
+      "Glitched"
+    ],
+    "biomes": [
+      "Snowy",
+      "Aurora",
+      "Glitch"
+    ],
+    "background": "files/images/backgrounds/snowyXmasBiomeImage.png",
+    "simulatorName": "Gifted - 19,000",
+    "simulatorChance": 19000,
     "ignoreLuck": false
   },
   {
@@ -11763,7 +11851,7 @@
     "biomes": [
       "Aurora"
     ],
-    "background": "files/images/backgrounds/auroraBiomeImage.jpg",
+    "background": "files/images/backgrounds/auroraBiomeImage.png",
     "simulatorName": "Star Rider : Snowflake - 240,000",
     "simulatorChance": 240000,
     "ignoreLuck": false
@@ -11808,7 +11896,7 @@
     "biomes": [
       "Aurora"
     ],
-    "background": "files/images/backgrounds/auroraBiomeImage.jpg",
+    "background": "files/images/backgrounds/auroraBiomeImage.png",
     "simulatorName": "Cryogenic - 250,000",
     "simulatorChance": 250000,
     "ignoreLuck": true
@@ -12305,6 +12393,57 @@
     "ignoreLuck": false
   },
   {
+    "title": "Mellow",
+    "source": "https://sol-rng.fandom.com/wiki/Mellow",
+    "revisionId": 158495,
+    "description": "A cloud carries the player through a shower of marshmallows, chocolate pieces and snow. Steam rises from the pool of hot chocolate below.",
+    "descriptionTruncated": false,
+    "rarity": "1 in 880,000",
+    "nativeRarity": "",
+    "tier": "Event",
+    "required": "Snowy / Aurora / Glitched",
+    "obtainment": "Snowy (1 in 880,000). Aurora or Glitched (1 in 440,000). Winter Roulette also offers this aura (1%).",
+    "categories": [
+      "Auras",
+      "Event",
+      "Event (Tier)",
+      "Biome-Exclusive"
+    ],
+    "notice": "",
+    "status": "",
+    "exclusive": true,
+    "events": [
+      "Winter 2027"
+    ],
+    "reviewedOn": "2026-12-26",
+    "creators": [
+      "@GloryGod4Life",
+      "@Goldninja1510"
+    ],
+    "mediaPending": true,
+    "name": "Mellow",
+    "slug": "mellow",
+    "rarityValue": 880000,
+    "rarityText": "1 in 880,000",
+    "tierKey": "event",
+    "kind": "Event",
+    "location": "Snowy (1 in 880,000). Aurora or Glitched (1 in 440,000). Winter Roulette also offers this aura (1%).",
+    "nativeBiomes": [
+      "Snowy",
+      "Aurora",
+      "Glitched"
+    ],
+    "biomes": [
+      "Snowy",
+      "Aurora",
+      "Glitch"
+    ],
+    "background": "files/images/backgrounds/snowyXmasBiomeImage.png",
+    "simulatorName": "Mellow - 880,000",
+    "simulatorChance": 880000,
+    "ignoreLuck": false
+  },
+  {
     "title": "Flushed : Troll",
     "source": "https://sol-rng.fandom.com/wiki/Flushed_:_Troll",
     "revisionId": 157658,
@@ -12430,6 +12569,57 @@
     "background": "files/videos/biomes/glitchBiomeImage.webm",
     "simulatorName": "Celestial : Wicked - 1,500,000",
     "simulatorChance": 1500000,
+    "ignoreLuck": false
+  },
+  {
+    "title": "Guiding Star",
+    "source": "https://sol-rng.fandom.com/wiki/Guiding_Star",
+    "revisionId": 158461,
+    "description": "",
+    "descriptionTruncated": false,
+    "rarity": "1 in 1,730,000",
+    "nativeRarity": "",
+    "tier": "Event",
+    "required": "Aurora / Glitched",
+    "obtainment": "Aurora or Glitched during nighttime only.",
+    "categories": [
+      "Auras",
+      "Event",
+      "Event (Tier)",
+      "Biome-Exclusive"
+    ],
+    "notice": "",
+    "status": "",
+    "exclusive": true,
+    "events": [
+      "Winter 2027"
+    ],
+    "reviewedOn": "2026-12-26",
+    "creators": [
+      "@H2OArea"
+    ],
+    "requiredTime": "night",
+    "mediaPending": true,
+    "name": "Guiding Star",
+    "slug": "guiding-star",
+    "rarityValue": 1730000,
+    "rarityText": "1 in 1,730,000",
+    "tierKey": "event",
+    "kind": "Event",
+    "location": "Aurora or Glitched during nighttime only.",
+    "nativeBiomes": [
+      "Aurora",
+      "Glitched",
+      "Nighttime"
+    ],
+    "biomes": [
+      "Aurora",
+      "Glitch",
+      "Nighttime"
+    ],
+    "background": "files/images/backgrounds/auroraBiomeImage.png",
+    "simulatorName": "Guiding Star - 1,730,000",
+    "simulatorChance": 1730000,
     "ignoreLuck": false
   },
   {
@@ -12912,7 +13102,7 @@
     "biomes": [
       "Aurora"
     ],
-    "background": "files/images/backgrounds/auroraBiomeImage.jpg",
+    "background": "files/images/backgrounds/auroraBiomeImage.png",
     "simulatorName": "Gingerbread - 3,750,000",
     "simulatorChance": 3750000,
     "ignoreLuck": false
@@ -13000,7 +13190,7 @@
     "biomes": [
       "Aurora"
     ],
-    "background": "files/images/backgrounds/auroraBiomeImage.jpg",
+    "background": "files/images/backgrounds/auroraBiomeImage.png",
     "simulatorName": "Jack Frost - 4,700,000",
     "simulatorChance": 4700000,
     "ignoreLuck": false
@@ -13214,7 +13404,7 @@
     "biomes": [
       "Aurora"
     ],
-    "background": "files/images/backgrounds/auroraBiomeImage.jpg",
+    "background": "files/images/backgrounds/auroraBiomeImage.png",
     "simulatorName": "Lost Soul : Wander - 9,400,000",
     "simulatorChance": 9400000,
     "ignoreLuck": false
@@ -13393,7 +13583,7 @@
     "biomes": [
       "Snowy"
     ],
-    "background": "files/images/backgrounds/snowyBiomeImage.png",
+    "background": "files/images/backgrounds/snowyXmasBiomeImage.png",
     "simulatorName": "Wonderland - 12,000,000",
     "simulatorChance": 12000000,
     "ignoreLuck": false
@@ -13696,7 +13886,7 @@
     "biomes": [
       "Aurora"
     ],
-    "background": "files/images/backgrounds/auroraBiomeImage.jpg",
+    "background": "files/images/backgrounds/auroraBiomeImage.png",
     "simulatorName": "Frostwood - 24,500,000",
     "simulatorChance": 24500000,
     "ignoreLuck": false
@@ -14109,7 +14299,7 @@
     "biomes": [
       "Aurora"
     ],
-    "background": "files/images/backgrounds/auroraBiomeImage.jpg",
+    "background": "files/images/backgrounds/auroraBiomeImage.png",
     "simulatorName": "North Pole - 45,000,000",
     "simulatorChance": 45000000,
     "ignoreLuck": false
@@ -14152,9 +14342,62 @@
     "biomes": [
       "Snowy"
     ],
-    "background": "files/images/backgrounds/snowyBiomeImage.png",
+    "background": "files/images/backgrounds/snowyXmasBiomeImage.png",
     "simulatorName": "Santa Frost - 45,000,000",
     "simulatorChance": 45000000,
+    "ignoreLuck": false
+  },
+  {
+    "title": "Northern Dream",
+    "source": "https://sol-rng.fandom.com/wiki/Northern_Dream",
+    "revisionId": 158499,
+    "description": "",
+    "descriptionTruncated": false,
+    "rarity": "1 in 47,000,000",
+    "nativeRarity": "",
+    "tier": "Event",
+    "required": "Aurora / Glitched",
+    "obtainment": "Aurora or Glitched during nighttime only.",
+    "categories": [
+      "Auras",
+      "Event",
+      "Event (Tier)",
+      "Biome-Exclusive"
+    ],
+    "notice": "",
+    "status": "",
+    "exclusive": true,
+    "events": [
+      "Winter 2027"
+    ],
+    "reviewedOn": "2026-12-26",
+    "creators": [
+      "@reeseyhi",
+      "@Vk5278",
+      "@pokedex5643"
+    ],
+    "requiredTime": "night",
+    "mediaPending": true,
+    "name": "Northern Dream",
+    "slug": "northern-dream",
+    "rarityValue": 47000000,
+    "rarityText": "1 in 47,000,000",
+    "tierKey": "event",
+    "kind": "Event",
+    "location": "Aurora or Glitched during nighttime only.",
+    "nativeBiomes": [
+      "Aurora",
+      "Glitched",
+      "Nighttime"
+    ],
+    "biomes": [
+      "Aurora",
+      "Glitch",
+      "Nighttime"
+    ],
+    "background": "files/images/backgrounds/auroraBiomeImage.png",
+    "simulatorName": "Northern Dream - 47,000,000",
+    "simulatorChance": 47000000,
     "ignoreLuck": false
   },
   {
@@ -14329,7 +14572,7 @@
     "biomes": [
       "Aurora"
     ],
-    "background": "files/images/backgrounds/auroraBiomeImage.jpg",
+    "background": "files/images/backgrounds/auroraBiomeImage.png",
     "simulatorName": "Skyburst - 60,000,000",
     "simulatorChance": 60000000,
     "ignoreLuck": false
@@ -14648,6 +14891,60 @@
     "ignoreLuck": false
   },
   {
+    "title": "Krampus",
+    "source": "https://sol-rng.fandom.com/wiki/Krampus",
+    "revisionId": 158486,
+    "description": "",
+    "descriptionTruncated": false,
+    "rarity": "1 in 70,000,000",
+    "nativeRarity": "",
+    "tier": "Event",
+    "required": "Snowy / Aurora / Glitched",
+    "obtainment": "Snowy (1 in 70,000,000). Aurora or Glitched (1 in 35,000,000). Winter Roulette also offers this aura (0.4%).",
+    "categories": [
+      "Auras",
+      "Event",
+      "Event (Tier)",
+      "Biome-Exclusive"
+    ],
+    "notice": "",
+    "status": "",
+    "exclusive": true,
+    "events": [
+      "Winter 2027"
+    ],
+    "reviewedOn": "2026-12-26",
+    "creators": [
+      "@Spookitys",
+      "@I1IExe",
+      "@Goldninja1510",
+      "@Modeler",
+      "@pythonfunction"
+    ],
+    "mediaPending": true,
+    "name": "Krampus",
+    "slug": "krampus",
+    "rarityValue": 70000000,
+    "rarityText": "1 in 70,000,000",
+    "tierKey": "event",
+    "kind": "Event",
+    "location": "Snowy (1 in 70,000,000). Aurora or Glitched (1 in 35,000,000). Winter Roulette also offers this aura (0.4%).",
+    "nativeBiomes": [
+      "Snowy",
+      "Aurora",
+      "Glitched"
+    ],
+    "biomes": [
+      "Snowy",
+      "Aurora",
+      "Glitch"
+    ],
+    "background": "files/images/backgrounds/snowyXmasBiomeImage.png",
+    "simulatorName": "Krampus - 70,000,000",
+    "simulatorChance": 70000000,
+    "ignoreLuck": false
+  },
+  {
     "title": "Dullahan",
     "source": "https://sol-rng.fandom.com/wiki/Dullahan",
     "revisionId": 157678,
@@ -14729,7 +15026,7 @@
     "biomes": [
       "Snowy"
     ],
-    "background": "files/images/backgrounds/snowyBiomeImage.png",
+    "background": "files/images/backgrounds/snowyXmasBiomeImage.png",
     "simulatorName": "Winter Fantasy - 72,000,000",
     "simulatorChance": 72000000,
     "ignoreLuck": false
@@ -14946,7 +15243,7 @@
     "biomes": [
       "Snowy"
     ],
-    "background": "files/images/backgrounds/snowyBiomeImage.png",
+    "background": "files/images/backgrounds/snowyXmasBiomeImage.png",
     "simulatorName": "Express - 90,000,000",
     "simulatorChance": 90000000,
     "ignoreLuck": false
@@ -15081,7 +15378,7 @@
     "biomes": [
       "Snowy"
     ],
-    "background": "files/images/backgrounds/snowyBiomeImage.png",
+    "background": "files/images/backgrounds/snowyXmasBiomeImage.png",
     "simulatorName": "Abominable - 120,000,000",
     "simulatorChance": 120000000,
     "ignoreLuck": false
@@ -15299,7 +15596,7 @@
     "biomes": [
       "Snowy"
     ],
-    "background": "files/images/backgrounds/snowyBiomeImage.png",
+    "background": "files/images/backgrounds/snowyXmasBiomeImage.png",
     "simulatorName": "Surfer : Shard Surfer - 225,000,000",
     "simulatorChance": 225000000,
     "ignoreLuck": false
@@ -15342,7 +15639,7 @@
     "biomes": [
       "Aurora"
     ],
-    "background": "files/images/backgrounds/auroraBiomeImage.jpg",
+    "background": "files/images/backgrounds/auroraBiomeImage.png",
     "simulatorName": "Encase - 230,000,000",
     "simulatorChance": 230000000,
     "ignoreLuck": false
@@ -15388,6 +15685,62 @@
     "background": "files/images/backgrounds/corruptionBiomeImage.png",
     "simulatorName": "Impeached : ImCrine - 250,000,000",
     "simulatorChance": 250000000,
+    "ignoreLuck": false
+  },
+  {
+    "title": "Eirlys",
+    "source": "https://sol-rng.fandom.com/wiki/Eirlys",
+    "revisionId": 158445,
+    "description": "",
+    "descriptionTruncated": false,
+    "rarity": "1 in 279,000,000",
+    "nativeRarity": "",
+    "tier": "Event",
+    "required": "Aurora / Glitched",
+    "obtainment": "Aurora or Glitched during daytime only.",
+    "categories": [
+      "Auras",
+      "Event",
+      "Event (Tier)",
+      "Biome-Exclusive"
+    ],
+    "notice": "",
+    "status": "",
+    "exclusive": true,
+    "events": [
+      "Winter 2027"
+    ],
+    "reviewedOn": "2026-12-26",
+    "creators": [
+      "@sevandela60",
+      "@brickxrr",
+      "@MilitaryDucky",
+      "@BigGPugMan",
+      "@MSBDev"
+    ],
+    "conceptBy": "@AlphatheFloweyKram",
+    "requiredTime": "day",
+    "mediaPending": true,
+    "name": "Eirlys",
+    "slug": "eirlys",
+    "rarityValue": 279000000,
+    "rarityText": "1 in 279,000,000",
+    "tierKey": "event",
+    "kind": "Event",
+    "location": "Aurora or Glitched during daytime only.",
+    "nativeBiomes": [
+      "Aurora",
+      "Glitched",
+      "Daytime"
+    ],
+    "biomes": [
+      "Aurora",
+      "Glitch",
+      "Daytime"
+    ],
+    "background": "files/images/backgrounds/auroraBiomeImage.png",
+    "simulatorName": "Eirlys - 279,000,000",
+    "simulatorChance": 279000000,
     "ignoreLuck": false
   },
   {
@@ -15593,7 +15946,7 @@
     "biomes": [
       "Aurora"
     ],
-    "background": "files/images/backgrounds/auroraBiomeImage.jpg",
+    "background": "files/images/backgrounds/auroraBiomeImage.png",
     "simulatorName": "Cryofang - 380,000,000",
     "simulatorChance": 380000000,
     "ignoreLuck": false
@@ -15716,7 +16069,7 @@
     "biomes": [
       "Aurora"
     ],
-    "background": "files/images/backgrounds/auroraBiomeImage.jpg",
+    "background": "files/images/backgrounds/auroraBiomeImage.png",
     "simulatorName": "Northern - 405,000,000",
     "simulatorChance": 405000000,
     "ignoreLuck": false
@@ -15757,7 +16110,7 @@
     "biomes": [
       "Aurora"
     ],
-    "background": "files/images/backgrounds/auroraBiomeImage.jpg",
+    "background": "files/images/backgrounds/auroraBiomeImage.png",
     "simulatorName": "EveNight - 424,000,000",
     "simulatorChance": 424000000,
     "ignoreLuck": false
@@ -15890,7 +16243,7 @@
     "biomes": [
       "Snowy"
     ],
-    "background": "files/images/backgrounds/snowyBiomeImage.png",
+    "background": "files/images/backgrounds/snowyXmasBiomeImage.png",
     "simulatorName": "Atlas : Yuletide - 510,000,000",
     "simulatorChance": 510000000,
     "ignoreLuck": false
@@ -16143,9 +16496,64 @@
     "biomes": [
       "Aurora"
     ],
-    "background": "files/images/backgrounds/auroraBiomeImage.jpg",
+    "background": "files/images/backgrounds/auroraBiomeImage.png",
     "simulatorName": "Workshop : System - 650,000,000",
     "simulatorChance": 650000000,
+    "ignoreLuck": false
+  },
+  {
+    "title": "Wishing Star",
+    "source": "https://sol-rng.fandom.com/wiki/Wishing_Star",
+    "revisionId": 158453,
+    "description": "Every year, a celestial guardian searches for someone worthy of a wish. After watching the player share their achievements with others, it finally chooses them.",
+    "descriptionTruncated": false,
+    "rarity": "1 in 650,000,056",
+    "nativeRarity": "",
+    "tier": "Event",
+    "required": "Aurora / Glitched",
+    "obtainment": "Aurora or Glitched during nighttime only.",
+    "categories": [
+      "Auras",
+      "Event",
+      "Event (Tier)",
+      "Biome-Exclusive"
+    ],
+    "notice": "",
+    "status": "",
+    "exclusive": true,
+    "events": [
+      "Winter 2027"
+    ],
+    "reviewedOn": "2026-12-26",
+    "creators": [
+      "@NikoykinOneth",
+      "@bobbythe2n2",
+      "@guardiym",
+      "@oklolloserkid",
+      "@Spookitys"
+    ],
+    "requiredTime": "night",
+    "mediaPending": true,
+    "name": "Wishing Star",
+    "slug": "wishing-star",
+    "rarityValue": 650000056,
+    "rarityText": "1 in 650,000,056",
+    "tierKey": "event",
+    "kind": "Event",
+    "location": "Aurora or Glitched during nighttime only.",
+    "nativeBiomes": [
+      "Aurora",
+      "Glitched",
+      "Nighttime"
+    ],
+    "biomes": [
+      "Aurora",
+      "Glitch",
+      "Nighttime"
+    ],
+    "background": "files/images/backgrounds/auroraBiomeImage.png",
+    "simulatorName": "Wishing Star - 650,000,056",
+    "simulatorChance": 650000056,
     "ignoreLuck": false
   },
   {
@@ -16357,7 +16765,7 @@
     "biomes": [
       "Aurora"
     ],
-    "background": "files/images/backgrounds/auroraBiomeImage.jpg",
+    "background": "files/images/backgrounds/auroraBiomeImage.png",
     "simulatorName": "Workshop - 700,000,000",
     "simulatorChance": 700000000,
     "ignoreLuck": false
@@ -16537,7 +16945,7 @@
     "biomes": [
       "Aurora"
     ],
-    "background": "files/images/backgrounds/auroraBiomeImage.jpg",
+    "background": "files/images/backgrounds/auroraBiomeImage.png",
     "simulatorName": "Parol - 760,000,000",
     "simulatorChance": 760000000,
     "ignoreLuck": false
@@ -17060,7 +17468,7 @@
     "biomes": [
       "Aurora"
     ],
-    "background": "files/images/backgrounds/auroraBiomeImage.jpg",
+    "background": "files/images/backgrounds/auroraBiomeImage.png",
     "simulatorName": "Sovereign : Frostveil - 1,000,000,000",
     "simulatorChance": 1000000000,
     "ignoreLuck": false
@@ -17293,6 +17701,59 @@
     "ignoreLuck": false
   },
   {
+    "title": "Snow Spirit",
+    "source": "https://sol-rng.fandom.com/wiki/Snow_Spirit",
+    "revisionId": 158493,
+    "description": "A spirit who guards the last snowfall has spent centuries guiding lost souls. At the winter solstice, she finds a wandering soul to shelter from the cold.",
+    "descriptionTruncated": false,
+    "rarity": "1 in 1,427,001,703",
+    "nativeRarity": "",
+    "tier": "Event",
+    "required": "Snowy / Aurora / Glitched",
+    "obtainment": "Snowy (1 in 1,427,001,703). Aurora or Glitched (1 in 713,500,852).",
+    "categories": [
+      "Auras",
+      "Event",
+      "Event (Tier)",
+      "Biome-Exclusive"
+    ],
+    "notice": "",
+    "status": "",
+    "exclusive": true,
+    "events": [
+      "Winter 2027"
+    ],
+    "reviewedOn": "2026-12-26",
+    "creators": [
+      "@6spies",
+      "@7rvlx",
+      "@SPLOOCHH",
+      "@Yuiop366668"
+    ],
+    "mediaPending": true,
+    "name": "Snow Spirit",
+    "slug": "snow-spirit",
+    "rarityValue": 1427001703,
+    "rarityText": "1 in 1,427,001,703",
+    "tierKey": "event",
+    "kind": "Event",
+    "location": "Snowy (1 in 1,427,001,703). Aurora or Glitched (1 in 713,500,852).",
+    "nativeBiomes": [
+      "Snowy",
+      "Aurora",
+      "Glitched"
+    ],
+    "biomes": [
+      "Snowy",
+      "Aurora",
+      "Glitch"
+    ],
+    "background": "files/images/backgrounds/snowyXmasBiomeImage.png",
+    "simulatorName": "Snow Spirit - 1,427,001,703",
+    "simulatorChance": 1427001703,
+    "ignoreLuck": false
+  },
+  {
     "title": "Osteria",
     "source": "https://sol-rng.fandom.com/wiki/Osteria",
     "revisionId": 157413,
@@ -17375,7 +17836,7 @@
     "biomes": [
       "Aurora"
     ],
-    "background": "files/images/backgrounds/auroraBiomeImage.jpg",
+    "background": "files/images/backgrounds/auroraBiomeImage.png",
     "simulatorName": "Winter Garden - 1,450,012,025",
     "simulatorChance": 1450012025,
     "ignoreLuck": false
@@ -17541,7 +18002,7 @@
     "biomes": [
       "Aurora"
     ],
-    "background": "files/images/backgrounds/auroraBiomeImage.jpg",
+    "background": "files/images/backgrounds/auroraBiomeImage.png",
     "simulatorName": "Dream Traveler - 2,025,012,025",
     "simulatorChance": 2025012025,
     "ignoreLuck": false

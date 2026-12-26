@@ -49,7 +49,9 @@
         globalThis.AuraAudio?.setMusic(music);
         if (wasConcert) clearVideo();
         const forcedTime = document.body.dataset.auraForcedTime;
-        const source = await BiomeBackground.resolve(asset, forcedTime ? { night: forcedTime === 'night' } : {});
+        const source = asset.endsWith('/glitchBiomeImage.webm') && reduceMotion()
+            ? new URL('../files/images/backgrounds/minimal/glitchBiomeImage.webp', document.baseURI).href
+            : await BiomeBackground.resolve(asset, forcedTime ? { night: forcedTime === 'night' } : {});
         if (ticket !== request) return;
         if (source === current) return;
         current = source;
@@ -80,7 +82,10 @@
     });
     window.addEventListener('biome-background-time-change', () => show(requestedAsset, requestedMusic));
     document.addEventListener('visibilitychange', playback);
-    matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', playback);
+    matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => {
+        if (requestedAsset.endsWith('/glitchBiomeImage.webm')) show(requestedAsset, requestedMusic);
+        else playback();
+    });
     new MutationObserver(playback).observe(document.body, {attributes:true,attributeFilter:['class']});
     globalThis.AuraBackground = Object.freeze({ show });
     show(requestedAsset, requestedMusic);

@@ -4,14 +4,14 @@
 }
 
 .snowflake-launcher {
-    position: absolute;
-    bottom: calc(100% + 9px);
-    left: -6px;
-    z-index: 2;
+    position: fixed;
+    bottom: max(22px, env(safe-area-inset-bottom));
+    left: max(18px, env(safe-area-inset-left));
+    z-index: 25;
     display: grid;
     justify-items: center;
     gap: 3px;
-    width: max-content;
+    width: 84px;
     padding: 0;
     border: 0;
     background: none;
@@ -26,9 +26,13 @@ html[data-simulator-mode="minimal"] .snowflake-launcher {
     display: none;
 }
 
+body:has(.parameter-console__module--environment .interface-select[open]) .support-float .snowflake-launcher {
+    visibility: hidden;
+}
+
 .snowflake-launcher svg {
     display: block;
-    width: clamp(84px, 8vw, 116px);
+    width: 80px;
     height: auto;
     filter: drop-shadow(0 4px 5px #020815de) drop-shadow(0 0 10px var(--snowflake-color));
 }
@@ -507,10 +511,6 @@ body:has(.snowflake-editor[open]) {
 }
 
 @media (max-width: 760px) {
-    .snowflake-launcher {
-        left: 0;
-    }
-
     .snowflake-launcher svg {
         width: 60px;
     }
@@ -549,9 +549,6 @@ body:has(.snowflake-editor[open]) {
 }
 
 @media (max-height: 540px) {
-    .support-float:has(.snowflake-launcher:not([hidden])) {
-        z-index: 41;
-    }
 }
 
 @media (max-height: 540px) and (max-width: 499px) {

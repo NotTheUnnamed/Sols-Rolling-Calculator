@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <path id="burst" d="M60 0 72 31 102 18 89 48 120 60 89 72 102 102 72 89 60 120 48 89 18 102 31 72 0 60 31 48 18 18 48 31Z"/>
+    <radialGradient id="fire"><stop stop-color="#ff2532"/><stop offset=".72" stop-color="#f00"/><stop offset="1" stop-color="#a30002"/></radialGradient>
+  </defs>
+  <use href="#burst" fill="#21000b"/>
+  <use href="#burst" transform="translate(12 12) scale(.8)" fill="#8e0007"/>
+  <use href="#burst" transform="translate(19 19) scale(.6833)" fill="url(#fire)"/>
+  <use href="#burst" transform="translate(44 44) scale(.2667)" fill="#850015"/>
+  <use href="#burst" transform="translate(51 51) scale(.15)" fill="#b52036"/>
+</svg>

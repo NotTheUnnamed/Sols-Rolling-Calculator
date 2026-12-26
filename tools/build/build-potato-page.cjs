@@ -5,7 +5,7 @@ const root = path.resolve(__dirname, '../..');
 function replaceBlock(html, opening, replacement = '') {
     const match = opening.exec(html);
     if (!match) throw new Error(`Missing minimal-page source block: ${opening}`);
-    const tag = /^<(\w+)/.exec(match[0])[1];
+    const tag = /^<(\w+)/.exec(match[0].trimStart())[1];
     const tags = new RegExp(`<\\/?${tag}\\b[^>]*>`, 'gi');
     tags.lastIndex = match.index;
     let depth = 0;
@@ -36,7 +36,7 @@ function buildPotatoPage() {
     for (const name of ['glitch-signal', 'glitch-entry-errors']) {
         html = replaceBlock(html, new RegExp(`<div\\b[^>]*class="${name}(?: [^"]*)?"[^>]*>`));
     }
-    html = replaceBlock(html, /<aside\b[^>]*id="ado-decoration"[^>]*>/);
+    html = replaceBlock(html, /\s*<aside\b[^>]*id="ado-decoration"[^>]*>/);
     html = html.replace(/\s*<button\b[^>]*data-quality-option="(?:removeParticles|disableUiAnimations|disableShakes|disableRollAndSigilAnimations|reduceGlitchEffects|removeGlitchEffects)"[^>]*>[\s\S]*?<\/button>/g, '')
         .replace('<div class="quality-settings__menu" id="qualityPreferencesMenu" role="menu">', '<div class="quality-settings__menu" id="qualityPreferencesMenu" hidden>')
         .replace('Fine tune visual performance settings and effects.', 'Rotato Simulator uses still event visuals.')

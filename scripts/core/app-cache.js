@@ -98,6 +98,7 @@
         audio: ['audioSettings', 'auraSoundtrackVolume', 'auraVideoVolume'],
         rolling: ['rollingSettings:v1', 'auraFilters', 'auraTierFilters'],
         preferences: ['performanceDefaults:v2', 'auraDirectoryPageSize', 'biomeBackgroundTime'],
+        winter: ['winter2026Snowflakes'],
         prompts: ['lastSeenChangelogVersion', 'photosensitivityWarningAcknowledged',
             'hideCyberspaceIllusionaryWarning', 'fullscreenCutscenePrompt:v2.216'],
         secrets: ['unnamedsShelter']

@@ -35,6 +35,12 @@
     paint-order: stroke fill;
 }
 
+/* Unpublished Winter titles use a shared frost highlight until Template:Aura has art. */
+[class^="wiki-ref-winter27-"] {
+    color: #e3f8ff;
+    text-shadow: 0 1px 2px #081c43, 0 0 .55em #68cbff99;
+}
+
 @media print, (forced-colors: active) {
     .wiki-title :is(.wiki-ref-Usseewa-Title, .wiki-ref-Show-Title, .wiki-ref-Monstruo-Title) {
         background-image: none;
