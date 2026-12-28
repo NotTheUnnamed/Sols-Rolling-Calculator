@@ -4368,13 +4368,19 @@ function extendSnowTrail(point, target) {
     const distance = Math.hypot(dx, dy);
     const spacing = 15;
     const steps = Math.floor(distance / spacing);
-    if (steps === 0) return;
-    snowTrailMoved = true;
-
+    if (distance > 0) snowTrailMoved = true;
     const surface = target.closest?.('dialog[open]') || document.body;
-    const stepX = dx / distance * spacing;
-    const stepY = dy / distance * spacing;
+    const stepX = distance ? dx / distance * spacing : 0;
+    const stepY = distance ? dy / distance * spacing : 0;
     if (surface.id === 'anniversary') return;
+    if (surface === document.body
+        && !target.closest?.('button, a, input, select, textarea, label, summary, [role="button"], .modal-overlay, .cutscene-warning-overlay')) {
+        for (let index = 1; index <= steps; index++) {
+            SnowParticles.collectAt(x + stepX * index, y + stepY * index);
+        }
+        SnowParticles.collectAt(point.clientX, point.clientY);
+    }
+    if (steps === 0) return;
     SnowParticles.trail(surface, x + stepX, y + stepY, stepX, stepY, steps);
     snowTrailDrag.x = x + stepX * steps;
     snowTrailDrag.y = y + stepY * steps;
