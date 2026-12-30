@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 348 125" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="feather" x2=".35" y2="1">
+      <stop stop-color="#fff"/><stop offset=".65" stop-color="#fff9df"/><stop offset="1" stop-color="#ebaf32"/>
+    </linearGradient>
+    <g id="wing" fill="url(#feather)" stroke="#c99529" stroke-width="1">
+      <path d="M129 111Q23 142 10 64q35 25 80 15t39 32Z"/>
+      <path d="M129 110Q48 121 17 91q9 21 65 25-18 4-29 0 22 11 76-6Z"/>
+      <path d="M129 108Q23 111 10 65q44 26 70 14t49 29Z"/>
+      <path d="M129 107Q108 79 87 91T36 76Q52 79 81 72t48 35Z"/>
+      <path d="M96 90q4 17 33 17l-12-15q-11 7-21-2Z"/>
+      <path d="m47 104 12-2m7 8 13-4m-50-9 6-3m42 5 8-6m-29 3 11-4"/>
+      <path d="M4 4h123L83 7Q4-2 6 50Z"/>
+    </g>
+    <path id="spark" d="M0-8 2-2 7 0 2 2 0 8-2 2-7 0-2-2Z" fill="#e8aa23" stroke="#fff"/>
+  </defs>
+  <use href="#wing"/><use href="#wing" transform="translate(348) scale(-1 1)"/>
+  <g stroke="#cc9216" fill="none">
+    <ellipse cx="174" cy="10" rx="33" ry="5" stroke-width="2"/>
+    <ellipse cx="174" cy="10" rx="41" ry="8"/>
+    <path d="M0 122h348M107 9h134"/>
+  </g>
+  <use href="#spark" x="174" y="10"/><use href="#spark" x="99" y="9"/><use href="#spark" x="249" y="9"/>
+  <use href="#spark" x="114" y="83"/><use href="#spark" x="234" y="83"/>
+</svg>

@@ -98,7 +98,7 @@
     }
 
     function collectAt(x, y) {
-        if (!field.canvas.isConnected || !animateField || !globalThis.WinterSnowflakes) return false;
+        if (!field.canvas.isConnected || !animateField || !globalThis.WinterSnowflakes?.canCollect) return false;
         let nearest;
         let best = Infinity;
         for (const flake of fieldFlakes) {

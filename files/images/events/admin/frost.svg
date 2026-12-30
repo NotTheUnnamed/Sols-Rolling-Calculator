@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 348 125" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1">
+      <stop stop-color="#41b7fa"/><stop offset="1" stop-color="#dbffff"/>
+    </linearGradient>
+    <g id="shards" stroke="#e8ffff" stroke-width=".8">
+      <path fill="url(#ice)" d="M0 0h105L78 6 64 22 59 5 45 11 41 6 25 30 22 9 12 15 0 44Z"/>
+      <path fill="#fff" d="M0 44 7 3l5 12Zm25-14 4-27 12 3Zm39-8L59 5l9-4Z"/>
+      <path fill="#228de0" opacity=".48" d="m7 3 15 6-10 6Zm22 0-4 27-3-21ZM64 22l4-21 10 5Z"/>
+    </g>
+    <path id="arm" d="M0 0v-12m-4 4 4 3 4-3"/>
+    <g id="flake" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round">
+      <use href="#arm"/><use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/>
+      <use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/>
+    </g>
+  </defs>
+  <use href="#shards"/><use href="#shards" transform="translate(348) scale(-.86 .72)"/>
+  <use href="#shards" transform="translate(0 125) scale(1.17 -.74)"/>
+  <use href="#shards" transform="translate(348 125) scale(-1.1 -1)"/>
+  <use href="#flake" x="274" y="96"/><use href="#flake" transform="translate(80 84) rotate(16) scale(.78)"/>
+  <use href="#flake" transform="translate(179 9) scale(.56)"/>
+</svg>

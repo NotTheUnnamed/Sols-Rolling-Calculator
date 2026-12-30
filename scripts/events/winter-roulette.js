@@ -7,6 +7,7 @@
     if (!launcher || !dialog || winter.status !== 'active') return;
 
     const storageKey = 'solsRollingCalculator:winter2026Snowflakes';
+    const collectorKey = storageKey + ':collector';
     const balances = document.querySelectorAll('[data-winter-balance]');
     const rate = dialog.querySelector('.winter-roulette__rate');
     const spin = dialog.querySelector('.winter-roulette__spin');
@@ -25,6 +26,16 @@
     let persistent = true;
     let earningBiome;
     let timer;
+    let collecting = false;
+    let collectorTimer;
+    let collectorRequest;
+    let releaseCollector;
+    let tabId = Math.random().toString(36).slice(2);
+    try {
+        // Only a departing owner saves its token, so duplicating a tab cannot copy the live claim.
+        tabId = sessionStorage.getItem(collectorKey) || tabId;
+        sessionStorage.removeItem(collectorKey);
+    } catch {}
 
     function showBalance() {
         const formatted = formatWithCommas(balance);
@@ -38,10 +49,10 @@
     function updateSpinButton() {
         const label = dialog.dataset.state === 'result' ? 'Spin again' : 'Spin';
         spin.textContent = spinning ? 'Spinning…' : label;
-        spin.disabled = !spinning && balance < cost;
+        spin.disabled = !spinning && (!collecting || balance < cost);
         spin.setAttribute('aria-disabled', String(spinning || spin.disabled));
         const shortfall = Math.max(0, cost - balance);
-        dialog.querySelector('.winter-roulette__shortfall').textContent = spin.disabled
+        dialog.querySelector('.winter-roulette__shortfall').textContent = spin.disabled && collecting
             ? `You need ${shortfall} more Snowflake${shortfall === 1 ? '' : 's'} to spin.` : '';
     }
 
@@ -53,9 +64,10 @@
         } catch { persistent = false; }
     }
 
-    // Serialize payouts and purchases across open simulator tabs when supported.
     function changeBalance(amount) {
+        if (!collecting) return false;
         const change = () => {
+            if (!collecting) return false;
             readBalance();
             const allowed = balance + amount >= 0;
             if (allowed) {
@@ -69,23 +81,81 @@
         return navigator.locks ? navigator.locks.request(storageKey, change) : change();
     }
 
-    // Manual pickups, biome payouts and spins share one saved balance across tabs.
     const pickupValue = 10;
-    globalThis.WinterSnowflakes = Object.freeze({ pickupValue, collect: () => changeBalance(pickupValue) });
+    globalThis.WinterSnowflakes = Object.freeze({
+        pickupValue,
+        get canCollect() { return collecting; },
+        collect: () => changeBalance(pickupValue)
+    });
 
     function syncEarnings() {
         const biome = collectBiomeSelectionState().primaryBiome;
         if (biome === earningBiome) return;
         earningBiome = biome;
         clearInterval(timer);
-        const range = drops[biome];
-        rate.textContent = range ? `+${range[0]}–${range[1]} every 10s`
+        const range = collecting && drops[biome];
+        rate.textContent = !collecting ? 'Snowflakes are active in the first simulator tab'
+            : range ? `+${range[0]}–${range[1]} every 10s`
             : enabledEvents.has('ado26') ? 'Turn off Ado in Events to earn' : 'Earn in Snowy or Aurora';
         if (range) timer = setInterval(() => changeBalance(randomIntegerBetween(...range)), 10000);
         showBalance();
     }
 
+    function setCollector(active) {
+        if (collecting === active) return;
+        collecting = active;
+        earningBiome = undefined;
+        readBalance();
+        syncEarnings();
+    }
+
+    function reserve(duration) {
+        try { localStorage.setItem(collectorKey, JSON.stringify({ tabId, until: Date.now() + duration })); } catch {}
+    }
+
+    function claimCollector() {
+        clearTimeout(collectorTimer);
+        let previous;
+        try { previous = JSON.parse(localStorage.getItem(collectorKey)); } catch {}
+        const wait = previous?.until - Date.now();
+        if (previous?.tabId !== tabId && wait > 0) {
+            setCollector(false);
+            collectorTimer = setTimeout(requestCollector, wait);
+            return;
+        }
+        setCollector(true);
+        if (navigator.locks) {
+            // Keep a separate lock for the life of the tab. Backgrounding it must not transfer ownership.
+            return new Promise(resolve => { releaseCollector = resolve; });
+        }
+        // On browsers without Web Locks, expire an abandoned claim after a missed heartbeat.
+        reserve(120000);
+        collectorTimer = setTimeout(requestCollector, 30000);
+    }
+
+    function requestCollector() {
+        if (!navigator.locks) return claimCollector();
+        collectorRequest = new AbortController();
+        navigator.locks.request(collectorKey, { signal: collectorRequest.signal }, claimCollector)
+            .catch(error => { if (error.name !== 'AbortError') console.warn('Snowflake collection unavailable.', error); });
+    }
+
+    window.addEventListener('pagehide', () => {
+        clearTimeout(collectorTimer);
+        collectorRequest?.abort();
+        if (!collecting) return;
+        // Give this tab first refusal on a reload, then allow the next waiting tab to take over.
+        try { sessionStorage.setItem(collectorKey, tabId); } catch {}
+        reserve(2000);
+        setCollector(false);
+        releaseCollector?.();
+    });
+    window.addEventListener('pageshow', event => { if (event.persisted) requestCollector(); });
     window.addEventListener('storage', event => {
+        if (event.key === collectorKey && !navigator.locks) {
+            requestCollector();
+            return;
+        }
         if (event.key !== storageKey && event.key !== null) return;
         readBalance();
         showBalance();
@@ -93,6 +163,7 @@
     document.addEventListener('DOMContentLoaded', () => {
         readBalance();
         syncEarnings();
+        requestCollector();
         document.getElementById('biome-dropdown').addEventListener('change', syncEarnings);
     });
 
@@ -185,7 +256,7 @@
 
     async function startSpin() {
         clearTimeout(autoTimer);
-        if (spinning || !dialog.open || rewards.open) return;
+        if (!collecting || spinning || !dialog.open || rewards.open) return;
         if (balance < cost) {
             auto.checked = false;
             return;
