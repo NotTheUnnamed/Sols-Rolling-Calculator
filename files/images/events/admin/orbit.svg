@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 348 125" preserveAspectRatio="none">
+  <defs>
+    <pattern id="stars" width="81" height="53" patternUnits="userSpaceOnUse" fill="white">
+      <circle cx="72" cy="30" r=".65"/><circle cx="9" cy="4" r=".9"/><circle cx="56" cy="41" r=".6"/>
+      <circle cx="42" cy="6" r=".55"/><circle cx="32" cy="33" r=".45"/><circle cx="11" cy="21" r=".55"/>
+    </pattern>
+    <radialGradient id="planet" cx=".36" cy=".06" r=".94">
+      <stop stop-color="#ffcbea"/><stop offset=".32" stop-color="#e566af"/><stop offset=".64" stop-color="#672380"/>
+      <stop offset="1" stop-color="#100a34"/>
+    </radialGradient>
+    <linearGradient id="comet">
+      <stop stop-color="white"/><stop offset="1" stop-color="#68baff" stop-opacity="0"/>
+    </linearGradient>
+    <path id="star" fill="#fff3ea" d="M0-7 1-1 7 0 1 1 0 7-1 1-7 0-1-1Z"/>
+  </defs>
+  <path fill="url(#stars)" d="M0 0h348v125H0Z"/>
+  <path fill="url(#comet)" d="m8 110 90-36-86 37Zm55-4 52-24-50 25Zm206-89 72-27-68 28Z"/>
+  <use href="#star" x="11" y="110"/><use href="#star" x="65" y="106"/><use href="#star" x="272" y="17"/>
+  <use href="#star" x="333" y="57"/><use href="#star" x="245" y="98"/><use href="#star" x="108" y="8"/>
+  <g transform="translate(294 102) rotate(-22)">
+    <ellipse rx="50" ry="9" fill="none" stroke="#bc7bff" stroke-width="4"/>
+    <circle r="23" fill="url(#planet)" stroke="#fac4ff"/>
+    <path fill="none" stroke="#ffd0ff" stroke-width="3" d="M-50 0a50 9 0 0 0 100 0"/>
+    <path fill="none" stroke="#a6caff" d="M-55 0a55 12 0 0 0 110 0"/>
+  </g>
+</svg>

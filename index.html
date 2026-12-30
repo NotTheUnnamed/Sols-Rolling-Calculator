@@ -170,6 +170,7 @@
     <link rel="stylesheet" href="styles/components/unknown.css?v=2.242">
     <link rel="stylesheet" href="styles/events/winter-roulette.css?v=2.242.dock1">
     <link rel="stylesheet" href="styles/events/anniversary.css?v=2.242.roll1">
+    <link rel="stylesheet" href="styles/events/admin-access.css">
     <script src="scripts/core/utils.js?v=2.242" defer></script>
     <script src="scripts/core/runtime.js?v=2.242" defer></script>
     <script src="scripts/core/app-cache.js?v=2.242" defer></script>
@@ -180,7 +181,7 @@
     <script src="scripts/events/snowflake-patterns.js?v=2.242" defer></script>
     <script src="scripts/events/snowflake-dropdowns.js?v=2.242" defer></script>
     <script src="scripts/events/snowflake-editor.js?v=2.242.event-theme1" defer></script>
-    <script src="scripts/events/snow-particles.js?v=2.242.snow3" defer></script>
+    <script src="scripts/events/snow-particles.js?v=2.242.snow3.collector" defer></script>
     <script src="scripts/events/ado-collab.js?v=2.242.dock1" defer></script>
     <script src="scripts/events/ado-concert-music.js?v=2.242" defer></script>
     <script id="simulationCoreScript" src="scripts/simulator/simulation-core.js?v=2.242" defer></script>
@@ -198,10 +199,11 @@
     <script src="scripts/auras/aura-title-layout.js?v=2.242" defer></script>
     <script src="scripts/ui/biome-background.js?v=2.242" defer></script>
     <script src="scripts/ui/result-summary.js?v=2.242" defer></script>
-    <script src="scripts/simulator/main.js?v=2.242.winter1" defer></script>
-    <script src="scripts/events/winter-roulette.js?v=2.242.winter1" defer></script>
+    <script src="scripts/simulator/main.js?v=2.242.winter1.admin" defer></script>
+    <script src="scripts/events/winter-roulette.js?v=2.242.winter1.collector" defer></script>
     <script src="scripts/events/anniversary-credits.js?v=2.242" defer></script>
     <script src="scripts/events/anniversary.js?v=2.242.roll2" defer></script>
+    <script src="scripts/events/admin-access.js" defer></script>
     <script src="scripts/ui/unknown.js?v=2.242" defer></script>
     <script src="scripts/core/session-return.js?v=2.242.concert1" defer></script>
     <script src="scripts/ui/potato-portal.js?v=2.242" defer></script>
@@ -222,6 +224,7 @@
             <button type="submit" class="interface-button" autofocus>Continue to simulator <span aria-hidden="true">→</span></button>
         </form>
     </dialog>
+    <dialog id="adminAccess" aria-label="Admin access privileges"></dialog>
     <div class="interface-backdrop" aria-hidden="true">
         <video class="interface-backdrop__video" autoplay loop muted playsinline preload="none" aria-hidden="true"></video>
         <div class="interface-backdrop__veil"></div>
@@ -5352,6 +5355,7 @@
                 <strong class="sigil-outline-ado" data-ado-ticket-name></strong>
                 <p data-ado-ticket-effect></p>
             </div>
+            <div data-biome-buff-details="adminAccess" hidden></div>
             <div data-biome-buff-details="adoSong" hidden>
                 <strong class="sigil-outline-ado" data-ado-song-name></strong>
                 <p data-ado-song-odds></p>
@@ -5398,6 +5402,9 @@
         </button>
         <button type="button" class="biome-buff" data-biome-buff="adoSong" aria-label="Current Ado aura" aria-controls="biomeBuffTooltip" aria-expanded="false" hidden>
             <img src="files/images/icons/buffs/usseewaBuff.webp" alt="" width="28" height="28" loading="lazy"><span></span>
+        </button>
+        <button type="button" class="biome-buff" data-biome-buff="adminAccess" aria-controls="biomeBuffTooltip" aria-expanded="false" hidden>
+            <img alt="" width="36" height="36"><span></span>
         </button>
         <button type="button" class="biome-buff biome-buffs__reset" id="resetAllLuckButton" aria-label="Reset Everything" title="Reset all luck presets, equipment, and optional buffs" onclick="resetAllLuckPresets()">
             <i class="fa-solid fa-rotate-left" aria-hidden="true"></i><span>Reset Everything</span>

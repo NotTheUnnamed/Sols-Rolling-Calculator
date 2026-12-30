@@ -300,10 +300,11 @@ function maybeShowChangelogOnFirstVisit() {
 }
 
 function showStartupNotices() {
-    const finish = () => {
+    const finish = async () => {
+        startSnowEffect();
+        await globalThis.AdminAccess?.offer();
         maybeShowChangelogOnFirstVisit();
         cutsceneWarningManager.initialize();
-        startSnowEffect();
     };
     const warning = document.getElementById('photosensitivityWarning');
     const storageKey = 'solsRollingCalculator:photosensitivityWarningAcknowledged';
@@ -1059,8 +1060,11 @@ function syncBiomeBuffs(state = radiantForestState) {
     const songAura = ADO_CONCERT_AURAS.get(song?.id);
     const denominator = songAura ? formatWithCommas(songAura.chance / auraMultiplier) : '';
     syncAdoSongPresentation(song, denominator, auraMultiplier > 1);
-    panel.hidden = !radiantActive && !singularityActive && !devConfig
-        && !Object.values(eventBuffs).some(Boolean) && !hasLuckPresets();
+    const hasRegularBuffs = radiantActive || singularityActive || Boolean(devConfig)
+        || Object.values(eventBuffs).some(Boolean) || hasLuckPresets();
+    document.getElementById('resetAllLuckButton').hidden = !hasRegularBuffs;
+    eventBuffs.adminAccess = Boolean(panel.dataset.adminTier);
+    panel.hidden = !hasRegularBuffs && !eventBuffs.adminAccess;
     if (panel.dataset.biome !== biome || panel.hidden) {
         panel.dispatchEvent(new Event('biome-buffs-reset'));
     }
@@ -3642,7 +3646,7 @@ let auraLocalPlaybackActive = false;
 let auraVideoShellActive = false;
 function updateAuraMusicPlayback() {
     const music = document.getElementById('ambientMusic');
-    if (auraFloatingPlaybackActive || auraLocalPlaybackActive || auraVideoShellActive) music?.pause();
+    if (auraFloatingPlaybackActive || auraLocalPlaybackActive || auraVideoShellActive || globalThis.AdminAccess?.installing) music?.pause();
     else startBackgroundMusic(music);
     syncAdoConcertMusic();
 }
@@ -3650,7 +3654,7 @@ function syncAdoConcertMusic() {
     globalThis.AdoConcertMusic?.sync({
         active: enabledEvents.has('ado26'),
         playing: experienceStarted && !exploringUnknown && !auraFloatingPlaybackActive && !auraLocalPlaybackActive
-            && !auraVideoShellActive && !appState.videoPlaying,
+            && !auraVideoShellActive && !appState.videoPlaying && !globalThis.AdminAccess?.installing,
         volume: isSoundChannelActive('music') ? getChannelVolumeMultiplier('music') * 0.25 : 0,
         routeVolume: routeAdoConcertVolume
     });
@@ -3670,7 +3674,7 @@ document.addEventListener('aura-video-shell-state', event => {
     updateAuraMusicPlayback();
 });
 function startBackgroundMusic(bgMusic) {
-    if (exploringUnknown) return;
+    if (exploringUnknown || globalThis.AdminAccess?.installing) return;
     if (enabledEvents.has('ado26')) {
         bgMusic?.pause();
         syncAdoConcertMusic();
@@ -4345,7 +4349,7 @@ function isWinter2027SnowActive() {
 }
 
 function snowInteractionEffectsEnabled() {
-    return isWinter2027SnowActive() && !useStillEventParticles()
+    return isWinter2027SnowActive() && !globalThis.AdminAccess?.installing && !useStillEventParticles()
         && !appState.qualityPreferences?.disableUiAnimations && Boolean(globalThis.WinterSnowflake && globalThis.SnowParticles);
 }
 
@@ -9373,14 +9377,14 @@ const SHELTER_AURAS = [
     { name: "Yuyo", chance: 100_000_000 },
     { name: "Samgong", chance: 30_000_000 },
     { name: "Stardust", chance: 10_000_000 },
-    { name: "Lightning", chance: 40_000 },
+    { name: "Lightning", chance: 40_000, formerlyRollable: true },
 
     { name: "Layers", chance: 2_500_000_000 },
-    { name: "Godslayer", chance: 1_100_100_100, cutscene: "godslayer-cutscene" },
+    { name: "Godslayer", chance: 1_100_100_100, cutscene: "godslayer-cutscene", formerlyRollable: true },
     { name: "Kyawthuite : Iridescent Memory", chance: 450_000_000 },
-    { name: "Astral : Legendarium", chance: 267_200_000 },
+    { name: "Astral : Legendarium", chance: 267_200_000, formerlyRollable: true },
     { name: "Therma", chance: 150_000_000 },
-    { name: "Chromatic : Exotic", chance: 99_999_999 },
+    { name: "Chromatic : Exotic", chance: 99_999_999, formerlyRollable: true },
     { name: "Twilight : Viridescent Memory", chance: 60_000_000 },
     { name: "Hallucination", chance: 50_000_000 },
     { name: "Lunatic", chance: 25_000_000 },
@@ -15088,7 +15092,7 @@ function startRollSimulation(options = {}) {
     const selectedDevicePresetName = getEquipmentSummary();
     const selectedEquipment = { ...equippedGear };
     const selectedBuffs = [...document.querySelectorAll('[data-biome-buff]:not([hidden])')]
-        .filter(element => !element.closest('[hidden]') && !['moons', 'adoSong'].includes(element.dataset.biomeBuff))
+        .filter(element => !element.closest('[hidden]') && !['moons', 'adoSong', 'adminAccess'].includes(element.dataset.biomeBuff))
         .map(element => ({ id: element.dataset.biomeBuff, label: element.getAttribute('aria-label'), icon: element.querySelector('img')?.getAttribute('src') || '' }));
     const selectedBonusDescription = GearLuck.describe(equippedGear.left);
     if (isMultiplePotionRun && selectedPotionBatches.length === 0) {
@@ -15351,7 +15355,7 @@ function startRollSimulation(options = {}) {
     const finalizeSimulation = (cancelled, completedRolls = total) => {
         if (runFinished) return;
         calculationFinishedAt ??= performance.now();
-        if (!cancelled && cutscenesEnabled && !solsLikeRun && !resultCutscenesStarted) {
+        if (!cancelled && cutscenesEnabled && !solsLikeRun && !resultCutscenesStarted && !globalThis.AdminAccess?.installing) {
             resultCutscenesStarted = true;
             const cutsceneQueue = CUTSCENE_PRIORITY_SEQUENCE.filter(videoId => {
                 return CUTSCENE_AURA_LOOKUP.get(videoId)?.some(aura =>
@@ -15563,6 +15567,9 @@ function startRollSimulation(options = {}) {
             syncBiomeBuffs();
         }
         globalThis.SessionReturn?.save();
+        if (!solsLikeRun && AURA_REGISTRY.some(aura => aura.formerlyRollable && readAuraWinCount(aura) > 0)) {
+            globalThis.AdminAccess?.onRemovedRoll();
+        }
     };
 
     const startMainThreadSimulation = () => {
@@ -15775,6 +15782,7 @@ function startRollSimulation(options = {}) {
             let pendingCutsceneId = null;
             let pendingCutsceneAura = null;
             let pendingCutsceneEntry = null;
+            let removedAuraRolled = false;
 
             while (currentRoll < total && processedThisFrame < rollsDue) {
                 const rollResult = performSingleLiveRoll(edenProbability);
@@ -15783,8 +15791,10 @@ function startRollSimulation(options = {}) {
 
                 if (rollResult?.aura) {
                     const aura = rollResult.aura;
+                    if (aura.formerlyRollable) removedAuraRolled = true;
                     const shouldPlayCutscene = aura.requiresRadiantMoons || (
                         cutscenesEnabled
+                        && !globalThis.AdminAccess?.installing
                         && !skipRemainingCutscenes
                         && aura.cutscene
                         && !shouldSkipAuraCutscene(aura, biome)
@@ -15872,6 +15882,7 @@ function startRollSimulation(options = {}) {
                 syncPausePresentation();
             }
 
+            if (removedAuraRolled && !cancelRollRequested) globalThis.AdminAccess?.onRemovedRoll();
             processing = false;
             if (cancelRollRequested) {
                 finishCancelledLiveRun();
